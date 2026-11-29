@@ -1,6 +1,17 @@
-updated: 2026-11-28 10:01 UTC
-new_today: 0
+updated: 2026-11-29 10:01 UTC
+new_today: 1
 leads:
+- id: auto-201b3ae574
+  title: Creative Strategist & Producer (Meta Ads)
+  org: Nous
+  kind: vaga
+  url: https://www.arbeitnow.co.uk/jobs/companies/nous/creative-strategist-producer-meta-ads-london-49522
+  axis: ads
+  score: 3
+  where: Nous HQ
+  src: Arbeitnow (EU)
+  first_seen: '2026-11-29'
+  notes: '🤖 Encontrada pelo robô (Arbeitnow (EU), 29/11) · Nous HQ · eixo ADS · About Nous Nous is a household AI agent. It takes over the bills and admin people don''t have time for and acts for them: switching energy, buying insurance, cancelling forgotten subscriptions, managing the family…'
 - id: auto-509125b6ed
   title: Video Editor at AIOS — Remote, $1,500-$2,000/month (contract)
   org: AIOS (YC W20/S21)
@@ -430,14 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-12'
   notes: 🤖 Encontrada pelo robô (Jobicy, 12/11) · Austria · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top 15 Largest & Fastest-Growing AI Companies in the World 50 Million Users in 2 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-153f54f7a2
-  title: Mid/Senior AI Cinematic Video Editor (Freelance - Full Remote - Denmark)
-  org: EverAI
-  kind: vaga
-  url: https://jobicy.com/jobs/161267-mid-senior-ai-cinematic-video-editor-freelance-full-remote-denmark
-  axis: ai
-  score: 6
-  where: Denmark
-  src: Jobicy
-  first_seen: '2026-11-12'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 12/11) · Denmark · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top 15 Largest & Fastest-Growing AI Companies in the World 50 Million Users in 2 years — Help Us Reach 100M first, 500M next At EverAI,…
