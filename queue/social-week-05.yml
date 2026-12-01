@@ -5,32 +5,32 @@
   project: apartamentos-gondomar-2
   file: teaser-2026-12-01-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-01'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: 15_-_Interior_8_15-interior8_edit_0001-s01.jpg
-  approved: false
+  approved: true
 - date: '2026-12-01'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 19_-_Interior_12_19-interior12_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-01'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: palette-13_-_Interior_6_13-interior6_edit_0001.jpg
-  approved: false
+  approved: true
 - date: '2026-12-01'
   time: '20:30'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-01-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-02'
   time: '10:00'
   type: story
