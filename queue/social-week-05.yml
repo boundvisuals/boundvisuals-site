@@ -1,13 +1,13 @@
 # Week 5 social (stories + reels). approved only after Vítor's OK. Teasers by scripts/make_teasers.py
 - date: '2026-12-01'
-  time: '10:00'
+  time: '19:02'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-01-a.jpg
   teaser: a
   approved: true
 - date: '2026-12-01'
-  time: '12:00'
+  time: '19:04'
   type: story
   project: apartamentos-gondomar-2
   file: 15_-_Interior_8_15-interior8_edit_0001-s01.jpg
