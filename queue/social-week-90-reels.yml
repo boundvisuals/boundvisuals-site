@@ -97,7 +97,7 @@
   cover: apartamentos-gondomar-2-reel-05-cover.jpg
   caption_en: 'Apartamentos Gondomar 2, slowly: facade, living rooms and bedrooms. (part 5)'
   caption_pt: 'Apartamentos Gondomar 2, devagar: fachada, salas e quartos. (parte 5)'
-  approved: false
+  approved: true
 - date: '2026-12-05'
   time: '12:30'
   type: reel
@@ -106,7 +106,7 @@
   cover: gold-village-reel-cover.jpg
   caption_en: 'Gold Village: timber, dark cladding and gardens in the air.'
   caption_pt: 'Gold Village: madeira, revestimento escuro e jardins no ar.'
-  approved: false
+  approved: true
 - date: '2026-12-07'
   time: '12:30'
   type: reel
@@ -115,7 +115,7 @@
   cover: school-building-reel-cover.jpg
   caption_en: School Building
   caption_pt: School Building
-  approved: false
+  approved: true
 - date: '2026-12-09'
   time: '12:30'
   type: reel
@@ -124,4 +124,4 @@
   cover: apartamentos-gondomar-2-reel-cover.jpg
   caption_en: 'A walk through Apartamentos Gondomar 2: facade, living room and bedroom.'
   caption_pt: 'Um passeio por Apartamentos Gondomar 2: fachada, sala e quarto.'
-  approved: false
+  approved: true

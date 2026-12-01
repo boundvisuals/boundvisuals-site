@@ -5,25 +5,25 @@
   project: apartamentos-gondomar-2
   file: teaser-2026-12-22-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-22'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: 3_-_Exterior3_3-exterior3_edit_0001-s02.jpg
-  approved: false
+  approved: true
 - date: '2026-12-22'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 5_-_Exterior5_5-exterior5_edit_0001-s03.jpg
-  approved: false
+  approved: true
 - date: '2026-12-22'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: motion-18_-_Interior_11_18-interior11_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-18_-_Interior_11_18-interior11_edit_0001.jpg
 - date: '2026-12-22'
   time: '20:30'
@@ -31,66 +31,66 @@
   project: apartamentos-gondomar-2
   file: teaser-2026-12-22-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-23'
   time: '10:00'
   type: story
   project: school-building
   file: teaser-2026-12-23-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-23'
   time: '12:00'
   type: story
   project: school-building
   file: motion-Renders_finais_12-interior2_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-Renders_finais_12-interior2_edit_0001.jpg
 - date: '2026-12-23'
   time: '15:00'
   type: story
   project: school-building
   file: motion-Renders_finais_14-interior3_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-Renders_finais_14-interior3_edit_0001.jpg
 - date: '2026-12-23'
   time: '17:30'
   type: story
   project: school-building
   file: Renders_finais_12-interior2_edit_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-23'
   time: '20:30'
   type: story
   project: school-building
   file: teaser-2026-12-23-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-24'
   time: '10:00'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-24-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-24'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: 7_-_Exterior_7_7-exterior7_edit_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-24'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 9_-_Interior_2_9-interior2_edit_0001-s01.jpg
-  approved: false
+  approved: true
 - date: '2026-12-24'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: motion-19_-_Interior_12_19-interior12_0001.mp4
-  approved: false
+  approved: true
   cover: motion-19_-_Interior_12_19-interior12_0001.jpg
 - date: '2026-12-24'
   time: '20:30'
@@ -98,66 +98,66 @@
   project: apartamentos-gondomar-2
   file: teaser-2026-12-24-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-25'
   time: '10:00'
   type: story
   project: school-building
   file: teaser-2026-12-25-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-25'
   time: '12:00'
   type: story
   project: school-building
   file: motion-Renders_finais_14-interior3_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-Renders_finais_14-interior3_edit_0001.jpg
 - date: '2026-12-25'
   time: '15:00'
   type: story
   project: school-building
   file: motion-Renders_finais_16-interior5_Edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-Renders_finais_16-interior5_Edit_0001.jpg
 - date: '2026-12-25'
   time: '17:30'
   type: story
   project: school-building
   file: Renders_finais_14-interior3_edit_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-25'
   time: '20:30'
   type: story
   project: school-building
   file: teaser-2026-12-25-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-26'
   time: '10:00'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-26-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-26'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: 7_-_Exterior_7_7-exterior7_edit_0001-s01.jpg
-  approved: false
+  approved: true
 - date: '2026-12-26'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 9_-_Interior_2_9-interior2_edit_0001-s02.jpg
-  approved: false
+  approved: true
 - date: '2026-12-26'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: motion-1_-_Exterior1_1-exterior1_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-1_-_Exterior1_1-exterior1_edit_0001.jpg
 - date: '2026-12-26'
   time: '20:30'
@@ -165,36 +165,36 @@
   project: apartamentos-gondomar-2
   file: teaser-2026-12-26-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-27'
   time: '10:00'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-27-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-27'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: 1_-_Exterior1_1-exterior1_edit_0001-s01.jpg
-  approved: false
+  approved: true
 - date: '2026-12-27'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 2_-_Exterior2_2-exterior2_4SeedVR2Upscale-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-27'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: palette-17_-_Interior_10_17-interior10_0001.jpg
-  approved: false
+  approved: true
 - date: '2026-12-27'
   time: '20:30'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-27-b.jpg
   teaser: b
-  approved: false
+  approved: true
