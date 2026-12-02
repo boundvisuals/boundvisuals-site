@@ -109,3 +109,14 @@
   stage: ideia
   area: Marca
   next: "Ideia 02/12: 3D (estático, filme, interativo), AI/híbrido/CGI, ads/design, apps/software, multimédia. Ver docs/caderno-2026-12-02.md."
+- id: yt-revenue
+  title: "YouTube e conteúdo 100% automático que dá views e revenue"
+  stage: ideia
+  area: Rendimento
+  next: "Ideia 02/12: conteúdo que ensina, choca ou dá views; decidir se as páginas ficam ligadas a ti ou não. Já estava nas ideias paradas (CLAUDE.md)."
+- id: jogos-infinitos
+  title: "Jogos infinitos com AI (franquia de PC)"
+  stage: ideia
+  area: Negócio
+  next: "Ideia 02/12: ex. detetive de crimes onde a AI gera sempre novos casos, locais e cenas. Resolves um e há sempre outro."
+

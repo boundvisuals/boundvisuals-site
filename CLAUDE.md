@@ -250,3 +250,6 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Daily Study: focar em imagens/vídeos FÁCEIS e/ou RÁPIDOS, atraentes, fora da caixa; incluir 3D de produto, filme e publicidade (imagem e vídeo). Aplicar quando o Daily Study sair de stand-by.
 - Novas ideias (guardadas em Projetos pessoais, stage ideia): triagem + atualização de portfólios, animações de todos os projetos, portfólios de produto/automóvel/game assets (Blender) e Unreal (3 vertentes), UV/Substance, app de download+categorização de modelos 3D, script de câmaras 3ds Max, taxonomia "o que é o Vítor Hugo".
 - Unknown Client Challenge (CGconnect, Veras): prazo prorrogado a 5/12; ver task v-unknown-client.
+
+## IDEA 02/12 (Vítor): JOGOS INFINITOS COM AI
+- Jogos de PC em formato de franquia em que a AI gera conteúdo sem fim. Exemplo dele: jogo de detetive de crimes; resolves um caso e a AI gera automaticamente novos crimes, locais e cenários, sempre diferentes. Estado: ideia (stage ideia, id jogos-infinitos em personal-projects.yml), stand-by. As outras ideias de AI (AI Build Lab, contas virais IG/TikTok, YouTube/revenue, vincular ou não ao criador) já estavam em "Parked".
