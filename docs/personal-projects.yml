@@ -59,4 +59,53 @@
   stage: ideia
   area: Conteúdo
   next: "Ideia 02/12: projeto com as fotos que tiraste da casa em Seia (vários ângulos) integradas com 3D. Stand-by até acabares os projetos em curso."
-
+- id: pf-triagem
+  title: "Triagem forte e atualização de todos os portfólios"
+  stage: ideia
+  area: Portfólio
+  next: "Ideia 02/12: rever todas as áreas em que atuas ou atuaste e atualizar os portfólios. Entra depois dos projetos em curso."
+- id: pf-anim-projetos
+  title: "Animações de todos os projetos"
+  stage: ideia
+  area: Portfólio
+  next: "Ideia 02/12: fazer animação de cada projeto de archviz."
+- id: pf-produto-3d
+  title: "Portfólio 3D de produto e animações de produto (Blender)"
+  stage: ideia
+  area: Portfólio
+  next: "Ideia 02/12: imagens minimalistas de produto + animações."
+- id: pf-automotive
+  title: "Portfólio automóvel (Blender)"
+  stage: ideia
+  area: Portfólio
+  next: "Ideia 02/12: imagens ao nível das do jipe do Dakar."
+- id: pf-game-assets
+  title: "Portfólio de game assets (Blender)"
+  stage: ideia
+  area: Portfólio
+  next: "Ideia 02/12."
+- id: pf-unreal
+  title: "Portfólio Unreal Engine: arquitetura interativa, animações de arquitetura, cinemáticas"
+  stage: ideia
+  area: Portfólio
+  next: "Ideia 02/12: três vertentes de treino."
+- id: pf-uv-texturas
+  title: "Processo UV + Substance Painter + texturas (3ds Max e Blender)"
+  stage: ideia
+  area: Estudo
+  next: "Ideia 02/12: estudar e apontar UV wrapping nos dois programas e Perspective Match no 3ds Max; depois portfólio de processo."
+- id: tool-modelos-3d
+  title: "App/script: descarregar e categorizar modelos 3D a partir de links"
+  stage: ideia
+  area: Ferramentas
+  next: "Ideia 02/12: tu dás os links, o script descarrega, guarda e categoriza sozinho."
+- id: tool-cameras-max
+  title: "Script de câmaras para o 3ds Max"
+  stage: ideia
+  area: Ferramentas
+  next: "Ideia 02/12: baseado num vídeo do YouTube que viste."
+- id: vh-taxonomia
+  title: "O que é o Vítor Hugo: categorizar tudo o que faz e entrega"
+  stage: ideia
+  area: Marca
+  next: "Ideia 02/12: 3D (estático, filme, interativo), AI/híbrido/CGI, ads/design, apps/software, multimédia. Ver docs/caderno-2026-12-02.md."

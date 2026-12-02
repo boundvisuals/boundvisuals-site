@@ -245,3 +245,8 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 ## IDEA 20/11 (Vítor): ÂNGULOS FORA DA CAIXA (storytelling) — pillar "Signature angles"
 - Vítor quer, ALÉM das imagens básicas/obrigatórias de cada projeto, criar ângulos e composições que mais ninguém faz (ser conhecido por isso) e fugir ao "tudo na internet parece AI". Exemplos dele: POV de dentro do carro a olhar/fotografar a casa; super wide de alguém que segura a câmara e se fotografa. É um ADICIONAL (não substitui as básicas).
 - Estado: a DISCUTIR com ele (20/11). Stand-by de produção até acabar os projetos (prioridade 19/11). Quando arrancar: por projeto, 2–3 "signature shots" com brief (cena, câmara, lente, quem/o quê no quadro, luz) + prompt EN; base 3D + AI para coerência com o projeto; entram como pilar próprio (carrossel/post) e na secção Lab/Vítor Hugo do site. Task v-signature-angles em docs/tasks.yml.
+
+## NOTAS 02/12 (Vítor, caderno) — ver docs/caderno-2026-12-02.md
+- Daily Study: focar em imagens/vídeos FÁCEIS e/ou RÁPIDOS, atraentes, fora da caixa; incluir 3D de produto, filme e publicidade (imagem e vídeo). Aplicar quando o Daily Study sair de stand-by.
+- Novas ideias (guardadas em Projetos pessoais, stage ideia): triagem + atualização de portfólios, animações de todos os projetos, portfólios de produto/automóvel/game assets (Blender) e Unreal (3 vertentes), UV/Substance, app de download+categorização de modelos 3D, script de câmaras 3ds Max, taxonomia "o que é o Vítor Hugo".
+- Unknown Client Challenge (CGconnect, Veras): prazo prorrogado a 5/12; ver task v-unknown-client.
