@@ -98,17 +98,17 @@
   title: "App/script: descarregar e categorizar modelos 3D a partir de links"
   stage: ideia
   area: Ferramentas
-  next: "Ideia 02/12: tu dás os links, o script descarrega, guarda e categoriza sozinho."
+  next: "Ideia 02/12: tu dás os links, o script descarrega, guarda e categoriza sozinho. DECIDIDO 03/12: os modelos ficam no computador do Vítor (não no servidor nem no MEGA); a ferramenta corre no PC dele."
 - id: tool-cameras-max
   title: "Script de câmaras para o 3ds Max"
   stage: ideia
   area: Ferramentas
-  next: "Ideia 02/12: baseado num vídeo do YouTube que viste."
+  next: "Referência (03/12): CameraMax do Jake Denham — grelha de miniaturas ao vivo de todas as câmaras, troca com um clique, resolução memorizada por câmara, nomes organizados e overlays de composição. O Vítor quer a sua própria versão para gerir melhor as câmaras do 3ds Max. Stand-by até acabarem os projetos."
 - id: vh-taxonomia
   title: "O que é o Vítor Hugo: categorizar tudo o que faz e entrega"
   stage: ideia
   area: Marca
-  next: "Ideia 02/12: 3D (estático, filme, interativo), AI/híbrido/CGI, ads/design, apps/software, multimédia. Ver docs/caderno-2026-12-02.md."
+  next: "DECIDIDO 03/12: 3 categorias — 3D (static, film) · AI (film, advertising, animation, ads, image, video, audio) · MULTIMEDIA (design, performance ads design, image, video, web, app, software). Substitui a proposta de 7 categorias."
 - id: yt-revenue
   title: "YouTube e conteúdo 100% automático que dá views e revenue"
   stage: ideia

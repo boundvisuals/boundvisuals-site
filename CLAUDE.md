@@ -253,3 +253,10 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 
 ## IDEA 02/12 (Vítor): JOGOS INFINITOS COM AI
 - Jogos de PC em formato de franquia em que a AI gera conteúdo sem fim. Exemplo dele: jogo de detetive de crimes; resolves um caso e a AI gera automaticamente novos crimes, locais e cenários, sempre diferentes. Estado: ideia (stage ideia, id jogos-infinitos em personal-projects.yml), stand-by. As outras ideias de AI (AI Build Lab, contas virais IG/TikTok, YouTube/revenue, vincular ou não ao criador) já estavam em "Parked".
+
+## DECISÕES 03/12 (Vítor)
+- TAXONOMIA FINAL "O que é o Vítor Hugo" (substitui as 7 categorias propostas a 02/12): 3 categorias. 3D → static, film. AI → film, advertising, animation, ads, image, video, audio. MULTIMEDIA → design, performance ads design, image, video, web, app, software. (Híbrido deixa de ser categoria.)
+- CGconnect "The Unknown Client Challenge": CANCELADO. Não perguntar mais, não lembrar. Tarefa v-unknown-client removida.
+- Script de câmaras 3ds Max: referência = CameraMax (Jake Denham): grelha de miniaturas ao vivo, troca com um clique, resolução memorizada por câmara, nomes organizados, overlays de composição. Stand-by.
+- Modelos 3D: guardados no computador do Vítor (não servidor/MEGA). A app de download+categorização corre no PC dele.
+- SITE PESSOAL (boundvisuals.com/vitorhugo): redesenhar super minimalista e super clean, bonito. Ver scripts/build_vitorhugo.py.

@@ -50,8 +50,9 @@ EN = {
     "description": "Vítor Hugo — 3D artist and AI image & video specialist in Portugal. AI characters, products and spaces, performance ads, design and video. 3D architecture at Bound Visuals.",
     "nav": {"work": "Work", "ai": "AI", "about": "About", "contact": "Contact"},
     "where": "Portugal · available worldwide",
-    "lead": "I make images and films that didn’t exist yesterday — with 3D, AI and a designer’s eye.",
+    "lead": "I make images and films with 3D, AI and a designer’s eye.",
     "ticker": "AI Image & Video · 3D Architecture · Performance Ads · Design · Video · ComfyUI · Seedance · Kling · Veo · Nano Banana · Unreal · Corona",
+    "cats": [["3D", ["Static", "Film"]], ["AI", ["Film", "Advertising", "Animation", "Ads", "Image", "Video", "Audio"]], ["Multimedia", ["Design", "Performance ads design", "Image", "Video", "Web", "App", "Software"]]],
     "work_k": "What I do", "work_h": "One person,<br>five disciplines.",
     "disc": [["AI Image & Video", "Photoreal characters, products and spaces. Lip-sync, motion, consistency across shots. ComfyUI · Seedance · Kling · Veo · Nano Banana."],
              ["3D Architecture", "Photoreal archviz — exteriors, interiors, animation. Lives at my 3D studio, Bound Visuals."],
@@ -127,7 +128,7 @@ for p in reg:
     if land:
         prev.remove(land[0]); prev.insert(0, land[0])
     PROJ.append({"id": p["id"], "title": p.get("title", p["id"]), "client": p.get("client"), "year": p.get("year"),
-                 "imgs": [best_src(x, p["id"]) for x in prev], "reel": web_reel(p["id"])})
+                 "imgs": [best_src(x, p["id"]) for x in prev], "reel": None})
 
 archi_src = []
 for p in reg:
@@ -161,7 +162,8 @@ def build(lang):
              (lab[3], "criativovitorhugo", "https://www.behance.net/" + CV["behance"]),
              (lab[4], CV["instagram"], "https://www.instagram.com/" + CV["instagram"].lstrip("@")),
              (lab[5], "boundvisuals.com", BV)]
-    contact = "".join(f'<a href="{h}"><span>{l}</span>{e(t)}</a>' for l, t, h in links)
+    contact = ""
+    contact_l = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{l} <span>{e(t)}</span></a>' for l, t, h in links[:1] + links[2:])
     hero_img = tag(hero_src, "Vítor Hugo — 3D + AI", 2800, "heroimg").replace("loading=\"lazy\"", "fetchpriority=\"high\"")
     portrait = tag(M / "portrait.jpg", "Vítor Hugo", 600, "portrait")
     hrefs = ["#projects", BV, "#ads", "#ads", "#lab"]
@@ -172,6 +174,14 @@ def build(lang):
     ig = CV["instagram"].lstrip("@")
     other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
     tick = (T["ticker"] + " · &nbsp;") * 2
+    cats = "".join(
+        f'<div class="cat"><a class="ct" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{e(n)}{" ↗" if h.startswith("http") else ""}</a><ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>'
+        for (n, subs), h in zip(T["cats"], ["#work", "#work", "#about"][:0] or [BV, "#work", "#contact"]))
+    projs2 = []
+    for P in PROJ:
+        meta = " · ".join(x for x in [str(P["client"] or ""), str(P["year"] or "")] if x)
+        strip = "".join(tag(x, P["title"], 2400) for x in P["imgs"])
+        projs2.append(f'<article class="proj"><p class="cap"><b>{e(P["title"])}</b> <span>{e(meta)}</span></p><div class="strip">{strip}</div></article>')
     page = f'''<!doctype html><html lang="{"pt-PT" if lang == "pt" else "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(T["title"])}</title>
 <meta name="description" content="{e(T["description"])}">
@@ -184,62 +194,37 @@ def build(lang):
 @font-face{{font-family:V;src:url(f/VisbyCF-Light.woff2) format("woff2");font-weight:300;font-display:swap}}
 @font-face{{font-family:V;src:url(f/VisbyCF-Medium.woff2) format("woff2");font-weight:500;font-display:swap}}
 @font-face{{font-family:V;src:url(f/VisbyCF-DemiBold.woff2) format("woff2");font-weight:600;font-display:swap}}
-@font-face{{font-family:V;src:url(f/VisbyCF-Bold.woff2) format("woff2");font-weight:700;font-display:swap}}
-:root{{--ink:#0b0c0c;--mute:#8f8b82;--line:#d9d6cf;--bg:#fff;--g:max(20px,4vw)}}
-*{{box-sizing:border-box}}html{{scroll-behavior:smooth}}body{{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 V,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}}
+:root{{--ink:#0b0c0c;--mute:#9a968d;--line:#e7e5e0;--g:max(22px,5vw)}}
+*{{box-sizing:border-box}}html{{scroll-behavior:smooth}}body{{margin:0;background:#fff;color:var(--ink);font:300 16px/1.65 V,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}}
 a{{color:inherit;text-decoration:none}}img{{display:block;max-width:100%;height:auto}}
-.w{{padding-inline:var(--g);max-width:1600px;margin:0 auto}}
-header{{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}}
-header .w{{display:flex;justify-content:space-between;align-items:center;height:58px;gap:20px}}header b{{font-weight:700;letter-spacing:-.01em}}
-nav{{display:flex;gap:22px;font-size:14px;font-weight:500}}nav a:hover{{color:var(--mute)}}@media(max-width:760px){{nav a.h{{display:none}}}}
-.k{{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--mute)}}
-.hero{{padding-block:8vh 5vh;display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;align-items:end}}@media(max-width:900px){{.hero{{grid-template-columns:1fr}}}}
-h1{{font-weight:700;font-size:clamp(56px,11vw,190px);line-height:.88;letter-spacing:-.045em;margin:18px 0 26px}}
-.lead{{font-size:clamp(19px,1.8vw,26px);font-weight:500;line-height:1.3;max-width:24ch;margin:0}}
-.heroimg{{width:100%;height:auto}}.herof{{padding-inline:var(--g);max-width:2000px;margin:0 auto}}
-.proj{{padding-block:7vh 0}}.ph{{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding-inline:var(--g);max-width:1600px;margin:0 auto 22px;border-top:1px solid var(--ink);padding-top:16px}}
-.ph h3{{font-weight:700;font-size:clamp(26px,3.2vw,48px);letter-spacing:-.03em;margin:0}}.ph span{{color:var(--mute);font-size:14px;font-weight:500;letter-spacing:.04em}}
-.strip{{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:var(--g);scrollbar-width:thin;padding-bottom:10px}}
-.strip img,.strip video{{height:min(72vh,780px);width:auto;max-width:none;flex:none;scroll-snap-align:start;background:#f2f1ee}}
-.strip video{{aspect-ratio:9/16}}@media(max-width:760px){{.strip img,.strip video{{height:52vh}}}}
-.tick{{border-block:1px solid var(--ink);overflow:hidden;white-space:nowrap;font-weight:600;font-size:clamp(18px,2.2vw,30px);padding:14px 0;margin-top:6vh}}
-.tick div{{display:inline-block;animation:t 38s linear infinite}}@keyframes t{{to{{transform:translateX(-50%)}}}}@media(prefers-reduced-motion:reduce){{.tick div{{animation:none}}}}
-section{{padding-block:12vh 0}}h2{{font-weight:700;font-size:clamp(38px,6vw,96px);letter-spacing:-.035em;line-height:.95;margin:12px 0 5vh}}
-.discs{{border-top:1px solid var(--ink)}}.disc{{display:grid;grid-template-columns:70px 1fr 1.2fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .25s}}
-.disc:hover{{padding-left:14px}}.disc b{{font-weight:600;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.02em;line-height:1.05}}.disc p{{margin:4px 0 0;color:#3c3b38}}.disc .n{{color:var(--mute);font-weight:500;padding-top:8px}}
-@media(max-width:760px){{.disc{{grid-template-columns:44px 1fr}}.disc p{{grid-column:2}}}}
-.aisec{{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:4vw;padding:6vh 0;border-top:1px solid var(--line)}}@media(max-width:900px){{.aisec{{grid-template-columns:1fr}}}}
-.aih h3{{font-weight:600;font-size:28px;letter-spacing:-.02em;margin:0 0 10px;position:sticky;top:80px}}.aih p{{color:#3c3b38;font-size:15px;margin:0}}
-.aig{{columns:2 320px;column-gap:16px}}.aig figure{{margin:0 0 16px;break-inside:avoid}}
-.ba{{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}}.ba.t3{{grid-template-columns:1fr 1fr 1fr}}.ba figcaption{{display:contents}}.ba figcaption span{{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:600}}
-.tiles{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}.tile span{{display:block;font-weight:600;margin-top:10px}}.tile img{{transition:opacity .3s}}.tile:hover img{{opacity:.85}}
-.btn{{display:inline-flex;gap:10px;border:1px solid var(--ink);padding:14px 22px;font-weight:600;margin-top:28px}}.btn:hover{{background:var(--ink);color:#fff}}
-.two{{display:grid;grid-template-columns:1fr 1fr;gap:5vw}}@media(max-width:900px){{.two{{grid-template-columns:1fr}}}}
-ul.x{{padding:0;list-style:none;margin:0}}ul.x li{{padding:16px 0;border-top:1px solid var(--line)}}
-.exp li{{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:14px 0;border-top:1px solid var(--line);list-style:none}}.exp{{padding:0;margin:0}}.exp .d{{color:var(--mute);font-size:14px;grid-row:span 2}}.exp .o{{color:#3c3b38;font-size:15px}}
-.portrait{{width:160px;filter:grayscale(1);margin-bottom:22px}}
-.q{{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}}blockquote{{flex:0 0 min(420px,85vw);margin:0;border-top:1px solid var(--ink);padding-top:16px;scroll-snap-align:start}}
-blockquote p{{font-size:16px;margin:0 0 14px}}cite{{font-style:normal;font-size:13px;color:#3c3b38}}cite b{{display:block;color:var(--ink);font-weight:600;font-size:15px}}
-.docs a,.contact a{{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);font-weight:500;font-size:clamp(18px,1.6vw,22px)}}.docs a:hover,.contact a:hover{{padding-left:10px}}.docs i{{font-style:normal;color:var(--mute);font-size:14px}}
-.contact a span{{color:var(--mute);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;align-self:center}}
-.big{{font-weight:700;font-size:clamp(48px,9vw,150px);letter-spacing:-.045em;line-height:.9;margin:0 0 6vh}}
-footer{{padding-block:10vh 40px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}}
-.studies{{margin-top:24px}}.studies li{{display:flex;gap:16px;font-weight:500}}.studies span{{color:var(--mute);min-width:48px}}
-.lang{{color:var(--mute);font-weight:600;letter-spacing:.08em}}.lang:hover{{color:var(--ink)}}</style></head><body>
-<header><div class="w"><b>Vítor Hugo</b><nav><a class="h" href="#work">{N["work"]}</a><a class="h" href="#projects">{T.get("nav_proj", "Projects")}</a><a href="{BV}" target="_blank" rel="noopener">3D ↗</a><a class="h" href="#about">{N["about"]}</a><a href="#contact">{N["contact"]}</a><a class="lang" href="{other[1]}" hreflang="{other[2]}" lang="{other[2]}">{other[0]}</a></nav></div></header>
+.w{{padding-inline:var(--g);max-width:1400px;margin:0 auto}}
+header .w{{display:flex;justify-content:space-between;align-items:center;padding-block:28px;font-size:14px}}
+header b{{font-weight:600}}nav{{display:flex;gap:28px}}nav a{{color:var(--mute);transition:color .2s}}nav a:hover{{color:var(--ink)}}
+.intro{{padding-block:16vh 12vh}}.lead{{font-weight:300;font-size:clamp(28px,4.2vw,60px);line-height:1.12;letter-spacing:-.025em;max-width:26ch;margin:0 0 7vh}}
+.small{{font-size:13px;color:var(--mute)}}
+.cats{{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}}@media(max-width:760px){{.cats{{grid-template-columns:1fr;gap:34px}}}}
+.ct{{font-weight:500;font-size:15px;display:inline-block;margin-bottom:10px}}.cat ul{{list-style:none;margin:0;padding:0;color:var(--mute);font-size:14px;line-height:1.9}}
+.proj{{margin-top:12vh}}.cap{{margin:0 0 14px;font-size:14px}}.cap b{{font-weight:500}}.cap span{{color:var(--mute);margin-left:12px}}
+.strip{{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none}}.strip::-webkit-scrollbar{{display:none}}
+.strip img{{height:min(78vh,820px);width:auto;max-width:none;flex:none;scroll-snap-align:start}}@media(max-width:760px){{.strip img{{height:56vh}}}}
+section{{padding-top:20vh}}.k{{font-size:12px;color:var(--mute);margin-bottom:26px;letter-spacing:.12em;text-transform:uppercase}}
+.cols{{display:grid;grid-template-columns:1fr 1fr;gap:6vw}}@media(max-width:860px){{.cols{{grid-template-columns:1fr}}}}
+p{{margin:0 0 1.1em;max-width:58ch}}.row{{display:grid;grid-template-columns:150px 1fr;gap:2px 20px;padding:10px 0}}.row i{{font-style:normal;color:var(--mute);font-size:13px;grid-row:span 2}}.row span{{color:var(--mute);font-size:14px}}
+.l a{{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);transition:color .2s}}.l a:hover{{color:var(--mute)}}.l a span{{color:var(--mute)}}
+.q{{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}}.q::-webkit-scrollbar{{display:none}}
+blockquote{{flex:0 0 min(400px,82vw);margin:0;scroll-snap-align:start;font-size:15px}}blockquote p{{margin:0 0 12px}}cite{{font-style:normal;font-size:13px;color:var(--mute)}}cite b{{display:block;font-weight:500;color:var(--ink)}}
+.mail{{font-weight:300;font-size:clamp(26px,4vw,56px);letter-spacing:-.025em;line-height:1.1;display:inline-block;margin-bottom:5vh;border-bottom:1px solid var(--ink)}}
+footer .w{{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:18vh 36px;font-size:13px;color:var(--mute)}}footer a:hover{{color:var(--ink)}}
+.portrait{{width:96px;filter:grayscale(1);margin-bottom:26px}}</style></head><body>
+<header><div class="w"><b>Vítor Hugo</b><nav><a href="#work">{N["work"]}</a><a href="#about">{N["about"]}</a><a href="#contact">{N["contact"]}</a><a href="{other[1]}" hreflang="{other[2]}" lang="{other[2]}">{other[0]}</a></nav></div></header>
 <main>
-<div class="w hero"><div><div class="k">{e(T["where"])}</div><h1>Vítor Hugo</h1></div><p class="lead">{e(T["lead"])}</p></div><div class="herof">{hero_img}</div>
-<div class="tick"><div>{tick}</div></div>
-<section class="w" id="work"><div class="k">{e(T["work_k"])}</div><h2>{T["work_h"]}</h2><div class="discs">{dhtml}</div></section>
-<section id="projects"><div class="w"><div class="k">{e(T.get("proj_k", "Selected work · 2026"))}</div><h2>{T.get("proj_h", "Recent projects,<br>3D + AI.")}</h2></div>{"".join(projs)}</section>
-<div class="w"><a class="btn" href="{BV}" target="_blank" rel="noopener">{e(T["arch_btn"])}</a></div>
-<section class="w two" id="ads"><div><div class="k">{e(T["ads_k"])}</div><h2>{T["ads_h"]}</h2></div><ul class="x">{ads_list}</ul></section>
-<section class="w two" id="lab"><div><div class="k">Lab</div><h2>{e(T["lab_h"])}</h2></div><div><p class="lead" style="max-width:none">{e(T["lab_p"])}</p><ul class="x studies">{"".join(f'<li><span>{n}</span>{e(t.strip())}</li>' for n, t in STUDIES)}</ul><a class="btn" href="https://www.instagram.com/{ig}" target="_blank" rel="noopener">{e(T["lab_btn"])}</a></div></section>
-<section class="w two" id="about"><div>{portrait}<div class="k">{e(T["about_k"])}</div><h2>{T["about_h"]}</h2><p>{e(T["presentation"])}</p><p>{e(T["how_i_work"])}</p></div><div><div class="k" style="margin-bottom:14px">{e(T["exp_k"])}</div><ul class="exp">{exp}</ul><div class="docs" style="margin-top:6vh"><div class="k" style="margin-bottom:14px">{e(T["docs_k"])}</div>{dl}</div></div></section>
-<section class="w"><div class="k">{e(T["recos_k"].format(n=len(CV["recommendations"])))}</div><h2>{e(T["recos_h"])}</h2><div class="q">{recos}</div></section>
-<section class="w" id="contact"><div class="k">{e(T["contact_k"])}</div><p class="big">{T["contact_big"]}</p><div class="contact">{contact}</div></section>
+<div class="w intro"><p class="lead">{e(T["lead"])}</p><div class="cats">{cats}</div></div>
+<div class="w" id="work">{"".join(projs2)}</div>
+<section class="w" id="about"><div class="cols"><div>{portrait}<div class="k">{e(T["about_k"])}</div><p>{e(T["presentation"])}</p><p>{e(T["how_i_work"])}</p></div><div><div class="k">{e(T["exp_k"])}</div>{"".join(f'<div class="row"><i>{e(d)}</i><b style="font-weight:500">{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])}<div class="k" style="margin-top:8vh">{e(T["docs_k"])}</div><div class="l">{"".join(f'<a href="files/{f}" target="_blank" rel="noopener">{e(t)} <span>PDF</span></a>' for t, f in zip(T["docs"], DOC_FILES))}</div></div></div></section>
+<section class="w"><div class="k">{e(T["recos_k"].format(n=len(CV["recommendations"])))}</div><div class="q">{recos}</div></section>
+<section class="w" id="contact"><div class="k">{e(T["contact_k"])}</div><a class="mail" href="mailto:{CV["email"]}">{e(CV["email"])}</a><div class="l">{contact_l}</div></section>
 </main>
-<footer class="w"><span>© 2026 Vítor Hugo</span><a href="{BV}" target="_blank" rel="noopener">{e(T["footer_bv"])}</a></footer>
+<footer><div class="w"><span>© 2026 Vítor Hugo</span><a href="{BV}" target="_blank" rel="noopener">{e(T["footer_bv"])}</a></div></footer>
 </body></html>'''
     if pre:
         page = page.replace('src="i/', f'src="{pre}i/').replace('url(f/', f'url({pre}f/').replace('href="files/', f'href="{pre}files/')

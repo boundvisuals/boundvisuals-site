@@ -4,7 +4,11 @@ title: "Vítor Hugo — Imagem e Vídeo com IA · Artista 3D · Anúncios de Per
 description: "Vítor Hugo — artista 3D e especialista em imagem e vídeo com IA, em Portugal. Personagens, produtos e espaços com IA, anúncios de performance, design e vídeo. Arquitetura 3D na Bound Visuals."
 nav: { work: "Trabalho", ai: "IA", about: "Sobre", contact: "Contacto" }
 where: "Portugal · disponível para todo o mundo"
-lead: "Faço imagens e filmes que ontem não existiam — com 3D, IA e olhar de designer."
+lead: "Faço imagens e filmes com 3D, IA e olhar de designer."
+cats:
+  - ["3D", ["Estático", "Filme"]]
+  - ["IA", ["Filme", "Publicidade", "Animação", "Anúncios", "Imagem", "Vídeo", "Áudio"]]
+  - ["Multimédia", ["Design", "Design de anúncios de performance", "Imagem", "Vídeo", "Web", "App", "Software"]]
 ticker: "Imagem e Vídeo com IA · Arquitetura 3D · Anúncios de Performance · Design · Vídeo · ComfyUI · Seedance · Kling · Veo · Nano Banana · Unreal · Corona"
 work_k: "O que faço"
 work_h: "Uma pessoa,<br>cinco disciplinas."
