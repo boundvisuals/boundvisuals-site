@@ -174,21 +174,45 @@ def build(lang):
     ig = CV["instagram"].lstrip("@")
     other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
     tick = (T["ticker"] + " · &nbsp;") * 2
-    UI = {"en": dict(disc="Disciplines", work="Work", about="About", contact="Contact", light="Light", dark="Dark", scroll="Scroll", view="View", close="Close", k_disc="What I do", k_work="Selected work", imgs="images", all="All"),
-          "pt": dict(disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo")}[lang]
+    UI = {"en": dict(disc="Disciplines", work="Work", about="About", contact="Contact", light="Light", dark="Dark", scroll="Scroll", view="View", close="Close", k_disc="What I do", k_work="Selected work", imgs="images", all="All", note="3D work lives at Bound Visuals — click a 3D thumbnail to open it there."),
+          "pt": dict(disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo", note="O trabalho 3D vive na Bound Visuals — clica numa miniatura 3D para a abrir lá.")}[lang]
     ig = CV["instagram"].lstrip("@")
     other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
     nn = lambda i: f"{i + 1:02d}"
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
-    tiles = []
+    tiles3, tilesA = [], []
     for P in PROJ:
         meta = " · ".join(x for x in [str(P["client"] or ""), str(P["year"] or "")] if x)
         for k, src in enumerate(P["imgs"]):
-            u, W, H = pic(src, 2400)
-            tiles.append((k, P, u, W, H, meta))
-    tiles.sort(key=lambda x: (x[0], [q["id"] for q in PROJ].index(x[1]["id"])))
-    grid = "".join(f'<figure class="t" data-p="{e(P["id"])}" data-name="{e(P["title"])}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(P["title"])}" loading="lazy" decoding="async"></div><figcaption><b>{e(P["title"])}</b><span>{e(meta)}</span></figcaption></figure>' for k, P, u, W, H, meta in tiles)
-    filters = f'<button class="on" data-p="all">{UI["all"]}<sup>{len(tiles)}</sup></button>' + "".join(f'<button data-p="{e(P["id"])}">{e(P["title"])}<sup>{len(P["imgs"])}</sup></button>' for P in PROJ)
+            u, W, H = pic(src, 2000)
+            tiles3.append((k, P, u, W, H, meta))
+    tiles3.sort(key=lambda x: (x[0], [q["id"] for q in PROJ].index(x[1]["id"])))
+    for sec in AI.get("sections", []):
+        if sec["name"] == "Workflows":
+            continue
+        sname = (PT.get("ai_sections", {}).get(sec["name"]) or [sec["name"]])[0] if lang == "pt" else sec["name"]
+        for it in sec.get("items", []):
+            for im in (it.get("img") or []):
+                f = M / im
+                if f.exists():
+                    u, W, H = pic(f, 2000)
+                    tilesA.append((u, W, H, sname))
+    out = []
+    from itertools import zip_longest
+    for x3, xa in zip_longest(tiles3, tilesA):
+        for kind, x in (("3d", x3), ("ai", xa)):
+            if x is None:
+                continue
+            if kind == "3d":
+                k, P, u, W, H, meta = x
+                href = P.get("bv_url") or BV
+                out.append(f'<a class="t" data-c="3d" data-cur="↗" href="{e(href)}" target="_blank" rel="noopener"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(P["title"])}" loading="lazy" decoding="async"></div><figcaption><b>{e(P["title"])}</b><span>{e(meta)} · Bound Visuals ↗</span></figcaption></a>')
+            else:
+                u, W, H, sname = x
+                out.append(f'<figure class="t" data-c="ai" data-p="ai" data-name="AI · {e(sname)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="AI · {e(sname)}" loading="lazy" decoding="async"></div><figcaption><b>AI</b><span>{e(sname)}</span></figcaption></figure>')
+    grid = "".join(out)
+    filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button><button data-c="ai">AI<sup>{len(tilesA)}</sup></button><span class="note">{UI["note"]}</span>'
+    cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
     recos = "".join(f'<blockquote>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r["text"]).strip() + "”").split(chr(10)) if x.strip())}<cite><b>{e(r["who"])}</b> {e(r["role"])}</cite></blockquote>' for r in CV["recommendations"])
