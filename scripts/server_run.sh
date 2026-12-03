@@ -179,6 +179,12 @@ if [ -f config/portfolio_request.txt ] && [ "$(cat config/portfolio_request.txt)
   (nohup bash "$R/scripts/server_portfolio.sh" >> "$B/portfolio.log" 2>&1 &)
 fi
 
+# personal site only (light): Claude bumps config/site_request.txt
+if [ -f config/site_request.txt ] && [ "$(cat config/site_request.txt)" != "$(cat "$B/site.last" 2>/dev/null)" ]; then
+  cat config/site_request.txt > "$B/site.last"
+  (nohup bash "$R/scripts/server_site.sh" >> "$B/site.log" 2>&1 &)
+fi
+
 # back to GitHub (code vault)
 # add only paths that exist: ONE missing pathspec made "git add" add nothing at all → server results were never pushed and then wiped by the next reset
 for p in queue docs/inbox.json docs/opps.json docs/deleted.json docs/opps-auto.yml docs/kits docs/watchdog.json config reports; do [ -e "$p" ] && git add -A "$p"; done
