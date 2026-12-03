@@ -3,6 +3,7 @@
 # status: pending → ingested → queued → published
 projects:
   - id: vivendas-duas-igrejas
+    bv_url: https://www.boundvisuals.com/portfolio_page/vivendasduasigrejas/
     client: "Space Emotions"
     year: 2023
     title: Vivendas Duas Igrejas
@@ -13,6 +14,7 @@ projects:
     note: ""
     status: pending
   - id: vivendas-cete
+    bv_url: https://www.boundvisuals.com/portfolio_page/vivendascete/
     client: "Joaquim & Sofia Barroso Imobiliária"
     year: 2023
     title: Vivendas Cête
@@ -21,6 +23,7 @@ projects:
     note: ""
     status: pending
   - id: gold-village
+    bv_url: https://www.boundvisuals.com/portfolio_page/goldvillage/
     client: "Dape"
     year: 2023
     title: Gold Village
@@ -29,6 +32,7 @@ projects:
     note: ""
     status: pending
   - id: apartamentos-gondomar-2
+    bv_url: https://www.boundvisuals.com/portfolio_page/apartamentosgondomar2/
     client: "Dape"
     year: 2024
     title: Apartamentos Gondomar 2
@@ -37,6 +41,7 @@ projects:
     note: ""
     status: pending
   - id: school-building
+    bv_url: https://www.boundvisuals.com/portfolio_page/schoolbuilding/
     title: School Building
     location: Switzerland (German-speaking part)
     year: 2026

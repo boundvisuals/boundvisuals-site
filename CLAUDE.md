@@ -279,3 +279,9 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - BUG que partia o site live: uma linha JS (IntersectionObserver dos loops) estava dentro do <style> → a regra .lb deixava de valer → os botões prev/next do lightbox ficavam por cima da página e comiam todos os cliques (filtros, miniaturas) e os loops não tocavam. Corrigido no template.
 - Recomendações: agora todas visíveis em 3 colunas, título "What they say about me." / "O que dizem sobre mim.". Nota minha removida do cargo da Jordan (docs/cv.yml). "3D studio" → "3D brand"/"A minha marca 3D". Grelha misturada proporcionalmente até ao fim; botões de filtro só para categorias com itens.
 - EM ABERTO com o Vítor: ordem das secções "segundo os standards" (E6), texto final do About bravo e coerente em todo o lado (E14, E16), título/descrição SEO (E51/E52), foto 2026 dele (E15, falta o ficheiro), linha Bound Visuals na Experiência.
+
+## 03/12 15:00 (chat 4) — ordem das secções + URLs 3D + decisões
+- Nova ordem do site pessoal (Vítor: "faz como achares melhor"): Trabalho → Sobre (+Experiência) → Recomendações → CV e portfólios → Contacto. Categorias 3D/AI/Multimédia ficam no topo (hero).
+- Miniaturas 3D abrem o projeto certo (bv_url no registry; slugs lidos em boundvisuals.com): duas-igrejas=vivendasduasigrejas, cête=vivendascete, gold-village=goldvillage, gondomar-2=apartamentosgondomar2, school-building=schoolbuilding. Os outros projetos (10 Moradias, Corim, Aveleda, Cete 2026, Mouriz) ainda não existem na Bound Visuals.
+- Experiência: "3D Artist · Bound Visuals (my 3D brand) · Self-employed" (BV é marca, não empresa; sem "Founder"). Só o site; PDFs/LinkedIn atualizam a pedido.
+- Textos existentes a reutilizar (Vítor: "temos isso tudo na app"): docs/profile.yml (bio_short/long, LinkedIn About/headline), docs/textos-1a-pessoa.md, docs/cv.yml. ATENÇÃO: profile.yml ainda diz "my 3D studio" → rever para "my 3D brand".

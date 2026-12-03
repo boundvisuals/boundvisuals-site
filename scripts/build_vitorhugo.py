@@ -130,7 +130,7 @@ for p in reg:
     if land:
         prev.remove(land[0]); prev.insert(0, land[0])
     PROJ.append({"id": p["id"], "title": p.get("title", p["id"]), "client": p.get("client"), "year": p.get("year"),
-                 "imgs": [best_src(x, p["id"]) for x in prev], "reel": None})
+                 "imgs": [best_src(x, p["id"]) for x in prev], "reel": None, "bv_url": p.get("bv_url")})
 
 archi_src = []
 for p in reg:
