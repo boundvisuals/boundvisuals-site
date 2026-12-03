@@ -1,7 +1,7 @@
 # Portuguese (PT-PT) texts for boundvisuals.com/vitorhugo/pt/ — used by scripts/build_vitorhugo.py.
 # Edit freely: anything missing here falls back to the English text.
-title: "Vítor Hugo — Imagem e Vídeo com IA · Artista 3D · Anúncios de Performance"
-description: "Vítor Hugo — artista 3D e especialista em imagem e vídeo com IA, em Portugal. Personagens, produtos e espaços com IA, anúncios de performance, design e vídeo. Arquitetura 3D na Bound Visuals."
+title: "Vítor Hugo — Artista 3D de ArchViz e Produto · Imagem e Vídeo com IA | Portugal"
+description: "Vítor Hugo é artista 3D em Portugal: visualização de arquitetura e CGI de produto, finalizados com imagem e vídeo com IA. Também anúncios de performance e design multimédia. Trabalho 3D na Bound Visuals."
 nav: { work: "Trabalho", ai: "IA", about: "Sobre", contact: "Contacto" }
 where: "Portugal · disponível para todo o mundo"
 lead: "Faço imagens e filmes com 3D, IA e olhar de designer."
@@ -46,8 +46,8 @@ lab_p: "Um mini projeto 3D a sério, três vezes por semana: um modelo quase pro
 lab_btn: "Seguir no Instagram ↗"
 about_k: "Sobre"
 about_h: "Olá —<br>sou o Vítor."
-presentation: "Sou artista 3D especializado em visualização arquitetónica (ArchViz) e CGI de produto, com experiência em renders fotorrealistas, pré-visualizações em tempo real e animações com Unreal Engine, Blender, Corona Renderer, KLING, VEO 3 e mais."
-how_i_work: "Brief claro → protótipos rápidos → ciclos curtos de iteração → entrega final controlada. Comunicação clara; versões organizadas; backups e ficheiros arrumados. Disponível para testes de arte ou provas de conceito."
+presentation: "Faço imagens que parecem fotografias e filmes que parecem cinema. 3D para arquitetura e produto, IA para tudo o que ela torna mais rápido, um olhar de designer sobre tudo. Uma pessoa, três disciplinas, e sem perder o ofício."
+how_i_work: "Brief, protótipo, iteração, entrega. Aberto a testes de arte e provas de conceito. Em Portugal, a trabalhar com equipas em todo o mundo."
 exp_k: "Experiência"
 experience:
   - ["fevereiro 2024 – presente", "Performance Ads Designer", "GrowthHit · tempo inteiro"]

@@ -48,8 +48,8 @@ for f in ["Light", "Medium", "DemiBold", "Bold"]:
         shutil.copy(s, OUT / "f" / s.name)
 
 EN = {
-    "title": "Vítor Hugo — AI Image & Video · 3D Artist · Performance Ads",
-    "description": "Vítor Hugo — 3D artist and AI image & video specialist in Portugal. AI characters, products and spaces, performance ads, design and video. 3D architecture at Bound Visuals.",
+    "title": "Vítor Hugo — ArchViz & Product 3D Artist · AI Image & Video | Portugal",
+    "description": "Vítor Hugo is a 3D artist in Portugal: architectural visualisation and product CGI, finished with AI image and video. Also performance ads and multimedia design. 3D work at Bound Visuals.",
     "nav": {"work": "Work", "ai": "AI", "about": "About", "contact": "Contact"},
     "where": "Portugal · available worldwide",
     "lead": "I make images and films with 3D, AI and a designer’s eye.",
@@ -67,7 +67,7 @@ EN = {
     "ads_k": "Performance Ads · Design · Video", "ads_h": "Creative that<br>performs.", "deliver": CV["deliver"],
     "lab_h": "Daily Study.", "lab_p": "A real mini 3D project, three times a week: a near-ready model, my cameras and light, a basic render — then AI and edit. Simple, beautiful, in public.",
     "lab_btn": "Follow on Instagram ↗", "about_k": "About", "about_h": "Hello —<br>I’m Vítor.",
-    "presentation": CV["presentation"][0], "how_i_work": CV["how_i_work"], "exp_k": "Experience",
+    "presentation": "I make images that feel like photographs, and films that feel like cinema. 3D for architecture and product, AI for everything it makes faster, a designer’s eye over all of it. One person, three disciplines, and no loss of craft.", "how_i_work": "Brief, prototype, iterate, deliver. Open to art tests and proofs of concept. Based in Portugal, working with teams worldwide.", "exp_k": "Experience",
     "experience": [[x["dates"], x["role"], x["org"]] for x in CV["experience"][:6]],
     "docs_k": "CV & portfolios", "docs": ["CV — long", "CV — short", "Portfolio — All", "Portfolio — 3D Architecture", "Portfolio — AI"],
     "recos_k": "Recommendations · {n} on LinkedIn", "recos_h": "What they say about me.",
