@@ -1,0 +1,11 @@
+name: scrape-old-site
+on: workflow_dispatch
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4 && python scripts/scrape_old_site.py oldsite
+      - run: du -sh oldsite oldsite/media; ls oldsite/media | head -80
+      - uses: actions/upload-artifact@v4
+        with: { name: oldsite, path: oldsite, retention-days: 2 }
