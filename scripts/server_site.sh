@@ -4,11 +4,13 @@ set -u
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MALLOC_ARENA_MAX=2
 B="$HOME/bv"; R="$B/repo"; W="$HOME/public_html"; export PATH="$B/env/bin:$PATH"
 exec 8>"$B/site.lock"; flock -n 8 || exit 0
+LOGF="$W/painel/files/site-status.txt"; mkdir -p "$W/painel/files"; exec > >(tee -a "$B/site.log" >> "$LOGF") 2>&1
 echo "$(date '+%F %T') site start"
 if [ ! -d "$B/assets/.git" ]; then
   git clone -q --depth 1 --filter=blob:none --sparse -b assets git@github.com:boundvisuals/boundvisuals-site.git "$B/assets" &&
   (cd "$B/assets" && git sparse-checkout set brand/fontes brand/portfolio-ai/package)
 else (cd "$B/assets" && git pull -q); fi
+[ -f "$B/assets/brand/fontes/FONTES/Visby CF/VisbyCF-Regular.woff2" ] || echo "fonts missing"
 T="$B/site-build"; rm -rf "$T"; mkdir -p "$T/site"
 cd "$R" && python3 scripts/build_vitorhugo.py "$T/site" "$B/assets" || { echo "site build failed"; rm -rf "$T"; exit 1; }
 mkdir -p "$W/vitorhugo"
