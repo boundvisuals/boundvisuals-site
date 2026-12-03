@@ -3,9 +3,11 @@ on: workflow_dispatch
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
       - run: pip install beautifulsoup4 && python scripts/scrape_old_site.py oldsite
       - run: du -sh oldsite oldsite/media; ls oldsite/media | head -80
-      - uses: actions/upload-artifact@v4
-        with: { name: oldsite, path: oldsite, retention-days: 2 }
+      - run: |
+          cd oldsite && rm -f home.html && git init -q -b oldsite && git config user.name bv-robot && git config user.email bot@boundvisuals.com
+          git add -A && git commit -qm "old site snapshot" && git remote add o "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && git push -f o oldsite
