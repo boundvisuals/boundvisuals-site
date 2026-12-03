@@ -167,7 +167,7 @@ def build(lang):
     contact = ""
     contact_l = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{l} <span>{e(t)}</span></a>' for l, t, h in links[:1] + links[2:])
     hero_img = tag(hero_src, "Vítor Hugo — 3D + AI", 2800, "heroimg").replace("loading=\"lazy\"", "fetchpriority=\"high\"")
-    portrait = tag(M / "portrait.jpg", "Vítor Hugo", 600, "portrait")
+    portrait = tag(M / "portrait.jpg", "Vítor Hugo", 900, "portrait")
     hrefs = ["#projects", BV, "#ads", "#ads", "#lab"]
     dhtml = "".join(f'<a class="disc" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}><span class="n">0{i+1}</span><b>{e(t)}{" ↗" if h.startswith("http") else ""}</b><p>{e(d)}</p></a>'
                     for i, ((t, d), h) in enumerate(zip(T["disc"], hrefs)))
@@ -254,7 +254,7 @@ def build(lang):
     lead = "".join(f'<span class="wd"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(str(T["lead"]).split()))
     jsonld = ('{"@context":"https://schema.org","@type":"Person","name":"Vítor Hugo","jobTitle":"3D Artist · AI Image & Video Specialist","url":"%s/vitorhugo/","email":"%s","telephone":"%s","sameAs":["https://www.linkedin.com/in/%s","https://www.behance.net/%s","https://www.instagram.com/%s","%s"]}'
               % (BV, CV["email"], CV["phone"], CV["linkedin"], CV["behance"], ig, BV))
-    pic(M / "portrait.jpg", 600)
+    pic(M / "portrait.jpg", 900)
     page = open("scripts/vitorhugo_template.html", encoding="utf-8").read()
     rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(T["title"]), "DESC": e(T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}", "BV": BV,
            "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": UI["about"],

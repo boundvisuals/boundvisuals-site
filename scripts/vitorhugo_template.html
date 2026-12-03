@@ -58,7 +58,7 @@ a.t{display:block}.t figcaption{display:flex;justify-content:space-between;gap:1
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:14vh}@media(max-width:860px){.two{grid-template-columns:1fr}}
 .row{display:grid;grid-template-columns:170px 1fr;gap:2px 20px;padding:14px 0;border-top:1px solid var(--line)}.row i{font-style:normal;color:var(--mute);font-size:13px;grid-row:span 2}.row b{font-weight:500}.row span{color:var(--mute);font-size:14px}
 .l a{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);transition:padding .4s var(--ease),opacity .3s}.l a:hover{padding-left:12px}.l a span{color:var(--mute);font-size:13px}.l{margin-top:2vh}
-.pt{width:110px;filter:grayscale(1);margin-bottom:30px}
+.pt{width:min(240px,60vw);height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;margin-bottom:30px}
 .q{columns:3 320px;column-gap:4vw;margin-top:5vh}.rh{font-weight:300;font-size:clamp(30px,4vw,64px);letter-spacing:-.035em;line-height:1.05;margin:2vh 0 0}
 blockquote{break-inside:avoid;margin:0 0 5vh;border-top:1px solid var(--line);padding-top:18px;font-size:15px}blockquote p{margin:0 0 12px}cite{font-style:normal;font-size:13px;color:var(--mute)}cite b{display:block;font-weight:500;color:var(--fg);font-size:15px}
 /* contact */
@@ -80,7 +80,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;pad
 <div class="w hero"><h1 class="lead">__LEAD__</h1><div class="cats">__CATS__</div><div class="meta"><span>__WHERE__</span><span>__SCROLL__ ↓</span></div></div>
 <section class="w" id="work" style="padding-top:0"><div class="fl" id="fl">__FILTERS__</div><div class="grid" id="grid">__GRID__</div></section>
 <section class="w" id="about"><div class="k">__ABOUT_K__</div><p class="ab" id="ab">__ABOUT_WORDS__</p>
-<div class="two"><div><img class="pt" src="i/portrait.jpg" alt="Vítor Hugo" width="110"><p style="max-width:52ch;color:var(--mute)">__HOW__</p></div><div><div class="k" style="margin-bottom:14px">__EXP_K__</div>__EXP__</div></div></section>
+<div class="two"><div><img class="pt" src="i/portrait.jpg" alt="Vítor Hugo" width="240" height="240"><p style="max-width:52ch;color:var(--mute)">__HOW__</p></div><div><div class="k" style="margin-bottom:14px">__EXP_K__</div>__EXP__</div></div></section>
 <section class="w" id="recos" style="margin-top:14vh"><div class="k">__RECOS_K__</div><h2 class="rh">__RECOS_H__</h2><div class="q">__RECOS__</div></section>
 <section class="w" id="docs" style="margin-top:14vh"><div class="k">__DOCS_K__</div><div class="l">__DOCS__</div></section>
 <section class="w" id="contact" style="margin-top:14vh"><div class="k">__CONTACT_K__</div><a class="mail mag" href="mailto:__EMAIL__">__EMAIL__</a><div class="cl">__CONTACT__</div></section>
