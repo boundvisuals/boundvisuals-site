@@ -260,3 +260,7 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Script de câmaras 3ds Max: referência = CameraMax (Jake Denham): grelha de miniaturas ao vivo, troca com um clique, resolução memorizada por câmara, nomes organizados, overlays de composição. Stand-by.
 - Modelos 3D: guardados no computador do Vítor (não servidor/MEGA). A app de download+categorização corre no PC dele.
 - SITE PESSOAL (boundvisuals.com/vitorhugo): redesenhar super minimalista e super clean, bonito. Ver scripts/build_vitorhugo.py.
+
+## RULE 03/12 (Vítor): MODELO E ESFORÇO EM CADA TAREFA
+- Em cada resposta/tarefa, dizer qual modelo (Sonnet 5.5 ou Opus 5.5) e que esforço (baixo/médio/alto) são precisos para o passo SEGUINTE, sempre a pensar em poupar créditos/usage. Regra geral: Sonnet 5.5 para registar, atualizar listas/docs, publicar, ajustes pequenos; Opus 5.5 só para design/código novo complexo ou decisões difíceis.
+- Referências do site pessoal (Vítor 03/12): danlemperle.com, borisov.design, julienpianetti.com. O WebFetch só dá texto: abrir SEMPRE no navegador do computador dele (Claude_Browser, request_access) para as ver. Estilo comum: grelha de imagens quase sem margens, cabeçalho minúsculo, pouco texto, + efeitos.

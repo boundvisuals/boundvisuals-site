@@ -174,60 +174,52 @@ def build(lang):
     ig = CV["instagram"].lstrip("@")
     other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
     tick = (T["ticker"] + " · &nbsp;") * 2
-    cats = "".join(
-        f'<div class="cat"><a class="ct" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{e(n)}{" ↗" if h.startswith("http") else ""}</a><ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>'
-        for (n, subs), h in zip(T["cats"], ["#work", "#work", "#about"][:0] or [BV, "#work", "#contact"]))
-    projs2 = []
+    UI = {"en": dict(disc="Disciplines", work="Work", about="About", contact="Contact", light="Light", dark="Dark", scroll="Scroll", view="View", close="Close", k_disc="What I do", k_work="Selected work", imgs="images", all="All"),
+          "pt": dict(disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo")}[lang]
+    ig = CV["instagram"].lstrip("@")
+    other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
+    nn = lambda i: f"{i + 1:02d}"
+    cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
+    tiles = []
     for P in PROJ:
         meta = " · ".join(x for x in [str(P["client"] or ""), str(P["year"] or "")] if x)
-        strip = "".join(tag(x, P["title"], 2400) for x in P["imgs"])
-        projs2.append(f'<article class="proj"><p class="cap"><b>{e(P["title"])}</b> <span>{e(meta)}</span></p><div class="strip">{strip}</div></article>')
-    page = f'''<!doctype html><html lang="{"pt-PT" if lang == "pt" else "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(T["title"])}</title>
-<meta name="description" content="{e(T["description"])}">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="{BV}/vitorhugo/{"pt/" if lang == "pt" else ""}">
-<link rel="alternate" hreflang="en" href="{BV}/vitorhugo/"><link rel="alternate" hreflang="pt-PT" href="{BV}/vitorhugo/pt/"><link rel="alternate" hreflang="x-default" href="{BV}/vitorhugo/">
-<meta property="og:title" content="{e(T["title"])}"><meta property="og:image" content="{BV}/vitorhugo/{pic(hero_src, 2800)[0]}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Vítor Hugo","jobTitle":"3D Artist · AI Image & Video Specialist","url":"{BV}/vitorhugo/","email":"{CV["email"]}","telephone":"{CV["phone"]}","sameAs":["https://www.linkedin.com/in/{CV["linkedin"]}","https://www.behance.net/{CV["behance"]}","https://www.instagram.com/{ig}","{BV}"]}}</script>
-<style>
-@font-face{{font-family:V;src:url(f/VisbyCF-Light.woff2) format("woff2");font-weight:300;font-display:swap}}
-@font-face{{font-family:V;src:url(f/VisbyCF-Medium.woff2) format("woff2");font-weight:500;font-display:swap}}
-@font-face{{font-family:V;src:url(f/VisbyCF-DemiBold.woff2) format("woff2");font-weight:600;font-display:swap}}
-:root{{--ink:#0b0c0c;--mute:#9a968d;--line:#e7e5e0;--g:max(22px,5vw)}}
-*{{box-sizing:border-box}}html{{scroll-behavior:smooth}}body{{margin:0;background:#fff;color:var(--ink);font:300 16px/1.65 V,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}}
-a{{color:inherit;text-decoration:none}}img{{display:block;max-width:100%;height:auto}}
-.w{{padding-inline:var(--g);max-width:1400px;margin:0 auto}}
-header .w{{display:flex;justify-content:space-between;align-items:center;padding-block:28px;font-size:14px}}
-header b{{font-weight:600}}nav{{display:flex;gap:28px}}nav a{{color:var(--mute);transition:color .2s}}nav a:hover{{color:var(--ink)}}
-.intro{{padding-block:16vh 12vh}}.lead{{font-weight:300;font-size:clamp(28px,4.2vw,60px);line-height:1.12;letter-spacing:-.025em;max-width:26ch;margin:0 0 7vh}}
-.small{{font-size:13px;color:var(--mute)}}
-.cats{{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}}@media(max-width:760px){{.cats{{grid-template-columns:1fr;gap:34px}}}}
-.ct{{font-weight:500;font-size:15px;display:inline-block;margin-bottom:10px}}.cat ul{{list-style:none;margin:0;padding:0;color:var(--mute);font-size:14px;line-height:1.9}}
-.proj{{margin-top:12vh}}.cap{{margin:0 0 14px;font-size:14px}}.cap b{{font-weight:500}}.cap span{{color:var(--mute);margin-left:12px}}
-.strip{{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none}}.strip::-webkit-scrollbar{{display:none}}
-.strip img{{height:min(78vh,820px);width:auto;max-width:none;flex:none;scroll-snap-align:start}}@media(max-width:760px){{.strip img{{height:56vh}}}}
-section{{padding-top:20vh}}.k{{font-size:12px;color:var(--mute);margin-bottom:26px;letter-spacing:.12em;text-transform:uppercase}}
-.cols{{display:grid;grid-template-columns:1fr 1fr;gap:6vw}}@media(max-width:860px){{.cols{{grid-template-columns:1fr}}}}
-p{{margin:0 0 1.1em;max-width:58ch}}.row{{display:grid;grid-template-columns:150px 1fr;gap:2px 20px;padding:10px 0}}.row i{{font-style:normal;color:var(--mute);font-size:13px;grid-row:span 2}}.row span{{color:var(--mute);font-size:14px}}
-.l a{{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);transition:color .2s}}.l a:hover{{color:var(--mute)}}.l a span{{color:var(--mute)}}
-.q{{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}}.q::-webkit-scrollbar{{display:none}}
-blockquote{{flex:0 0 min(400px,82vw);margin:0;scroll-snap-align:start;font-size:15px}}blockquote p{{margin:0 0 12px}}cite{{font-style:normal;font-size:13px;color:var(--mute)}}cite b{{display:block;font-weight:500;color:var(--ink)}}
-.mail{{font-weight:300;font-size:clamp(26px,4vw,56px);letter-spacing:-.025em;line-height:1.1;display:inline-block;margin-bottom:5vh;border-bottom:1px solid var(--ink)}}
-footer .w{{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:18vh 36px;font-size:13px;color:var(--mute)}}footer a:hover{{color:var(--ink)}}
-.portrait{{width:96px;filter:grayscale(1);margin-bottom:26px}}</style></head><body>
-<header><div class="w"><b>Vítor Hugo</b><nav><a href="#work">{N["work"]}</a><a href="#about">{N["about"]}</a><a href="#contact">{N["contact"]}</a><a href="{other[1]}" hreflang="{other[2]}" lang="{other[2]}">{other[0]}</a></nav></div></header>
-<main>
-<div class="w intro"><p class="lead">{e(T["lead"])}</p><div class="cats">{cats}</div></div>
-<div class="w" id="work">{"".join(projs2)}</div>
-<section class="w" id="about"><div class="cols"><div>{portrait}<div class="k">{e(T["about_k"])}</div><p>{e(T["presentation"])}</p><p>{e(T["how_i_work"])}</p></div><div><div class="k">{e(T["exp_k"])}</div>{"".join(f'<div class="row"><i>{e(d)}</i><b style="font-weight:500">{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])}<div class="k" style="margin-top:8vh">{e(T["docs_k"])}</div><div class="l">{"".join(f'<a href="files/{f}" target="_blank" rel="noopener">{e(t)} <span>PDF</span></a>' for t, f in zip(T["docs"], DOC_FILES))}</div></div></div></section>
-<section class="w"><div class="k">{e(T["recos_k"].format(n=len(CV["recommendations"])))}</div><div class="q">{recos}</div></section>
-<section class="w" id="contact"><div class="k">{e(T["contact_k"])}</div><a class="mail" href="mailto:{CV["email"]}">{e(CV["email"])}</a><div class="l">{contact_l}</div></section>
-</main>
-<footer><div class="w"><span>© 2026 Vítor Hugo</span><a href="{BV}" target="_blank" rel="noopener">{e(T["footer_bv"])}</a></div></footer>
-</body></html>'''
+        for k, src in enumerate(P["imgs"]):
+            u, W, H = pic(src, 2400)
+            tiles.append((k, P, u, W, H, meta))
+    tiles.sort(key=lambda x: (x[0], [q["id"] for q in PROJ].index(x[1]["id"])))
+    grid = "".join(f'<figure class="t" data-p="{e(P["id"])}" data-name="{e(P["title"])}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(P["title"])}" loading="lazy" decoding="async"></div><figcaption><b>{e(P["title"])}</b><span>{e(meta)}</span></figcaption></figure>' for k, P, u, W, H, meta in tiles)
+    filters = f'<button class="on" data-p="all">{UI["all"]}<sup>{len(tiles)}</sup></button>' + "".join(f'<button data-p="{e(P["id"])}">{e(P["title"])}<sup>{len(P["imgs"])}</sup></button>' for P in PROJ)
+    words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
+    exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
+    recos = "".join(f'<blockquote>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r["text"]).strip() + "”").split(chr(10)) if x.strip())}<cite><b>{e(r["who"])}</b> {e(r["role"])}</cite></blockquote>' for r in CV["recommendations"])
+    dl = "".join(f'<a href="files/{f}" target="_blank" rel="noopener">{e(t)} <span>PDF</span></a>' for t, f in zip(T["docs"], DOC_FILES))
+    lab = T["contact_labels"]
+    links = [(lab[0], CV["phone"], TEL), (lab[2], "criativovitorhugo", "https://www.linkedin.com/in/" + CV["linkedin"]),
+             (lab[3], "criativovitorhugo", "https://www.behance.net/" + CV["behance"]),
+             (lab[4], CV["instagram"], "https://www.instagram.com/" + ig), (lab[5], "boundvisuals.com", BV)]
+    contact = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}><span>{l}</span>{e(t)}</a>' for l, t, h in links)
+    cat_names = [n for n, _ in T["cats"]]
+    mq = "".join(f'<span class="{"o" if i % 2 else ""}">{e(n)}</span><i>/</i>' for i, n in enumerate(cat_names * 4))
+    mq = mq * 2
+    hero_src = PROJ[0]["imgs"][0] if PROJ else M / "portrait.jpg"
+    lead = "".join(f'<span class="wd"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(str(T["lead"]).split()))
+    jsonld = ('{"@context":"https://schema.org","@type":"Person","name":"Vítor Hugo","jobTitle":"3D Artist · AI Image & Video Specialist","url":"%s/vitorhugo/","email":"%s","telephone":"%s","sameAs":["https://www.linkedin.com/in/%s","https://www.behance.net/%s","https://www.instagram.com/%s","%s"]}'
+              % (BV, CV["email"], CV["phone"], CV["linkedin"], CV["behance"], ig, BV))
+    pic(M / "portrait.jpg", 600)
+    page = open("scripts/vitorhugo_template.html", encoding="utf-8").read()
+    rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(T["title"]), "DESC": e(T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}", "BV": BV,
+           "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": UI["about"],
+           "N_CONTACT": UI["contact"], "N_LIGHT": UI["light"], "N_DARK": UI["dark"], "OTHER_HREF": other[1], "OTHER_LANG": other[2], "OTHER": other[0],
+           "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters, "GRID": grid,
+           "ABOUT_K": e(T["about_k"]), "ABOUT_WORDS": words, "HOW": e(T["how_i_work"]), "EXP_K": e(T["exp_k"]), "EXP": exp, "DOCS_K": e(T["docs_k"]), "DOCS": dl,
+           "RECOS_K": e(T["recos_k"].format(n=len(CV["recommendations"]))), "RECOS": recos, "CONTACT_K": e(T["contact_k"]), "EMAIL": CV["email"], "CONTACT": contact,
+           "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"]}
+    for k, v in rep.items():
+        page = page.replace(f"__{k}__", str(v))
     if pre:
-        page = page.replace('src="i/', f'src="{pre}i/').replace('url(f/', f'url({pre}f/').replace('href="files/', f'href="{pre}files/')
+        for a_ in ['src="i/', 'data-img="i/', 'data-full="i/', "url(f/", 'href="files/']:
+            page = page.replace(a_, a_[:-2] + pre + a_[-2:] if a_.endswith("i/") or a_.endswith("f/") else a_)
+        page = page.replace('href="files/', f'href="{pre}files/')
     return page
 
 
