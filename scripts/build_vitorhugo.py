@@ -187,16 +187,17 @@ def build(lang):
             u, W, H = pic(src, 2000)
             tiles3.append((k, P, u, W, H, meta))
     tiles3.sort(key=lambda x: (x[0], [q["id"] for q in PROJ].index(x[1]["id"])))
+    secmap = {}
     for sec in AI.get("sections", []):
-        if sec["name"] == "Workflows":
-            continue
-        sname = (PT.get("ai_sections", {}).get(sec["name"]) or [sec["name"]])[0] if lang == "pt" else sec["name"]
+        sn = (PT.get("ai_sections", {}).get(sec["name"]) or [sec["name"]])[0] if lang == "pt" else sec["name"]
         for it in sec.get("items", []):
             for im in (it.get("img") or []):
-                f = M / im
-                if f.exists():
-                    u, W, H = pic(f, 2000)
-                    tilesA.append((u, W, H, sname))
+                secmap[im] = sn
+    for f in sorted(M.glob("ai-*.jpg")):
+        if secmap.get(f.name, "x") == "Workflows" or "workflow" in secmap.get(f.name, "").lower():
+            continue
+        u, W, H = pic(f, 2000)
+        tilesA.append((u, W, H, secmap.get(f.name, "AI")))
     out = []
     from itertools import zip_longest
     for x3, xa in zip_longest(tiles3, tilesA):
