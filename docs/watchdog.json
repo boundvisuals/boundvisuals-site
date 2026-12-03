@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-02 08:49 UTC",
+ "checked": "2026-12-03 10:01 UTC",
  "all_ok": true,
  "checks": [
   {
    "name": "Site Bound Visuals",
    "ok": true,
-   "detail": "HTTP 200 · 1.7 s"
+   "detail": "HTTP 200 · 1.9 s"
   },
   {
    "name": "Site Vítor Hugo",
@@ -25,32 +25,32 @@
   {
    "name": "PDF Portfolio_All.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 25 dias"
+   "detail": "HTTP 200 · 26 dias"
   },
   {
    "name": "PDF Portfolio_AI.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 25 dias"
+   "detail": "HTTP 200 · 26 dias"
   },
   {
    "name": "PDF Portfolio_3D_Architecture_Visualization.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 25 dias"
+   "detail": "HTTP 200 · 26 dias"
   },
   {
    "name": "PDF CV_Vitor_Hugo_Long.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 12 dias"
+   "detail": "HTTP 200 · 13 dias"
   },
   {
    "name": "PDF CV_Vitor_Hugo_Short.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 12 dias"
+   "detail": "HTTP 200 · 13 dias"
   },
   {
    "name": "Certificado SSL",
    "ok": true,
-   "detail": "expira em 66 dias"
+   "detail": "expira em 65 dias"
   },
   {
    "name": "Ligação Instagram/Facebook (token)",
@@ -60,7 +60,7 @@
   {
    "name": "Fila de posts",
    "ok": true,
-   "detail": "posts preparados até 2026-12-27 (25 dias)"
+   "detail": "posts preparados até 2026-12-27 (24 dias)"
   },
   {
    "name": "Calendário: sem repetidas e todas as imagens agendadas",
