@@ -4,6 +4,7 @@ Everything 3D Architecture links to boundvisuals.com; this site holds AI, Ads, D
 Two languages: EN at /vitorhugo/ and PT at /vitorhugo/pt/ (texts in docs/vitorhugo-pt.yml; missing PT keys fall back to EN).
 usage: build_vitorhugo.py <out_dir> <assets_dir>     (deployed by .github/workflows/portfolio.yml)
 """
+import re
 import sys, pathlib, shutil, html, yaml, glob, os, json
 from PIL import Image
 
@@ -140,11 +141,11 @@ for p in reg:
         archi_src.append((land[0], p.get("title", p["id"])))
 
 
-def build(lang):
+def build(lang, pk="home"):
     T = dict(EN)
     if lang == "pt":
         T.update({k: v for k, v in PT.items() if v})
-    pre = "../" if lang == "pt" else ""
+    pre = ("../" if lang == "pt" else "") + ("../" if pk == "work" else "")
     projs = []
     for P in PROJ:
         meta = " · ".join(x for x in [str(P["client"] or ""), str(P["year"] or ""), "3D + AI", f'{len(P["imgs"])} {T.get("images", "images")}'] if x)
@@ -176,10 +177,10 @@ def build(lang):
     ig = CV["instagram"].lstrip("@")
     other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
     tick = (T["ticker"] + " · &nbsp;") * 2
-    UI = {"en": dict(disc="Disciplines", work="Work", about="About", contact="Contact", light="Light", dark="Dark", scroll="Scroll", view="View", close="Close", k_disc="What I do", k_work="Selected work", imgs="images", all="All", photo="Photo", video="Video", web="Web", design="Design", note="3D work lives at Bound Visuals — click a 3D thumbnail to open it there."),
-          "pt": dict(disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo", photo="Foto", video="Vídeo", web="Web", design="Design", note="O trabalho 3D vive na Bound Visuals — clica numa miniatura 3D para a abrir lá.")}[lang]
+    UI = {"en": dict(all_work="All work", disc="Disciplines", work="Work", about="About", contact="Contact", light="Light", dark="Dark", scroll="Scroll", view="View", close="Close", k_disc="What I do", k_work="Selected work", imgs="images", all="All", photo="Photo", video="Video", web="Web", design="Design", note="3D work lives at Bound Visuals — click a 3D thumbnail to open it there."),
+          "pt": dict(all_work="Todo o trabalho", disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo", photo="Foto", video="Vídeo", web="Web", design="Design", note="O trabalho 3D vive na Bound Visuals — clica numa miniatura 3D para a abrir lá.")}[lang]
     ig = CV["instagram"].lstrip("@")
-    other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
+    other = (("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")) if pk == "home" else (("PT", "../pt/work/", "pt-PT") if lang == "en" else ("EN", "../../work/", "en"))
     nn = lambda i: f"{i + 1:02d}"
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     tiles3, tilesA = [], []
@@ -235,7 +236,11 @@ def build(lang):
                          else f'<img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async">')
                 full = vid or u
                 out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{full}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
-    grid = "".join(out)
+    SEL = 12
+    if pk == "home":
+        grid = "".join(out[:SEL])
+    else:
+        grid = "".join(out)
     filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button>{f'<button data-c="ai">AI<sup>{len(tilesA)}</sup></button>' if tilesA else ""}{"".join(f'<button data-c="{c}">{UI[c]}<sup>{len(tilesM[c])}</sup></button>' for c in ("photo","video","web","design") if tilesM[c])}<span class="note">{UI["note"]}</span>'
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
@@ -256,17 +261,36 @@ def build(lang):
               % (BV, CV["email"], CV["phone"], CV["linkedin"], CV["behance"], ig, BV))
     pic(M / "portrait.jpg", 900)
     page = open("scripts/vitorhugo_template.html", encoding="utf-8").read()
-    rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(T["title"]), "DESC": e(T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}", "BV": BV,
+    workurl = ("work/" if lang == "en" else "work/")
+    homeurl = ("../" if lang == "en" else "../")
+    if pk == "work":
+        page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S)
+        filters_h = filters
+        workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(out)}</sup></h1>'
+        more = ""
+        about_href, contact_href, top_href = homeurl + "#about", homeurl + "#contact", homeurl
+        work_href = "#top"
+    else:
+        page = page.replace("<!--H-->", "").replace("<!--/H-->", "")
+        filters_h = ""
+        workhead = ""
+        more = f'<a class="more" href="{workurl}">{e(UI["all_work"])} <span>{len(out)}</span> →</a>'
+        about_href, contact_href, top_href, work_href = "#about", "#contact", "#top", workurl
+    if pk == "work":
+        page = page.replace("</style></head>", ".wh{font-weight:600;font-size:clamp(48px,9vw,150px);letter-spacing:-.05em;line-height:.9;margin:22vh 0 6vh}.wh sup{font-size:.2em;letter-spacing:0;color:var(--mute);margin-left:.4em;vertical-align:top}</style></head>", 1)
+    page = page.replace("</style></head>", ".more{display:flex;justify-content:space-between;align-items:baseline;margin-top:8vh;padding:3vh 0;border-top:1px solid var(--line);font-size:clamp(28px,5vw,80px);font-weight:600;letter-spacing:-.04em}.more span{font-size:14px;color:var(--mute);letter-spacing:0;font-weight:400;margin-left:auto;margin-right:2vw}.more:hover{opacity:.6}</style></head>", 1)
+    page = page.replace('href="#top" class="sc"', f'href="{top_href}" class="sc"').replace('href="#work"', f'href="{work_href}"').replace('href="#about"', f'href="{about_href}"').replace('href="#contact"', f'href="{contact_href}"')
+    rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(T["title"]), "DESC": e(T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}", "BV": BV,
            "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": UI["about"],
            "N_CONTACT": UI["contact"], "N_LIGHT": UI["light"], "N_DARK": UI["dark"], "OTHER_HREF": other[1], "OTHER_LANG": other[2], "OTHER": other[0],
-           "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters, "GRID": grid,
+           "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters_h, "GRID": grid, "WORKHEAD": workhead, "MORE": more,
            "ABOUT_K": e(T["about_k"]), "ABOUT_WORDS": words, "HOW": e(T["how_i_work"]), "EXP_K": e(T["exp_k"]), "EXP": exp, "DOCS_K": e(T["docs_k"]), "DOCS": dl,
            "RECOS_K": e(T["recos_k"].format(n=len(CV["recommendations"]))), "RECOS_H": e(T["recos_h"]), "RECOS": recos, "CONTACT_K": e(T["contact_k"]), "EMAIL": CV["email"], "CONTACT": contact,
            "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"]}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
     if pre:
-        for a_ in ['src="i/', 'data-img="i/', 'data-full="i/', "url(f/", 'href="files/']:
+        for a_ in ['src="i/', 'data-img="i/', 'data-full="i/', 'data-poster="i/', 'poster="i/', "url(f/", 'href="files/']:
             page = page.replace(a_, a_[:-2] + pre + a_[-2:] if a_.endswith("i/") or a_.endswith("f/") else a_)
         page = page.replace('href="files/', f'href="{pre}files/')
     return page
@@ -274,4 +298,7 @@ def build(lang):
 
 (OUT / "index.html").write_text(build("en"), encoding="utf-8")
 (OUT / "pt" / "index.html").write_text(build("pt"), encoding="utf-8")
+for _l, _d in (("en", OUT / "work"), ("pt", OUT / "pt" / "work")):
+    _d.mkdir(parents=True, exist_ok=True)
+    (_d / "index.html").write_text(build(_l, "work"), encoding="utf-8")
 print("site ok (en + pt)", len(list((OUT / "i").iterdir())), "images")
