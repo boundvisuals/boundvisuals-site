@@ -1,0 +1,5 @@
+# Site pessoal (boundvisuals.com/vitorhugo) — o que se mostra na grelha.
+# Decidido pelo Vítor 03/12 (página fica/sai): tirar as 30 imagens AI antigas e a foto T9 (Aveleda).
+ai_tiles: false          # true volta a mostrar as imagens AI de docs/ai-portfolio.yml
+hide:                    # ficheiros de docs/cv-source/media/mm/ que não entram na grelha
+  - mm-002.jpg

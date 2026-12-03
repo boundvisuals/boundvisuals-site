@@ -59,8 +59,8 @@ experience:
 docs_k: "CV e portfólios"
 docs: ["CV — longo", "CV — curto", "Portfólio — Tudo", "Portfólio — Arquitetura 3D", "Portfólio — IA"]
 recos_k: "Recomendações · {n} no LinkedIn"
-recos_h: "O que dizem."
+recos_h: "O que dizem sobre mim."
 contact_k: "Contacto"
 contact_big: "Vamos criar<br>algo novo."
-contact_labels: ["Telefone", "Email", "LinkedIn", "Behance", "Instagram", "Estúdio 3D"]
-footer_bv: "Estúdio 3D → Bound Visuals ↗"
+contact_labels: ["Telefone", "Email", "LinkedIn", "Behance", "Instagram", "Marca 3D"]
+footer_bv: "A minha marca 3D → Bound Visuals ↗"

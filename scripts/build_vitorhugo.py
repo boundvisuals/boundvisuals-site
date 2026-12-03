@@ -13,6 +13,8 @@ M = pathlib.Path("docs/cv-source/media")
 CV = yaml.safe_load(open("docs/cv.yml", encoding="utf-8"))
 AI = yaml.safe_load(open("docs/ai-portfolio.yml", encoding="utf-8"))
 PT = yaml.safe_load(open("docs/vitorhugo-pt.yml", encoding="utf-8")) if os.path.exists("docs/vitorhugo-pt.yml") else {}
+VH = (yaml.safe_load(open("config/vitorhugo.yml", encoding="utf-8")) or {}) if os.path.exists("config/vitorhugo.yml") else {}
+HIDE = set(VH.get("hide") or [])
 reg = yaml.safe_load(open("projects/registry.yml")) or {}
 reg = reg.get("projects", reg) if isinstance(reg, dict) else reg
 e = lambda s: html.escape(str(s or ""))
@@ -68,10 +70,10 @@ EN = {
     "presentation": CV["presentation"][0], "how_i_work": CV["how_i_work"], "exp_k": "Experience",
     "experience": [[x["dates"], x["role"], x["org"]] for x in CV["experience"][:6]],
     "docs_k": "CV & portfolios", "docs": ["CV — long", "CV — short", "Portfolio — All", "Portfolio — 3D Architecture", "Portfolio — AI"],
-    "recos_k": "Recommendations · {n} on LinkedIn", "recos_h": "What people say.",
+    "recos_k": "Recommendations · {n} on LinkedIn", "recos_h": "What they say about me.",
     "contact_k": "Contact", "contact_big": "Let’s make<br>something new.",
-    "contact_labels": ["Phone", "Email", "LinkedIn", "Behance", "Instagram", "3D studio"],
-    "footer_bv": "3D studio → Bound Visuals ↗",
+    "contact_labels": ["Phone", "Email", "LinkedIn", "Behance", "Instagram", "3D brand"],
+    "footer_bv": "My 3D brand → Bound Visuals ↗",
 }
 DOC_FILES = ["CV_Vitor_Hugo_Long.pdf", "CV_Vitor_Hugo_Short.pdf", "Portfolio_All.pdf", "Portfolio_3D_Architecture_Visualization.pdf", "Portfolio_AI.pdf"]
 
@@ -193,7 +195,7 @@ def build(lang):
         for it in sec.get("items", []):
             for im in (it.get("img") or []):
                 secmap[im] = sn
-    for f in sorted(M.glob("ai-*.jpg")):
+    for f in (sorted(M.glob("ai-*.jpg")) if VH.get("ai_tiles", True) else []):
         if secmap.get(f.name, "x") == "Workflows" or "workflow" in secmap.get(f.name, "").lower():
             continue
         u, W, H = pic(f, 2000)
@@ -202,6 +204,8 @@ def build(lang):
     MM = json.loads((MMD / "catalog.json").read_text(encoding="utf-8"))
     tilesM = {c: [] for c in ("photo", "web", "video", "design")}
     for it in MM:
+        if it["file"] in HIDE:
+            continue
         u, W, H = pic(MMD / it["file"], 2000)
         vid = ""
         if it.get("video"):
@@ -210,10 +214,13 @@ def build(lang):
     out = []
     from itertools import zip_longest
     lists = [("3d", tiles3), ("ai", tilesA)] + [(c, tilesM[c]) for c in ("photo", "web", "video", "design")]
-    for row in zip_longest(*[l for _, l in lists]):
-        for (kind, _), x in zip(lists, row):
-            if x is None:
-                continue
+    seq = []
+    for kind, l in lists:
+        for i, x in enumerate(l):
+            seq.append(((i + 0.5) / len(l), [k for k, _ in lists].index(kind), kind, x))
+    seq.sort(key=lambda z: (z[0], z[1]))
+    for _, _, kind, x in seq:
+        if True:
             if kind == "3d":
                 k, P, u, W, H, meta = x
                 href = P.get("bv_url") or BV
@@ -229,7 +236,7 @@ def build(lang):
                 full = vid or u
                 out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{full}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
     grid = "".join(out)
-    filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button><button data-c="ai">AI<sup>{len(tilesA)}</sup></button>{"".join(f'<button data-c="{c}">{UI[c]}<sup>{len(tilesM[c])}</sup></button>' for c in ("photo","video","web","design"))}<span class="note">{UI["note"]}</span>'
+    filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button>{f'<button data-c="ai">AI<sup>{len(tilesA)}</sup></button>' if tilesA else ""}{"".join(f'<button data-c="{c}">{UI[c]}<sup>{len(tilesM[c])}</sup></button>' for c in ("photo","video","web","design") if tilesM[c])}<span class="note">{UI["note"]}</span>'
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
@@ -254,7 +261,7 @@ def build(lang):
            "N_CONTACT": UI["contact"], "N_LIGHT": UI["light"], "N_DARK": UI["dark"], "OTHER_HREF": other[1], "OTHER_LANG": other[2], "OTHER": other[0],
            "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters, "GRID": grid,
            "ABOUT_K": e(T["about_k"]), "ABOUT_WORDS": words, "HOW": e(T["how_i_work"]), "EXP_K": e(T["exp_k"]), "EXP": exp, "DOCS_K": e(T["docs_k"]), "DOCS": dl,
-           "RECOS_K": e(T["recos_k"].format(n=len(CV["recommendations"]))), "RECOS": recos, "CONTACT_K": e(T["contact_k"]), "EMAIL": CV["email"], "CONTACT": contact,
+           "RECOS_K": e(T["recos_k"].format(n=len(CV["recommendations"]))), "RECOS_H": e(T["recos_h"]), "RECOS": recos, "CONTACT_K": e(T["contact_k"]), "EMAIL": CV["email"], "CONTACT": contact,
            "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"]}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))

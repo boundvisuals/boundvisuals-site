@@ -36,10 +36,6 @@ header nav{display:contents}header .r{justify-self:end;display:flex;gap:22px}
 .sc span{display:block;transition:transform .45s var(--ease)}.sc span::after{content:attr(data-t);display:block}.sc:hover span{transform:translateY(-100%)}
 @media(max-width:760px){header .w{grid-template-columns:1fr auto auto auto;gap:16px}header .hm{display:none}}
 .pg{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--fg);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-/* cursor */
-.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;mix-blend-mode:difference;z-index:90;pointer-events:none;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease);display:grid;place-items:center;font-size:11px;font-weight:600;color:#000;letter-spacing:.08em;text-transform:uppercase}
-.cur.big{width:78px;height:78px;margin:-39px 0 0 -39px}.cur.sm{width:30px;height:30px;margin:-15px 0 0 -15px}.cur em{font-style:normal;opacity:0;transition:opacity .2s}.cur.big em{opacity:1}
-@media(hover:none){.cur{display:none}}@media(hover:hover){body.hc,body.hc a,body.hc button{cursor:none}}
 /* hero */
 .hero{min-height:78svh;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:0 var(--g);align-content:end;padding-block:120px 7vh}
 .lead{grid-column:1/3;font-weight:400;font-size:clamp(28px,3.5vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0;max-width:19ch}
@@ -63,16 +59,14 @@ a.t{display:block}.t figcaption{display:flex;justify-content:space-between;gap:1
 .row{display:grid;grid-template-columns:170px 1fr;gap:2px 20px;padding:14px 0;border-top:1px solid var(--line)}.row i{font-style:normal;color:var(--mute);font-size:13px;grid-row:span 2}.row b{font-weight:500}.row span{color:var(--mute);font-size:14px}
 .l a{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);transition:padding .4s var(--ease),opacity .3s}.l a:hover{padding-left:12px}.l a span{color:var(--mute);font-size:13px}.l{margin-top:2vh}
 .pt{width:110px;filter:grayscale(1);margin-bottom:30px}
-.q{display:flex;gap:2vw;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none;margin-top:5vh}.q::-webkit-scrollbar{display:none}
-blockquote{flex:0 0 min(430px,84vw);margin:0;scroll-snap-align:start;border-top:1px solid var(--line);padding-top:18px;font-size:15px}blockquote p{margin:0 0 12px}cite{font-style:normal;font-size:13px;color:var(--mute)}cite b{display:block;font-weight:500;color:var(--fg);font-size:15px}
+.q{columns:3 320px;column-gap:4vw;margin-top:5vh}.rh{font-weight:300;font-size:clamp(30px,4vw,64px);letter-spacing:-.035em;line-height:1.05;margin:2vh 0 0}
+blockquote{break-inside:avoid;margin:0 0 5vh;border-top:1px solid var(--line);padding-top:18px;font-size:15px}blockquote p{margin:0 0 12px}cite{font-style:normal;font-size:13px;color:var(--mute)}cite b{display:block;font-weight:500;color:var(--fg);font-size:15px}
 /* contact */
 .mail{display:inline-block;font-weight:300;font-size:clamp(34px,7.4vw,130px);letter-spacing:-.045em;line-height:1;margin:5vh 0 7vh;position:relative}
 .mail::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:2px;background:var(--fg);transform-origin:0 50%;transition:transform .7s var(--ease)}.mail:hover::after{transform:scaleX(0);transform-origin:100% 50%}
 .cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 2vw;border-top:1px solid var(--line)}.cl a{padding:16px 0;display:flex;flex-direction:column;gap:2px;font-weight:500}.cl a span{color:var(--mute);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}.cl a:hover{opacity:.5}
 .big{font-weight:600;font-size:21.5vw;letter-spacing:-.07em;line-height:.8;margin:14vh 0 0;white-space:nowrap;overflow:hidden;padding-bottom:.08em}.big span{display:inline-block;transform:translateY(100%);transition:transform 1.4s var(--ease)}.big.in span{transform:none}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:22px 28px;font-size:13px;color:var(--mute)}footer a:hover{color:var(--fg)}
-/* loops: play only while visible */
-const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px"});$$(".t video").forEach(v=>vio.observe(v));
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:80;background:rgba(11,12,12,.96);display:none;align-items:center;justify-content:center;padding:5vh 4vw}.lb.on{display:flex}
 .lb img,.lb video{max-width:100%;max-height:90vh;object-fit:contain}.lb video{display:none}.lb.v video{display:block}.lb.v img{display:none}.lb .x,.lb .n{position:absolute;top:18px;font-size:13px;color:#e5e5e3;letter-spacing:.08em}.lb .x{right:var(--g)}.lb .n{left:var(--g)}
@@ -81,14 +75,13 @@ const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.i
 </style></head><body>
 <div class="pg" id="pg"></div>
 <div class="ld" id="ld"><b>Vítor Hugo</b><span id="ldn">0</span></div>
-<div class="cur" id="cur"><em>__VIEW__</em></div>
 <header id="hd"><div class="w"><a href="#top" class="sc"><span data-t="Vítor Hugo">Vítor Hugo</span></a><nav><a class="sc" href="#work"><span data-t="__N_WORK__">__N_WORK__</span></a><a class="sc hm" href="#about"><span data-t="__N_ABOUT__">__N_ABOUT__</span></a><div class="r"><a class="sc" href="#contact"><span data-t="__N_CONTACT__">__N_CONTACT__</span></a><button class="sc" id="th" aria-label="Theme"><span data-t="__N_DARK__" id="tht">__N_DARK__</span></button><a class="sc" href="__OTHER_HREF__" hreflang="__OTHER_LANG__" lang="__OTHER_LANG__"><span data-t="__OTHER__">__OTHER__</span></a></div></nav></div></header>
 <main id="top">
-<div class="w hero"><h1 class="lead">__LEAD__</h1><div class="cats">__CATS__</div><div class="meta"><span>__WHERE__</span><span>Lisboa · <b id="clk"></b></span><span>__SCROLL__ ↓</span></div></div>
+<div class="w hero"><h1 class="lead">__LEAD__</h1><div class="cats">__CATS__</div><div class="meta"><span>__WHERE__</span><span>__SCROLL__ ↓</span></div></div>
 <section class="w" id="work" style="padding-top:0"><div class="fl" id="fl">__FILTERS__</div><div class="grid" id="grid">__GRID__</div></section>
 <section class="w" id="about"><div class="k">__ABOUT_K__</div><p class="ab" id="ab">__ABOUT_WORDS__</p>
 <div class="two"><div><img class="pt" src="i/portrait.jpg" alt="Vítor Hugo" width="110"><p style="max-width:52ch;color:var(--mute)">__HOW__</p></div><div><div class="k" style="margin-bottom:14px">__EXP_K__</div>__EXP__<div class="k" style="margin:8vh 0 0">__DOCS_K__</div><div class="l">__DOCS__</div></div></div></section>
-<section class="w"><div class="k">__RECOS_K__</div><div class="q">__RECOS__</div></section>
+<section class="w" id="recos" style="margin-top:14vh"><div class="k">__RECOS_K__</div><h2 class="rh">__RECOS_H__</h2><div class="q">__RECOS__</div></section>
 <section class="w" id="contact"><div class="k">__CONTACT_K__</div><a class="mail mag" href="mailto:__EMAIL__">__EMAIL__</a><div class="cl">__CONTACT__</div></section>
 </main>
 <footer><div class="w"><span>© 2026 Vítor Hugo</span><a href="__BV__" target="_blank" rel="noopener">__FOOTER_BV__</a></div></footer>
@@ -101,18 +94,16 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const th=$("#th"),tht=$("#tht"),root=document.documentElement;
 const setT=()=>{const l=root.dataset.theme==="light";tht.textContent=l?"__N_DARK__":"__N_LIGHT__";tht.dataset.t=tht.textContent;$('meta[name=theme-color]').content=l?"#f4f3f0":"#111111"};setT();
 th.onclick=()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("vh-theme",root.dataset.theme)}catch(e){}setT()};
-const clk=$("#clk"),tick=()=>{clk.textContent=new Intl.DateTimeFormat("pt-PT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Lisbon"}).format(new Date())};tick();setInterval(tick,20000);
 const ld=$("#ld"),ldn=$("#ldn");let seen=false;try{seen=sessionStorage.getItem("vh-ld")}catch(e){}
 const start=()=>document.body.classList.add("ready");
 if(seen||rm){ld.remove();start()}else{const t0=performance.now(),D=1100;(function f(n){const p=Math.min(1,(n-t0)/D);ldn.textContent=Math.round(p*100);if(p<1)requestAnimationFrame(f);else{ld.classList.add("out");start();try{sessionStorage.setItem("vh-ld","1")}catch(e){}setTimeout(()=>ld.remove(),1000)}})(t0)}
-const cur=$("#cur");let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-if(!touch){document.body.classList.add("hc");addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY},{passive:true});
-document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-cur],a,button");cur.classList.toggle("big",!!(t&&t.dataset.cur));cur.classList.toggle("sm",!!(t&&!t.dataset.cur))});}
 $$(".mag").forEach(el=>{el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.08}px,${(e.clientY-r.top-r.height/2)*.18}px)`});el.addEventListener("mouseleave",()=>el.style.transform="")});
 /* tiles reveal (staggered per row) */
 const tiles=$$(".t");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.style.transitionDelay=(rm?0:(tiles.indexOf(el)%3)*90)+"ms";el.classList.add("in");io.unobserve(el)}}),{rootMargin:"0px 0px -6% 0px"});
 tiles.forEach(el=>io.observe(el));
+/* loops: play only while visible */
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px"});$$(".t video").forEach(v=>vio.observe(v));
 /* filters */
 const fl=$$("#fl button");
 fl.forEach(b=>b.onclick=()=>{fl.forEach(x=>x.classList.toggle("on",x===b));const p=b.dataset.c;tiles.forEach(t=>{t.classList.toggle("hid",p!=="all"&&t.dataset.c!==p);if(!t.classList.contains("hid")&&!t.classList.contains("in")){t.style.transitionDelay="0ms";t.classList.add("in")}})});
@@ -123,7 +114,6 @@ function loop(){
  const y=scrollY;last=y;
  pg.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
  if(Math.abs(y-hdLast)>8){hd.classList.toggle("hide",y>hdLast&&y>300);hdLast=y}
- if(!rm){cx=lerp(cx,mx,.2);cy=lerp(cy,my,.2);cur.style.transform=`translate3d(${cx}px,${cy}px,0)`}
  const r=ab.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.floor(p*aw.length*1.05);aw.forEach((w,i)=>w.classList.toggle("on",i<n));
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
