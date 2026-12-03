@@ -4,7 +4,7 @@ Everything 3D Architecture links to boundvisuals.com; this site holds AI, Ads, D
 Two languages: EN at /vitorhugo/ and PT at /vitorhugo/pt/ (texts in docs/vitorhugo-pt.yml; missing PT keys fall back to EN).
 usage: build_vitorhugo.py <out_dir> <assets_dir>     (deployed by .github/workflows/portfolio.yml)
 """
-import sys, pathlib, shutil, html, yaml, glob, os
+import sys, pathlib, shutil, html, yaml, glob, os, json
 from PIL import Image
 
 OUT = pathlib.Path(sys.argv[1]); A = pathlib.Path(sys.argv[2])
@@ -174,8 +174,8 @@ def build(lang):
     ig = CV["instagram"].lstrip("@")
     other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
     tick = (T["ticker"] + " · &nbsp;") * 2
-    UI = {"en": dict(disc="Disciplines", work="Work", about="About", contact="Contact", light="Light", dark="Dark", scroll="Scroll", view="View", close="Close", k_disc="What I do", k_work="Selected work", imgs="images", all="All", note="3D work lives at Bound Visuals — click a 3D thumbnail to open it there."),
-          "pt": dict(disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo", note="O trabalho 3D vive na Bound Visuals — clica numa miniatura 3D para a abrir lá.")}[lang]
+    UI = {"en": dict(disc="Disciplines", work="Work", about="About", contact="Contact", light="Light", dark="Dark", scroll="Scroll", view="View", close="Close", k_disc="What I do", k_work="Selected work", imgs="images", all="All", photo="Photo", video="Video", web="Web", design="Design", note="3D work lives at Bound Visuals — click a 3D thumbnail to open it there."),
+          "pt": dict(disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo", photo="Foto", video="Vídeo", web="Web", design="Design", note="O trabalho 3D vive na Bound Visuals — clica numa miniatura 3D para a abrir lá.")}[lang]
     ig = CV["instagram"].lstrip("@")
     other = ("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")
     nn = lambda i: f"{i + 1:02d}"
@@ -198,21 +198,38 @@ def build(lang):
             continue
         u, W, H = pic(f, 2000)
         tilesA.append((u, W, H, secmap.get(f.name, "AI")))
+    MMD = M / "mm"
+    MM = json.loads((MMD / "catalog.json").read_text(encoding="utf-8"))
+    tilesM = {c: [] for c in ("photo", "web", "video", "design")}
+    for it in MM:
+        u, W, H = pic(MMD / it["file"], 2000)
+        vid = ""
+        if it.get("video"):
+            shutil.copy(MMD / it["video"], OUT / "i" / it["video"]); vid = f"i/{it['video']}"
+        tilesM[it["cat"]].append((u, W, H, it["cap"], vid))
     out = []
     from itertools import zip_longest
-    for x3, xa in zip_longest(tiles3, tilesA):
-        for kind, x in (("3d", x3), ("ai", xa)):
+    lists = [("3d", tiles3), ("ai", tilesA)] + [(c, tilesM[c]) for c in ("photo", "web", "video", "design")]
+    for row in zip_longest(*[l for _, l in lists]):
+        for (kind, _), x in zip(lists, row):
             if x is None:
                 continue
             if kind == "3d":
                 k, P, u, W, H, meta = x
                 href = P.get("bv_url") or BV
                 out.append(f'<a class="t" data-c="3d" data-cur="↗" href="{e(href)}" target="_blank" rel="noopener"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(P["title"])}" loading="lazy" decoding="async"></div><figcaption><b>{e(P["title"])}</b><span>{e(meta)} · Bound Visuals ↗</span></figcaption></a>')
-            else:
+            elif kind == "ai":
                 u, W, H, sname = x
                 out.append(f'<figure class="t" data-c="ai" data-p="ai" data-name="AI · {e(sname)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="AI · {e(sname)}" loading="lazy" decoding="async"></div><figcaption><b>AI</b><span>{e(sname)}</span></figcaption></figure>')
+            else:
+                u, W, H, cap, vid = x
+                head, _, rest = cap.partition(" · ")
+                media = (f'<video src="{vid}" poster="{u}" width="{W}" height="{H}" muted loop playsinline preload="none" disablepictureinpicture></video>' if vid
+                         else f'<img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async">')
+                full = vid or u
+                out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{full}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
     grid = "".join(out)
-    filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button><button data-c="ai">AI<sup>{len(tilesA)}</sup></button><span class="note">{UI["note"]}</span>'
+    filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button><button data-c="ai">AI<sup>{len(tilesA)}</sup></button>{"".join(f'<button data-c="{c}">{UI[c]}<sup>{len(tilesM[c])}</sup></button>' for c in ("photo","video","web","design"))}<span class="note">{UI["note"]}</span>'
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
