@@ -103,3 +103,31 @@ cases:
   brief_pt: 'Duas abordagens de edição distintas, 10–15 s, nos dois formatos. Vídeo 1: só edição manual, sem AI. O Vídeo 2 pode usar material AI (avatar, voz, b-roll), mas o corte, o ritmo e a cor têm de ser feitos à mão no Premiere, DaVinci ou Final Cut.'
   approach_pt: 'O público decidiu tudo: um espectador frio, 45+, muitas vezes sem som, que não sabe que uma substituição completa pode ser feita num dia. Por isso clareza acima do espetáculo e confiança acima do exagero. O Vídeo 1 é Before–After–Bridge cortado à música, com rampas de velocidade e um só sistema gráfico para todos os formatos. O Vídeo 2 é Problem–Agitate–Solution com três regras: a AI nunca toca no produto, as cenas AI são reconstruídas a partir de fotogramas reais da mesma casa, e nenhum testemunho falso (um narrador faz todas as afirmações, a Linda só reage).'
   result_pt: Quatro exportações de 14,7–15 s, todas a −14 LUFS / −1 dBTP, uma pasta de projeto numerada, o canvas do Flora AI e um dossier de processo de 22 páginas. 21 h 30 no total, das quais 3 h 20 na edição do Vídeo 1; 73,88 USD em ferramentas, com 4 gerações no Seedance em vez de 6 depois de juntar planos.
+- id: painel
+  dir: painel
+  cat: app
+  year: 2026
+  title: Painel · my content operations app
+  title_pt: Painel · a minha app de operações de conteúdo
+  client: Personal product · in daily use
+  client_pt: Produto pessoal · em uso diário
+  type: Web app · PWA · desktop and mobile
+  type_pt: App web · PWA · computador e telemóvel
+  tools: Claude · PHP · Python · JavaScript · GitHub Actions · Meta Graph API · Web Push
+  summary: 'One private app that runs my whole content operation: a calendar where I approve every post, story and reel, a crop editor, robots that publish to Instagram, Facebook and LinkedIn on time, push notifications, a job-lead hunter and a watchdog that checks my sites every day.'
+  summary_pt: 'Uma app privada que gere toda a minha operação de conteúdo: um calendário onde aprovo cada post, story e reel, um editor de enquadramentos, robôs que publicam no Instagram, Facebook e LinkedIn à hora certa, notificações push, um caçador de ofertas de emprego e um vigilante que verifica os meus sites todos os dias.'
+  note: 'Scope and credits: my own product. Idea, requirements, every decision, design direction and daily testing: me. Code written with Claude as my AI pair-programmer. Screens show real data; private numbers are blurred.'
+  note_pt: 'Âmbito e créditos: produto meu. Ideia, requisitos, todas as decisões, direção de design e testes diários: eu. Código escrito com o Claude como o meu programador AI. Os ecrãs mostram dados reais; os números privados estão desfocados.'
+  brief: 'I wanted to publish every day on several networks without doing it by hand, and without losing control: nothing goes out without my approval, and the quality of every crop stays mine.'
+  brief_pt: 'Queria publicar todos os dias em várias redes sem o fazer à mão, e sem perder o controlo: nada sai sem a minha aprovação, e a qualidade de cada enquadramento continua a ser minha.'
+  approach: I hand over a project folder; the robots make the post crops, stories and reels and fill a calendar in strict rotation between projects. I approve day by day or a week at a time, edit any crop in the app, and a server clock publishes at the planned times. It installs as an app on Windows and on the phone, in Portuguese and English.
+  approach_pt: Eu entrego a pasta de um projeto; os robôs fazem os recortes dos posts, as stories e os reels e enchem um calendário em rotação rigorosa entre projetos. Aprovo dia a dia ou uma semana de cada vez, edito qualquer recorte na app, e um relógio no servidor publica às horas marcadas. Instala-se como app no Windows e no telemóvel, em português e inglês.
+  result: 'In daily use since November 2026: a daily feed post, stories every day, reels every other day, LinkedIn every day, all approved by me in a few clicks. It runs at zero extra cost, on my own hosting and free robots.'
+  result_pt: 'Em uso diário desde novembro de 2026: um post por dia, stories todos os dias, reels dia sim dia não e LinkedIn todos os dias, tudo aprovado por mim em poucos cliques. Funciona a custo zero, no meu alojamento e com robôs gratuitos.'
+  finals_label: Screens
+  finals_label_pt: Ecrãs
+  finals:
+  - finals/*.jpg
+  process: []
+  loop: video/loop.mp4
+  poster: video/poster.jpg
