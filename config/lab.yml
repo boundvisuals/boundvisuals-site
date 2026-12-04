@@ -12,3 +12,97 @@ items:
     note_pt: "Seedance 2.5 · teste legendado em PT"
     sound: true
     files: [ai-film/jesus-walks-on-water-pt.mp4]
+  - id: crankbrothers-stamp-2
+    publish: true
+    cat: p3d
+    cat_label: "3D product"
+    cat_pt: "Produto 3D"
+    title: "CrankBrothers Stamp 2 Large"
+    title_pt: "CrankBrothers Stamp 2 Large"
+    note: "Blender · Cycles · render tests"
+    note_pt: "Blender · Cycles · testes de render"
+    files: [3d-product/crankbrothers-stamp-2-render-test.jpg, 3d-product/crankbrothers-stamp-2-blender-viewport-top.jpg, 3d-product/crankbrothers-stamp-2-blender-viewport-render.jpg]
+  - id: golf-sound-design
+    publish: true
+    cat: aifilm
+    cat_label: "AI film"
+    cat_pt: "Filme AI"
+    title: "Golf · AI film with sound design"
+    title_pt: "Golfe · filme AI com sound design"
+    note: "AI video · sound effects built shot by shot"
+    note_pt: "Vídeo AI · efeitos sonoros plano a plano"
+    sound: true
+    files: [working-processes/golf-sound-design.mp4]
+  - id: techspecs-hybrid
+    publish: true
+    cat: hybrid
+    cat_label: "AI + real footage"
+    cat_pt: "AI + filmagem real"
+    title: "Tech specs · hybrid edit"
+    title_pt: "Tech specs · edição híbrida"
+    note: "AI shots cut with real product footage in Premiere"
+    note_pt: "Planos AI cortados com filmagem real do produto no Premiere"
+    sound: true
+    files: [working-processes/techspecs-hybrid.mp4]
+  - id: match-with-nature
+    publish: true
+    cat: aips
+    cat_label: "AI + Photoshop"
+    cat_pt: "AI + Photoshop"
+    title: "Match with Nature · product scenes"
+    title_pt: "Match with Nature · cenas de produto"
+    note: "Working process · AI generation + manual Photoshop work"
+    note_pt: "Processo · geração AI + trabalho manual no Photoshop"
+    sound: true
+    files: [working-processes/match-with-nature.mp4]
+  - id: bloomi
+    publish: true
+    cat: aips
+    cat_label: "AI + Photoshop"
+    cat_pt: "AI + Photoshop"
+    title: "Bloomi · lifestyle images"
+    title_pt: "Bloomi · imagens lifestyle"
+    note: "Working process · AI generation + manual Photoshop work"
+    note_pt: "Processo · geração AI + trabalho manual no Photoshop"
+    sound: true
+    files: [working-processes/bloomi.mp4]
+  - id: periactive
+    publish: true
+    cat: aips
+    cat_label: "AI + Photoshop"
+    cat_pt: "AI + Photoshop"
+    title: "PeriActive · product composite"
+    title_pt: "PeriActive · composição de produto"
+    note: "Working process · cut-out, AI scene and manual finish"
+    note_pt: "Processo · recorte, cena AI e acabamento manual"
+    files: [working-processes/periactive.mp4]
+  - id: product-retouch
+    publish: true
+    cat: aips
+    cat_label: "AI + Photoshop"
+    cat_pt: "AI + Photoshop"
+    title: "Product and people · retouch"
+    title_pt: "Produto e pessoas · retoque"
+    note: "Working process in Photoshop"
+    note_pt: "Processo no Photoshop"
+    files: [working-processes/product-retouch.mp4]
+  - id: ps-quick-edits
+    publish: true
+    cat: aips
+    cat_label: "AI + Photoshop"
+    cat_pt: "AI + Photoshop"
+    title: "Photoshop · quick AI edits"
+    title_pt: "Photoshop · edições AI rápidas"
+    note: "Generative expand, outpainting and retouch"
+    note_pt: "Expansão generativa, outpainting e retoque"
+    files: [working-processes/ps-generative-expand.mp4, working-processes/ps-outpaint-studio.mp4, working-processes/ps-nOHEM2lwVU.mp4, working-processes/ps-retouch-bedroom.mp4]
+  - id: periactive-product-scenes
+    publish: true
+    cat: aips
+    cat_label: "AI + Photoshop"
+    cat_pt: "AI + Photoshop"
+    title: "PeriActive · product scenes"
+    title_pt: "PeriActive · cenas de produto"
+    note: "AI scenes built around the real bottle, finished by hand"
+    note_pt: "Cenas AI construídas à volta da garrafa real, acabadas à mão"
+    files: [working-processes/ps-CcVSYnEc9q.mp4, working-processes/ps-CmtKIaFBz5.mp4, working-processes/ps-Oc93q1CBbP.mp4]
