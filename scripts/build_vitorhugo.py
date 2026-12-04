@@ -4,7 +4,7 @@ Everything 3D Architecture links to boundvisuals.com; this site holds AI, Ads, D
 Two languages: EN at /vitorhugo/ and PT at /vitorhugo/pt/ (texts in docs/vitorhugo-pt.yml; missing PT keys fall back to EN).
 usage: build_vitorhugo.py <out_dir> <assets_dir>     (deployed by .github/workflows/portfolio.yml)
 """
-import re
+import re, os
 import sys, pathlib, shutil, html, yaml, glob, os, json
 from PIL import Image
 
@@ -18,6 +18,8 @@ AI = yaml.safe_load(open("docs/ai-portfolio.yml", encoding="utf-8"))
 PT = yaml.safe_load(open("docs/vitorhugo-pt.yml", encoding="utf-8")) if os.path.exists("docs/vitorhugo-pt.yml") else {}
 VH = (yaml.safe_load(open("config/vitorhugo.yml", encoding="utf-8")) or {}) if os.path.exists("config/vitorhugo.yml") else {}
 HIDE = set(VH.get("hide") or [])
+CASES = (yaml.safe_load(open("docs/cases.yml", encoding="utf-8")) or {}).get("cases", []) if os.path.exists("docs/cases.yml") else []
+CD = pathlib.Path("docs/cases")
 reg = yaml.safe_load(open("projects/registry.yml")) or {}
 reg = reg.get("projects", reg) if isinstance(reg, dict) else reg
 e = lambda s: html.escape(str(s or ""))
@@ -26,12 +28,12 @@ TEL = "tel:" + CV["phone"].replace(" ", "")
 _cache = {}
 
 
-def pic(src, w=1600):
+def pic(src, w=1600, name=None):
     """Whole image (never cropped), resized, progressive JPEG. Returns (url, w, h). Each file is written once."""
-    key = (str(src), w)
+    key = (str(src), w, name)
     if key in _cache:
         return _cache[key]
-    src = pathlib.Path(src); name = src.stem[:60] + ".jpg"
+    src = pathlib.Path(src); name = name or (src.stem[:60] + ".jpg")
     im = Image.open(src).convert("RGB")
     if im.width > w:
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
@@ -72,13 +74,13 @@ EN = {
     "lab_btn": "Follow on Instagram ↗", "about_k": "About", "about_h": "Hello —<br>I’m Vítor.",
     "presentation": "I make images that feel like photographs, and films that feel like cinema. 3D for architecture and product, AI for everything it makes faster, a designer’s eye over all of it. One person, three disciplines, and no loss of craft.", "how_i_work": "Brief, prototype, iterate, deliver. Open to art tests and proofs of concept. Based in Portugal, working with teams worldwide.", "exp_k": "Experience",
     "experience": [[x["dates"], x["role"], x["org"]] for x in CV["experience"][:6]],
-    "docs_k": "CV & portfolios", "docs": ["CV — long", "CV — short", "Portfolio — All", "Portfolio — 3D Architecture", "Portfolio — AI"],
+    "docs_k": "CV & portfolios", "docs": ["CV — long", "CV — short", "Portfolio — All work", "Portfolio — 3D", "Portfolio — AI", "Portfolio — Multimedia", "Portfolio — Design"],
     "recos_k": "Recommendations · {n} on LinkedIn", "recos_h": "What they say about me.",
     "contact_k": "Contact", "contact_big": "Let’s make<br>something new.",
     "contact_labels": ["Phone", "Email", "LinkedIn", "Behance", "Instagram", "3D brand"],
     "footer_bv": "My 3D brand → Bound Visuals ↗",
 }
-DOC_FILES = ["CV_Vitor_Hugo_Long.pdf", "CV_Vitor_Hugo_Short.pdf", "Portfolio_All.pdf", "Portfolio_3D_Architecture_Visualization.pdf", "Portfolio_AI.pdf"]
+DOC_FILES = ["CV_Vitor_Hugo_Long.pdf", "CV_Vitor_Hugo_Short.pdf", "Portfolio_All.pdf", "Portfolio_3D.pdf", "Portfolio_AI.pdf", "Portfolio_Multimedia.pdf", "Portfolio_Design.pdf"]
 
 HIRES = pathlib.Path(os.environ.get("HIRES_DIR", "hires"))
 (OUT / "v").mkdir(exist_ok=True)
@@ -158,7 +160,7 @@ TX = {
      ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
      ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
      ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
-   h_about="Hello, I’m Vítor.", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("web", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios."),
+   h_about="Hello, I’m Vítor.", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios."),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
    sub="Trabalho em <b>3D</b>, <b>AI</b> e <b>multimédia</b>: visualização de arquitetura e produto, imagem, vídeo e filme com AI, animação, design, web e apps. Em Portugal, a trabalhar com equipas de todo o mundo.",
    k_sel="Trabalho selecionado", h_sel="Trabalho em 3D, AI e multimédia.", work_sub="Os projetos 3D abrem na Bound Visuals, a minha marca 3D. Fotografia, vídeo e sites mais antigos estão no arquivo, mais abaixo.",
@@ -173,14 +175,41 @@ TX = {
      ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
      ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
      ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
-   h_about="Olá, sou o Vítor.", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("web", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
+   h_about="Olá, sou o Vítor.", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
 }
 
-def build(lang, pk="home"):
+def case_html(c, lang, X, UI):
+    d = CD / c["dir"]
+    vid = ""
+    if c.get("video") and (d / c["video"]).exists():
+        shutil.copy(d / c["video"], OUT / "i" / f"case-{c['id']}.mp4")
+        pu = pic(d / c["poster"], 2400, f"case-{c['id']}-poster.jpg")[0]
+        vid = f'<div class="cs-v"><video controls playsinline preload="metadata" poster="{pu}" src="i/case-{c["id"]}.mp4"></video></div>'
+    facts = [(X["c_for"], c.get("client", "")), (X["c_year"], c.get("year", "")), (X["c_type"], c.get("type", "")), (X["c_tools"], c.get("tools", ""))]
+    fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
+    txt = "".join(f'<div><div class="k">{e(lab)}</div><p>{e(c[key])}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
+    def figs(pats, group, caps):
+        h = ""
+        for pat in pats:
+            for f in sorted(d.glob(pat)):
+                u, W, H = pic(f, 2400, f"case-{c['id']}-{f.parent.name}-{f.stem}.jpg")
+                cap = re.sub(r"^\d+_", "", f.stem).replace("-", " ").capitalize() if caps else c["title"]
+                h += f'<figure class="t" data-c="{group}" data-p="{group}" data-name="{e(cap)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"></div>{"<figcaption><b>" + e(cap) + "</b></figcaption>" if caps else ""}</figure>'
+        return h
+    lk = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in c.get("links", []))
+    return (f'<div class="cs-h"><a class="bk" href="../">← {e(UI["work"])}</a><div class="k">{e(X["case"])} · {e(c.get("type", ""))}</div>'
+            f'<h1 class="wh">{e(c["title"])}</h1><p class="wsub">{e(c.get("summary", ""))}</p><div class="cs-f">{fx}</div></div>{vid}'
+            f'<div class="cs-t">{txt}</div>'
+            f'<div class="sh"><div><div class="k"><i>01</i>{e(X["c_finals"])}</div></div></div><div class="grid all">{figs(c.get("finals", []), "fin", False)}</div>'
+            f'<div class="sh" style="margin-top:8vh"><div><div class="k"><i>02</i>{e(X["c_process"])}</div></div></div><div class="grid all">{figs(c.get("process", []), "proc", True)}</div>'
+            f'<div class="cta" style="margin-top:6vh">{lk}</div>')
+
+
+def build(lang, pk="home", case=None):
     T = dict(EN)
     if lang == "pt":
         T.update({k: v for k, v in PT.items() if v})
-    pre = ("../" if lang == "pt" else "") + ("../" if pk == "work" else "")
+    pre = ("../" if lang == "pt" else "") + ("../" if pk == "work" else "") + ("../../" if pk == "case" else "")
     projs = []
     for P in PROJ:
         meta = " · ".join(x for x in [str(P["client"] or ""), str(P["year"] or ""), "3D + AI", f'{len(P["imgs"])} {T.get("images", "images")}'] if x)
@@ -216,6 +245,8 @@ def build(lang, pk="home"):
           "pt": dict(all_work="Todo o trabalho", disc="Disciplinas", work="Trabalho", about="Sobre", contact="Contacto", light="Claro", dark="Escuro", scroll="Scroll", view="Ver", close="Fechar", k_disc="O que faço", k_work="Trabalho selecionado", imgs="imagens", all="Tudo", photo="Foto", video="Vídeo", web="Web", design="Design", note="O trabalho 3D vive na Bound Visuals — clica numa miniatura 3D para a abrir lá.")}[lang]
     ig = CV["instagram"].lstrip("@")
     other = (("PT", "pt/", "pt-PT") if lang == "en" else ("EN", "../", "en")) if pk == "home" else (("PT", "../pt/work/", "pt-PT") if lang == "en" else ("EN", "../../work/", "en"))
+    if pk == "case":
+        other = ("PT", f"../../pt/work/{case['id']}/", "pt-PT") if lang == "en" else ("EN", f"../../../work/{case['id']}/", "en")
     nn = lambda i: f"{i + 1:02d}"
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     tiles3, tilesA = [], []
@@ -278,13 +309,27 @@ def build(lang, pk="home"):
                 out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{full}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
     SEL = 12
     cof = lambda h: re.search(r'data-c="(\w+)"', h).group(1)
-    focus = [h for h in out if cof(h) in ("3d", "ai")]
-    arch = [h for h in out if cof(h) not in ("3d", "ai")]
+    ctiles = []
+    for c in CASES:
+        d = CD / c["dir"]
+        if not (d / c.get("poster", "x")).exists():
+            continue
+        pu, PW_, PH_ = pic(d / c["poster"], 1600, f"case-{c['id']}.jpg")
+        lp = ""
+        if c.get("loop") and (d / c["loop"]).exists():
+            shutil.copy(d / c["loop"], OUT / "i" / f"case-{c['id']}-loop.mp4"); lp = f"i/case-{c['id']}-loop.mp4"
+        media = (f'<video src="{lp}" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp
+                 else f'<img src="{pu}" width="{PW_}" height="{PH_}" alt="{e(c["title"])}" loading="lazy">')
+        href = (f"work/{c['id']}/" if pk == "home" else f"{c['id']}/")
+        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(c["title"])}</b><span>{e(c.get("type", ""))} · {e(c.get("year", ""))}</span></figcaption></a>')
+    FOCUS_C = ("3d", "ai", "p3d", "aiimg", "aivid", "anim", "app")
+    focus = ctiles + [h for h in out if cof(h) in FOCUS_C]
+    arch = [h for h in out if cof(h) not in FOCUS_C]
     if pk == "home":
         pick, per = [], {}
         for h in focus:
             cl = re.search(r"<figcaption><b>(.*?)</b>", h)
-            key = cl.group(1) if cl else h[:80]
+            key = (cl.group(1) if cl else h[:80]) + ("·case" if 'class="t cs"' in h else "")
             if per.get(key, 0) >= 3:
                 continue
             per[key] = per.get(key, 0) + 1; pick.append(h)
@@ -323,14 +368,19 @@ def build(lang, pk="home"):
     workurl = ("work/" if lang == "en" else "work/")
     homeurl = ("../" if lang == "en" else "../")
     X = TX[lang]
-    if pk == "work":
+    if pk == "case":
+        page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S).replace('class="grid" id="grid"', 'class="grid all" id="grid"')
+        workhead, grid = case_html(case, lang, X, UI), ""
+        filters_h, more = "", ""
+        about_href, contact_href, top_href, work_href = "../../#about", "#contact", "../../", "../"
+    elif pk == "work":
         page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S).replace('class="grid" id="grid"', 'class="grid all" id="grid"')
         filters_h = filters
         workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(focus)}</sup></h1><p class="wsub">{e(X["work_sub"])}</p>'
         more = "</section>" + archive + "<section hidden>"
         about_href, contact_href, top_href = homeurl + "#about", "#contact", homeurl
         work_href = "#top"
-    else:
+    if pk == "home":
         page = page.replace("<!--H-->", "").replace("<!--/H-->", "")
         filters_h = ""
         workhead = f'<div class="sh sec rv" style="padding-top:clamp(60px,10vh,120px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])} →</a></div>'
@@ -339,7 +389,7 @@ def build(lang, pk="home"):
     what = "".join(f'<article class="card"><span class="n">0{i+1}</span><h3>{e(n)}</h3><p>{e(X["what_d"][i])}</p><div class="chips">{"".join("<span>" + e(x) + "</span>" for x in subs)}</div>{(chr(60) + "a class=go href=" + BV + " target=_blank rel=noopener>" + e(X["bv_go"]) + " ↗</a>") if i == 0 else ""}</article>' for i, (n, subs) in enumerate(T["cats"]))
     feat = ""
     page = page.replace('href="#top" class="sc"', f'href="{top_href}" class="sc"').replace('href="#work"', f'href="{work_href}"').replace('href="#about"', f'href="{about_href}"').replace('href="#contact"', f'href="{contact_href}"')
-    rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(T["title"]), "DESC": e(T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}", "BV": BV,
+    rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(f"{case['title']} — Vítor Hugo" if pk == "case" else T["title"]), "DESC": e(case.get("summary", "") if pk == "case" else T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}{('work/' + case['id'] + '/') if pk == 'case' else ''}", "BV": BV,
            "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": UI["about"],
            "N_CONTACT": UI["contact"], "N_LIGHT": UI["light"], "N_DARK": UI["dark"], "OTHER_HREF": other[1], "OTHER_LANG": other[2], "OTHER": other[0],
            "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters_h, "GRID": grid, "WORKHEAD": workhead, "MORE": more,
@@ -351,9 +401,10 @@ def build(lang, pk="home"):
            "H_ABOUT": e(X["h_about"]), "ABOUT": e(T["presentation"]), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "N_CT": "06" if pk == "home" else ""}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
-    if pk == "work":
+    if pk in ("work", "case"):
+        sub_ = "work/" if pk == "work" else f"work/{case['id']}/"
         for hl, u in (("en", "vitorhugo/"), ("pt-PT", "vitorhugo/pt/"), ("x-default", "vitorhugo/")):
-            page = page.replace(f'hreflang="{hl}" href="{BV}/{u}"', f'hreflang="{hl}" href="{BV}/{u}work/"')
+            page = page.replace(f'hreflang="{hl}" href="{BV}/{u}"', f'hreflang="{hl}" href="{BV}/{u}{sub_}"')
     if pre:
         for a_ in ['src="i/', 'data-img="i/', 'data-full="i/', 'data-poster="i/', 'poster="i/', "url(f/", 'href="f/', 'href="files/']:
             page = page.replace(a_, a_[:-2] + pre + a_[-2:] if a_.endswith("i/") or a_.endswith("f/") else a_)
@@ -375,11 +426,15 @@ for _n, _s in (("favicon-32.png", 32), ("favicon-192.png", 192), ("apple-touch-i
 for _l, _d in (("en", OUT / "work"), ("pt", OUT / "pt" / "work")):
     _d.mkdir(parents=True, exist_ok=True)
     (_d / "index.html").write_text(build(_l, "work"), encoding="utf-8")
+    for _c in CASES:
+        if (CD / _c["dir"] / _c.get("poster", "x")).exists():
+            (_d / _c["id"]).mkdir(parents=True, exist_ok=True)
+            (_d / _c["id"] / "index.html").write_text(build(_l, "case", _c), encoding="utf-8")
 print("site ok (en + pt)", len(list((OUT / "i").iterdir())), "images")
 
 import datetime as _dt
 _today = _dt.date.today().isoformat()
-_urls = ["", "work/", "pt/", "pt/work/"]
+_urls = ["", "work/", "pt/", "pt/work/"] + [f"{l}work/{c['id']}/" for c in CASES for l in ("", "pt/")]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(
     f'<url><loc>{BV}/vitorhugo/{u}</loc><lastmod>{_today}</lastmod>'
     f'<xhtml:link rel="alternate" hreflang="en" href="{BV}/vitorhugo/{u.replace("pt/", "")}"/>'

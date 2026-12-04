@@ -9,23 +9,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --bg:#0b0c0c; --panel:#121313; --panel2:#181919; --line:#242524; --fg:#e5e5e3; --mut:#8f8b82; --warm:#c5c1b7;
   --ok:#8fbf8f; --warn:#d9b26a; --err:#e07a6a; --info:#8fb0d9; --r:14px;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
 nav.side{position:sticky;top:0;height:100vh;padding:28px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .brand{padding:0 10px 22px}
 .brand b{display:block;font-weight:500;font-size:16px;letter-spacing:.01em}
-.brand span{display:block;color:var(--mut);font-size:12px;font-weight:300;letter-spacing:.08em;text-transform:uppercase}
+.brand span{display:block;color:var(--mut);font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 .tab{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:0;background:none;color:var(--mut);text-align:left;font-size:14px}
 .tab svg{width:19px;height:19px;flex:none}
 .tab.on,.tab:hover{background:var(--panel2);color:var(--fg)}
@@ -248,6 +248,20 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t td,table.t th
   .post{grid-template-columns:1fr}
   .post .act{justify-self:start}
 }
+
+/* 2026-12 refresh: Inter, firmer hierarchy, calmer surfaces */
+html,body{font-feature-settings:"cv11","ss01","tnum" 0;letter-spacing:-.006em}
+h1{font-weight:650;font-size:30px;letter-spacing:-.03em}
+.brand b{font-weight:650;letter-spacing:-.015em;font-size:17px}
+.card{border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,0)) ,var(--panel)}
+.card h2{font-size:11px;font-weight:600;letter-spacing:.12em}
+.kpi b{font-size:34px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tab{font-weight:500;border-radius:11px}.tab.on{box-shadow:inset 0 0 0 1px var(--line)}
+.btn{font-weight:500;border-radius:11px}.btn.pri{font-weight:600}
+.item .t b,.mhead b,.dayh b{font-weight:600}
+.pill{font-weight:500}
+.seg button{font-weight:500}
+.alert{border-radius:14px}
 </style>
 </head>
 <body>
@@ -556,7 +570,7 @@ function renderPortfolio(){const P=D.portfolio||[];const projs=[...new Set(P.map
   const fl=["Tudo","Exterior","Interior",...projs];const list=P.filter(x=>pfF==="Tudo"||x.cat===pfF||x.project_title===pfF);
   $("#v-portfolio").innerHTML=`<div class="seg">${fl.map(f=>`<button class="${pfF===f?"on":""}" data-pf="${esc(f)}">${esc(f)}</button>`).join("")}</div>
   <div class="cbar" style="margin:-4px 0 12px;justify-content:space-between"><span class="sub">${list.length} imagens</span></div>
-  <div class="card" style="margin-bottom:14px"><h2>CV e portfólios (sempre atualizados, no teu estilo)</h2><div class="docs">${[["CV_Vitor_Hugo_Long.pdf","CV · versão longa"],["CV_Vitor_Hugo_Short.pdf","CV · versão curta"],["Portfolio_All.pdf","CV + Portfólio · ALL"],["Portfolio_3D_Architecture_Visualization.pdf","CV + Portfólio · 3D Architecture Visualization"],["Portfolio_AI.pdf","CV + Portfólio · AI"],["Cover_Letter_EN.pdf","Carta de apresentação · EN"],["Carta_Apresentacao_PT.pdf","Carta de apresentação · PT"]].map(([f,l])=>`<a class="doc" href="files/${f}?v=${esc((D.generated_at||"").slice(0,13))}" target="_blank" rel="noopener"><b>${l}</b><span>PDF ↗</span></a>`).join("")}</div><div class="sub" style="margin-top:8px">Conteúdo: o teu CV e portfólios (docs/cv.yml, docs/ai-portfolio.yml), design novo. Projetos novos entram sozinhos. Cartas: cada oportunidade tem a sua, no kit. Marketing e Design: manda-me material dessas áreas.</div></div>
+  <div class="card" style="margin-bottom:14px"><h2>CV e portfólios</h2><div class="docs">${[["CV_Vitor_Hugo_Long.pdf","CV · versão longa"],["CV_Vitor_Hugo_Short.pdf","CV · versão curta"],["Portfolio_All.pdf","Portfólio · Todo o trabalho"],["Portfolio_3D.pdf","Portfólio · 3D"],["Portfolio_AI.pdf","Portfólio · AI"],["Portfolio_Multimedia.pdf","Portfólio · Multimédia"],["Portfolio_Design.pdf","Portfólio · Design"],["Cover_Letter_EN.pdf","Carta de apresentação · EN"],["Carta_Apresentacao_PT.pdf","Carta de apresentação · PT"]].map(([f,l])=>`<a class="doc" href="files/${f}?v=${esc((D.generated_at||"").slice(0,13))}" target="_blank" rel="noopener"><b>${l}</b><span>PDF ↗</span></a>`).join("")}</div><div class="sub" style="margin-top:8px">Desenho 2026: CV em A4 (longo e curto) e portfólios em A4 horizontal, imagens sempre inteiras e todos os links clicáveis. Projetos 3D novos e case studies (PixieLabs, CapsLock, GrowthHit AI) entram sozinhos quando os refaço. Para refazer: pede-me.</div></div>
   <div class="pgrid">${list.map((x,n)=>`<figure data-lg="${esc(x.lg)}" data-t="${esc(x.project_title)}"><img loading="lazy" src="${esc(x.sm)}" alt="${esc(x.project_title)}"><figcaption>${esc(x.project_title)} · ${esc(x.cat)}</figcaption></figure>`).join("")}</div>`;
   $("#v-portfolio").querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{pfF=b.dataset.pf;renderPortfolio()});
   $("#v-portfolio").querySelectorAll("figure").forEach(f=>f.onclick=()=>{$("#mbox").innerHTML=`<div class="mhead"><b>${esc(f.dataset.t)}</b><button class="x" id="mx">×</button></div><img src="${esc(f.dataset.lg)}" style="width:100%;border-radius:10px" alt="">`;$("#modal").classList.add("on");$("#mx").onclick=closeModal});

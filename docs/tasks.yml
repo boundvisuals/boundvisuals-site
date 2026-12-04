@@ -166,11 +166,12 @@
   detail: "Eu monto o reel (ordem pelos números, título, assinatura, música). Se quiseres o som dos próprios vídeos, diz 'com som'."
 - id: v-site-vh-review
   owner: vitor
-  title: "Ver o site pessoal boundvisuals.com/vitorhugo e dizer OK (está noindex até aprovares)"
+  title: "Site pessoal aprovado e no Google (noindex tirado e sitemap submetido a 04/12)"
   detail: "Depois do OK: tiro o noindex e ponho um link 'Vítor Hugo' no menu do boundvisuals.com (tu decides se aparece)."
+  done: true
 - id: c-site-vh-v2
   owner: claude
-  title: "Site pessoal v2: secções Ads/Design/Video com trabalhos reais (precisa de material do Vítor), Lab com os Daily Study, versão PT"
+  title: "Site pessoal: encher as categorias 'em breve' (3D Produto, Imagem AI, Filme AI, Animação, Web e apps) com os projetos da Bíblia"
   detail: "04/11: versão PT feita (boundvisuals.com/vitorhugo/pt/, botão PT/EN no menu, hreflang; textos em docs/vitorhugo-pt.yml). Falta: Ads/Design/Video com trabalhos reais (material do Vítor) e Lab com os primeiros Daily Study prontos."
 - id: c-school-building
   owner: claude
@@ -181,9 +182,11 @@
   owner: vitor
   title: "School Building: publicar no site, Behance, Chaos CG Connect e Indústria Criativa (tu fazes tudo à mão, sem kits)"
   due: seg 9 nov
+  done: true
 - id: v-approve-new-calendar
   owner: vitor
   title: "Aprovar o calendário refeito com o School Building (Calendário → Aprovar tudo)"
+  done: true
 - id: v-viewport-captures
   owner: parked
   title: "Prints e vídeos da viewport do 3ds Max (para stories aleatórios)"
@@ -198,3 +201,26 @@
   title: "Ângulos e composições fora da caixa (signature shots) em cada projeto"
   detail: "Ideia tua 20/11: além das imagens básicas e obrigatórias, criar por projeto 2 a 3 imagens com ângulos que mais ninguém faz (POV de dentro do carro a fotografar a casa, super wide de alguém a fotografar-se, etc.) para seres conhecido por isso e fugires ao look genérico de AI. Eu escrevo o brief e o prompt de cada uma; tu fazes a base 3D e o AI."
   note: "STAND-BY: a discutir contigo; arranca depois de acabares os projetos."
+- id: c-cases-2026
+  owner: claude
+  title: "Case studies PixieLabs e CapsLock (site + portfólio AI + redes)"
+  detail: "04/12: links MEGA recebidos; o robô fetch-case descarrega tudo para o ramo 'cases'. Depois: escolher finais e processo, escrever brief/abordagem/resultado, página no site (Imagem AI / Filme AI), portfólio AI, posts."
+- id: c-cv-2026
+  owner: claude
+  title: "CV e portfólios novos 2026 (CV longo/curto + portfólios Todo, 3D, AI, Multimédia, Design)"
+  detail: "04/12: desenho novo (Inter, branco, A4 horizontal nos portfólios, imagens nunca cortadas, links clicáveis, 15 recomendações completas). Gerados no GitHub com as imagens originais do MEGA."
+- id: v-cv-review
+  owner: vitor
+  title: "Rever o CV e os portfólios novos e dizer o que mudar (Painel → Portfólio ou site → CV e portfólios)"
+- id: v-instagram-bio
+  owner: vitor
+  title: "Instagram: nome 'Vítor Hugo · 3D | AI | Multimedia', biografia nova e 1.º link = boundvisuals.com/vitorhugo"
+  detail: "Telemóvel → tua foto → Editar perfil. Bio: 3D · AI · Film · Design / ArchViz & product CGI · AI image, video & film / Based in Portugal · Know me better ↓. Ligações: 1) boundvisuals.com/vitorhugo (Vítor Hugo · Portfolio) 2) boundvisuals.com (Bound Visuals · 3D) 3) LinkedIn pessoal 4) Behance criativovitorhugo."
+- id: v-growthhit-ai
+  owner: vitor
+  title: "Filtrar da pasta GrowthHit (~1000 GB) só o conteúdo AI forte (vídeos, imagens, antes/depois) e mandar-me o link MEGA"
+  detail: "Sem anúncios estáticos (já não são foco). Pode aparecer o nome das marcas."
+- id: c-bible
+  owner: claude
+  title: "Bíblia de projetos rápidos (6 semanas a partir de 7/12): briefs de cada projeto quando arrancar"
+  detail: "Doc: https://claude.ai/artifact/5gevqn7Ct7etsAav4THApF — sem anúncios de performance (decisão 04/12)."

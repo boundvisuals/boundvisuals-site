@@ -129,6 +129,7 @@ fi
 mkdir -p "$B/out"
 $PY scripts/build_painel.py build "$B/out" > "$B/build.log" 2>&1 && {
   cp painel/app.html painel/api.php painel/push.php painel/ligar.php painel/index.php painel/config.php painel/manifest.webmanifest painel/sw.js painel/icon.svg painel/icon-192.png painel/icon-512.png painel/cron.php "$W/painel/" 2>/dev/null
+  mkdir -p "$W/painel/fonts" && cp painel/fonts/*.woff2 "$W/painel/fonts/" 2>/dev/null
   rsync -a "$B/out/thumbs/" "$W/painel/thumbs/" 2>/dev/null || cp -r "$B/out/thumbs/." "$W/painel/thumbs/"
   $PY scripts/notify.py "$B/out/store/notify.json.php" >/dev/null 2>&1 && cp "$B/out/store/notify.json.php" "$S/"
   cp "$B/out/store/data.json.php" "$S/data.json.php.new" && mv "$S/data.json.php.new" "$S/data.json.php"

@@ -84,7 +84,7 @@ def axis(j):
     return best, score
 
 
-KIT = {"3d": ("Portfolio_3D_Architecture_Visualization.pdf", "3D Architecture Visualization"),
+KIT = {"3d": ("Portfolio_3D.pdf", "3D"),
        "ai": ("Portfolio_AI.pdf", "AI for Image & Video"),
        "ads": ("Portfolio_All.pdf", "Performance Ads + AI + 3D")}
 HOOK = {"3d": "photoreal architectural visualization (3ds Max + Corona) finished with AI, with full coherence between angles",

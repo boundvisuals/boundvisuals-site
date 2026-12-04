@@ -1,0 +1,22 @@
+# Case studies (AI work, job tests, client work). Source for the personal site (Work → AI) and the AI/All portfolio PDFs.
+# Files live in docs/cases/<dir>/ (finals/, process/, video/). Only facts Vítor documented himself (process notes, time logs).
+cases:
+  - id: pixielabs
+    dir: pixielabs
+    title: "PixieLabs · Investor film"
+    client: "PixieLabs (creative test)"
+    year: 2026
+    type: "AI film · 60 s · 16:9"
+    cat: aivid
+    tools: "Claude · GPT Image 2 · Flora AI · Kling 3.0 Pro · Seedance 2.5 · ElevenLabs · Premiere Pro"
+    summary: "A 60-second investor film that explains the GenAI content world to people who have never heard the word diffusion. One character, held consistent across every shot, until the film breaks him on purpose: that break is the argument."
+    brief: "PixieLabs asked for a fully rendered investor video (60–180 s) for business people with no working knowledge of GenAI: orient them, explain who PixieLabs is, and make the case for why it wins. Narration, a sound bed and at least one element that recurs across shots. No slide deck with motion."
+    approach: "Before–After–Bridge, because a GenAI-naive investor is unaware of the problem. The film shows the problem before naming any feature: the same character, a new shot, and he has drifted. Character, location and voice were locked as text pasted verbatim into every prompt; the location was approved first, every angle derived from one master still, with three human gates (script, assets, keyframes)."
+    result: "Delivered in 6 hours of actual work and 19 video generations (~71 USD in credits). The 17-second dialogue shot, the hardest problem, was solved in Seedance 2.5 in one take with native lip-sync after WAN, Kling and Sync3 hit their limits. About 95 % was built in one Flora AI canvas."
+    finals: ["finals/*.jpg"]
+    process: ["process/*.jpg"]
+    video: "video/pixielabs.mp4"
+    loop: "video/loop.mp4"
+    poster: "video/poster.jpg"
+    links:
+      - ["Flora AI project", "https://app.flora.ai/join-project/3c2bc061-7e4a-430d-a6e6-9a06f0fa477f"]
