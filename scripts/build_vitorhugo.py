@@ -71,7 +71,7 @@ EN = {
     "arch_k": "3D Architecture · Bound Visuals", "arch_h": "Architecture lives<br>at my 3D studio.", "arch_btn": "See all 3D work at boundvisuals.com ↗",
     "ads_k": "Performance Ads · Design · Video", "ads_h": "Creative that<br>performs.", "deliver": CV["deliver"],
     "lab_h": "Daily Study.", "lab_p": "A real mini 3D project, three times a week: a near-ready model, my cameras and light, a basic render — then AI and edit. Simple, beautiful, in public.",
-    "lab_btn": "Follow on Instagram ↗", "about_k": "About me", "about_h": "Hello —<br>I’m Vítor.",
+    "lab_btn": "Follow on Instagram ↗", "about_k": "About me", "about_h": "Hello —<br>I’m Vítor Hugo.",
     "presentation": "I make images that feel like photographs, and films that feel like cinema. 3D for architecture and product, AI for everything it makes faster, a designer’s eye over all of it. One person, three disciplines, and no loss of craft.", "how_i_work": "Brief, prototype, iterate, deliver. Open to art tests and proofs of concept. Based in Portugal, working with teams worldwide.", "exp_k": "Experience",
     "experience": [[x["dates"], x["role"], x["org"]] for x in CV["experience"]],
     "docs_k": "CV & portfolios", "docs": ["CV — long", "CV — short", "Portfolio — All work", "Portfolio — 3D", "Portfolio — AI", "Portfolio — Multimedia", "Portfolio — Design"],
@@ -146,34 +146,34 @@ for p in reg:
 
 
 TOOLS = [("3D", ["3ds Max", "Chaos Corona", "Unreal Engine", "Blender", "Bridge", "Fab"]),
-     ("AI · image", ["Nano Banana", "GPT Image", "Seedream", "Flux", "Midjourney", "Qwen Image", "Ideogram", "Krea", "Higgsfield", "Magnific", "Topaz Labs", "ComfyUI", "Flora AI"]),
-     ("AI · video", ["Seedance", "Kling", "Veo", "Sora", "Wan", "LTX", "MiniMax Hailuo", "Runway", "Higgsfield", "Arcads AI", "Flora AI", "ComfyUI"]),
-     ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
+     ("AI", ["ComfyUI", "Flora AI", "Nano Banana", "GPT Image", "Seedream", "Flux", "Midjourney", "Qwen Image", "Ideogram", "Krea", "Magnific", "Topaz Labs",
+             "Seedance", "Kling", "Veo", "Sora", "Wan", "LTX", "MiniMax Hailuo", "Runway", "Higgsfield", "Arcads AI", "ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
      ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "Figma"]),
      ("Ads & web", ["Meta Ads", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])]
+BIO = yaml.safe_load(open("docs/bio.yml", encoding="utf-8"))
 LAB = (yaml.safe_load(open("config/lab.yml", encoding="utf-8")) or {}) if os.path.exists("config/lab.yml") else {}
 TX = {
  "en": dict(role_short="3D · AI · Multimedia", avail="Available for work", see="See the work", talk="Let’s talk", see_all="See all work",
-   sub="I work across <b>3D</b>, <b>AI</b> and <b>multimedia</b>: architectural and product visualisation, AI image, video and film, animation, design, web and apps. Based in Portugal, working with teams worldwide.",
-   k_sel="Selected work", h_sel="Work across 3D, AI and multimedia.", work_sub="3D projects open on Bound Visuals, my 3D brand. Older photography, video and web work is in the archive below.",
+   sub="<b>3D</b> images and films for architecture and products. <b>AI</b> image, video and film, directed like a real production. <b>Multimedia</b>: design, web and apps for brands that need to sell.",
+   k_sel="Selected work", h_sel="Work across 3D, AI and Multimedia.", work_sub="3D projects open on Bound Visuals, my 3D brand. Design, photography, video and websites are in the archive below.",
    k_what="What I do", h_what="Three disciplines, one eye.", k_tools="Tools",
    what_d=["3D for still and moving images, with maximum attention to detail and an experience built on emotion. Published under my 3D brand, Bound Visuals.",
            "Image, video and audio made with AI. Always directed and art-directed, never generic. No AI slop.",
            "Image, video, design, performance design, ads, web, apps and software. Often hybrid work, built faster with AI, for brands that need to sell and perform."],
    bv_go="See the 3D work on Bound Visuals",
    tools=TOOLS,
-   h_about="Hello, I’m Vítor.", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
+   h_about="Hello, I’m Vítor Hugo.", k_recos="What they say about me", recos_n="{n} recommendations on LinkedIn · drag or scroll sideways", flora="Open the Flora AI canvas", flora_s="See every node of this project in Flora AI, view only.", flora_t="Flora AI canvas", k_method="My method", method_sub="Behind this work there is a written method: production bibles, pipeline notes, plans and decision logs I built and keep improving. These documents stay private. This is what each one covers; I am happy to walk through them in an interview.", method_lock="Private · walkthrough on request", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Design, photography, video and websites.", arc_sub="Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
    lab_t="Lab", lab_sub="This is my lab: the place where I work freely. Drafts, experiments, tests and unfinished projects, shown as they are. It’s how I learn, and where new ideas start.", lab_cats={}),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
-   sub="Trabalho em <b>3D</b>, <b>AI</b> e <b>multimédia</b>: visualização de arquitetura e produto, imagem, vídeo e filme com AI, animação, design, web e apps. Em Portugal, a trabalhar com equipas de todo o mundo.",
-   k_sel="Trabalho selecionado", h_sel="Trabalho em 3D, AI e multimédia.", work_sub="Os projetos 3D abrem na Bound Visuals, a minha marca 3D. Fotografia, vídeo e sites mais antigos estão no arquivo, mais abaixo.",
+   sub="Imagens e filmes <b>3D</b> de arquitetura e produto. Imagem, vídeo e filme com <b>AI</b>, dirigidos como uma produção a sério. <b>Multimédia</b>: design, web e apps para marcas que precisam de vender.",
+   k_sel="Trabalho selecionado", h_sel="Trabalho em 3D, AI e Multimédia.", work_sub="Os projetos 3D abrem na Bound Visuals, a minha marca 3D. Design, fotografia, vídeo e sites estão no arquivo, mais abaixo.",
    k_what="O que faço", h_what="Três disciplinas, um só olhar.", k_tools="Ferramentas",
    what_d=["3D para imagem fixa e em movimento, com atenção máxima ao detalhe e uma experiência construída sobre a emoção. Publicado na minha marca 3D, a Bound Visuals.",
            "Imagem, vídeo e áudio feitos com AI. Sempre com direção e direção de arte, nunca genéricos. Nada de AI slop.",
            "Imagem, vídeo, design, design de performance, anúncios, web, apps e software. Muitas vezes trabalho híbrido, feito mais depressa com AI, para marcas que precisam de vender e de render."],
    bv_go="Ver o trabalho 3D na Bound Visuals",
    tools=TOOLS,
-   h_about="Olá, sou o Vítor.", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios.", tabs=[("story", "A minha história"), ("exp", "Experiência"), ("recos", "Recomendações"), ("docs", "CV e portfólios")], what_n="O que faço", about_n="Sobre mim",
+   h_about="Olá, sou o Vítor Hugo.", k_recos="O que dizem sobre mim", recos_n="{n} recomendações no LinkedIn · arrasta ou desliza para o lado", flora="Abrir o canvas no Flora AI", flora_s="Vê todos os nós deste projeto no Flora AI, só para visualizar.", flora_t="Canvas Flora AI", k_method="O meu método", method_sub="Por trás deste trabalho há um método escrito: bíblias de produção, notas de pipeline, planos e registos de decisões que construí e continuo a melhorar. Estes documentos ficam privados. Isto é o que cada um cobre; mostro-os com gosto numa entrevista.", method_lock="Privado · mostro a pedido", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Design, fotografia, vídeo e sites.", arc_sub="Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios.", tabs=[("story", "A minha história"), ("exp", "Experiência"), ("recos", "Recomendações"), ("docs", "CV e portfólios")], what_n="O que faço", about_n="Sobre mim",
    lab_t="Lab", lab_sub="Este é o meu laboratório: o sítio onde trabalho em liberdade. Rascunhos, experiências, testes e projetos por acabar, mostrados tal como estão. É assim que aprendo, e é aqui que nascem as ideias novas.", lab_cats={}),
 }
 
@@ -186,9 +186,9 @@ def case_docs(c, lang, d):
     if not c.get("docs"):
         return ""
     k = "Documentation" if lang == "en" else "Documentação"
-    sub = ("Everything I delivered with the work: plans, logs, reports and the full process dossier. Click a page to read it, or download the PDF."
-           if lang == "en" else "Tudo o que entreguei com o trabalho: planos, registos, relatórios e o dossier completo do processo. Clica numa página para a ler, ou descarrega o PDF.")
-    h = f'<div class="sh" style="margin-top:8vh"><div><div class="k"><i>03</i>{k}</div><p class="wsub">{sub}</p></div></div>'
+    sub = ("The short note I delivered with the work. Click a page to read it, or download the PDF."
+           if lang == "en" else "A nota curta que entreguei com o trabalho. Clica numa página para a ler, ou descarrega o PDF.")
+    h = f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>{"04" if c.get("method") else "03"}</i>{k}</div><p class="wsub">{sub}</p></div></div>'
     (OUT / "files" / "cases").mkdir(parents=True, exist_ok=True)
     for D in c["docs"]:
         lab = D[2] if lang == "pt" and len(D) > 2 else D[0]
@@ -205,6 +205,25 @@ def case_docs(c, lang, d):
         h += (f'<div class="doc-h"><b>{e(lab)}</b><a class="btn" href="files/cases/{fn}" target="_blank" rel="noopener">PDF ↓</a></div>'
               f'<div class="grid all docg">{tl}</div>')
     return h
+
+
+def case_method(c, lang, X):
+    if not c.get("method"):
+        return ""
+    d = CD / c["dir"]; h = ""
+    for i, m in enumerate(c["method"]):
+        t = m[1] if lang == "pt" else m[0]; tz = m[4] if lang == "pt" else m[3]
+        im = ""
+        if (d / m[5]).exists():
+            u, W, H = pic(d / m[5], 640, f"case-{c['id']}-m{i:02d}.jpg")
+            im = f'<div class="mc-im"><img src="{u}" width="{W}" height="{H}" alt="" loading="lazy" decoding="async"><span>🔒</span></div>'
+        h += f'<article class="mc">{im}<div><b>{e(t)}</b><i>{e(m[2])}</i><p>{e(tz)}</p></div></article>'
+    return (f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>03</i>{e(X["k_method"])}</div><p class="wsub">{e(X["method_sub"])}</p></div></div>'
+            f'<div class="mg">{h}</div><p class="lock">{e(X["method_lock"])}</p>')
+
+
+def flora_btn(c, X, cls="btn pri"):
+    return f'<a class="{cls} fb" href="{e(c["flora"])}" target="_blank" rel="noopener"><span class="fdot"></span>{e(X["flora"])} ↗</a>' if c.get("flora") else ""
 
 
 def case_html(c, lang, X, UI):
@@ -232,17 +251,19 @@ def case_html(c, lang, X, UI):
             for f in sorted(d.glob(pat)):
                 u, W, H = pic(f, 2400, f"case-{c['id']}-{f.parent.name}-{f.stem}.jpg")
                 cap = re.sub(r"^\d+_", "", f.stem).replace("-", " ").capitalize() if caps else cfld(c, "title", lang)
+                cap = cap.replace("Floraai", "Flora AI").replace("floraai", "Flora AI")
                 h += f'<figure class="t" data-c="{group}" data-p="{group}" data-name="{e(cap)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"></div>{"<figcaption><b>" + e(cap) + "</b></figcaption>" if caps else ""}</figure>'
         return h
     lk = "".join(f'<a class="btn" href="{e(L[1])}" target="_blank" rel="noopener">{e(L[2] if lang == "pt" and len(L) > 2 else L[0])} ↗</a>' for L in c.get("links", []))
     return (f'<div class="cs-h"><a class="bk" href="../">← {e(UI["work"])}</a><div class="k">{e(X["case"])} · {e(cfld(c, "type", lang))}</div>'
-            f'<h1 class="wh">{e(cfld(c, "title", lang))}</h1><p class="wsub">{e(cfld(c, "summary", lang))}</p><div class="cs-f">{fx}</div>'
+            f'<h1 class="wh">{e(cfld(c, "title", lang))}</h1><p class="wsub">{e(cfld(c, "summary", lang))}</p>'
+            f'{"<div class=cta style=margin-top:18px>" + flora_btn(c, X) + "<span class=fs>" + e(X["flora_s"]) + "</span></div>" if c.get("flora") else ""}<div class="cs-f">{fx}</div>'
             f'{"<p class=cs-n>" + e(cfld(c, "note", lang)) + "</p>" if c.get("note") else ""}</div>{vid}'
             f'<div class="cs-t">{txt}</div>'
             f'<div class="sh"><div><div class="k"><i>01</i>{e(cfld(c, "finals_label", lang) or X["c_finals"])}</div></div></div><div class="grid all">{figs(c.get("finals", []), "fin", False)}</div>'
-            + (f'<div class="sh" style="margin-top:8vh"><div><div class="k"><i>02</i>{e(X["c_process"])}</div></div></div><div class="grid all">{figs(c.get("process", []), "proc", True)}</div>' if c.get("process") else "") +
-            f'{case_docs(c, lang, d)}'
-            f'<div class="cta" style="margin-top:6vh">{lk}</div>')
+            + (f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>02</i>{e(X["c_process"])}</div></div>{flora_btn(c, X, "btn")}</div><div class="grid all g4">{figs(c.get("process", []), "proc", True)}</div>' if c.get("process") else "") +
+            f'{case_method(c, lang, X)}{case_docs(c, lang, d)}'
+            f'<div class="cta" style="margin-top:5vh">{flora_btn(c, X)}{lk}</div>')
 
 
 def lab_tiles(lang):
@@ -393,7 +414,7 @@ def build(lang, pk="home", case=None):
         media = (f'<video src="{lp}" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp
                  else f'<img src="{pu}" width="{PW_}" height="{PH_}" alt="{e(cfld(c, "title", lang))}" loading="lazy">')
         href = (f"work/{c['id']}/" if pk == "home" else f"{c['id']}/")
-        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
+        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span>{("<span class=pl2>" + e(TX[lang]["flora_t"]) + "</span>") if c.get("flora") else ""}</div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
     FOCUS_C = ("3d", "ai", "p3d", "aiimg", "aivid", "anim", "app")
     focus = ctiles + [h for h in out if cof(h) in FOCUS_C]
     arch = [h for h in out if cof(h) not in FOCUS_C]
@@ -463,7 +484,7 @@ def build(lang, pk="home", case=None):
     if pk == "home":
         page = page.replace("<!--H-->", "").replace("<!--/H-->", "")
         filters_h = ""
-        workhead = f'<div class="sh sec rv" style="padding-top:clamp(60px,10vh,120px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])} →</a></div>'
+        workhead = f'<div class="sh sec rv" style="padding-top:clamp(22px,4vh,48px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])} →</a></div>'
         more = f'<div class="more"><a class="btn pri" href="{workurl}">{e(X["see_all"])} →</a></div>'
         about_href, contact_href, top_href, work_href = "#about", "#contact", "#top", workurl
     what = "".join(f'<article class="card"><span class="n">0{i+1}</span><h3>{e(n)}</h3><p>{e(X["what_d"][i])}</p><div class="chips">{"".join("<span>" + e(x) + "</span>" for x in subs)}</div>{(chr(60) + "a class=go href=" + BV + " target=_blank rel=noopener>" + e(X["bv_go"]) + " ↗</a>") if i == 0 else ""}</article>' for i, (n, subs) in enumerate(T["cats"]))
@@ -483,7 +504,7 @@ def build(lang, pk="home", case=None):
            "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"],
            "ROLE_SHORT": e(X["role_short"]), "AVAIL": e(X["avail"]), "SUB": X["sub"], "SEE": e(X["see"]), "TALK": e(X["talk"]), "FEAT": feat,
            "K_WHAT": e(X["k_what"]), "H_WHAT": e(X["h_what"]), "WHAT": what, "K_TOOLS": e(X["k_tools"]), "TOOLS": "".join(f'<div class="tg"><b>{e(g)}</b><div class="chips">{"".join("<span>" + e(t) + "</span>" for t in ts)}</div></div>' for g, ts in X["tools"]),
-           "H_ABOUT": e(X["h_about"]), "ABOUT": e(T["presentation"]), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "N_CT": "06" if pk == "home" else ""}
+           "H_ABOUT": e(X["h_about"]), "ABOUT": "".join(f"<p>{e(x)}</p>" for x in BIO[lang]), "K_RECOS": e(X["k_recos"]), "RECOS_N": e(X["recos_n"].format(n=len(CV["recommendations"]))), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "N_CT": "04" if pk == "home" else ""}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
     if pk in ("work", "case", "lab"):

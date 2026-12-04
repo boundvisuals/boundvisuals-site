@@ -1,6 +1,8 @@
 # Case studies (AI work, job tests, client work). Source for the personal site (Work → case pages, EN + PT) and the AI/All portfolio PDFs.
 # Files live in docs/cases/<dir>/ (finals/, process/, video/, docs/). Only facts Vítor documented himself (process notes, time logs).
-# RULE (Vítor 04/12 17:34): show EVERYTHING (names, finals, dossier, process, drafts) with a clear scope + credits note on each case.
+# RULE (Vítor Hugo 04/12 17:34): show the work, names, finals and process with a scope + credits note on each case.
+# RULE (Vítor Hugo 04/12 21:37): NEVER publish client documents (briefs etc.) — write the brief as plain text. Method documents (bibles, dossiers,
+# frameworks) stay PRIVATE: shown only as `method:` cards [title, title_pt, size, teaser, teaser_pt, blurred cover]. `flora:` = Flora AI canvas (view-only link).
 cases:
 - id: pixielabs
   dir: pixielabs
@@ -20,10 +22,7 @@ cases:
   - process/*.jpg
   loop: video/loop.mp4
   poster: video/poster.jpg
-  links:
-  - - Flora AI project
-    - https://app.flora.ai/join-project/3c2bc061-7e4a-430d-a6e6-9a06f0fa477f
-    - Projeto no Flora AI
+  links: []
   title_pt: PixieLabs · Filme para investidores
   client_pt: PixieLabs (teste criativo)
   type_pt: Filme AI · 60 s · 16:9
@@ -41,27 +40,44 @@ cases:
   - - Process note
     - docs/01-process-note.pdf
     - Nota de processo
+  flora: https://app.flora.ai/join-project/3c2bc061-7e4a-430d-a6e6-9a06f0fa477f
+  method:
   - - Full process dossier
-    - docs/02-full-process-dossier.pdf
     - Dossier completo do processo
-  - - The brief (by PixieLabs)
-    - docs/03-brief-pixielabs.pdf
-    - O brief (da PixieLabs)
+    - 25 pages
+    - 'Every decision and every rejected alternative, in order: reading the brief, the audience, the script, assets, keyframes, generations and the edit.'
+    - 'Cada decisão e cada alternativa rejeitada, por ordem: a leitura do brief, o público, o guião, os assets, os keyframes, as gerações e a edição.'
+    - method/02-full-process-dossier.jpg
   - - My AI Video Production Studio Bible
-    - docs/04-studio-bible.pdf
     - A minha Studio Bible de produção de vídeo AI
+    - 45 pages
+    - 'One generator-agnostic method for ads, shorts, series, features, animation and VFX: development, canonical assets, staging, prompting, acting, generation, QA and post.'
+    - 'Um só método, independente do gerador, para anúncios, curtas, séries, longas, animação e VFX: desenvolvimento, assets canónicos, encenação, prompts, representação, geração, QA e pós-produção.'
+    - method/04-studio-bible.jpg
   - - Pipeline architecture
-    - docs/05-pipeline-architecture.pdf
     - Arquitetura do pipeline
+    - Working reference
+    - 'How a production is layered: a bible of canonical assets at the centre, then script, asset factory, keyframes and video, with human approval gates between them.'
+    - 'Como se organiza uma produção: uma bíblia de assets canónicos no centro e, à volta, guião, fábrica de assets, keyframes e vídeo, com aprovações humanas entre as camadas.'
+    - method/05-pipeline-architecture.jpg
   - - Three consistency methods
-    - docs/06-three-consistency-methods.pdf
     - Três métodos de consistência
+    - Working reference
+    - 'Three ways to keep a sequence coherent, and when each one wins: continuous action versus real angle cuts.'
+    - 'Três formas de manter uma sequência coerente, e quando cada uma ganha: ação contínua versus cortes de ângulo a sério.'
+    - method/06-three-consistency-methods.jpg
   - - Consistency and continuity in AI video
-    - docs/07-consistency-continuity.pdf
     - Consistência e continuidade em vídeo AI
-  - - Marketing frameworks (behavioural science)
-    - docs/08-marketing-frameworks.pdf
-    - Frameworks de marketing (ciência comportamental)
+    - 8 pages
+    - 'Consistency is not one problem but eight. A diagnosis guide: what slips, what can be controlled at generation and what can still be fixed in post.'
+    - 'A consistência não é um problema, são oito. Um guia de diagnóstico: o que falha, o que se controla na geração e o que ainda se corrige na pós-produção.'
+    - method/07-consistency-continuity.jpg
+  - - Persuasion frameworks
+    - Frameworks de persuasão
+    - 21 pages
+    - Five layers and about ninety named models (buyer awareness, message structures, triggers, offer design) and the rules for choosing between them.
+    - Cinco camadas e cerca de noventa modelos (consciência do comprador, estruturas de mensagem, gatilhos, desenho da oferta) e as regras para escolher entre eles.
+    - method/08-marketing-frameworks.jpg
 - id: capslock
   dir: capslock
   title: CapsLock · West Shore Home
@@ -90,10 +106,7 @@ cases:
     - Vídeo 2 · 9:16
   loop: video/loop.mp4
   poster: video/poster.jpg
-  links:
-  - - Flora AI project
-    - https://app.flora.ai/join-project/ccd529b0-9646-4208-b706-e26bc0daa9f4
-    - Projeto no Flora AI
+  links: []
   title_pt: CapsLock · West Shore Home
   client_pt: 'CapsLock (teste de editor de vídeo AI) · marca: West Shore Home'
   type_pt: Edição + AI · 2 × 15 s · 9:16 e 16:9
@@ -103,6 +116,44 @@ cases:
   brief_pt: 'Duas abordagens de edição distintas, 10–15 s, nos dois formatos. Vídeo 1: só edição manual, sem AI. O Vídeo 2 pode usar material AI (avatar, voz, b-roll), mas o corte, o ritmo e a cor têm de ser feitos à mão no Premiere, DaVinci ou Final Cut.'
   approach_pt: 'O público decidiu tudo: um espectador frio, 45+, muitas vezes sem som, que não sabe que uma substituição completa pode ser feita num dia. Por isso clareza acima do espetáculo e confiança acima do exagero. O Vídeo 1 é Before–After–Bridge cortado à música, com rampas de velocidade e um só sistema gráfico para todos os formatos. O Vídeo 2 é Problem–Agitate–Solution com três regras: a AI nunca toca no produto, as cenas AI são reconstruídas a partir de fotogramas reais da mesma casa, e nenhum testemunho falso (um narrador faz todas as afirmações, a Linda só reage).'
   result_pt: Quatro exportações de 14,7–15 s, todas a −14 LUFS / −1 dBTP, uma pasta de projeto numerada, o canvas do Flora AI e um dossier de processo de 22 páginas. 21 h 30 no total, das quais 3 h 20 na edição do Vídeo 1; 73,88 USD em ferramentas, com 4 gerações no Seedance em vez de 6 depois de juntar planos.
+  flora: https://app.flora.ai/join-project/ccd529b0-9646-4208-b706-e26bc0daa9f4
+  method:
+  - - Submission notes
+    - Notas de entrega
+    - 4 pages
+    - 'The short version: what was delivered, the idea behind each video, the key choices and the time spent.'
+    - 'A versão curta: o que foi entregue, a ideia por trás de cada vídeo, as escolhas principais e o tempo gasto.'
+    - method/00a_submission_notes.jpg
+  - - Full process dossier
+    - Dossier completo do processo
+    - 22 pages
+    - Every step in order, with the reason for it, the alternatives rejected and the mistakes caught along the way.
+    - Cada passo por ordem, com a razão, as alternativas rejeitadas e os erros apanhados pelo caminho.
+    - method/00b_full_process_dossier.jpg
+  - - Creative plan
+    - Plano criativo
+    - 4 pages
+    - Brief digest, audience diagnosis, strategy and the concepts for both videos.
+    - Resumo do brief, diagnóstico do público, estratégia e os conceitos dos dois vídeos.
+    - method/01_creative_plan_v2.jpg
+  - - Source footage log
+    - Registo das filmagens
+    - 10 pages
+    - Every clip of the real installation logged and rated before the first cut.
+    - Cada plano da instalação real registado e avaliado antes do primeiro corte.
+    - method/02_source_footage_log.jpg
+  - - Video 1 · edit plan and report
+    - Vídeo 1 · plano e relatório de edição
+    - 6 pages
+    - Order of work, shot selection and a decisions log for the pure-edit video.
+    - Ordem de trabalho, seleção de planos e registo de decisões do vídeo só de edição.
+    - method/03_v1_edit_plan_v2.jpg
+  - - Video 2 · script, plan and edit plan
+    - Vídeo 2 · guião, plano e plano de edição
+    - 7 pages
+    - Script, rules for the AI character and a decisions log for the edit + AI video.
+    - Guião, regras da personagem AI e registo de decisões do vídeo com edição + AI.
+    - method/05_v2_script_and_plan.jpg
 - id: painel
   dir: painel
   cat: app

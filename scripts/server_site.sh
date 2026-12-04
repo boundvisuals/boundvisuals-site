@@ -19,6 +19,8 @@ mkdir -p "$W/vitorhugo"
 if [ -f "$T/site/index.html" ]; then
   for d in "$W"/vitorhugo/work/*/ "$W"/vitorhugo/pt/work/*/; do [ -d "$d" ] || continue; rel="${d#$W/vitorhugo/}"; [ -d "$T/site/$rel" ] || rm -rf "$d"; done
   for f in "$W"/vitorhugo/i/case-*; do [ -e "$f" ] || continue; [ -e "$T/site/i/$(basename "$f")" ] || rm -f "$f"; done
+  for f in "$W"/vitorhugo/files/cases/*; do [ -e "$f" ] || continue; [ -e "$T/site/files/cases/$(basename "$f")" ] || rm -f "$f"; done
+  for f in "$W"/vitorhugo/i/lab-*; do [ -e "$f" ] || continue; [ -e "$T/site/i/$(basename "$f")" ] || rm -f "$f"; done
 fi
 echo "$(date '+%F %T') site done: $(ls "$W/vitorhugo/i" | wc -l) files in i/"
 rm -rf "$T" "$B/assets"
