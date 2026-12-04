@@ -1,4 +1,4 @@
-name: mega-list (list a public MEGA folder: paths + sizes)
+name: "mega-list (list a public MEGA folder, paths + sizes)"
 on:
   workflow_dispatch:
     inputs:
