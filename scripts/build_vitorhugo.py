@@ -143,25 +143,35 @@ for p in reg:
 
 TX = {
  "en": dict(role_short="3D · AI · Multimedia", avail="Available for new work", see="See the work", talk="Let’s talk", see_all="See all work",
-   sub="<b>3D Artist</b> for architecture and product, <b>AI image &amp; video specialist</b> and <b>performance ads designer</b>. Based in Portugal, working with teams worldwide.",
-   k_sel="Selected work", h_sel="Recent work across 3D, AI and multimedia.", work_sub="Everything in one place. Filter by discipline; 3D projects open on Bound Visuals, videos and websites open where they live.",
+   sub="I work across <b>3D</b>, <b>AI</b> and <b>multimedia</b>: architectural and product visualisation, AI image, video and film, performance ads, design and digital products. Based in Portugal, working with teams worldwide.",
+   k_sel="Selected work", h_sel="Work across 3D, AI and multimedia.", work_sub="3D projects open on Bound Visuals, my 3D brand. Older photography, video and web work is in the archive below.",
    k_what="What I do", h_what="Three disciplines, one eye.", k_tools="Tools",
    what_d=["Architectural and product visualisation, stills and film. Published under my 3D brand, Bound Visuals.",
            "Image, video, animation, audio and ads made with AI, always directed and art-directed, never generic.",
-           "Design, performance ads, photography, video, websites, apps and software for brands that need to sell."],
+           "Design, performance ads, video, web, apps and software, built faster with AI, for brands that need to sell."],
    bv_go="See the 3D work on Bound Visuals",
-   tools=["3ds Max", "Corona", "Unreal Engine", "ComfyUI", "Seedance", "Kling", "Veo", "Nano Banana", "FloraAI", "Adobe CC"],
-   h_about="Hello, I’m Vítor.", h_docs="Download my CV and portfolios."),
+   tools=[("3D", ["3ds Max", "Corona Renderer", "V-Ray", "Unreal Engine", "Blender", "SketchUp", "Forest Pack", "Quixel Megascans"]),
+     ("AI · image", ["Nano Banana", "GPT Image", "Midjourney", "Flux", "Seedream", "Qwen Image", "Ideogram", "Krea", "Magnific", "Topaz Labs", "ComfyUI"]),
+     ("AI · video", ["Seedance", "Kling", "Veo", "Sora", "Wan", "LTX", "MiniMax Hailuo", "Runway", "Higgsfield", "Arcads AI", "FloraAI"]),
+     ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
+     ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
+     ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
+   h_about="Hello, I’m Vítor.", k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios."),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para novos projetos", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
-   sub="<b>Artista 3D</b> de arquitetura e produto, <b>especialista em imagem e vídeo com AI</b> e <b>designer de anúncios de performance</b>. Em Portugal, a trabalhar com equipas de todo o mundo.",
-   k_sel="Trabalho selecionado", h_sel="Trabalho recente em 3D, AI e multimédia.", work_sub="Tudo num só sítio. Filtra por disciplina; os projetos 3D abrem na Bound Visuals, os vídeos e sites abrem onde estão publicados.",
+   sub="Trabalho em <b>3D</b>, <b>AI</b> e <b>multimédia</b>: visualização de arquitetura e produto, imagem, vídeo e filme com AI, anúncios de performance, design e produtos digitais. Em Portugal, a trabalhar com equipas de todo o mundo.",
+   k_sel="Trabalho selecionado", h_sel="Trabalho em 3D, AI e multimédia.", work_sub="Os projetos 3D abrem na Bound Visuals, a minha marca 3D. Fotografia, vídeo e sites mais antigos estão no arquivo, mais abaixo.",
    k_what="O que faço", h_what="Três disciplinas, um só olhar.", k_tools="Ferramentas",
    what_d=["Visualização de arquitetura e produto, imagem e filme. Publicado na minha marca 3D, a Bound Visuals.",
            "Imagem, vídeo, animação, áudio e anúncios feitos com AI, sempre com direção de arte, nunca genéricos.",
-           "Design, anúncios de performance, fotografia, vídeo, sites, apps e software para marcas que precisam de vender."],
+           "Design, anúncios de performance, vídeo, web, apps e software, feitos mais depressa com AI, para marcas que precisam de vender."],
    bv_go="Ver o trabalho 3D na Bound Visuals",
-   tools=["3ds Max", "Corona", "Unreal Engine", "ComfyUI", "Seedance", "Kling", "Veo", "Nano Banana", "FloraAI", "Adobe CC"],
-   h_about="Olá, sou o Vítor.", h_docs="Descarrega o meu CV e portfólios."),
+   tools=[("3D", ["3ds Max", "Corona Renderer", "V-Ray", "Unreal Engine", "Blender", "SketchUp", "Forest Pack", "Quixel Megascans"]),
+     ("AI · image", ["Nano Banana", "GPT Image", "Midjourney", "Flux", "Seedream", "Qwen Image", "Ideogram", "Krea", "Magnific", "Topaz Labs", "ComfyUI"]),
+     ("AI · video", ["Seedance", "Kling", "Veo", "Sora", "Wan", "LTX", "MiniMax Hailuo", "Runway", "Higgsfield", "Arcads AI", "FloraAI"]),
+     ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
+     ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
+     ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
+   h_about="Olá, sou o Vítor.", k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
 }
 
 def build(lang, pk="home"):
@@ -265,20 +275,23 @@ def build(lang, pk="home"):
                 full = vid or u
                 out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{full}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
     SEL = 12
+    cof = lambda h: re.search(r'data-c="(\w+)"', h).group(1)
+    focus = [h for h in out if cof(h) in ("3d", "ai")]
+    arch = [h for h in out if cof(h) not in ("3d", "ai")]
     if pk == "home":
-        quota = {"3d": 5, "photo": 2, "video": 2, "web": 2, "design": 1, "ai": 0}
-        pick, seen = [], set()
-        for h in out[1:]:
-            c = re.search(r'data-c="(\w+)"', h).group(1)
-            cl = re.search(r"<figcaption><b>(.*?)</b><span>(.*?)</span>", h)
-            key = (cl.group(1) if c == "3d" else cl.group(2).split(" · ")[-1]) if cl else h[:80]
-            if quota.get(c, 0) <= 0 or key in seen:
+        pick, per = [], {}
+        for h in focus:
+            cl = re.search(r"<figcaption><b>(.*?)</b>", h)
+            key = cl.group(1) if cl else h[:80]
+            if per.get(key, 0) >= 3:
                 continue
-            quota[c] -= 1; seen.add(key); pick.append(h)
+            per[key] = per.get(key, 0) + 1; pick.append(h)
         grid = "".join(pick[:SEL])
     else:
-        grid = "".join(out)
-    filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button>{f'<button data-c="ai">AI<sup>{len(tilesA)}</sup></button>' if tilesA else ""}{"".join(f'<button data-c="{c}">{UI[c]}<sup>{len(tilesM[c])}</sup></button>' for c in ("photo","video","web","design") if tilesM[c])}<span class="note">{UI["note"]}</span>'
+        grid = "".join(focus)
+    fcats = [c for c in ("3d", "ai") if any(cof(h) == c for h in focus)]
+    filters = "" if len(fcats) < 2 else f'<button class="on" data-c="all">{UI["all"]}<sup>{len(focus)}</sup></button>' + "".join(f'<button data-c="{c}">{"3D ↗" if c == "3d" else "AI"}<sup>{sum(cof(h) == c for h in focus)}</sup></button>' for c in fcats)
+    archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="grid all">{"".join(arch)}</div></section>' 
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
@@ -304,18 +317,18 @@ def build(lang, pk="home"):
     if pk == "work":
         page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S).replace('class="grid" id="grid"', 'class="grid all" id="grid"')
         filters_h = filters
-        workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(out)}</sup></h1><p class="wsub">{e(X["work_sub"])}</p>'
-        more = ""
+        workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(focus)}</sup></h1><p class="wsub">{e(X["work_sub"])}</p>'
+        more = "</section>" + archive + "<section hidden>"
         about_href, contact_href, top_href = homeurl + "#about", "#contact", homeurl
         work_href = "#top"
     else:
         page = page.replace("<!--H-->", "").replace("<!--/H-->", "")
         filters_h = ""
-        workhead = f'<div class="sh sec rv" style="padding-top:clamp(60px,10vh,120px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])}<span>{len(out)}</span> →</a></div>'
-        more = f'<div class="more"><a class="btn pri" href="{workurl}">{e(X["see_all"])} ({len(out)}) →</a></div>'
+        workhead = f'<div class="sh sec rv" style="padding-top:clamp(60px,10vh,120px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])} →</a></div>'
+        more = f'<div class="more"><a class="btn pri" href="{workurl}">{e(X["see_all"])} →</a></div>'
         about_href, contact_href, top_href, work_href = "#about", "#contact", "#top", workurl
     what = "".join(f'<article class="card"><span class="n">0{i+1}</span><h3>{e(n)}</h3><p>{e(X["what_d"][i])}</p><div class="chips">{"".join("<span>" + e(x) + "</span>" for x in subs)}</div>{(chr(60) + "a class=go href=" + BV + " target=_blank rel=noopener>" + e(X["bv_go"]) + " ↗</a>") if i == 0 else ""}</article>' for i, (n, subs) in enumerate(T["cats"]))
-    feat = hero_img
+    feat = ""
     page = page.replace('href="#top" class="sc"', f'href="{top_href}" class="sc"').replace('href="#work"', f'href="{work_href}"').replace('href="#about"', f'href="{about_href}"').replace('href="#contact"', f'href="{contact_href}"')
     rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(T["title"]), "DESC": e(T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}", "BV": BV,
            "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": UI["about"],
@@ -325,7 +338,7 @@ def build(lang, pk="home"):
            "RECOS_K": e(T["recos_k"].format(n=len(CV["recommendations"]))), "RECOS_H": e(T["recos_h"]), "RECOS": recos, "CONTACT_K": e(T["contact_k"]), "EMAIL": CV["email"], "CONTACT": contact,
            "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"],
            "ROLE_SHORT": e(X["role_short"]), "AVAIL": e(X["avail"]), "SUB": X["sub"], "SEE": e(X["see"]), "TALK": e(X["talk"]), "FEAT": feat,
-           "K_WHAT": e(X["k_what"]), "H_WHAT": e(X["h_what"]), "WHAT": what, "K_TOOLS": e(X["k_tools"]), "TOOLS": " · ".join(e(x) for x in X["tools"]),
+           "K_WHAT": e(X["k_what"]), "H_WHAT": e(X["h_what"]), "WHAT": what, "K_TOOLS": e(X["k_tools"]), "TOOLS": "".join(f'<div class="tg"><b>{e(g)}</b><div class="chips">{"".join("<span>" + e(t) + "</span>" for t in ts)}</div></div>' for g, ts in X["tools"]),
            "H_ABOUT": e(X["h_about"]), "ABOUT": e(T["presentation"]), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "N_CT": "06" if pk == "home" else ""}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
@@ -338,6 +351,15 @@ def build(lang, pk="home"):
 
 (OUT / "index.html").write_text(build("en"), encoding="utf-8")
 (OUT / "pt" / "index.html").write_text(build("pt"), encoding="utf-8")
+_pf = Image.open(M / "portrait.jpg").convert("RGB")
+_w = _pf.size[0]; _pf = _pf.crop((int(_w * .2), int(_w * .1), int(_w * .8), int(_w * .7)))
+from PIL import ImageDraw
+for _n, _s in (("favicon-32.png", 32), ("favicon-192.png", 192), ("apple-touch-icon.png", 180)):
+    _im = _pf.resize((_s * 4, _s * 4), Image.LANCZOS)
+    if _n != "apple-touch-icon.png":
+        _m = Image.new("L", _im.size, 0); ImageDraw.Draw(_m).ellipse((0, 0, _im.size[0] - 1, _im.size[1] - 1), fill=255)
+        _im = _im.convert("RGBA"); _im.putalpha(_m)
+    _im.resize((_s, _s), Image.LANCZOS).save(OUT / _n)
 for _l, _d in (("en", OUT / "work"), ("pt", OUT / "pt" / "work")):
     _d.mkdir(parents=True, exist_ok=True)
     (_d / "index.html").write_text(build(_l, "work"), encoding="utf-8")
