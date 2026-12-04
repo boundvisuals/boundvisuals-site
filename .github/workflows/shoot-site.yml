@@ -1,0 +1,41 @@
+name: shoot-site (screenshots of a website → branch cases)
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "start URL", required: true }
+      name: { description: "case folder name, e.g. doarq", required: true }
+permissions: { contents: write }
+concurrency: { group: shoot-site, cancel-in-progress: false }
+jobs:
+  shoot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright pillow && python -m playwright install --with-deps chromium >/dev/null
+      - name: Shoot
+        env: { URL: "${{ inputs.url }}", NAME: "${{ inputs.name }}" }
+        run: |
+          python3 scripts/shoot_site.py "$URL" "/tmp/out/cases/$NAME/shots"
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS = None
+          for f in glob.glob(os.path.expandvars("/tmp/out/cases/$NAME/shots/*.png")):
+              im = Image.open(f).convert("RGB")
+              if im.height > 16000: im = im.crop((0, 0, im.width, 16000))
+              im.save(f[:-4] + ".jpg", "JPEG", quality=90, optimize=True, progressive=True); os.remove(f)
+          PY
+          ls -la "/tmp/out/cases/$NAME/shots"
+      - name: Commit to branch cases
+        env: { NAME: "${{ inputs.name }}" }
+        run: |
+          git config user.name "Case robot"; git config user.email "noreply@github.com"
+          git fetch origin cases
+          git checkout -B cases origin/cases
+          rm -rf "cases/$NAME/shots" && mkdir -p "cases/$NAME" && cp -r "/tmp/out/cases/$NAME/shots" "cases/$NAME/"
+          git add cases && git commit -qm "shots: $NAME"
+          for i in 1 2 3 4 5; do git push origin cases && break; sleep 20; git fetch origin cases && git rebase origin/cases; done
