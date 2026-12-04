@@ -1,0 +1,14 @@
+# Lab page (boundvisuals.com/vitorhugo/lab/). Only items with publish: true go live — Vítor decides what and when.
+# Files live in docs/lab/<...>; videos need a .jpg poster with the same name. sound: true → plays with sound in the lightbox.
+items:
+  - id: jesus-walks-on-water
+    publish: true
+    cat: aifilm
+    cat_label: "AI film"
+    cat_pt: "Filme AI"
+    title: "Jesus walks on water"
+    title_pt: "Jesus caminha sobre as águas"
+    note: "Seedance 2.5 · test with PT subtitles"
+    note_pt: "Seedance 2.5 · teste legendado em PT"
+    sound: true
+    files: [ai-film/jesus-walks-on-water-pt.mp4]

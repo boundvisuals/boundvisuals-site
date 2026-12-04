@@ -37,6 +37,31 @@ cases:
   - - Final film · 16:9
     - video/pixielabs.mp4
     - Filme final · 16:9
+  docs:
+  - - Process note
+    - docs/01-process-note.pdf
+    - Nota de processo
+  - - Full process dossier
+    - docs/02-full-process-dossier.pdf
+    - Dossier completo do processo
+  - - The brief (by PixieLabs)
+    - docs/03-brief-pixielabs.pdf
+    - O brief (da PixieLabs)
+  - - My AI Video Production Studio Bible
+    - docs/04-studio-bible.pdf
+    - A minha Studio Bible de produção de vídeo AI
+  - - Pipeline architecture
+    - docs/05-pipeline-architecture.pdf
+    - Arquitetura do pipeline
+  - - Three consistency methods
+    - docs/06-three-consistency-methods.pdf
+    - Três métodos de consistência
+  - - Consistency and continuity in AI video
+    - docs/07-consistency-continuity.pdf
+    - Consistência e continuidade em vídeo AI
+  - - Marketing frameworks (behavioural science)
+    - docs/08-marketing-frameworks.pdf
+    - Frameworks de marketing (ciência comportamental)
 - id: capslock
   dir: capslock
   title: CapsLock · West Shore Home

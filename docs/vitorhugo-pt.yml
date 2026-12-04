@@ -44,7 +44,7 @@ deliver:
 lab_h: "Daily Study."
 lab_p: "Um mini projeto 3D a sério, três vezes por semana: um modelo quase pronto, as minhas câmaras e luz, um render base — depois IA e edição. Simples, bonito, em público."
 lab_btn: "Seguir no Instagram ↗"
-about_k: "Sobre"
+about_k: "Sobre mim"
 about_h: "Olá —<br>sou o Vítor."
 presentation: "Faço imagens que parecem fotografias e filmes que parecem cinema. 3D para arquitetura e produto, IA para tudo o que ela torna mais rápido, um olhar de designer sobre tudo. Uma pessoa, três disciplinas, e sem perder o ofício."
 how_i_work: "Brief, protótipo, iteração, entrega. Aberto a testes de arte e provas de conceito. Em Portugal, a trabalhar com equipas em todo o mundo."
@@ -56,6 +56,8 @@ experience:
   - ["março 2019 – outubro 2021", "Designer Multimédia e Web", "Anca Design Studio · tempo inteiro (estágio desde março 2019)"]
   - ["agosto 2017 – março 2019", "Multimédia | Web | Design", "Freelancer"]
   - ["fevereiro 2017 – julho 2017", "Comunicação, Design, Produção e Logística", "Câmara Municipal · estágio"]
+  - ["janeiro 2015 – junho 2017", "Técnico de AVAC", "Freelancer"]
+  - ["agosto 2011 – abril 2016", "Técnico de AVAC", "Climafiel · tempo inteiro"]
 docs_k: "CV e portfólios"
 docs: ["CV — longo", "CV — curto", "Portfólio — Todo o trabalho", "Portfólio — 3D", "Portfólio — AI", "Portfólio — Multimédia", "Portfólio — Design"]
 recos_k: "Recomendações · {n} no LinkedIn"
