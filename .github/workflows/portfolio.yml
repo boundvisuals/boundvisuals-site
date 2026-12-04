@@ -31,7 +31,7 @@ jobs:
           du -sh hires/* || true
       - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
       - run: |
-          python scripts/build_portfolio.py out assets && PDF_MAXPX=1800 PDF_JPGQ=85 PDF_SUFFIX=_light python scripts/build_portfolio.py out assets && python scripts/build_vitorhugo.py site assets && mkdir -p site/files && cp out/*.pdf site/files/
+          python scripts/build_portfolio.py out assets && PDF_MAXPX=1400 PDF_JPGQ=78 PDF_SUFFIX=_light python scripts/build_portfolio.py out assets && python scripts/build_vitorhugo.py site assets && mkdir -p site/files && cp out/*.pdf site/files/
       - env: { H: "${{ secrets.FTP_HOST }}", U: "${{ secrets.FTP_USER }}", P: "${{ secrets.FTP_PASS }}" }
         run: |
           date -u +%Y-%m-%dT%H:%M:%SZ > out/updated.txt

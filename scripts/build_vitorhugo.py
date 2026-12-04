@@ -181,10 +181,16 @@ TX = {
 def case_html(c, lang, X, UI):
     d = CD / c["dir"]
     vid = ""
-    if c.get("video") and (d / c["video"]).exists():
-        shutil.copy(d / c["video"], OUT / "i" / f"case-{c['id']}.mp4")
-        pu = pic(d / c["poster"], 2400, f"case-{c['id']}-poster.jpg")[0]
-        vid = f'<div class="cs-v"><video controls playsinline preload="metadata" poster="{pu}" src="i/case-{c["id"]}.mp4"></video></div>'
+    vl = c.get("videos") or ([["", c["video"]]] if c.get("video") else [])
+    pu = pic(d / c["poster"], 2400, f"case-{c['id']}-poster.jpg")[0] if c.get("poster") else ""
+    for k, (lab, f) in enumerate(vl):
+        if not (d / f).exists():
+            continue
+        fn = f"case-{c['id']}{'' if k == 0 else '-' + str(k)}.mp4"
+        shutil.copy(d / f, OUT / "i" / fn)
+        vert = "9x16" in f or "vertical" in f
+        cap = f'<p class="vc">{e(lab)}</p>' if lab else ""
+        vid += f'<div class="cs-v{" vt" if vert else ""}"><video controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
     facts = [(X["c_for"], c.get("client", "")), (X["c_year"], c.get("year", "")), (X["c_type"], c.get("type", "")), (X["c_tools"], c.get("tools", ""))]
     fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
     txt = "".join(f'<div><div class="k">{e(lab)}</div><p>{e(c[key])}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
@@ -350,7 +356,7 @@ def build(lang, pk="home", case=None):
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
     recos = "".join(f'<blockquote>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r["text"]).strip() + "”").split(chr(10)) if x.strip())}<cite><b>{e(r["who"])}</b> {e(r["role"])}</cite></blockquote>' for r in CV["recommendations"])
-    dl = "".join(f'<a href="files/{f}" target="_blank" rel="noopener">{e(t)} <span>PDF</span></a>' for t, f in zip(T["docs"], DOC_FILES))
+    dl = "".join(f'<a href="files/{f if f.startswith("CV_") else f.replace(".pdf", "_light.pdf")}" target="_blank" rel="noopener">{e(t)} <span>PDF</span></a>' for t, f in zip(T["docs"], DOC_FILES))
     lab = T["contact_labels"]
     links = [(lab[0], CV["phone"], TEL), (lab[2], "criativovitorhugo", "https://www.linkedin.com/in/" + CV["linkedin"]),
              (lab[3], "criativovitorhugo", "https://www.behance.net/" + CV["behance"]),

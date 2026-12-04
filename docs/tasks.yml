@@ -203,12 +203,14 @@
   note: "STAND-BY: a discutir contigo; arranca depois de acabares os projetos."
 - id: c-cases-2026
   owner: claude
-  title: "Case studies PixieLabs e CapsLock (site + portfólio AI + redes)"
+  title: "Case studies PixieLabs e CapsLock (site + portfólio AI)"
   detail: "04/12: links MEGA recebidos; o robô fetch-case descarrega tudo para o ramo 'cases'. Depois: escolher finais e processo, escrever brief/abordagem/resultado, página no site (Imagem AI / Filme AI), portfólio AI, posts."
+  done: true
 - id: c-cv-2026
   owner: claude
   title: "CV e portfólios novos 2026 (CV longo/curto + portfólios Todo, 3D, AI, Multimédia, Design)"
   detail: "04/12: desenho novo (Inter, branco, A4 horizontal nos portfólios, imagens nunca cortadas, links clicáveis, 15 recomendações completas). Gerados no GitHub com as imagens originais do MEGA."
+  done: true
 - id: v-cv-review
   owner: vitor
   title: "Rever o CV e os portfólios novos e dizer o que mudar (Painel → Portfólio ou site → CV e portfólios)"

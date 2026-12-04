@@ -20,3 +20,25 @@ cases:
     poster: "video/poster.jpg"
     links:
       - ["Flora AI project", "https://app.flora.ai/join-project/3c2bc061-7e4a-430d-a6e6-9a06f0fa477f"]
+  - id: capslock
+    dir: capslock
+    title: "CapsLock · West Shore Home"
+    client: "CapsLock (AI video editor test) · brand: West Shore Home"
+    year: 2026
+    type: "Ad edit + AI · 2 × 15 s · 9:16 and 16:9"
+    cat: aivid
+    tools: "Premiere Pro · Flora AI · Seedance 2.5 · GPT Image · AI voice · Claude"
+    summary: "Two 15-second ads for a one-day walk-in shower, each in 9:16 and 16:9. Video 1 is pure editing from real footage; Video 2 adds an AI character, Linda, whose effort, frustration and relief frame the real installation."
+    brief: "Two distinct editing approaches, 10–15 s, both ratios. Video 1: manual editing only, no AI. Video 2 may use AI material (avatar, voice, b-roll), but cutting, pacing and colour must be done by hand in Premiere, DaVinci or Final Cut."
+    approach: "The audience decided everything: a cold 45+ viewer, often with sound off, who doesn’t know a full replacement can happen in one day. So clarity over spectacle and trust over hype. Video 1 is Before–After–Bridge cut to music with speed ramps and one graphic system for every ratio. Video 2 is Problem–Agitate–Solution with three rules: AI never touches the product, AI scenes are rebuilt from real frames of the same house, and no fake testimonial (a narrator makes every claim, Linda only reacts)."
+    result: "Four exports at 14.7–15 s, −14 LUFS / −1 dBTP on all of them, a numbered project folder, the Flora AI canvas and a 22-page process dossier. 21 h 30 in total, of which 3 h 20 was the Video 1 edit itself; 73.88 USD of tools, with 4 Seedance generations instead of 6 after merging shots."
+    finals: ["finals/*.jpg"]
+    process: ["process/*.jpg"]
+    videos:
+      - ["Video 2 · editing + AI · 16:9", "video/v2_16x9.mp4"]
+      - ["Video 1 · pure editing · 16:9", "video/v1_16x9.mp4"]
+      - ["Video 2 · 9:16", "video/v2_9x16.mp4"]
+    loop: "video/loop.mp4"
+    poster: "video/poster.jpg"
+    links:
+      - ["Flora AI project", "https://app.flora.ai/join-project/ccd529b0-9646-4208-b706-e26bc0daa9f4"]
