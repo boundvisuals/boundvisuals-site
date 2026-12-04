@@ -1,10 +1,75 @@
 [
  {
-  "menu": [
-   "https://doarq.pt/"
+  "raw": [
+   "https://www.doarq.pt/doarq/",
+   "https://www.doarq.pt/o-ato-de-criacao/",
+   "https://www.doarq.pt/arquitetura/",
+   "https://www.doarq.pt/ambientes/",
+   "https://www.doarq.pt/natwork/",
+   "https://www.doarq.pt/o-estudio/",
+   "https://www.doarq.pt/info/",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/projetos",
+   "https://www.doarq.pt/info",
+   "https://www.doarq.pt/testemunhos",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/projetos",
+   "https://www.doarq.pt/info",
+   "https://www.doarq.pt/testemunhos",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/projetos",
+   "https://www.doarq.pt/info",
+   "https://www.doarq.pt/testemunhos",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/projetos",
+   "https://www.doarq.pt/info",
+   "https://www.doarq.pt/testemunhos",
+   "https://themeforest.net/user/case-themes/portfolio",
+   "https://www.doarq.pt/?ver=daniel2026#"
   ]
  },
  {
-  "projects": []
+  "menu": [
+   "https://doarq.pt/",
+   "https://www.doarq.pt/doarq/",
+   "https://www.doarq.pt/o-ato-de-criacao/",
+   "https://www.doarq.pt/arquitetura/",
+   "https://www.doarq.pt/ambientes/",
+   "https://www.doarq.pt/natwork/",
+   "https://www.doarq.pt/o-estudio/",
+   "https://www.doarq.pt/info/",
+   "https://www.doarq.pt/",
+   "https://www.doarq.pt/projetos",
+   "https://www.doarq.pt/info",
+   "https://www.doarq.pt/testemunhos"
+  ]
+ },
+ {
+  "projects": [
+   "https://www.doarq.pt/projetos",
+   "https://www.doarq.pt/portfolio/estudio-yoga/",
+   "https://www.doarq.pt/portfolio/casa-da-ria/",
+   "https://www.doarq.pt/portfolio/casa-do-vale/",
+   "https://www.doarq.pt/portfolio/porta-h9/",
+   "https://www.doarq.pt/portfolio/brifour-inprojeta/",
+   "https://www.doarq.pt/portfolio/abrito-habitat/",
+   "https://www.doarq.pt/portfolio/abrito-isaloni/",
+   "https://www.doarq.pt/portfolio/homeing/",
+   "https://www.doarq.pt/portfolio/habitat/",
+   "https://www.doarq.pt/portfolio/abrito-saloni/",
+   "https://www.doarq.pt/portfolio/escritaria-frase-6/",
+   "https://www.doarq.pt/portfolio/escritaria-frase-5/",
+   "https://www.doarq.pt/portfolio/escritaria-frase-4/",
+   "https://www.doarq.pt/portfolio/escritaria-frase-3/",
+   "https://www.doarq.pt/portfolio/escritaria-aveleda/",
+   "https://www.doarq.pt/portfolio/moura-encantada/",
+   "https://www.doarq.pt/portfolio/escritaria-rotunda/",
+   "https://www.doarq.pt/portfolio/escritaria-frase-2/",
+   "https://www.doarq.pt/portfolio/escritaria-frase/"
+  ]
  }
 ]
