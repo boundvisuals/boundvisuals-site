@@ -1,5 +1,70 @@
 [
  {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/bloomi.mp4",
+  "size": 59100331,
+  "note": "kept"
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_i1vJEybLfA.gif",
+  "size": 513461,
+  "note": "mp4 1080p"
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_CcVSYnEc9q.gif",
+  "size": 333223,
+  "note": "error Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/raw/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_CcVSYnEc9q.gif', '-vf', \"scale='min(1920,iw)':-2\", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '/tmp/out/cases/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_CcVSYnEc9q.mp4']' returned non-zero exit status 187."
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_CmtKIaFBz5.gif",
+  "size": 438675,
+  "note": "error Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/raw/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_CmtKIaFBz5.gif', '-vf', \"scale='min(1920,iw)':-2\", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '/tmp/out/cases/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_CmtKIaFBz5.mp4']' returned non-zero exit status 187."
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_mKZBl0WjAJ.gif",
+  "size": 1150318,
+  "note": "mp4 1080p"
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_Oc93q1CBbP.gif",
+  "size": 393181,
+  "note": "error Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/raw/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_Oc93q1CBbP.gif', '-vf', \"scale='min(1920,iw)':-2\", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '/tmp/out/cases/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_Oc93q1CBbP.mp4']' returned non-zero exit status 187."
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_nOHEM2lwVU.gif",
+  "size": 1305398,
+  "note": "error Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/raw/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_nOHEM2lwVU.gif', '-vf', \"scale='min(1920,iw)':-2\", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '/tmp/out/cases/lab/Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_nOHEM2lwVU.mp4']' returned non-zero exit status 187."
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Photoshop_v0R6lNzwAU.gif",
+  "size": 1114938,
+  "note": "mp4 1080p"
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/PeriActive.mp4",
+  "size": 11347513,
+  "note": "kept"
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/NEn1e2r75e.mp4",
+  "size": 78292927,
+  "note": "kept"
+ },
+ {
+  "path": "Lab/Working Processes/AI + Manual work (photoshop)/Matchwithnature_video.mp4",
+  "size": 86696525,
+  "note": "kept"
+ },
+ {
+  "path": "Lab/Working Processes/Hibrid Work - AI + Real Footage/techspecs.mp4",
+  "size": 20701409,
+  "note": "kept"
+ },
+ {
+  "path": "Lab/Working Processes/AI Film/sound effects_complete.mp4",
+  "size": 39596668,
+  "note": "kept"
+ },
+ {
   "path": "Lab/AI FILM/Seedance 2.5/Jesus walks on Water/seedance_2.5_legendas_PT.srt",
   "size": 476,
   "note": "kept"
