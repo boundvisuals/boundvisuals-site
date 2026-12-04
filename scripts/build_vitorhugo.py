@@ -261,7 +261,7 @@ def case_html(c, lang, X, UI):
             f'{"<p class=cs-n>" + e(cfld(c, "note", lang)) + "</p>" if c.get("note") else ""}</div>{vid}'
             f'<div class="cs-t">{txt}</div>'
             f'<div class="sh"><div><div class="k"><i>01</i>{e(cfld(c, "finals_label", lang) or X["c_finals"])}</div></div></div><div class="grid all">{figs(c.get("finals", []), "fin", False)}</div>'
-            + (f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>02</i>{e(X["c_process"])}</div></div>{flora_btn(c, X, "btn")}</div><div class="grid all g4">{figs(c.get("process", []), "proc", True)}</div>' if c.get("process") else "") +
+            + (f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>02</i>{e(cfld(c, "process_label", lang) or X["c_process"])}</div></div>{flora_btn(c, X, "btn")}</div><div class="grid all g4">{figs(c.get("process", []), "proc", True)}</div>' if c.get("process") else "") +
             f'{case_method(c, lang, X)}{case_docs(c, lang, d)}'
             f'<div class="cta" style="margin-top:5vh">{flora_btn(c, X)}{lk}</div>')
 

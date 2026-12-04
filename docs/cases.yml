@@ -154,6 +154,42 @@ cases:
     - Script, rules for the AI character and a decisions log for the edit + AI video.
     - Guião, regras da personagem AI e registo de decisões do vídeo com edição + AI.
     - method/05_v2_script_and_plan.jpg
+- id: doarq
+  dir: doarq
+  cat: app
+  year: 2026
+  title: DOarq · Architecture studio website
+  title_pt: DOarq · Site de um estúdio de arquitetura
+  client: DOarq · Daniel Oliveira, architect · Penafiel
+  client_pt: DOarq · Daniel Oliveira, arquiteto · Penafiel
+  type: Website · WordPress · custom design and plugin
+  type_pt: Site · WordPress · design e plugin próprios
+  tools: WordPress · custom PHP plugin · JavaScript · CSS Grid · Inter · Claude
+  summary: 'A website that reads like an architectural drawing: a sheet of 7 columns, one for each word of the menu. Each area of the studio has its brand colour and, when you enter it, the whole page takes that colour.'
+  summary_pt: 'Um site que se lê como um desenho de arquitetura: uma folha de 7 colunas, uma por cada palavra do menu. Cada área do estúdio tem a sua cor da marca e, quando se entra nela, a página inteira fica dessa cor.'
+  brief: 'Daniel Oliveira wanted a new site for his studio that he could run on his own: add projects and change texts and photos without breaking anything. His brand colours (blue, red, yellow, black and white) and a new layout he sketched on a 7-column grid.'
+  brief_pt: 'O Daniel Oliveira queria um site novo para o seu estúdio que conseguisse gerir sozinho: pôr projetos e mudar textos e fotos sem partir nada. As cores da marca (azul, vermelho, amarelo, preto e branco) e um layout novo que desenhou numa grelha de 7 colunas.'
+  approach: 'Everything sits on the grid: titles, texts and photos, read left to right, top to bottom. One typeface, Inter, text aligned left and never justified, as in Swiss design. Photos are never cropped. Projects are filled in by fields (cover, technical sheet, text, photos) and the site does the layout, at random or by hand. Hidden details for whoever explores: a pencil cursor that leaves a graphite trace, the grid drawn as each page opens, the G key that shows it, a drag-and-drop moodboard, a scale bar and north arrow, and a menu that floats like folder tabs.'
+  approach_pt: 'Tudo assenta na grelha: títulos, textos e fotos, lidos da esquerda para a direita, de cima para baixo. Uma só letra, Inter, texto alinhado à esquerda e nunca justificado, como no design suíço. As fotos nunca são cortadas. Os projetos preenchem-se por campos (capa, ficha técnica, texto, fotos) e o site faz o desenho, aleatório ou à mão. Detalhes escondidos para quem explora: um cursor-lápis que deixa um traço de grafite, a grelha desenhada ao abrir cada página, a tecla G que a mostra, um moodboard de arrastar, escala gráfica e seta do norte, e um menu que flutua como os separadores de uma capa.'
+  result: 'A plain WordPress with my own plugin: no paid page builder and no extra costs. Privacy policy rewritten under the GDPR, an honest cookie notice, SEO titles and descriptions for every page and project, everything in European Portuguese, a swipe gallery on mobile, and two guides for the client. Launching when the studio''s final projects are in; the projects on screen are test content.'
+  result_pt: 'Um WordPress normal com um plugin meu: sem page builder pago e sem custos extra. Política de privacidade refeita segundo o RGPD, um aviso de cookies honesto, títulos e descrições SEO em cada página e projeto, tudo em português de Portugal, galeria de deslizar no telemóvel e dois guias para o cliente. Vai para o ar quando os projetos finais do estúdio estiverem prontos; os projetos no ecrã são conteúdo de teste.'
+  note: 'Scope and credits: client work (2026). Brand, texts, photographs and projects: DOarq. Design system, layout, development, interactions, privacy and cookie texts, SEO and the client guides: me, with Claude as my AI pair-programmer. Shown before public launch.'
+  note_pt: 'Âmbito e créditos: trabalho para cliente (2026). Marca, textos, fotografias e projetos: DOarq. Sistema de design, layout, desenvolvimento, interações, textos de privacidade e cookies, SEO e os guias para o cliente: eu, com o Claude como o meu programador AI. Mostrado antes do lançamento público.'
+  finals_label: Screens
+  finals_label_pt: Ecrãs
+  process_label: Hidden details
+  process_label_pt: Detalhes escondidos
+  finals:
+  - finals/*.jpg
+  process:
+  - process/*.jpg
+  videos:
+  - - Site tour · desktop
+    - video/loop.mp4
+    - Visita ao site · computador
+  loop: video/loop.mp4
+  poster: video/poster.jpg
+  links: []
 - id: painel
   dir: painel
   cat: app

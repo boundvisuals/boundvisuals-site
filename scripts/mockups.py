@@ -61,9 +61,9 @@ def phone(shots, out, H=2200, view_h=None):
         _shadow(c, (x0, y0, x0 + pw, y0 + ph), r, blur=36, alpha=80, dy=20)
         frame = Image.new("RGB", (pw, ph), (18, 18, 18))
         sw, shh = pw - 2 * bez, ph - 2 * bez
-        scr = im.resize((sw, round(im.height * sw / im.width)), Image.LANCZOS).crop((0, 0, sw, shh))
-        if scr.height < shh:
-            t = Image.new("RGB", (sw, shh), (255, 255, 255)); t.paste(scr, (0, 0)); scr = t
+        top = int(pw * 0.11)
+        body = im.resize((sw, round(im.height * sw / im.width)), Image.LANCZOS).crop((0, 0, sw, shh - top))
+        scr = Image.new("RGB", (sw, shh), (255, 255, 255)); scr.paste(body, (0, top))
         sm = Image.new("L", (sw, shh), 0); ImageDraw.Draw(sm).rounded_rectangle((0, 0, sw - 1, shh - 1), r - bez, fill=255)
         frame.paste(scr, (bez, bez), sm)
         d = ImageDraw.Draw(frame)
