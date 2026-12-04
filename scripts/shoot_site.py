@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 start, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
-host = urlparse(start).netloc
+host = urlparse(start).netloc.replace("www.", "")
 log = []
 
 
@@ -45,17 +45,23 @@ with sync_playwright() as p:
     page = ctx.new_page()
     page.goto(start, timeout=60000)
     settle(page, 3500)
+    for t in ("Aceitar", "Accept", "Aceito"):
+        try:
+            page.get_by_text(t, exact=True).first.click(timeout=1500); break
+        except Exception:
+            pass
     links = page.eval_on_selector_all("a[href]", "as => as.map(a => a.href)")
+    log.append({"raw": links[:80]})
     menu = []
     for u in links:
         pu = urlparse(u)
-        if pu.netloc != host or "wp-" in pu.path or "#" in u or "?" in u and "ver=" not in u:
+        if pu.netloc.replace("www.", "") != host or "wp-" in pu.path or pu.path.endswith((".pdf", ".jpg", ".png", ".webp")):
             continue
         clean = f"{pu.scheme}://{pu.netloc}{pu.path}"
         if clean not in menu:
             menu.append(clean)
     menu = [start.split("?")[0]] + [m for m in menu if m.rstrip("/") != start.split("?")[0].rstrip("/")]
-    menu = menu[:10]
+    menu = menu[:12]
     log.append({"menu": menu})
     # mouse movement on home (pencil trail)
     for i in range(40):
@@ -76,7 +82,7 @@ with sync_playwright() as p:
             ls = page.eval_on_selector_all("a[href]", "as => as.map(a => a.href)")
             for l in ls:
                 pl = urlparse(l)
-                if pl.netloc == host and ("portfolio" in pl.path or "projeto" in pl.path) and l not in projects:
+                if pl.netloc.replace("www.", "") == host and ("portfolio" in pl.path or "projeto" in pl.path) and l not in projects:
                     projects.append(l)
         except Exception as e:
             log.append({"err": u, "e": str(e)})
@@ -119,10 +125,17 @@ with sync_playwright() as p:
                       user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1")
     mp = m.new_page()
     mp.goto(start, timeout=60000); settle(mp, 3000)
+    for t in ("Aceitar", "Accept"):
+        try:
+            mp.get_by_text(t, exact=True).first.click(timeout=1500); break
+        except Exception:
+            pass
     for n, u in enumerate(menu[:8] + projects[:1]):
         try:
             mp.goto(u, timeout=60000); settle(mp)
             mp.screenshot(path=f"{out}/m-{n:02d}-{slug(u)}.png")
+            if n == 0 or "portfolio" in u:
+                mp.screenshot(path=f"{out}/m-{n:02d}-{slug(u)}-full.png", full_page=True)
         except Exception as e:
             log.append({"err": u, "e": str(e)})
     m.close(); b.close()
