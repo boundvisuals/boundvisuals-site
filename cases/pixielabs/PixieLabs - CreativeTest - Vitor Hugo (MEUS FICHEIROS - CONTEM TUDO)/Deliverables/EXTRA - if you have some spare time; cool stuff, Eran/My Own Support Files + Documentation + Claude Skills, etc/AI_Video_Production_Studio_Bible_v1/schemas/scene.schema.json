@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Scene — director's read + geometry",
+  "type": "object",
+  "required": ["id", "stress_test", "event", "physical_action", "characters", "geo_layout", "axis", "shots"],
+  "properties": {
+    "id": {"type": "string"},
+    "stress_test": {"type": "object", "required": ["goal", "obstacle", "tactic", "reversal", "value_shift", "weakest"],
+      "properties": {"goal": {"type": "string"}, "obstacle": {"type": "string"}, "tactic": {"type": "string"}, "reversal": {"type": "string"},
+        "value_shift": {"type": "string"}, "weakest": {"type": "string"}, "fixes": {"type": "array", "items": {"type": "string"}}}},
+    "event": {"type": "string", "description": "the one shared thing everyone lives through"},
+    "physical_action": {"type": "string", "description": "the terrain"},
+    "scene_direction": {"type": "string", "description": "shared, unspoken"},
+    "characters": {"type": "array", "items": {"type": "object", "required": ["tag", "channel", "motive", "goal", "obstacle", "tactic"],
+      "properties": {"tag": {"type": "string"}, "channel": {"type": "string"}, "motive": {"type": "string"}, "goal": {"type": "string"},
+        "obstacle": {"type": "string"}, "tactic": {"type": "string"}, "plus": {"type": "string"}, "minus": {"type": "string"}}}},
+    "essential_axis": {"type": "string"},
+    "geo_layout": {"type": "string", "description": "GEO SPATIAL LAYOUT text pasted into every shot"},
+    "axis": {"type": "object", "required": ["camera_side", "left", "right"], "properties": {"camera_side": {"type": "string"}, "left": {"type": "string"}, "right": {"type": "string"}}},
+    "master_still": {"type": ["string", "null"]},
+    "continuity_in": {"type": "object"}, "continuity_out": {"type": "object"},
+    "standout_shot": {"type": ["string", "null"]},
+    "shots": {"type": "array", "items": {"$ref": "shot.schema.json"}}
+  }
+}

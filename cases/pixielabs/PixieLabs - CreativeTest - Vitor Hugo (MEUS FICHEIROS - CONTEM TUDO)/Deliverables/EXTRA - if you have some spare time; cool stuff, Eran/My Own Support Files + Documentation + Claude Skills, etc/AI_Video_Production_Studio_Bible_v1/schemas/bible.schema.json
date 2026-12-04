@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Studio Bible — canonical assets",
+  "type": "object",
+  "required": ["project_code", "format", "worlds", "characters", "locations"],
+  "properties": {
+    "project_code": {"type": "string", "description": "2-3 letter code used in every tag, e.g. PR"},
+    "format": {
+      "type": "object",
+      "required": ["aspect_ratio", "fps", "resolution", "clip_length_s"],
+      "properties": {
+        "aspect_ratio": {"type": "string"}, "fps": {"type": "number"},
+        "resolution": {"type": "string"}, "clip_length_s": {"type": "number"},
+        "period_lock": {"type": "string", "description": "e.g. 'South-East London, 2011 — nothing newer than 2011'"}
+      }
+    },
+    "worlds": {
+      "type": "array", "description": "one visual register per world / timeline",
+      "items": {"type": "object", "required": ["id", "palette", "exposure", "texture", "camera_rule"],
+        "properties": {"id": {"type": "string"}, "palette": {"type": "string"}, "exposure": {"type": "string"},
+          "texture": {"type": "string"}, "camera_rule": {"type": "string"}, "accent_objects": {"type": "array", "items": {"type": "string"}},
+          "style_prefix": {"type": "string"}, "lut": {"type": "string"}}}
+    },
+    "characters": {
+      "type": "array",
+      "items": {"type": "object",
+        "required": ["tag", "name", "descriptor", "voice_lock", "behaviour_profile", "version", "approved", "stress_tested"],
+        "properties": {
+          "tag": {"type": "string", "pattern": "^@char_[A-Z]{2,3}_[A-Za-z0-9]+(_[a-z0-9]+)?_v[0-9]+$"},
+          "name": {"type": "string"},
+          "descriptor": {"type": "string", "minLength": 60, "description": "literal; pasted verbatim; no age"},
+          "state": {"type": "string", "description": "default | wet | blood | hood_up … — each state is its own entry"},
+          "voice_lock": {"type": "string", "description": "register, timbre, tempo, accent with phonetic markers, manner; verbatim"},
+          "behaviour_profile": {"type": "string", "description": "how they stand, hands, habits, eyes, how they break"},
+          "sheets": {"type": "object", "properties": {
+            "portrait_3q": {"type": "string"}, "portrait_smile": {"type": "string"},
+            "body_front_headless": {"type": "string"}, "body_back": {"type": "string"}}},
+          "trained_identity": {"type": ["object", "null"], "properties": {"kind": {"type": "string"}, "path": {"type": "string"}, "strength": {"type": "number"}, "dataset_note": {"type": "string"}}},
+          "version": {"type": "integer"}, "approved": {"type": "boolean"},
+          "stress_tested": {"type": "boolean", "description": "10 video gens, with location, next to partners, 10/10 recognisable"}
+        }}
+    },
+    "locations": {
+      "type": "array",
+      "items": {"type": "object",
+        "required": ["tag", "descriptor", "light_logic", "anchor", "version", "approved"],
+        "properties": {
+          "tag": {"type": "string", "pattern": "^@loc_[A-Z]{2,3}_[A-Za-z0-9]+(_s[0-9-]+)?_v[0-9]+$"},
+          "descriptor": {"type": "string", "minLength": 60},
+          "state": {"type": "string", "description": "day | night | rain | window_open — separate entries"},
+          "light_logic": {"type": "object", "required": ["source", "position", "quality", "kelvin"],
+            "properties": {"source": {"type": "string"}, "position": {"type": "string"}, "quality": {"type": "string"}, "kelvin": {"type": "string"}}},
+          "anchor": {"type": "string", "description": "the fixed object staging is tied to"},
+          "kit": {"type": "object", "properties": {"three_quarter": {"type": "string"}, "front": {"type": "string"}, "reverse": {"type": "string"}, "background_plates": {"type": "array", "items": {"type": "string"}}}},
+          "baked_in": {"type": "array", "items": {"type": "string"}, "description": "what was won at the still stage: 'exposure 2.5 stops down', 'anamorphic character', 'no sky'"},
+          "geo_layout": {"type": "string", "description": "GEO SPATIAL LAYOUT text, written once per scene"},
+          "version": {"type": "integer"}, "approved": {"type": "boolean"}
+        }}
+    },
+    "props": {"type": "array", "items": {"type": "object", "required": ["tag", "descriptor"],
+      "properties": {"tag": {"type": "string", "pattern": "^@prop_"}, "descriptor": {"type": "string"},
+        "configurations": {"type": "array", "items": {"type": "string"}, "description": "one sheet per configuration"}, "sheets": {"type": "array", "items": {"type": "string"}}}}},
+    "staging_maps": {"type": "array", "items": {"type": "object", "required": ["tag", "source_frame", "colour_key"],
+      "properties": {"tag": {"type": "string", "pattern": "^@staging_"}, "source_frame": {"type": "string"}, "colour_key": {"type": "object"}}}},
+    "world_state": {"type": "object", "description": "facts that change across episodes: relationships, secrets, who holds what", "additionalProperties": {"type": "string"}},
+    "ban_dictionary": {"type": "object", "additionalProperties": {"type": "string"}, "description": "'dark' → 'low key'"}
+  }
+}

@@ -1,0 +1,45 @@
+CHARACTER SHEET — @char_hero_v1 — TEXT LEGIBILITY TEST (5 panels)
+
+Panel set 1 — full body, cropped AT THE NECK, no head, no face, no hair visible in
+these three panels — body and clothing only:
+  1. Front view, full body, cropped at neck
+  2. Back view, full body, cropped at neck
+  3. Side/profile view, full body, cropped at neck
+
+Panel set 2 — close-up portrait, three-quarter view:
+  4. Neutral expression
+  5. Warm smile, teeth visible
+
+Character: A young astronaut-explorer, mid-20s build, short tousled dark brown hair,
+warm brown eyes, light stubble, wearing a weathered orange-and-white space explorer
+jacket with a small round patch on the left chest over a grey base layer, brown
+utility belt, no gloves, no helmet. Friendly, curious expression.
+
+TEXT / LABEL DETAILS — must be legible and identical in every panel that shows them:
+  - Chest patch (left side, round): reads "EXPLORATION CORPS" in a circular arc
+    around a star emblem, small embroidered white text on navy background
+  - Upper left arm patch: a rectangular fabric patch reading "USA" in bold block
+    letters, red and white stripes behind the text, small
+  - Back of jacket, upper shoulders: no text, plain panel
+  - Belt buckle: a small embossed star, no text
+
+Background — CRITICAL, must be identical across all 5 panels: solid flat neutral
+mid-grey background, same light intensity, same light direction (soft, diffused,
+from camera-left), no gradient, no vignette, no darker or lighter patches between
+panels. Do not vary the background or lighting from panel to panel.
+
+Rules: no studio, no equipment, no walls visible. Hands empty in every panel — no
+props held. Real skin with visible pores, no retouch. Pick the most believable
+face, not the prettiest — check for a catch-light in the eyes.
+
+Aspect ratio: 1:1. Resolution: 1k (low-res pass — text legibility test only, do not
+upscale yet).
+
+--- WHAT TO CHECK AFTER GENERATING ---
+1. Is "EXPLORATION CORPS" readable on the chest patch, not garbled/melted text?
+2. Is "USA" readable on the arm patch?
+3. Do both patches look IDENTICAL across all panels where visible (same position,
+   same size, same wording)?
+If any text is garbled: this is expected — AI image models frequently fail at small
+text. Decide then: simplify to a symbol/no text, or accept the garble as long as it
+reads as "a patch" at video distance (most viewers won't zoom in).
