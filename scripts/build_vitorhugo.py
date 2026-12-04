@@ -141,6 +141,29 @@ for p in reg:
         archi_src.append((land[0], p.get("title", p["id"])))
 
 
+TX = {
+ "en": dict(role_short="3D · AI · Multimedia", avail="Available for new work", see="See the work", talk="Let’s talk", see_all="See all work",
+   sub="<b>3D Artist</b> for architecture and product, <b>AI image &amp; video specialist</b> and <b>performance ads designer</b>. Based in Portugal, working with teams worldwide.",
+   k_sel="Selected work", h_sel="Recent work across 3D, AI and multimedia.", work_sub="Everything in one place. Filter by discipline; 3D projects open on Bound Visuals, videos and websites open where they live.",
+   k_what="What I do", h_what="Three disciplines, one eye.", k_tools="Tools",
+   what_d=["Architectural and product visualisation, stills and film. Published under my 3D brand, Bound Visuals.",
+           "Image, video, animation, audio and ads made with AI, always directed and art-directed, never generic.",
+           "Design, performance ads, photography, video, websites, apps and software for brands that need to sell."],
+   bv_go="See the 3D work on Bound Visuals",
+   tools=["3ds Max", "Corona", "Unreal Engine", "ComfyUI", "Seedance", "Kling", "Veo", "Nano Banana", "FloraAI", "Adobe CC"],
+   h_about="Hello, I’m Vítor.", h_docs="Download my CV and portfolios."),
+ "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para novos projetos", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
+   sub="<b>Artista 3D</b> de arquitetura e produto, <b>especialista em imagem e vídeo com AI</b> e <b>designer de anúncios de performance</b>. Em Portugal, a trabalhar com equipas de todo o mundo.",
+   k_sel="Trabalho selecionado", h_sel="Trabalho recente em 3D, AI e multimédia.", work_sub="Tudo num só sítio. Filtra por disciplina; os projetos 3D abrem na Bound Visuals, os vídeos e sites abrem onde estão publicados.",
+   k_what="O que faço", h_what="Três disciplinas, um só olhar.", k_tools="Ferramentas",
+   what_d=["Visualização de arquitetura e produto, imagem e filme. Publicado na minha marca 3D, a Bound Visuals.",
+           "Imagem, vídeo, animação, áudio e anúncios feitos com AI, sempre com direção de arte, nunca genéricos.",
+           "Design, anúncios de performance, fotografia, vídeo, sites, apps e software para marcas que precisam de vender."],
+   bv_go="Ver o trabalho 3D na Bound Visuals",
+   tools=["3ds Max", "Corona", "Unreal Engine", "ComfyUI", "Seedance", "Kling", "Veo", "Nano Banana", "FloraAI", "Adobe CC"],
+   h_about="Olá, sou o Vítor.", h_docs="Descarrega o meu CV e portfólios."),
+}
+
 def build(lang, pk="home"):
     T = dict(EN)
     if lang == "pt":
@@ -211,7 +234,7 @@ def build(lang, pk="home"):
         vid = ""
         if it.get("video"):
             shutil.copy(MMD / it["video"], OUT / "i" / it["video"]); vid = f"i/{it['video']}"
-        tilesM[it["cat"]].append((u, W, H, it["cap"], vid))
+        tilesM[it["cat"]].append((u, W, H, it["cap"], vid, it.get("url", "")))
     out = []
     from itertools import zip_longest
     lists = [("3d", tiles3), ("ai", tilesA)] + [(c, tilesM[c]) for c in ("photo", "web", "video", "design")]
@@ -230,15 +253,29 @@ def build(lang, pk="home"):
                 u, W, H, sname = x
                 out.append(f'<figure class="t" data-c="ai" data-p="ai" data-name="AI · {e(sname)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="AI · {e(sname)}" loading="lazy" decoding="async"></div><figcaption><b>AI</b><span>{e(sname)}</span></figcaption></figure>')
             else:
-                u, W, H, cap, vid = x
+                u, W, H, cap, vid, url = x
                 head, _, rest = cap.partition(" · ")
+                if url and not vid:
+                    host = url.split("/")[2].replace("www.", "")
+                    tagname = "Facebook" if "fb.watch" in host or "facebook" in host else ("YouTube" if "youtube" in host else host)
+                    out.append(f'<a class="t lk" data-c="{kind}" href="{e(url)}" target="_blank" rel="noopener"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"><span class="pl">{"▶ " if kind == "video" else ""}{e(tagname)} ↗</span></div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></a>')
+                    continue
                 media = (f'<video src="{vid}" poster="{u}" width="{W}" height="{H}" muted loop playsinline preload="none" disablepictureinpicture></video>' if vid
                          else f'<img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async">')
                 full = vid or u
                 out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{full}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
     SEL = 12
     if pk == "home":
-        grid = "".join(out[:SEL])
+        quota = {"3d": 5, "photo": 2, "video": 2, "web": 2, "design": 1, "ai": 0}
+        pick, seen = [], set()
+        for h in out[1:]:
+            c = re.search(r'data-c="(\w+)"', h).group(1)
+            cl = re.search(r"<figcaption><b>(.*?)</b><span>(.*?)</span>", h)
+            key = (cl.group(1) if c == "3d" else cl.group(2).split(" · ")[-1]) if cl else h[:80]
+            if quota.get(c, 0) <= 0 or key in seen:
+                continue
+            quota[c] -= 1; seen.add(key); pick.append(h)
+        grid = "".join(pick[:SEL])
     else:
         grid = "".join(out)
     filters = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(out)}</sup></button><button data-c="3d">3D ↗<sup>{len(tiles3)}</sup></button>{f'<button data-c="ai">AI<sup>{len(tilesA)}</sup></button>' if tilesA else ""}{"".join(f'<button data-c="{c}">{UI[c]}<sup>{len(tilesM[c])}</sup></button>' for c in ("photo","video","web","design") if tilesM[c])}<span class="note">{UI["note"]}</span>'
@@ -263,22 +300,22 @@ def build(lang, pk="home"):
     page = open("scripts/vitorhugo_template.html", encoding="utf-8").read()
     workurl = ("work/" if lang == "en" else "work/")
     homeurl = ("../" if lang == "en" else "../")
+    X = TX[lang]
     if pk == "work":
-        page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S)
+        page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S).replace('class="grid" id="grid"', 'class="grid all" id="grid"')
         filters_h = filters
-        workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(out)}</sup></h1>'
+        workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(out)}</sup></h1><p class="wsub">{e(X["work_sub"])}</p>'
         more = ""
-        about_href, contact_href, top_href = homeurl + "#about", homeurl + "#contact", homeurl
+        about_href, contact_href, top_href = homeurl + "#about", "#contact", homeurl
         work_href = "#top"
     else:
         page = page.replace("<!--H-->", "").replace("<!--/H-->", "")
         filters_h = ""
-        workhead = ""
-        more = f'<a class="more" href="{workurl}">{e(UI["all_work"])} <span>{len(out)}</span> →</a>'
+        workhead = f'<div class="sh sec rv" style="padding-top:clamp(60px,10vh,120px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])}<span>{len(out)}</span> →</a></div>'
+        more = f'<div class="more"><a class="btn pri" href="{workurl}">{e(X["see_all"])} ({len(out)}) →</a></div>'
         about_href, contact_href, top_href, work_href = "#about", "#contact", "#top", workurl
-    if pk == "work":
-        page = page.replace("</style></head>", ".wh{font-weight:600;font-size:clamp(48px,9vw,150px);letter-spacing:-.05em;line-height:.9;margin:22vh 0 6vh}.wh sup{font-size:.2em;letter-spacing:0;color:var(--mute);margin-left:.4em;vertical-align:top}</style></head>", 1)
-    page = page.replace("</style></head>", ".more{display:flex;justify-content:space-between;align-items:baseline;margin-top:8vh;padding:3vh 0;border-top:1px solid var(--line);font-size:clamp(28px,5vw,80px);font-weight:600;letter-spacing:-.04em}.more span{font-size:14px;color:var(--mute);letter-spacing:0;font-weight:400;margin-left:auto;margin-right:2vw}.more:hover{opacity:.6}</style></head>", 1)
+    what = "".join(f'<article class="card"><span class="n">0{i+1}</span><h3>{e(n)}</h3><p>{e(X["what_d"][i])}</p><div class="chips">{"".join("<span>" + e(x) + "</span>" for x in subs)}</div>{(chr(60) + "a class=go href=" + BV + " target=_blank rel=noopener>" + e(X["bv_go"]) + " ↗</a>") if i == 0 else ""}</article>' for i, (n, subs) in enumerate(T["cats"]))
+    feat = hero_img
     page = page.replace('href="#top" class="sc"', f'href="{top_href}" class="sc"').replace('href="#work"', f'href="{work_href}"').replace('href="#about"', f'href="{about_href}"').replace('href="#contact"', f'href="{contact_href}"')
     rep = {"LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(T["title"]), "DESC": e(T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}", "BV": BV,
            "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": UI["about"],
@@ -286,7 +323,10 @@ def build(lang, pk="home"):
            "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters_h, "GRID": grid, "WORKHEAD": workhead, "MORE": more,
            "ABOUT_K": e(T["about_k"]), "ABOUT_WORDS": words, "HOW": e(T["how_i_work"]), "EXP_K": e(T["exp_k"]), "EXP": exp, "DOCS_K": e(T["docs_k"]), "DOCS": dl,
            "RECOS_K": e(T["recos_k"].format(n=len(CV["recommendations"]))), "RECOS_H": e(T["recos_h"]), "RECOS": recos, "CONTACT_K": e(T["contact_k"]), "EMAIL": CV["email"], "CONTACT": contact,
-           "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"]}
+           "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"],
+           "ROLE_SHORT": e(X["role_short"]), "AVAIL": e(X["avail"]), "SUB": X["sub"], "SEE": e(X["see"]), "TALK": e(X["talk"]), "FEAT": feat,
+           "K_WHAT": e(X["k_what"]), "H_WHAT": e(X["h_what"]), "WHAT": what, "K_TOOLS": e(X["k_tools"]), "TOOLS": " · ".join(e(x) for x in X["tools"]),
+           "H_ABOUT": e(X["h_about"]), "ABOUT": e(T["presentation"]), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "N_CT": "06" if pk == "home" else ""}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
     if pre:
