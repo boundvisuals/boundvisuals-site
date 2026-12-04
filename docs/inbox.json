@@ -1,5 +1,13 @@
 [
     {
+        "id": "1233130eaa9f",
+        "num": 3,
+        "text": "Fazer workflow de krea2 para upscale usando copia do workflow de re-generate",
+        "tag": "tarefa",
+        "at": "2026-12-04T15:01:26+00:00",
+        "status": "novo"
+    },
+    {
         "id": "c3596c4c090a",
         "num": 2,
         "text": "Fazer projeto daquela casa que fotografei em seia no meio do monte... tenho fotos de vários ângulos... quero fazer integração de fotografia + 3D",
