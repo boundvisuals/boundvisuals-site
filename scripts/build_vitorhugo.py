@@ -142,7 +142,7 @@ for p in reg:
 
 
 TX = {
- "en": dict(role_short="3D · AI · Multimedia", avail="Available for new work", see="See the work", talk="Let’s talk", see_all="See all work",
+ "en": dict(role_short="3D · AI · Multimedia", avail="Available for work", see="See the work", talk="Let’s talk", see_all="See all work",
    sub="I work across <b>3D</b>, <b>AI</b> and <b>multimedia</b>: architectural and product visualisation, AI image, video and film, performance ads, design and digital products. Based in Portugal, working with teams worldwide.",
    k_sel="Selected work", h_sel="Work across 3D, AI and multimedia.", work_sub="3D projects open on Bound Visuals, my 3D brand. Older photography, video and web work is in the archive below.",
    k_what="What I do", h_what="Three disciplines, one eye.", k_tools="Tools",
@@ -156,8 +156,8 @@ TX = {
      ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
      ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
      ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
-   h_about="Hello, I’m Vítor.", k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios."),
- "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para novos projetos", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
+   h_about="Hello, I’m Vítor.", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("ads", "Performance Ads"), ("web", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios."),
+ "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
    sub="Trabalho em <b>3D</b>, <b>AI</b> e <b>multimédia</b>: visualização de arquitetura e produto, imagem, vídeo e filme com AI, anúncios de performance, design e produtos digitais. Em Portugal, a trabalhar com equipas de todo o mundo.",
    k_sel="Trabalho selecionado", h_sel="Trabalho em 3D, AI e multimédia.", work_sub="Os projetos 3D abrem na Bound Visuals, a minha marca 3D. Fotografia, vídeo e sites mais antigos estão no arquivo, mais abaixo.",
    k_what="O que faço", h_what="Três disciplinas, um só olhar.", k_tools="Ferramentas",
@@ -171,7 +171,7 @@ TX = {
      ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
      ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
      ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
-   h_about="Olá, sou o Vítor.", k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
+   h_about="Olá, sou o Vítor.", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("ads", "Anúncios de performance"), ("web", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
 }
 
 def build(lang, pk="home"):
@@ -289,9 +289,16 @@ def build(lang, pk="home"):
         grid = "".join(pick[:SEL])
     else:
         grid = "".join(focus)
-    fcats = [c for c in ("3d", "ai") if any(cof(h) == c for h in focus)]
-    filters = "" if len(fcats) < 2 else f'<button class="on" data-c="all">{UI["all"]}<sup>{len(focus)}</sup></button>' + "".join(f'<button data-c="{c}">{"3D ↗" if c == "3d" else "AI"}<sup>{sum(cof(h) == c for h in focus)}</sup></button>' for c in fcats)
-    archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="grid all">{"".join(arch)}</div></section>' 
+    FC = TX[lang]["fcats"]; AC = TX[lang]["acats"]; soon = TX[lang]["soon"]
+    def bar(items, pool):
+        h = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(pool)}</sup></button>'
+        for c, lab in items:
+            n = sum(cof(x) == c for x in pool)
+            h += f'<button data-c="{c}">{e(lab)}<sup>{n}</sup></button>' if n else f'<button data-c="{c}" disabled>{e(lab)}<sup>{soon}</sup></button>'
+        return h
+    filters = bar(FC, focus)
+    afl = bar([(c, l) for c, l in AC if any(cof(x) == c for x in arch)], arch)
+    archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="fl">{afl}</div><div class="grid all">{"".join(arch)}</div></section>' 
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
