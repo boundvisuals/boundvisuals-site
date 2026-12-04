@@ -1,0 +1,14 @@
+name: check-live (fetch pages and grep, for verifying deploys)
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { description: "space-separated URLs", required: true }
+      grep: { description: "regex to count/print", required: true }
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env: { URLS: "${{ inputs.urls }}", RX: "${{ inputs.grep }}" }
+        run: |
+          for u in $URLS; do echo "=== $u"; curl -sL -A "Mozilla/5.0" "$u" -o p.html -w "HTTP %{http_code} %{size_download}B\n"; grep -oE "$RX" p.html | sort | uniq -c | head -40; done

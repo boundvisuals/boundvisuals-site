@@ -213,7 +213,20 @@
   done: true
 - id: v-cv-review
   owner: vitor
-  title: "Rever o CV e os portfólios novos e dizer o que mudar (Painel → Portfólio ou site → CV e portfólios)"
+  title: "CV e portfólios: STAND-BY (04/12, Vítor Hugo: 'estão uma merda'). Refazer quando ele disser."
+- id: c-site-notes-0412
+  owner: claude
+  title: "Site pessoal: notas de 04/12 (compactar, letra pequena, descrição única, About numa vista, recomendações com scroll, Arquivo, Flora em destaque, método privado, DOarq, mobile)"
+  done: true
+- id: v-bio-paste
+  owner: vitor
+  title: "Colar a descrição nova (docs/bio.yml) na secção Team do site da Bound Visuals (WordPress) e no About do LinkedIn"
+- id: v-repo-history
+  owner: vitor
+  title: "Decidir: os PDFs privados (brief PixieLabs, Studio Bible, etc.) ainda estão no histórico do repositório público e no ramo 'cases'. Limpar o ramo e/ou tornar o repo privado?"
+- id: c-lab-0412
+  owner: claude
+  title: "Lab: renders de teste CrankBrothers Stamp 2 Large (3D) + tudo de 'Working Processes' (AI) por categorias"
 - id: v-instagram-bio
   owner: vitor
   title: "Instagram: nome 'Vítor Hugo · 3D | AI | Multimedia', biografia nova e 1.º link = boundvisuals.com/vitorhugo"
