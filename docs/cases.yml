@@ -1,44 +1,63 @@
-# Case studies (AI work, job tests, client work). Source for the personal site (Work → AI) and the AI/All portfolio PDFs.
-# Files live in docs/cases/<dir>/ (finals/, process/, video/). Only facts Vítor documented himself (process notes, time logs).
+# Case studies. Source for the personal site (Work → case pages, EN + PT) and the AI/All portfolio PDFs.
+# Files live in docs/cases/<dir>/ (finals/, process/, video/).
+# RULE (Vítor 04/12): job tests are ANONYMISED and show ONLY Vítor's side (his AI work, his process). Never company names,
+# client footage, logos, briefs' internal data or share links. Only facts Vítor documented himself.
 cases:
-  - id: pixielabs
-    dir: pixielabs
-    title: "PixieLabs · Investor film"
-    client: "PixieLabs (creative test)"
+  - id: investor-film
+    dir: investor-film
+    cat: aivid
     year: 2026
+    title: "Investor film · AI startup"
+    title_pt: "Filme para investidores · startup de AI"
+    client: "Creative test for an AI video company"
+    client_pt: "Teste criativo para uma empresa de vídeo com AI"
     type: "AI film · 60 s · 16:9"
-    cat: aivid
-    tools: "Claude · GPT Image 2 · Flora AI · Kling 3.0 Pro · Seedance 2.5 · ElevenLabs · Premiere Pro"
+    type_pt: "Filme AI · 60 s · 16:9"
+    tools: "Claude · GPT Image 2 · Flora AI · Kling 3.0 Pro · MiniMax · Seedance 2.5 · ElevenLabs · Premiere Pro"
     summary: "A 60-second investor film that explains the GenAI content world to people who have never heard the word diffusion. One character, held consistent across every shot, until the film breaks him on purpose: that break is the argument."
-    brief: "PixieLabs asked for a fully rendered investor video (60–180 s) for business people with no working knowledge of GenAI: orient them, explain who PixieLabs is, and make the case for why it wins. Narration, a sound bed and at least one element that recurs across shots. No slide deck with motion."
-    approach: "Before–After–Bridge, because a GenAI-naive investor is unaware of the problem. The film shows the problem before naming any feature: the same character, a new shot, and he has drifted. Character, location and voice were locked as text pasted verbatim into every prompt; the location was approved first, every angle derived from one master still, with three human gates (script, assets, keyframes)."
-    result: "Delivered in 6 hours of actual work and 19 video generations (~71 USD in credits). The 17-second dialogue shot, the hardest problem, was solved in Seedance 2.5 in one take with native lip-sync after WAN, Kling and Sync3 hit their limits. About 95 % was built in one Flora AI canvas."
-    finals: ["finals/*.jpg"]
-    process: ["process/*.jpg"]
-    video: "video/pixielabs.mp4"
-    loop: "video/loop.mp4"
-    poster: "video/poster.jpg"
-    links:
-      - ["Flora AI project", "https://app.flora.ai/join-project/3c2bc061-7e4a-430d-a6e6-9a06f0fa477f"]
-  - id: capslock
-    dir: capslock
-    title: "CapsLock · West Shore Home"
-    client: "CapsLock (AI video editor test) · brand: West Shore Home"
-    year: 2026
-    type: "Ad edit + AI · 2 × 15 s · 9:16 and 16:9"
-    cat: aivid
-    tools: "Premiere Pro · Flora AI · Seedance 2.5 · GPT Image · AI voice · Claude"
-    summary: "Two 15-second ads for a one-day walk-in shower, each in 9:16 and 16:9. Video 1 is pure editing from real footage; Video 2 adds an AI character, Linda, whose effort, frustration and relief frame the real installation."
-    brief: "Two distinct editing approaches, 10–15 s, both ratios. Video 1: manual editing only, no AI. Video 2 may use AI material (avatar, voice, b-roll), but cutting, pacing and colour must be done by hand in Premiere, DaVinci or Final Cut."
-    approach: "The audience decided everything: a cold 45+ viewer, often with sound off, who doesn’t know a full replacement can happen in one day. So clarity over spectacle and trust over hype. Video 1 is Before–After–Bridge cut to music with speed ramps and one graphic system for every ratio. Video 2 is Problem–Agitate–Solution with three rules: AI never touches the product, AI scenes are rebuilt from real frames of the same house, and no fake testimonial (a narrator makes every claim, Linda only reacts)."
-    result: "Four exports at 14.7–15 s, −14 LUFS / −1 dBTP on all of them, a numbered project folder, the Flora AI canvas and a 22-page process dossier. 21 h 30 in total, of which 3 h 20 was the Video 1 edit itself; 73.88 USD of tools, with 4 Seedance generations instead of 6 after merging shots."
+    summary_pt: "Um filme de 60 segundos para investidores que explica o mundo do conteúdo com AI a quem nunca ouviu a palavra difusão. Uma personagem, consistente em todos os planos, até o filme a quebrar de propósito: essa quebra é o argumento."
+    note: "Shown here: only my side. The AI shots I generated (silent) and my process. The final film carries the client’s name and voice-over, so it stays private."
+    note_pt: "Aqui só mostro o meu lado: os planos AI que gerei (sem som) e o meu processo. O filme final tem o nome e a voz do cliente, por isso fica privado."
+    brief: "Explain the GenAI content world to non-technical investors in a short film: what this world is, who the company is, why it wins. Narration, a sound bed and one element that recurs across shots. No slide deck with motion."
+    brief_pt: "Explicar o mundo do conteúdo com AI a investidores sem formação técnica, num filme curto: que mundo é este, quem é a empresa e porque ganha. Narração, ambiente sonoro e um elemento que se repete entre planos. Nada de slides com movimento."
+    approach: "Before–After–Bridge, because a GenAI-naive viewer doesn’t know the problem exists. The film shows the problem before naming any feature: the same character, a new shot, and he has drifted. Character, location and voice were locked as text pasted verbatim into every prompt; the location was approved first, every angle derived from one master still, with three human gates (script, assets, keyframes)."
+    approach_pt: "Before–After–Bridge, porque quem não conhece AI não sabe que o problema existe. O filme mostra o problema antes de falar de qualquer funcionalidade: a mesma personagem, um plano novo, e ela mudou. Personagem, local e voz ficaram fixados em texto colado palavra por palavra em cada prompt; o local foi aprovado primeiro, cada ângulo saiu de uma imagem-mestre, com três aprovações humanas (guião, assets, keyframes)."
+    result: "6 hours of actual work and 19 video generations (~71 USD in credits). The 17-second dialogue shot, the hardest problem, was solved in Seedance 2.5 in one take with native lip-sync after WAN, Kling and a lip-sync tool hit their limits. I tested the same shot in Kling, MiniMax and Seedance before choosing. About 95 % was built in one Flora AI canvas."
+    result_pt: "6 horas de trabalho efetivo e 19 gerações de vídeo (~71 USD em créditos). O plano de diálogo de 17 segundos, o problema mais difícil, ficou resolvido no Seedance 2.5 à primeira, com lip-sync nativo, depois de o WAN, o Kling e uma ferramenta de lip-sync chegarem ao limite. Testei o mesmo plano no Kling, no MiniMax e no Seedance antes de escolher. Cerca de 95 % foi feito num só canvas do Flora AI."
     finals: ["finals/*.jpg"]
     process: ["process/*.jpg"]
     videos:
-      - ["Video 2 · editing + AI · 16:9", "video/v2_16x9.mp4"]
-      - ["Video 1 · pure editing · 16:9", "video/v1_16x9.mp4"]
-      - ["Video 2 · 9:16", "video/v2_9x16.mp4"]
+      - ["My AI shots, silent · 16:9", "video/ai-shots.mp4", "Os meus planos AI, sem som · 16:9"]
     loop: "video/loop.mp4"
     poster: "video/poster.jpg"
-    links:
-      - ["Flora AI project", "https://app.flora.ai/join-project/ccd529b0-9646-4208-b706-e26bc0daa9f4"]
+
+  - id: ai-character-ad
+    dir: ai-character-ad
+    cat: aivid
+    year: 2026
+    title: "AI character for a real ad"
+    title_pt: "Personagem AI num anúncio real"
+    client: "Editing test for a creative agency · US home-improvement brand"
+    client_pt: "Teste de edição para uma agência criativa · marca americana de remodelação"
+    type: "AI character · 15 s ad · 9:16 and 16:9"
+    type_pt: "Personagem AI · anúncio de 15 s · 9:16 e 16:9"
+    tools: "Flora AI · GPT Image · Seedance 2.5 · AI voice · Premiere Pro · Claude"
+    summary: "A 15-second ad for a one-day walk-in shower, in 9:16 and 16:9. The brand’s own footage shows the installation; I added an AI character, Linda, whose effort, frustration and relief frame it."
+    summary_pt: "Um anúncio de 15 segundos para um duche instalado num só dia, em 9:16 e 16:9. As filmagens da própria marca mostram a instalação; eu acrescentei uma personagem AI, a Linda, cujo esforço, frustração e alívio a enquadram."
+    note: "Shown here: only my side. Linda and the AI shots I generated, the identity sheets and keyframes. The brand’s footage, logo and final ads stay private."
+    note_pt: "Aqui só mostro o meu lado: a Linda e os planos AI que gerei, as folhas de identidade e os keyframes. As filmagens, o logótipo e os anúncios finais da marca ficam privados."
+    brief: "Two editing approaches, 10–15 s, both ratios. The second may use AI material (a character, a voice, b-roll), but the cutting, pacing and colour must be done by hand."
+    brief_pt: "Duas abordagens de edição, 10–15 s, nos dois formatos. A segunda pode usar material AI (personagem, voz, b-roll), mas o corte, o ritmo e a cor têm de ser feitos à mão."
+    approach: "Problem–Agitate–Solution for a cold 45+ viewer, often with sound off: clarity over spectacle, trust over hype. Three rules for the AI: it never touches the product; every AI scene is rebuilt from a real frame of the same house; no fake testimonial (a narrator makes every claim, Linda only reacts)."
+    approach_pt: "Problem–Agitate–Solution para um público frio, 45+, muitas vezes sem som: clareza acima do espetáculo, confiança acima do exagero. Três regras para a AI: nunca toca no produto; cada cena AI é reconstruída a partir de um fotograma real da mesma casa; nenhum testemunho falso (um narrador faz todas as afirmações, a Linda só reage)."
+    result: "Linda built from identity sheets with named fixed marks; six keyframes generated natively per ratio, retouched and upscaled before video; voice-over recorded first; 4 Seedance 2.5 generations, two multi-shot (identity holds by construction) and two with native lip-sync. The whole project: 21 h 30, four exports at −14 LUFS and a full process dossier."
+    result_pt: "A Linda nasceu de folhas de identidade com marcas fixas e nomeadas; seis keyframes gerados nativamente para cada formato, retocados e ampliados antes do vídeo; a voz gravada primeiro; 4 gerações no Seedance 2.5, duas multi-plano (a identidade mantém-se por construção) e duas com lip-sync nativo. O projeto completo: 21 h 30, quatro exportações a −14 LUFS e um dossier de processo completo."
+    finals: ["finals/*.jpg"]
+    process: ["process/*.jpg"]
+    videos:
+      - ["Effort and frustration · 16:9", "video/ai-02.mp4", "Esforço e frustração · 16:9"]
+      - ["Relief · 16:9", "video/ai-04.mp4", "Alívio · 16:9"]
+      - ["Effort and frustration · 9:16", "video/ai-01.mp4", "Esforço e frustração · 9:16"]
+      - ["Relief · 9:16", "video/ai-03.mp4", "Alívio · 9:16"]
+    loop: "video/loop.mp4"
+    poster: "video/poster.jpg"

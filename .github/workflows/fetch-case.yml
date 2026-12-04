@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       link: { description: "MEGA folder link", required: true }
-      name: { description: "folder name, e.g. pixielabs", required: true }
+      name: { description: "folder name, e.g. investor-film", required: true }
 permissions: { contents: write }
 concurrency: { group: fetch-case, cancel-in-progress: false }
 jobs:

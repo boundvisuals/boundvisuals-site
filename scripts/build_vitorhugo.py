@@ -178,33 +178,41 @@ TX = {
    h_about="Olá, sou o Vítor.", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
 }
 
+def cfld(c, k, lang):
+    return (c.get(k + "_pt") if lang == "pt" else None) or c.get(k, "")
+
+
 def case_html(c, lang, X, UI):
     d = CD / c["dir"]
     vid = ""
     vl = c.get("videos") or ([["", c["video"]]] if c.get("video") else [])
     pu = pic(d / c["poster"], 2400, f"case-{c['id']}-poster.jpg")[0] if c.get("poster") else ""
-    for k, (lab, f) in enumerate(vl):
+    for k, vv in enumerate(vl):
+        lab, f = vv[0], vv[1]
+        if lang == "pt" and len(vv) > 2:
+            lab = vv[2]
         if not (d / f).exists():
             continue
         fn = f"case-{c['id']}{'' if k == 0 else '-' + str(k)}.mp4"
         shutil.copy(d / f, OUT / "i" / fn)
         vert = "9x16" in f or "vertical" in f
         cap = f'<p class="vc">{e(lab)}</p>' if lab else ""
-        vid += f'<div class="cs-v{" vt" if vert else ""}"><video controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
-    facts = [(X["c_for"], c.get("client", "")), (X["c_year"], c.get("year", "")), (X["c_type"], c.get("type", "")), (X["c_tools"], c.get("tools", ""))]
+        vid += f'<div class="cs-v{" vt" if vert else ""}"><video controls muted playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
+    facts = [(X["c_for"], cfld(c, "client", lang)), (X["c_year"], c.get("year", "")), (X["c_type"], cfld(c, "type", lang)), (X["c_tools"], c.get("tools", ""))]
     fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
-    txt = "".join(f'<div><div class="k">{e(lab)}</div><p>{e(c[key])}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
+    txt = "".join(f'<div><div class="k">{e(lab)}</div><p>{e(cfld(c, key, lang))}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
     def figs(pats, group, caps):
         h = ""
         for pat in pats:
             for f in sorted(d.glob(pat)):
                 u, W, H = pic(f, 2400, f"case-{c['id']}-{f.parent.name}-{f.stem}.jpg")
-                cap = re.sub(r"^\d+_", "", f.stem).replace("-", " ").capitalize() if caps else c["title"]
+                cap = re.sub(r"^\d+_", "", f.stem).replace("-", " ").capitalize() if caps else cfld(c, "title", lang)
                 h += f'<figure class="t" data-c="{group}" data-p="{group}" data-name="{e(cap)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"></div>{"<figcaption><b>" + e(cap) + "</b></figcaption>" if caps else ""}</figure>'
         return h
     lk = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in c.get("links", []))
-    return (f'<div class="cs-h"><a class="bk" href="../">← {e(UI["work"])}</a><div class="k">{e(X["case"])} · {e(c.get("type", ""))}</div>'
-            f'<h1 class="wh">{e(c["title"])}</h1><p class="wsub">{e(c.get("summary", ""))}</p><div class="cs-f">{fx}</div></div>{vid}'
+    return (f'<div class="cs-h"><a class="bk" href="../">← {e(UI["work"])}</a><div class="k">{e(X["case"])} · {e(cfld(c, "type", lang))}</div>'
+            f'<h1 class="wh">{e(cfld(c, "title", lang))}</h1><p class="wsub">{e(cfld(c, "summary", lang))}</p><div class="cs-f">{fx}</div>'
+            f'{"<p class=cs-n>" + e(cfld(c, "note", lang)) + "</p>" if c.get("note") else ""}</div>{vid}'
             f'<div class="cs-t">{txt}</div>'
             f'<div class="sh"><div><div class="k"><i>01</i>{e(X["c_finals"])}</div></div></div><div class="grid all">{figs(c.get("finals", []), "fin", False)}</div>'
             f'<div class="sh" style="margin-top:8vh"><div><div class="k"><i>02</i>{e(X["c_process"])}</div></div></div><div class="grid all">{figs(c.get("process", []), "proc", True)}</div>'
@@ -325,9 +333,9 @@ def build(lang, pk="home", case=None):
         if c.get("loop") and (d / c["loop"]).exists():
             shutil.copy(d / c["loop"], OUT / "i" / f"case-{c['id']}-loop.mp4"); lp = f"i/case-{c['id']}-loop.mp4"
         media = (f'<video src="{lp}" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp
-                 else f'<img src="{pu}" width="{PW_}" height="{PH_}" alt="{e(c["title"])}" loading="lazy">')
+                 else f'<img src="{pu}" width="{PW_}" height="{PH_}" alt="{e(cfld(c, "title", lang))}" loading="lazy">')
         href = (f"work/{c['id']}/" if pk == "home" else f"{c['id']}/")
-        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(c["title"])}</b><span>{e(c.get("type", ""))} · {e(c.get("year", ""))}</span></figcaption></a>')
+        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
     FOCUS_C = ("3d", "ai", "p3d", "aiimg", "aivid", "anim", "app")
     focus = ctiles + [h for h in out if cof(h) in FOCUS_C]
     arch = [h for h in out if cof(h) not in FOCUS_C]
