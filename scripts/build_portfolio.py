@@ -97,56 +97,69 @@ LINKS = [("Email", CV["email"], "mailto:" + CV["email"]), ("Phone", CV["phone"],
          ("Behance", "behance.net/" + CV["behance"], "https://www.behance.net/" + CV["behance"]),
          ("Instagram", CV["instagram"], "https://www.instagram.com/" + CV["instagram"].lstrip("@"))]
 a_ = lambda t, h: f'<a href="{e(h)}">{e(t)}</a>'
-TOOLS = [("3D", "3ds Max · Corona · V-Ray · Unreal Engine · Blender · SketchUp · Forest Pack · Megascans"),
-         ("AI image", "Nano Banana · GPT Image · Midjourney · Flux · Seedream · Qwen Image · Krea · Magnific · Topaz · ComfyUI"),
-         ("AI video & audio", "Seedance · Kling · Veo · Sora · Wan · LTX · MiniMax · Runway · Higgsfield · FloraAI · ElevenLabs · Suno"),
-         ("Design & edit", "Photoshop · Illustrator · InDesign · Premiere Pro · After Effects · Lightroom · DaVinci Resolve · Figma"),
-         ("Web & AI", "WordPress · HTML · CSS · JS · Claude · ChatGPT · Gemini")]
-DISC = [("3D", "Architectural and product visualisation, stills and film, under my 3D brand Bound Visuals."),
-        ("AI", "Image, video, film, animation and audio made with AI — always directed, never generic."),
-        ("Multimedia", "Design, video, web, apps and software, built faster with AI.")]
+TOOLS = [("3D", "3ds Max · Chaos Corona · Unreal Engine · Blender · Bridge · Fab"),
+         ("AI image", "Nano Banana · GPT Image · Seedream · Flux · Midjourney · Qwen Image · Ideogram · Krea · Higgsfield · Magnific · Topaz · ComfyUI · Flora AI"),
+         ("AI video & audio", "Seedance · Kling · Veo · Sora · Wan · LTX · MiniMax · Runway · Higgsfield · Arcads · ElevenLabs · Suno"),
+         ("Design & edit", "Photoshop · Illustrator · InDesign · Premiere Pro · After Effects · Lightroom · Media Encoder · Figma"),
+         ("Ads, web & assistants", "Meta Ads · Google Ads · LinkedIn Ads · WordPress · HTML · CSS · JS · Claude · ChatGPT · Gemini")]
+DISC = [("3D", "3D for still and moving images, with maximum attention to detail and an experience built on emotion. Published under my 3D brand, Bound Visuals."),
+        ("AI", "Image, video and audio made with AI. Always directed and art-directed, never generic. No AI slop."),
+        ("Multimedia", "Image, video, design, performance design, ads, web, apps and software. Often hybrid work, built faster with AI, for brands that need to sell and perform.")]
+SELECT = []   # filled later: best images for the CV strip
 
 
 # ------------------------------------------------------------------ CV (A4 portrait, flowing)
-def cv_doc(short):
-    con = " ".join(f'<span>{a_(t, h)}</span>' for l, t, h in LINKS[:5])
-    head = (f'<header class="ch"><div><div class="k">Curriculum Vitae · {YEAR}</div><h1>{e(CV["short_name"])}</h1><p class="ti">{e(CV["title"])}</p>'
-            f'<p class="loc">{e(CV["location"])} · open to remote and relocation</p><div class="con">{con}</div></div>'
-            f'<img class="ph" src="{img(M / "portrait.jpg", 700)}" alt=""></header>')
-    pres = CV["presentation"][:2] if short else CV["presentation"]
-    prof = f'<section><h2>Profile</h2>{"".join(f"<p>{e(x)}</p>" for x in pres)}</section>'
-    deliver = "" if short else f'<section><h2>What I deliver</h2><ul class="dl">{"".join(f"<li>{e(x)}</li>" for x in CV["deliver"])}</ul></section>'
-    items = CV["experience"]
-    if short:
-        items = [x for x in items if "tech" not in x.get("tags", []) and "Internship" not in x["org"]]
-    jobs = ""
-    for x in items:
-        bl = x["bullets"][:3] if short else x["bullets"]
-        jobs += (f'<div class="job"><div class="jd">{e(x["dates"])}<span>{e(x["place"])}</span></div><div><b>{e(x["role"])}</b>'
-                 f'<div class="org">{e(x["org"])}</div><ul>{"".join(f"<li>{e(b)}</li>" for b in bl)}</ul></div></div>')
-    exp = f'<section><h2>Experience</h2>{jobs}</section>'
+def chip_links(n):
+    return "".join(f'<a href="{e(h)}"><i>{e(l)}</i>{e(t)}</a>' for l, t, h in LINKS[:n])
 
-    tools = "".join(f'<div class="tl"><b>{e(k)}</b><p>{e(v)}</p></div>' for k, v in TOOLS)
-    skills = f'<section class="nb"><h2>Tools</h2><div class="tls">{tools}</div></section>'
+
+def cv_doc(short):
+    head = (f'<header class="cvh"><div class="cvh-l"><div class="k">Curriculum Vitae · {YEAR}</div><h1>{e(CV["short_name"])}</h1>'
+            f'<p class="ti">{e(CV["title"])}</p><p class="loc">{e(CV["location"])} · open to remote and relocation</p></div>'
+            f'<img class="ph" src="{img(M / "portrait.jpg", 900)}" alt=""></header><div class="cvl">{chip_links(7)}</div>')
+    strip = ""
+    if SELECT:
+        strip = '<div class="strip">' + "".join(f'<a href="{e(u)}"><img src="{img(sx, 900)}" alt=""></a>' for sx, u in SELECT[:5]) + f'</div><p class="stc">Selected work · every image opens the project · full portfolio at {a_("boundvisuals.com/vitorhugo", SITE)}</p>'
+    pres = CV["presentation"][:2] if short else CV["presentation"]
+    prof = f'<section><h2><i>01</i>Profile</h2>{"".join(f"<p>{e(x)}</p>" for x in pres)}</section>'
+    deliver = "" if short else f'<section><h2><i>02</i>What I deliver</h2><ul class="dl">{"".join(f"<li>{e(x)}</li>" for x in CV["deliver"])}</ul></section>'
+    items = CV["experience"]
+    jobs = ""
+    tech = [x for x in items if "tech" in x.get("tags", [])]
+    for x in items:
+        if short and x in tech:
+            continue
+        bl = x["bullets"][:3] if short else x["bullets"]
+        jobs += (f'<div class="job"><div class="jd">{e(x["dates"])}<span>{e(x["place"])}</span></div><div class="jx"><b>{e(x["role"])}</b>'
+                 f'<div class="org">{e(x["org"])}</div><ul>{"".join(f"<li>{e(b)}</li>" for b in bl)}</ul></div></div>')
+    if short and tech:
+        jobs += (f'<div class="job"><div class="jd">2011 – 2017<span>Portugal · On-site</span></div><div class="jx"><b>HVAC Technician</b>'
+                 f'<div class="org">Climafiel and freelance</div><ul><li>Installation, maintenance and repair of air conditioning, ventilation and heating systems: the technical rigour and on-site discipline I still work with.</li></ul></div></div>')
+    n = "02" if short else "03"
+    exp = f'<section><h2><i>{n}</i>Experience</h2><div class="tline">{jobs}</div></section>'
+    tools = "".join(f'<div class="tl"><b>{e(k)}</b><div class="chs">{"".join("<span>" + e(t.strip()) + "</span>" for t in v.split("·"))}</div></div>' for k, v in TOOLS)
+    n2 = "03" if short else "04"
+    skills = f'<section class="nb"><h2><i>{n2}</i>Tools</h2><div class="tls">{tools}</div></section>'
     edu = "".join(f'<div class="ed"><b>{e(x["course"])}</b><span>{e(x["school"])} · {e(x["dates"])} · {e(x["grade"])}</span></div>' for x in CV["education"])
     lang = "".join(f"<li>{e(x)}</li>" for x in CV["languages"])
     two = f'<section class="two nb"><div><h2>Education</h2>{edu}</div><div><h2>Languages</h2><ul class="lg">{lang}</ul><h2 class="mt">Mobility</h2><p>{e(CV["mobility"])}</p></div></section>'
-    body = head + prof + deliver + exp + skills + two
+    body = head + strip + prof + deliver + exp + skills + two
     if not short:
         if CV.get("skills"):
             sk = "".join(f'<div class="tl"><b>{e(k)}</b><p>{e(v)}</p></div>' for k, v in CV["skills"].items())
-            body += f'<section><h2>Skills</h2><div class="tls">{sk}</div></section>'
+            body += f'<section><h2><i>05</i>Skills</h2><div class="tls">{sk}</div></section>'
         ce = "".join(f'<div class="ce"><b>{e(c["name"])}</b><span>{e(c["by"])} · {e(c["date"])}</span></div>' for c in CV["certifications"])
         pj = "".join(f'<div class="ed"><b>{e(p["name"])}</b><span>{e(p["dates"])} · {e(p["what"])}</span></div>' for p in CV["projects"])
-        body += f'<section><h2>Courses & certifications</h2><div class="ces">{ce}</div></section><section class="nb"><h2>Projects & organisations</h2>{pj}</section>'
+        body += f'<section><h2><i>06</i>Courses & certifications</h2><div class="ces">{ce}</div></section><section class="nb"><h2><i>07</i>Projects & organisations</h2>{pj}</section>'
         rc = "".join(f'<div class="rc">{"".join(f"<p>{e(t)}</p>" for t in str(r["text"]).split(chr(10) + chr(10)))}<b>{e(r["who"])}</b><span>{e(r["role"])}</span></div>'
                      for r in CV["recommendations"])
-        body += f'<section class="rcs-s"><h2>Recommendations · {len(CV["recommendations"])} on LinkedIn, full text</h2><div class="rcs">{rc}</div></section>'
+        body += f'<section class="rcs-s"><h2><i>08</i>Recommendations · {len(CV["recommendations"])} on LinkedIn, full text</h2><div class="rcs">{rc}</div></section>'
     else:
         sel = "".join(f'<li>{a_(p.get("title", p["id"]), p["bv_url"])} · {e(p.get("client") or "")} {e(p.get("year") or "")}</li>' for p in reg if p.get("bv_url"))
-        if sel:
-            body += f'<section class="nb"><h2>Selected 3D projects (Bound Visuals)</h2><ul class="sel">{sel}</ul></section>'
-        body += (f'<section class="nb"><h2>Portfolio & recommendations</h2><p>Selected work, process and {len(CV["recommendations"])} full LinkedIn recommendations: '
+        cs = "".join(f'<li>{a_(c["title"], SITE + "work/" + c["id"] + "/")} · {e(c.get("type", ""))}</li>' for c in CASES)
+        if sel or cs:
+            body += f'<section class="nb"><h2><i>04</i>Selected projects</h2><ul class="sel">{cs}{sel}</ul></section>'
+        body += (f'<section class="nb"><h2>Portfolio & recommendations</h2><p>Selected work, process, documentation and {len(CV["recommendations"])} full LinkedIn recommendations: '
                  f'{a_("boundvisuals.com/vitorhugo", SITE)}. 3D work: {a_("boundvisuals.com", "https://www.boundvisuals.com/")}.</p></section>')
     return f'<main class="cv">{body}</main>'
 
@@ -221,9 +234,36 @@ def row_html(h, row, gap=4.0, caps=False):
 def gallery(head, items, caps=False, target=62.0):
     capH = 5.0 if caps else 0.0
     out = []
-    pages = pack(rows(items, target=target), avail=CH - 10, capH=capH)
+    pages = pack(rows(items, target=target, maxh=CH - 12 - capH), avail=CH - 10, capH=capH)
     for g in pages:
         out.append(P("gal", f'<div class="top">{head}</div><div class="rows">{"".join(row_html(h, r, caps=caps) for h, r in g)}</div>'))
+    return out
+
+
+def full(src, cap="", url=None):
+    """One image per page on black, whole (never cropped), as large as the page allows."""
+    im = f'<img src="{img(src, 3600)}" alt="">'
+    if url:
+        im = f'<a href="{e(url)}">{im}</a>'
+    return P("full", f'<div class="fim">{im}</div><div class="fcap">{cap}</div>')
+
+
+def pair(a, b, cap=""):
+    return P("full two", f'<div class="fim2"><img src="{img(a, 2400)}" alt=""><img src="{img(b, 2400)}" alt=""></div><div class="fcap">{cap}</div>')
+
+
+def showcase(images, cap, url=None):
+    """Landscape → one per page; two portraits share a page."""
+    out, wait = [], None
+    for x in images:
+        if ratio(x) >= 1.0:
+            out.append(full(x, cap, url))
+        elif wait is None:
+            wait = x
+        else:
+            out.append(pair(wait, x, cap)); wait = None
+    if wait is not None:
+        out.append(full(wait, cap, url))
     return out
 
 
@@ -247,7 +287,7 @@ def about_page():
 
 
 def cv_page():
-    items = [x for x in CV["experience"] if "tech" not in x.get("tags", [])]
+    items = CV["experience"]
     jobs = "".join(f'<div class="jb"><span>{e(x["dates"])}</span><b>{e(x["role"])}</b><em>{e(x["org"])}</em></div>' for x in items)
     tools = "".join(f'<div class="tl"><b>{e(k)}</b><p>{e(v)}</p></div>' for k, v in TOOLS)
     edu = "".join(f'<div class="jb"><span>{e(x["dates"])}</span><b>{e(x["course"])}</b><em>{e(x["school"])}</em></div>' for x in CV["education"])
@@ -288,8 +328,9 @@ def project_pages(title, facts, text, images, sid="", url=None):
     link = f'<p class="go">{a_("Watch / see the full project ↗" if "/work/" in (url or "") else "See the full project ↗", url)}</p>' if url else ""
     head = (f'<div class="pm"><div class="k">Project</div><h2>{e(title)}</h2><div class="fx">{fx}</div><p>{e(text)}</p>{link}</div>'
             f'<div class="pi"><img src="{img(first, 3200)}" alt=""></div>')
-    rest = [{"src": x} for x in images if x != first]
-    return [P("proj", head, sid=sid)] + (gallery(f'<b>{e(title)}</b> · {len(images)} images', rest, target=70) if rest else [])
+    rest = [x for x in images if x != first]
+    cap = f'<b>{e(title)}</b>' + (f' · {a_("see the project ↗", url)}' if url else "")
+    return [P("proj", head, sid=sid)] + showcase(rest, cap, url)
 
 
 # ------------------------------------------------------------------ sections
@@ -305,7 +346,7 @@ def three_d():
         facts = [("Client", e(p.get("client") or "—")), ("Year", e(p.get("year", YEAR))), ("Images", f"{len(prev)} · {kinds}"),
                  ("Role", "Modelling, lighting, render, AI finishing, post"), ("Tools", "3ds Max · Corona · ComfyUI · Nano Banana · SeedVR2")]
         pages += project_pages(p.get("title", p["id"]), facts, "Built in 3D, then finished with AI while keeping every angle of the project coherent: same architecture, materials, vegetation and light in every image.",
-                               prev, url=p.get("bv_url"))
+                               prev[:10], url=p.get("bv_url"))
     for a in ARCH:
         ims = [M / x for x in a["images"]]
         facts = [("Client", e(a.get("client") or "—")), ("Year", e(a.get("year"))), ("Images", str(len(ims))), ("Role", "Modelling, lighting, render, post")]
@@ -331,21 +372,34 @@ def case_files(c, key):
     return out
 
 
-def ai():
+def case_docs_pages(c):
+    base = CASES_DIR / c["dir"]; out = []
+    for D in c.get("docs", []):
+        pages = sorted((base / (str(pathlib.Path(D[1]).with_suffix("")) + "-pages")).glob("*.jpg"))
+        if pages:
+            url = f"{SITE}files/cases/{c['id']}-{pathlib.Path(D[1]).stem}.pdf"
+            out += gallery(f'<b>{e(c["title"])}</b> · documentation · {e(D[0])} · {a_("open the PDF ↗", url)}', [{"src": x, "url": url} for x in pages[:12]], target=82)
+    return out
+
+
+def ai(cats=("aivid", "aiimg", "anim")):
     pages = []
-    for c in CASES:
+    for c in [c for c in CASES if c.get("cat", "aivid") in cats]:
         fin, proc = case_files(c, "finals"), case_files(c, "process")
         if not fin:
             continue
         facts = [("For", e(c.get("client", "—"))), ("Year", e(c.get("year", YEAR))), ("Type", e(c.get("type", "AI"))), ("Tools", e(c.get("tools", "")))]
-        pages += project_pages(c["title"], facts, c.get("summary", ""), fin, url=f"{SITE}work/{c['id']}/")
+        pages += project_pages(c["title"], facts, c.get("summary", "") + (" " + c["note"] if c.get("note") else ""), fin, url=f"{SITE}work/{c['id']}/")
         if c.get("brief") or c.get("approach"):
             txt = "".join(f'<div class="cs"><div class="k">{e(k)}</div><p>{e(c[k.lower()])}</p></div>' for k in ("Brief", "Approach", "Result") if c.get(k.lower()))
             pages.append(P("case", f'<div class="k">Case study · {e(c["title"])}</div><h2>How I made it.</h2><div class="css">{txt}</div>'))
         if proc:
             pages += gallery(f'<b>{e(c["title"])}</b> · process', [{"src": x, "cap": re.sub(r"^\d+_", "", x.stem).replace("-", " ").capitalize()} for x in proc], caps=True, target=56)
+        pages += case_docs_pages(c)
     if not pages:
         return []
+    if "app" in cats:
+        return [(None, None, x) for x in pages]
     cf = case_files(CASES[0], "finals") if CASES else []
     hero = cf[1] if len(cf) > 1 else (cf[0] if cf else None)
     return [("AI · Image & video", "s-ai", divider("02", "AI", "Image, video and film made with AI, from brief to final. Art-directed, documented, and built on real craft.", "s-ai", hero))] + [(None, None, x) for x in pages]
@@ -375,7 +429,7 @@ def multimedia():
 
 
 def design():
-    pages = []
+    pages = [x for _, _, x in ai(("app",))]
     web = [x for x in mm_items(["web"])]
     soc = mm_items(["design"])
     if web:
@@ -445,13 +499,26 @@ a{{color:inherit;text-decoration:none}}
 .rcs-s h2{{break-after:avoid}}.rcs-s .rcs{{columns:2;column-gap:8mm}}.rc{{break-inside:avoid;padding:3mm 0 4mm;border-top:.2mm solid #e3e0da}}.rc p{{font-size:8pt;line-height:1.5;margin:0 0 1.6mm;color:#2c2b28}}.rc b{{display:block;font-size:8.6pt;font-weight:600;margin-top:2mm}}.rc span{{font-size:7.5pt;color:#77736b}}
 .letter .lm{{display:flex;justify-content:space-between;gap:8mm;margin:8mm 0 6mm;font-size:9pt}}.letter .lm span{{color:#8a867e;white-space:nowrap}}.letter .lm b{{font-weight:600}}
 .letter .lb p,.letter .lb li{{font-size:9.6pt;line-height:1.6;margin:0 0 3mm}}.sg{{margin-top:6mm}}.sg .s1{{font-weight:700;font-size:15pt;letter-spacing:-.02em}}
+/* ---------- CV show-off */
+@page cvp:first{{margin-top:12mm}}
+.cvh{{display:flex;justify-content:space-between;align-items:center;gap:10mm;background:#0b0c0c;color:#f2f1ed;border-radius:3mm;padding:9mm 10mm}}
+.cvh h1{{font-weight:700;font-size:40pt;letter-spacing:-.045em;line-height:.95;margin:2mm 0 0;color:#fff}}.cvh .k{{color:#8d8a83}}.cvh .ti{{font-size:11pt;font-weight:500;margin:4mm 0 1.5mm;color:#f2f1ed}}.cvh .loc{{font-size:8.4pt;color:#a9a59d;margin:0}}
+.cvh .ph{{width:38mm;height:38mm;border-radius:50%;object-fit:cover;filter:grayscale(1);border:.6mm solid #2a2b2b}}
+.cvl{{display:flex;flex-wrap:wrap;gap:2mm;margin:4mm 0 0}}.cvl a{{display:inline-flex;gap:2mm;align-items:baseline;font-size:8pt;font-weight:500;padding:1.6mm 3.2mm;border:.25mm solid #d9d6cf;border-radius:5mm}}.cvl i{{font-style:normal;font-size:6.2pt;letter-spacing:.12em;text-transform:uppercase;color:#8a867e}}
+.strip{{display:flex;gap:2mm;margin-top:5mm}}.strip a{{flex:1;min-width:0}}.strip img{{width:100%;height:26mm;object-fit:cover;border-radius:1.5mm;display:block}}.stc{{font-size:7pt!important;color:#8a867e!important;margin:1.6mm 0 0!important}}.stc a{{border-bottom:.2mm solid #c9c6bf;color:#0b0c0c}}
+.cv h2 i{{font-style:normal;color:#b5b1a9;margin-right:3mm}}
+.tline{{border-left:.35mm solid #0b0c0c;margin-left:1mm}}.tline .job{{position:relative;padding-left:5mm;grid-template-columns:34mm 1fr}}.tline .job::before{{content:"";position:absolute;left:-1.35mm;top:4.2mm;width:2.3mm;height:2.3mm;border-radius:50%;background:#0b0c0c}}
+.chs{{display:flex;flex-wrap:wrap;gap:1.2mm;margin-top:1.4mm}}.chs span{{font-size:7.4pt;padding:.8mm 2.4mm;border-radius:4mm;background:#f0eee9}}
 /* ---------- portfolio (landscape, fixed pages) */
 @page pf{{size:297mm 210mm;margin:0}}
 .pg{{page:pf;width:297mm;height:210mm;position:relative;overflow:hidden;break-after:page;padding:{PAD}mm {PAD}mm 0;counter-increment:pg}}
 body.pfb{{counter-reset:pg}}
 .ft{{position:absolute;left:{PAD}mm;right:{PAD}mm;bottom:7mm;display:flex;justify-content:space-between;font-size:6.8pt;font-weight:500;color:#9a968e;letter-spacing:.04em}}.pn::after{{content:counter(pg,decimal-leading-zero)}}
 .pg h2{{font-weight:600;font-size:22pt;letter-spacing:-.035em;line-height:1.08;margin:0 0 5mm}}.pg p{{font-size:9.4pt;line-height:1.55;color:#2c2b28;margin:0 0 2.6mm}}
-.cover{{display:grid;grid-template-columns:96mm 1fr;gap:10mm;padding-bottom:{PAD}mm}}.cover .cl{{display:flex;flex-direction:column}}
+.cover{{display:grid;grid-template-columns:96mm 1fr;gap:10mm;padding-bottom:{PAD}mm;background:#0b0c0c;color:#f2f1ed}}.cover .k{{color:#8d8a83}}.cover .con a{{border-color:#3a3b3b}}
+.full{{background:#0b0c0c;padding:8mm 8mm 0}}.full .ft{{color:#6f6c66}}.fim{{height:{H_MM - 30}mm;display:flex;align-items:center;justify-content:center}}.fim img{{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}}.fim a{{display:contents}}
+.fim2{{height:{H_MM - 30}mm;display:flex;gap:6mm;align-items:center;justify-content:center}}.fim2 img{{max-height:100%;max-width:calc(50% - 3mm);width:auto;height:auto;object-fit:contain}}
+.fcap{{position:absolute;left:8mm;bottom:6.4mm;font-size:7pt;color:#a9a59d;letter-spacing:.02em}}.fcap b{{color:#f2f1ed;font-weight:600}}.fcap a{{border-bottom:.2mm solid #555}}.full .ft{{left:auto;right:8mm}}.full .ft a{{display:none}}.cover .cl{{display:flex;flex-direction:column}}
 .cover h1{{font-weight:700;font-size:56pt;letter-spacing:-.05em;line-height:.92;margin:6mm 0 6mm}}.cover .ti{{font-size:10.5pt;line-height:1.45;font-weight:500;max-width:86mm}}.cover .con{{margin-top:auto;flex-direction:column;gap:1.8mm}}
 .cim,.pi,.dim{{display:flex;align-items:center;justify-content:center;min-height:0}}.cim img,.pi img,.dim img{{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}}
 .cim{{height:{H_MM - 2 * PAD}mm}}
@@ -462,9 +529,9 @@ body.pfb{{counter-reset:pg}}
 .cvp{{display:grid;grid-template-columns:1.15fr 1fr;gap:14mm}}.jb{{display:grid;grid-template-columns:40mm 1fr;column-gap:4mm;padding:2.3mm 0;border-top:.2mm solid #e3e0da}}.jb span{{grid-row:span 2;font-size:7.8pt;color:#77736b}}.jb b{{font-size:9.2pt;font-weight:600}}.jb em{{font-style:normal;font-size:8pt;color:#6f6c66}}
 .cvp .tl{{padding:2mm 0;border-top:.2mm solid #e3e0da}}.cvp .tl b{{font-size:8.4pt;font-weight:600}}.cvp .tl p{{font-size:8.2pt;margin:.6mm 0 0}}.sm{{font-size:8.4pt!important}}.sm a{{border-bottom:.2mm solid #c9c6bf}}
 .reco .rcs{{columns:3;column-gap:8mm;column-fill:auto;height:150mm}}.reco .rc{{padding:2.4mm 0 3mm}}.reco .rc p{{font-size:7.6pt;line-height:1.48}}
-.div{{display:grid;grid-template-columns:96mm 1fr;gap:10mm;padding-bottom:{PAD + 6}mm}}.dl{{display:flex;flex-direction:column;justify-content:flex-end}}.num{{font-size:10pt;font-weight:600;color:#9a968e;margin-bottom:auto}}
-.div h1{{font-weight:700;font-size:64pt;letter-spacing:-.055em;line-height:.9;margin:0 0 5mm}}.div p{{font-size:10pt}}.dim{{height:{H_MM - 2 * PAD - 6}mm}}
-.proj{{display:grid;grid-template-columns:72mm 1fr;gap:10mm;padding-bottom:{PAD + 6}mm}}.pm h2{{font-size:20pt}}.pi{{height:{H_MM - 2 * PAD - 6}mm}}
+.div{{display:grid;grid-template-columns:96mm 1fr;gap:10mm;padding-bottom:{PAD + 6}mm;background:#0b0c0c;color:#f2f1ed}}.div p{{color:#c9c6bf}}.div .ft{{color:#6f6c66}}.dl{{display:flex;flex-direction:column;justify-content:flex-end}}.num{{font-size:10pt;font-weight:600;color:#9a968e;margin-bottom:auto}}
+.div h1{{color:#fff;font-weight:700;font-size:72pt;letter-spacing:-.055em;line-height:.9;margin:0 0 5mm}}.div p{{font-size:10pt}}.dim{{height:{H_MM - 2 * PAD - 6}mm}}
+.proj{{display:grid;grid-template-columns:72mm 1fr;gap:10mm;padding-bottom:{PAD + 6}mm;background:#0b0c0c;color:#f2f1ed}}.proj p{{color:#c9c6bf}}.proj .fx{{border-color:#f2f1ed}}.proj .fx div{{border-color:#2a2b2b}}.proj .go a{{border-color:#f2f1ed}}.proj .ft{{color:#6f6c66}}.proj .k{{color:#8d8a83}}.pm h2{{font-size:20pt}}.pi{{height:{H_MM - 2 * PAD - 6}mm}}
 .fx{{display:grid;gap:0;margin:0 0 5mm;border-top:.25mm solid #0b0c0c}}.fx div{{display:grid;grid-template-columns:20mm 1fr;padding:1.8mm 0;border-bottom:.2mm solid #e3e0da;font-size:8.4pt;font-weight:500}}.fx span{{font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:#8a867e;padding-top:.5mm}}
 .go a{{font-weight:600;border-bottom:.3mm solid #0b0c0c}}
 .top{{font-size:8pt;color:#77736b;margin-bottom:4mm;height:6mm}}.top b{{color:#0b0c0c;font-weight:600}}
@@ -506,7 +573,7 @@ def render(name, body, portfolio):
         b = pw.chromium.launch(args=low + ["--no-sandbox"], **kw); pg = b.new_page()
         pg.goto(f"file://{h.resolve()}", timeout=0); pg.wait_for_timeout(1200)
         over = pg.evaluate("""[...document.querySelectorAll('.pg')].map((p,i)=>{const r=p.getBoundingClientRect();let m=0;
-          p.querySelectorAll('img,p,li,b,span,h1,h2,figcaption').forEach(c=>{if(c.closest('.ft'))return;const q=c.getBoundingClientRect();if(q.height>0)m=Math.max(m,q.bottom-r.top)});
+          p.querySelectorAll('img,p,li,b,span,h1,h2,figcaption').forEach(c=>{if(c.closest('.ft,.fcap'))return;const q=c.getBoundingClientRect();if(q.height>0)m=Math.max(m,q.bottom-r.top)});
           const c=p.querySelector('.rcs');const spill=c&&c.scrollWidth>c.clientWidth+2;
           return [i+1,spill?999:Math.round(m*25.4/96)]}).filter(x=>x[1]>201)""")
         if over:
@@ -544,6 +611,15 @@ for L in PROFILE.get("cover_letters", []):
         render(L["pdf"], letter_doc(L), False)
 if os.environ.get("ONLY_LETTERS"):
     sys.exit(0)
+for _p in reg:
+    _pv = [x for x in sorted(glob.glob(f"reports/{_p['id']}/preview/*.jpg")) if ratio(x) > 1.3]
+    _pv.sort(key=lambda x: crops.index(os.path.basename(x)[:-4]) if os.path.basename(x)[:-4] in crops else 999)
+    if _pv and _p.get("bv_url"):
+        SELECT.append((_pv[0], _p["bv_url"]))
+for _c in CASES:
+    _f = case_files(_c, "finals")
+    if _f:
+        SELECT.insert(min(1, len(SELECT)), (_f[min(2, len(_f) - 1)], SITE + "work/" + _c["id"] + "/"))
 render("CV_Vitor_Hugo_Long.pdf", cv_doc(False), False)
 render("CV_Vitor_Hugo_Short.pdf", cv_doc(True), False)
 S3, SAI, SMM, SDE = three_d(), ai(), multimedia(), design()
