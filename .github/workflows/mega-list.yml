@@ -1,0 +1,24 @@
+name: mega-list (list a public MEGA folder: paths + sizes)
+on:
+  workflow_dispatch:
+    inputs:
+      link: { description: "MEGA folder link", required: true }
+jobs:
+  ls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pycryptodome
+      - env: { LINK: "${{ inputs.link }}" }
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          import mega_public as m
+          h, files = m.listing(os.environ["LINK"])
+          tot = 0
+          for p, n in files:
+              tot += n["size"]; print(f'{n["size"]/1e6:10.1f} MB  {p}')
+          print(f"TOTAL {tot/1e9:.2f} GB, {len(files)} files")
+          PY

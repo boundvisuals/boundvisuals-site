@@ -6,6 +6,7 @@ on:
     inputs:
       link: { description: "MEGA folder link", required: true }
       name: { description: "folder name, e.g. pixielabs", required: true }
+      filter: { description: "optional regex: only paths matching it are downloaded", required: false, default: "" }
 permissions: { contents: write }
 concurrency: { group: fetch-case, cancel-in-progress: false }
 jobs:
@@ -19,7 +20,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils >/dev/null
           pip install -q pillow pycryptodome
       - name: Download
-        env: { LINK: "${{ inputs.link }}", NAME: "${{ inputs.name }}" }
+        env: { LINK: "${{ inputs.link }}", NAME: "${{ inputs.name }}", FILTER: "${{ inputs.filter }}" }
         run: |
           python3 - <<'PY'
           import os, sys, json, subprocess, re
@@ -31,6 +32,9 @@ jobs:
           handle, files = m.listing(link)
           raw = f"/tmp/raw/{name}"; out = f"/tmp/out/cases/{name}"
           man = []
+          flt = os.environ.get("FILTER") or ""
+          if flt:
+              files = [(p, n) for p, n in files if re.search(flt, p, re.I)]
           for p, n in files:
               rel = "/".join(p.split("/")[1:]) or p
               dst = os.path.join(raw, rel)
