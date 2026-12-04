@@ -10,6 +10,8 @@ from PIL import Image
 
 OUT = pathlib.Path(sys.argv[1]); A = pathlib.Path(sys.argv[2])
 (OUT / "i").mkdir(parents=True, exist_ok=True); (OUT / "f").mkdir(exist_ok=True); (OUT / "pt").mkdir(exist_ok=True)
+shutil.copy("scripts/fonts/inter-latin-wght-normal.woff2", OUT / "f" / "inter.woff2")
+shutil.copy("scripts/fonts/inter-latin-wght-normal.woff2", OUT / "f" / "inter.woff2")
 M = pathlib.Path("docs/cv-source/media")
 CV = yaml.safe_load(open("docs/cv.yml", encoding="utf-8"))
 AI = yaml.safe_load(open("docs/ai-portfolio.yml", encoding="utf-8"))
@@ -143,7 +145,7 @@ for p in reg:
 
 TX = {
  "en": dict(role_short="3D · AI · Multimedia", avail="Available for work", see="See the work", talk="Let’s talk", see_all="See all work",
-   sub="I work across <b>3D</b>, <b>AI</b> and <b>multimedia</b>: architectural and product visualisation, AI image, video and film, performance ads, design and digital products. Based in Portugal, working with teams worldwide.",
+   sub="I work across <b>3D</b>, <b>AI</b> and <b>multimedia</b>: architectural and product visualisation, AI image, video and film, animation, design, web and apps. Based in Portugal, working with teams worldwide.",
    k_sel="Selected work", h_sel="Work across 3D, AI and multimedia.", work_sub="3D projects open on Bound Visuals, my 3D brand. Older photography, video and web work is in the archive below.",
    k_what="What I do", h_what="Three disciplines, one eye.", k_tools="Tools",
    what_d=["Architectural and product visualisation, stills and film. Published under my 3D brand, Bound Visuals.",
@@ -156,9 +158,9 @@ TX = {
      ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
      ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
      ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
-   h_about="Hello, I’m Vítor.", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("ads", "Performance Ads"), ("web", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios."),
+   h_about="Hello, I’m Vítor.", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("web", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Before AI: photography, video and websites.", arc_sub="Client work from 2017 to 2023. Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios."),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
-   sub="Trabalho em <b>3D</b>, <b>AI</b> e <b>multimédia</b>: visualização de arquitetura e produto, imagem, vídeo e filme com AI, anúncios de performance, design e produtos digitais. Em Portugal, a trabalhar com equipas de todo o mundo.",
+   sub="Trabalho em <b>3D</b>, <b>AI</b> e <b>multimédia</b>: visualização de arquitetura e produto, imagem, vídeo e filme com AI, animação, design, web e apps. Em Portugal, a trabalhar com equipas de todo o mundo.",
    k_sel="Trabalho selecionado", h_sel="Trabalho em 3D, AI e multimédia.", work_sub="Os projetos 3D abrem na Bound Visuals, a minha marca 3D. Fotografia, vídeo e sites mais antigos estão no arquivo, mais abaixo.",
    k_what="O que faço", h_what="Três disciplinas, um só olhar.", k_tools="Ferramentas",
    what_d=["Visualização de arquitetura e produto, imagem e filme. Publicado na minha marca 3D, a Bound Visuals.",
@@ -171,7 +173,7 @@ TX = {
      ("AI · audio & assistants", ["ElevenLabs", "Suno", "Claude", "ChatGPT", "Gemini"]),
      ("Adobe & editing", ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe Premiere Pro", "Adobe After Effects", "Adobe Lightroom", "Adobe Media Encoder", "DaVinci Resolve", "Figma"]),
      ("Ads & web", ["Meta Ads Manager", "Google Ads", "LinkedIn Ads", "Reddit Ads", "WordPress", "Elementor", "HTML · CSS · JS"])],
-   h_about="Olá, sou o Vítor.", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("ads", "Anúncios de performance"), ("web", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
+   h_about="Olá, sou o Vítor.", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("web", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Antes da AI: fotografia, vídeo e sites.", arc_sub="Trabalho para clientes de 2017 a 2023. Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios."),
 }
 
 def build(lang, pk="home"):
@@ -349,8 +351,11 @@ def build(lang, pk="home"):
            "H_ABOUT": e(X["h_about"]), "ABOUT": e(T["presentation"]), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "N_CT": "06" if pk == "home" else ""}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
+    if pk == "work":
+        for hl, u in (("en", "vitorhugo/"), ("pt-PT", "vitorhugo/pt/"), ("x-default", "vitorhugo/")):
+            page = page.replace(f'hreflang="{hl}" href="{BV}/{u}"', f'hreflang="{hl}" href="{BV}/{u}work/"')
     if pre:
-        for a_ in ['src="i/', 'data-img="i/', 'data-full="i/', 'data-poster="i/', 'poster="i/', "url(f/", 'href="files/']:
+        for a_ in ['src="i/', 'data-img="i/', 'data-full="i/', 'data-poster="i/', 'poster="i/', "url(f/", 'href="f/', 'href="files/']:
             page = page.replace(a_, a_[:-2] + pre + a_[-2:] if a_.endswith("i/") or a_.endswith("f/") else a_)
         page = page.replace('href="files/', f'href="{pre}files/')
     return page
@@ -371,3 +376,11 @@ for _l, _d in (("en", OUT / "work"), ("pt", OUT / "pt" / "work")):
     _d.mkdir(parents=True, exist_ok=True)
     (_d / "index.html").write_text(build(_l, "work"), encoding="utf-8")
 print("site ok (en + pt)", len(list((OUT / "i").iterdir())), "images")
+
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+_urls = ["", "work/", "pt/", "pt/work/"]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(
+    f'<url><loc>{BV}/vitorhugo/{u}</loc><lastmod>{_today}</lastmod>'
+    f'<xhtml:link rel="alternate" hreflang="en" href="{BV}/vitorhugo/{u.replace("pt/", "")}"/>'
+    f'<xhtml:link rel="alternate" hreflang="pt-PT" href="{BV}/vitorhugo/pt/{u.replace("pt/", "")}"/></url>' for u in _urls) + "</urlset>\n", encoding="utf-8")
