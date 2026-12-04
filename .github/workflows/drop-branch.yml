@@ -1,0 +1,19 @@
+name: drop-branch
+# One-off housekeeping: delete a branch that is no longer needed (dispatch with the branch name).
+on:
+  workflow_dispatch:
+    inputs:
+      branch: { description: "branch to delete", required: true }
+permissions:
+  contents: write
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: delete branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          B: ${{ inputs.branch }}
+        run: |
+          case "$B" in main|assets) echo "refusing to delete $B"; exit 1;; esac
+          gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/$B" && echo "deleted $B"

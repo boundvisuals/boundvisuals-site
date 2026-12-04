@@ -303,3 +303,11 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - 04/12 PAINEL: Inter servido pelo próprio servidor (painel/fonts/inter.woff2; server_run.sh copia), hierarquia mais firme (títulos 650, KPIs maiores, cartões mais limpos), textos do separador Portfólio atualizados. docs/tasks.yml arrumado (fechadas as tarefas velhas, novas: CV review, Instagram bio, GrowthHit AI, case studies, Bíblia).
 - 04/12 Filtro de foco "Web & Apps" usa data-c="app" (o "web" é do arquivo).
 - 04/12 17:15 teste B (personagem AI) FEITO: /vitorhugo/work/ai-character-ad/ (marca do teste B, 2 vídeos × 2 formatos, Linda AI, 21h30; textos das Submission Notes do Vítor). Páginas de case suportam `videos:` (lista [legenda, ficheiro]; 9x16 mostrado vertical). Os dois case studies abrem a seleção da home e o Work. PDFs "light" agora 1400 px q78 e o site liga às versões light (alta resolução no Painel).
+
+## RULES 04/12 16:27–16:43 (Vítor)
+- CLARIFY FIRST: in every message from now on, put doubts/suggestions to Vítor BEFORE executing what he asks.
+- JOB TESTS = CONFIDENTIAL: the two job tests are anonymised everywhere (ids investor-film, ai-character-ad; never company/brand names, client footage, logos, VO, briefs' internal data, share links). Show ONLY his side (his AI shots, sheets, keyframes, Flora/Premiere prints with names blurred). Old URLs /work/<old names>/ removed from the server (server_site.sh drops case pages/media not in the build; portfolio.yml rm's them).
+- Full experience (incl. HVAC technician 2011–2017) everywhere: CV long+short, site, portfolios (one summarised line in short versions).
+- Painel becomes a portfolio case study (real data blurred).
+- Site menu: Work · What I do · About me (+ Contact button), static, always visible, ☰ on mobile; About me compact with tabs (Story · Experience · Recommendations carousel, full texts · CV & portfolios) + contact. Fully responsive incl. ultra-wide. "Vítor Hugo" always links to /vitorhugo. Ken Burns animated thumbnails for now. Case pages in PT too.
+- CV/portfolios must be show-off (huge images, never cropped, Inter, links everywhere), "best of the best" or more pages.
