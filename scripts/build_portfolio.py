@@ -338,7 +338,7 @@ def ai():
         if not fin:
             continue
         facts = [("For", e(c.get("client", "—"))), ("Year", e(c.get("year", YEAR))), ("Type", e(c.get("type", "AI"))), ("Tools", e(c.get("tools", "")))]
-        pages += project_pages(c["title"], facts, (c.get("summary", "") + " " + c.get("note", "")).strip(), fin, url=f"{SITE}work/{c['id']}/")
+        pages += project_pages(c["title"], facts, c.get("summary", ""), fin, url=f"{SITE}work/{c['id']}/")
         if c.get("brief") or c.get("approach"):
             txt = "".join(f'<div class="cs"><div class="k">{e(k)}</div><p>{e(c[k.lower()])}</p></div>' for k in ("Brief", "Approach", "Result") if c.get(k.lower()))
             pages.append(P("case", f'<div class="k">Case study · {e(c["title"])}</div><h2>How I made it.</h2><div class="css">{txt}</div>'))

@@ -197,7 +197,7 @@ def case_html(c, lang, X, UI):
         shutil.copy(d / f, OUT / "i" / fn)
         vert = "9x16" in f or "vertical" in f
         cap = f'<p class="vc">{e(lab)}</p>' if lab else ""
-        vid += f'<div class="cs-v{" vt" if vert else ""}"><video controls muted playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
+        vid += f'<div class="cs-v{" vt" if vert else ""}"><video controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
     facts = [(X["c_for"], cfld(c, "client", lang)), (X["c_year"], c.get("year", "")), (X["c_type"], cfld(c, "type", lang)), (X["c_tools"], c.get("tools", ""))]
     fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
     txt = "".join(f'<div><div class="k">{e(lab)}</div><p>{e(cfld(c, key, lang))}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
@@ -209,7 +209,7 @@ def case_html(c, lang, X, UI):
                 cap = re.sub(r"^\d+_", "", f.stem).replace("-", " ").capitalize() if caps else cfld(c, "title", lang)
                 h += f'<figure class="t" data-c="{group}" data-p="{group}" data-name="{e(cap)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"></div>{"<figcaption><b>" + e(cap) + "</b></figcaption>" if caps else ""}</figure>'
         return h
-    lk = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in c.get("links", []))
+    lk = "".join(f'<a class="btn" href="{e(L[1])}" target="_blank" rel="noopener">{e(L[2] if lang == "pt" and len(L) > 2 else L[0])} ↗</a>' for L in c.get("links", []))
     return (f'<div class="cs-h"><a class="bk" href="../">← {e(UI["work"])}</a><div class="k">{e(X["case"])} · {e(cfld(c, "type", lang))}</div>'
             f'<h1 class="wh">{e(cfld(c, "title", lang))}</h1><p class="wsub">{e(cfld(c, "summary", lang))}</p><div class="cs-f">{fx}</div>'
             f'{"<p class=cs-n>" + e(cfld(c, "note", lang)) + "</p>" if c.get("note") else ""}</div>{vid}'
