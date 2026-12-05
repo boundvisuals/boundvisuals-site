@@ -205,6 +205,16 @@ def publish_events(now):
                         "body": "Repus o ficheiro sozinho. Se voltar a acontecer muitas vezes, avisa a PTServidor (exceção no Imunify360).", "url": "/painel/"})
     except Exception:
         pass
+    # disk space on the server (written weekly by server_clean.sh); warn from 80% of the plan
+    try:
+        dj = os.path.expanduser("~/public_html/painel/store/disk.json.php")
+        if os.path.exists(dj):
+            d = json.loads(open(dj).read().split("\n", 1)[1])
+            if d.get("pct", 0) >= 80:
+                out.append({"id": "disk-" + d["date"][:10], "title": f"Servidor a {d['pct']}% do espaço",
+                            "body": f"{d['home_mb']} MB de {d['quota_mb']} MB usados (public_html {d['public_html_mb']} MB, robô {d['bv_mb']} MB). Diz-me e limpo.", "url": "/painel/"})
+    except Exception:
+        pass
     for f in sorted(glob.glob("queue/week-*.yml")):
         for it in y(f, []) or []:
             if not isinstance(it, dict) or not it.get("approved") or not it.get("date") or not it.get("project"):

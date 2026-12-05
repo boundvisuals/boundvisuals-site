@@ -16,6 +16,8 @@ export PATH="$B/env/bin:$PATH"; PY=python3
 PATH="$B/env/bin:$PATH" php -q "$W/painel/cron.php" >/dev/null 2>&1
 exec 9>"$B/run.lock"; flock -n 9 || exit 0
 cd "$R" || exit 1
+# weekly housekeeping (Sundays, once): cache/logs/temp + disk numbers (scripts/server_clean.sh)
+if [ "$(date +%u)" = "7" ] && [ "$(cat "$B/clean" 2>/dev/null)" != "$(date +%F)" ]; then date +%F > "$B/clean"; ( nohup nice -n 15 bash "$R/scripts/server_clean.sh" >> "$B/clean.out" 2>&1 & ); fi
 # self-heal: the host antivirus (Imunify360) once "cleaned" painel/api.php down to 27 lines (19/11). Restore it from git at once and leave a flag for notify.py.
 if [ "$(wc -l < "$W/painel/api.php" 2>/dev/null || echo 0)" -lt 200 ]; then
   git checkout -q -- painel/api.php 2>/dev/null; [ "$(wc -l < painel/api.php)" -ge 200 ] || git fetch -q origin && git checkout -q origin/main -- painel/api.php
@@ -194,9 +196,3 @@ if ! git diff --cached --quiet; then
 fi
 echo "$stamp_now" > "$B/stamp"; md5sum "$S/published.json.php" 2>/dev/null | cut -c1-12 > "$B/pubstamp"
 date '+%F %T full run'
-# weekly housekeeping (Sundays): package cache, temp files, git garbage
-if [ "$(date +%u)" = "7" ] && [ "$(cat "$B/clean" 2>/dev/null)" != "$(date +%F)" ]; then
-  date +%F > "$B/clean"
-  "$B/bin/micromamba" -r "$B/mamba" clean -a -y -q >/dev/null 2>&1; rm -rf "$B/tmp" "$B/pf" "$B/dl" /tmp/teste
-  git gc -q --prune=now 2>/dev/null
-fi

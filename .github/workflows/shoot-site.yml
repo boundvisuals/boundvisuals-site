@@ -34,8 +34,7 @@ jobs:
         env: { NAME: "${{ inputs.name }}" }
         run: |
           git config user.name "Case robot"; git config user.email "noreply@github.com"
-          git fetch origin cases
-          git checkout -B cases origin/cases
+          if git fetch origin cases 2>/dev/null; then git checkout -B cases origin/cases; else git checkout --orphan cases && git rm -rqf . ; fi
           rm -rf "cases/$NAME/shots" && mkdir -p "cases/$NAME" && cp -r "/tmp/out/cases/$NAME/shots" "cases/$NAME/"
           git add cases && git commit -qm "shots: $NAME"
           for i in 1 2 3 4 5; do git push origin cases && break; sleep 20; git fetch origin cases && git rebase origin/cases; done
