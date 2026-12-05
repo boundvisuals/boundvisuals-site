@@ -1,6 +1,17 @@
-updated: 2026-12-04 10:01 UTC
-new_today: 0
+updated: 2026-12-05 10:01 UTC
+new_today: 1
 leads:
+- id: auto-3a57b6df9c
+  title: Social & Motion Brand Designer
+  org: OKX
+  kind: vaga
+  url: https://jobicy.com/jobs/167411-social-motion-brand-designer
+  axis: ads
+  score: 2
+  where: EMEA
+  src: Jobicy
+  first_seen: '2026-12-05'
+  notes: 🤖 Encontrada pelo robô (Jobicy, 05/12) · EMEA · eixo ADS · Who We Are At OKX, we believe that the future will be reshaped by crypto, and ultimately contribute to every individual's freedom. OKX is a leading crypto exchange, and the developer of OKX Wallet, giving millions…
 - id: auto-c5151c2251
   title: Brand and Motion Designer
   org: Prelude
@@ -430,14 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-16'
   notes: '🤖 Encontrada pelo robô (Jobicy, 16/11) · Cyprus · eixo 3D · HyperHug is an international game development studio specializing in the shooter genre. Our main office is based in Cyprus, but our talented team works remotely from around the world. We’re developing Oxide: Survival…'
-- id: auto-1ea0981ceb
-  title: Senior AI Creative Innovator (Paid Ads)
-  org: OKX
-  kind: vaga
-  url: https://jobicy.com/jobs/153286-senior-ai-creative-innovator-paid-ads
-  axis: ai
-  score: 3
-  where: APAC
-  src: Jobicy
-  first_seen: '2026-11-16'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 16/11) · APAC · eixo AI · Who We Are At OKX, we believe that the future will be reshaped by crypto, and ultimately contribute to every individual's freedom. OKX is a leading crypto exchange, and the developer of OKX Wallet, giving millions of…
