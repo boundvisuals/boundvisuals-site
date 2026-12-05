@@ -16,19 +16,24 @@ jobs:
           U: ${{ secrets.FTP_USER }}
           P: ${{ secrets.FTP_PASS }}
         run: |
+          echo "::add-mask::$P"
           mkdir -p reports/disk
           L="set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; set net:timeout 30"
+          clean() { sed -E 's#ftp://[^ ]*@#ftp://***@#g' | grep -v -F "$P" || true; }
+          sizes() { # $1 = parent dir; lists its subfolders with size in MB
+            for d in $(lftp -u "$U","$P" -e "$L; cls -1 $1; bye" "$H" 2>/dev/null | sed 's#/$##' | sed 's#.*/##'); do
+              lftp -u "$U","$P" -e "$L; du -m -s $1/$d; bye" "$H" 2>/dev/null | clean
+            done | sort -rn | head -${2:-30}
+          }
           {
-            echo "# top level /public_html (MB)"
-            lftp -u "$U","$P" -e "$L; du -m -s /public_html/*; bye" "$H" 2>&1 | sort -rn | head -40
-            echo "# wp-content (MB)"
-            lftp -u "$U","$P" -e "$L; du -m -s /public_html/wp-content/*; bye" "$H" 2>&1 | sort -rn | head -20
-            echo "# uploads by year (MB)"
-            lftp -u "$U","$P" -e "$L; du -m -s /public_html/wp-content/uploads/*; bye" "$H" 2>&1 | sort -rn | head -30
-            echo "# vitorhugo / painel (MB)"
-            lftp -u "$U","$P" -e "$L; du -m -s /public_html/vitorhugo/* /public_html/painel/* /public_html/bv-fila/*; bye" "$H" 2>&1 | sort -rn | head -40
-            echo "# home (MB)"
-            lftp -u "$U","$P" -e "$L; cd ~; pwd; ls; bye" "$H" 2>&1 | head -30
+            echo "# /public_html (MB)";                 sizes /public_html 40
+            echo "# wp-content (MB)";                   sizes /public_html/wp-content 20
+            echo "# uploads (MB)";                      sizes /public_html/wp-content/uploads 30
+            echo "# vitorhugo (MB)";                    sizes /public_html/vitorhugo 30
+            echo "# painel (MB)";                       sizes /public_html/painel 30
+            echo "# bv-fila (MB)";                      sizes /public_html/bv-fila 30
+            echo "# home (MB)";                         lftp -u "$U","$P" -e "$L; cd ~; du -m -s .; bye" "$H" 2>/dev/null | clean
           } | tee reports/disk/usage.txt
+          grep -q -F "$P" reports/disk/usage.txt && { echo LEAK; rm -rf reports/disk; exit 1; }
           git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
           git add reports && git commit -qm "Report: disk usage" && (git pull --rebase -q && git push) || true
