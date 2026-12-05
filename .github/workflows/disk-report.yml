@@ -1,0 +1,34 @@
+name: disk-report
+# Read-only: sizes (MB) of the main folders on PTServidor via FTP -> reports/disk/usage.txt
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: (timeout 180 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq lftp
+      - env:
+          H: ${{ secrets.FTP_HOST }}
+          U: ${{ secrets.FTP_USER }}
+          P: ${{ secrets.FTP_PASS }}
+        run: |
+          mkdir -p reports/disk
+          L="set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; set net:timeout 30"
+          {
+            echo "# top level /public_html (MB)"
+            lftp -u "$U","$P" -e "$L; du -m -s /public_html/*; bye" "$H" 2>&1 | sort -rn | head -40
+            echo "# wp-content (MB)"
+            lftp -u "$U","$P" -e "$L; du -m -s /public_html/wp-content/*; bye" "$H" 2>&1 | sort -rn | head -20
+            echo "# uploads by year (MB)"
+            lftp -u "$U","$P" -e "$L; du -m -s /public_html/wp-content/uploads/*; bye" "$H" 2>&1 | sort -rn | head -30
+            echo "# vitorhugo / painel (MB)"
+            lftp -u "$U","$P" -e "$L; du -m -s /public_html/vitorhugo/* /public_html/painel/* /public_html/bv-fila/*; bye" "$H" 2>&1 | sort -rn | head -40
+            echo "# home (MB)"
+            lftp -u "$U","$P" -e "$L; cd ~; pwd; ls; bye" "$H" 2>&1 | head -30
+          } | tee reports/disk/usage.txt
+          git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
+          git add reports && git commit -qm "Report: disk usage" && (git pull --rebase -q && git push) || true
