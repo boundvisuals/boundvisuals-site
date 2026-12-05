@@ -324,3 +324,11 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - DOARQ case study: /work/doarq/ (cat app). Prints via robô novo .github/workflows/shoot-site.yml + scripts/shoot_site.py (Playwright no GitHub, link de pré-visualização com cookie; o link NUNCA aparece no site). Mockups com scripts/mockups.py (browser + telemóveis). Textos dos 2 guias PDF do Vítor Hugo (não publicados).
 - CV/portfólios: STAND-BY por ordem dele ("estão uma merda"). Regenerados 04/12 só para tirar as páginas privadas.
 - Sitemap no Search Console: JÁ FEITO pelo Vítor Hugo — não voltar a pedir.
+
+## RULE 05/12 (Vítor Hugo): LIMPEZA SEMPRE — COMPROMISSO DE CLAUDE
+- Estado do PTServidor 05/12: 11,7 GB de 25,6 GB (public_html 5,7 · bv 4,8 · email 1,0 · BD 0,2). Fica tudo como está; nada migra para já.
+- Sempre que mexermos em algo (projeto novo, site, Painel, robôs, PDFs), Claude no FIM do trabalho limpa o que ficou inútil: ficheiros de teste, versões antigas, previews, caches de projetos já publicados, artefactos e runs do GitHub, páginas/pastas parqueadas. Só apaga o que é recriável ou nunca esteve publicado; diz numa linha o que apagou e quanto libertou.
+- Nunca apaga sem avisar: uploads do WordPress, imagens publicadas ou agendadas, aprovações, backups da Painel, qualquer coisa que o Vítor Hugo não possa recriar. Dúvida = pergunta.
+- Cada sessão que mexa no servidor termina com: tamanho de ~/bv e do public_html (quando medível) e o que foi libertado.
+- Nunca imprimir segredos em logs/relatórios (aprendido 05/12: um relatório FTP imprimiu a palavra-passe no repo público; palavra-passe mudada pelo Vítor Hugo). Mascarar com ::add-mask:: e filtrar saídas do lftp.
+- Pendente de aprovação: script server_clean.sh (ver conversa 05/12) que corre sozinho 1×/semana.
