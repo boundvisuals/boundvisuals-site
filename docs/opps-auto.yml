@@ -1,6 +1,17 @@
-updated: 2026-12-06 10:01 UTC
-new_today: 0
+updated: 2026-12-07 10:01 UTC
+new_today: 1
 leads:
+- id: auto-ee39d41091
+  title: Responsable des vues · ET Créations (vidéo, IA et UGC)
+  org: Eva Travel
+  kind: vaga
+  url: https://www.arbeitnow.fr/jobs/companies/eva-travel/responsable-des-vues-et-creations-video-ia-et-ugc-bordeaux-353812
+  axis: ads
+  score: 2
+  where: Remote · Bordeaux
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-07'
+  notes: '🤖 Encontrada pelo robô (Arbeitnow (EU), 07/12) · Remote · Bordeaux · eixo ADS · Tu sais faire des vues ? Chez nous, chaque vue qualifiée te rapporte. ET Créations, c''est ma marque de mode : des pièces ajustables qu''on porte de mille façons. Notre produit phare, Ton Indispensable, est un haut qui…'
 - id: auto-3a57b6df9c
   title: Social & Motion Brand Designer
   org: OKX
@@ -430,14 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-16'
   notes: 🤖 Encontrada pelo robô (Jobicy, 16/11) · Argentina · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top 15 Largest & Fastest-Growing AI Companies in the World 50 Million Users in 2 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-c6d9417a2e
-  title: 3D Artist (weapon skins)
-  org: HyperHug
-  kind: vaga
-  url: https://jobicy.com/jobs/160283-3d-artist-weapon-skins
-  axis: 3d
-  score: 3
-  where: Cyprus
-  src: Jobicy
-  first_seen: '2026-11-16'
-  notes: '🤖 Encontrada pelo robô (Jobicy, 16/11) · Cyprus · eixo 3D · HyperHug is an international game development studio specializing in the shooter genre. Our main office is based in Cyprus, but our talented team works remotely from around the world. We’re developing Oxide: Survival…'
