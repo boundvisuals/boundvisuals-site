@@ -24,13 +24,3 @@ add_action('wp_enqueue_scripts', function () {
 		wp_deregister_script($h);
 	}
 }, 100);
-
-/* SEO: the project title printed by the Stockholm theme becomes the page's H1 (it was an H2 and the
-   project pages had no H1). Same class, so the look is kept by the CSS in Appearance → Custom CSS
-   (SiteOrigin CSS), block "TÍTULO DO PROJETO (H1)". */
-add_action('template_redirect', function () {
-	if (is_admin() || !is_singular('portfolio_page')) return;
-	ob_start(function ($html) {
-		return preg_replace('~<h2(\s+class="portfolio_single_text_title"[^>]*)>(.*?)</h2>~s', '<h1$1>$2</h1>', $html, 1);
-	});
-}, 1);
