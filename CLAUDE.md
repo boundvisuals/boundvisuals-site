@@ -356,3 +356,8 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Jetpack Site Accelerator: FICA LIGADO (serve WebP redimensionado 0,4–0,8 MB; desligado = originais de 4,9 MB). A minha nota "JPEG 8,4 MB" só valia para o URL em tamanho total.
 - NÃO mexer (Vítor Hugo): ACF PRO (5), atualizações (6), "studio" no bv-seo (10).
 - Site pessoal: recomendações com text_pt/role_pt (André Ferreira, Daniel Oliveira, Angelina Pereira) aparecem em PT na versão /pt/.
+
+## 08/12 21:00 (chat 5) — CORREÇÕES BV (Vítor Hugo zangado, com razão)
+- NUNCA APAGAR o plugin Simple CSS: guarda CSS POR PÁGINA (fundo preto dos projetos, título escondido, campos dos formulários, ícones do rodapé). Apaguei-o por engano (o campo global estava vazio) → faixas cinzentas, formulários preto sobre preto, ícones partidos. Reinstalado, tudo voltou. Antes de apagar qualquer plugin de CSS/código: verificar meta por página.
+- H1 nos projetos REVERTIDO (título do tema escondido de propósito). Ícones sociais do rodapé = originais (pílulas brancas, ícone preto). Faixa "Webdesign by Maionese Design" removida. Sem botão "Cookie settings" flutuante. Team: "Founder & 3D Artist · 3D | AI | Multimedia".
+- Design decidido: menu ganha "Vítor Hugo" → /vitorhugo/ (FEITO); formulários de orçamento CURTOS (FEITO, EN+PT); Visby CF em todo o lado (FEITO: SiteOrigin CSS + Google Fonts do Elementor desligadas). NÃO mexer: frase de entrada, filtros/projetos antigos (show off), páginas de projeto. Ponto 7 (nome no hover) ficou ambíguo → perguntar.

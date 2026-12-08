@@ -1,0 +1,128 @@
+<h3><strong>1. Dados da empresa do Cliente</strong></h3> <br>
+
+<label> Nome
+    [text question1a] </label>
+<label> Email
+    [email question1b] </label>
+<label> Contacto Telefónico
+    [text question1c] </label>
+<label> Morada
+    [text question1d] </label>
+<label> Código Postal
+    [text question1e] </label>
+<label> Cidade
+    [text question1f] </label>
+<label> País
+    [text question1g] </label>
+<label> NIF
+    [text question1h] </label>
+<label> Ramo
+    [text question1i] </label> <br></br>
+
+<h3><strong>2. Dados do representante da empresa do Cliente</strong></h3> <br>
+
+<label> Nome
+    [text question2a] </label>
+<label> Email
+    [email question2b] </label>
+<label> Contacto Telefónico
+    [text question2c] </label>
+<label> Função
+    [text question2d] </label>
+ <br></br>
+
+<h3><strong>3. Dados a usar para a faturação?</strong></h3> <br>
+[checkbox question3 exclusive "Dados da empresa" "Dados do representante"] <br></br>
+[checkbox question3a exclusive "Outros dados"] <br></br>
+
+<label> Nome
+    [text question3b] </label>
+<label> NIF
+    [text question3c] </label>
+<label> Morada
+    [text question3d] </label>
+<label> Código Postal
+    [text question3e] </label>
+<label> Cidade
+    [text question3f] </label>
+<label> País
+    [text question3g] </label> <br></br>
+
+<h3><strong>4. Que serviço(s) necessito?</strong></h3> <br>
+[checkbox question4 "Imagens 3D de arquitetura" "Imagens 3D de produto" "Vídeo 3D de arquitetura" "Vídeo 3D de produto" "Imagens 360º de arquitetura" "Tour em realidade virtual com imagens 360º"]<br></br>
+[checkbox question4a "Outro"] <br></br>
+
+<label> Necessito de outro tipo de serviço(s)
+    [textarea question4b] </label> <br></br>
+
+<h3><strong>5. Possuo ficheiros CAD do projeto?</strong></h3> <br>
+[checkbox question5 exclusive "Sim" "Não" " Possuo outro tipo de ficheiros (esboços, desenhos, etc)"]<br></br>
+
+<h3><strong>5.1 Link para download dos ficheiros CAD ou outros ficheiros (no caso de "Sim" ou "Possuo outro tipo de ficheiros" na pergunta 5)</strong></h3> <br>
+<strong>Deixe um link para que eu possa fazer download dos seus ficheiros CAD ou outros ficheiros</strong><br></br>
+ [text question5a] </label><br></br>
+
+<h3><strong>6. Quantas imagens vou necessitar? (no caso de imagens 3D de arquitetura ou produto)</strong></h3> <br>
+ <strong>Nº de imagens no total</strong><br></br>
+[text question6] </label> <br></br>
+ <strong>Nº de imagens de interior</strong><br></br>
+[text question6a] </label> <br></br>
+<strong>Nº de imagens de exterior</strong><br></br>
+[text question6b] </label> <br></br>
+
+<h3><strong>7. Qual a duração do vídeo que necessito? (no caso de vídeo 3D de arquitetura ou produto)</strong></h3> <br>
+<strong>Indique o numero e de seguida, escreva "seg" para segundos ou "min" para minutos</strong><br></br>
+[text question7] </label> <br></br>
+
+<h3><strong>8. Qual a(s) finalidade(s) das imagens? (no caso de imagens 3D de arquitetura ou produto)</strong></h3> <br>
+[checkbox question8 exclusive "Colocar em outdoor" "Uso digital" "Impressão em formato pequeno/médio (a5, a4, a3, a1, entre outros)" "Todas ou uma mistura das opções anteriores"]<br></br>
+[checkbox question8a exclusive "Outra(s) finalidade(s)"]<br></br>
+
+<label>Preciso das imagens para outras finalidade(s)
+    [textarea question8b] </label> <br></br>
+
+<h3><strong>9. Quantas câmaras necessito? (no caso de Imagens 360º de arquitetura ou tour em realidade virtual com imagens 360º</strong></h3> <br>
+[text question9] </label> <br></br>
+
+<h3><strong>10. Necessito de modelação de mobiliário especifico para o projeto?</strong></h3> <br>
+[checkbox question10 exclusive "Sim" "Não. A Bound Visuals pode usar conteúdos da sua biblioteca"]<br></br>
+
+<h3><strong>10.1 Link para download dos ficheiros CAD, esboços ou layouts (no caso de "Sim" na pergunta 10)</strong></h3> <br>
+<strong>Deixe um link para que eu possa fazer download dos seus ficheiros CAD, esboços ou layouts do seu mobiliário especifico, sempre com medidas e quantidades.</strong><br></br>
+ [text question10a] </label><br></br>
+
+<h3><strong>11. Necessito de modelação de decoração especifica para o projeto?</strong></h3> <br>
+[checkbox question11 exclusive "Sim" "Não. A Bound Visuals pode usar conteúdos da sua biblioteca"]<br></br>
+
+<h3><strong>11.1 Link para download dos ficheiros CAD, esboços ou layouts (no caso de "Sim" na pergunta 11)</strong></h3> <br>
+<strong>Deixe um link para que eu possa fazer download dos seus ficheiros CAD, esboços ou layouts da sua decoração especifica, sempre com medidas e quantidades.</strong><br></br>
+ [text question11a] </label><br></br>
+
+<h3><strong>12. Necessito de modelação de quaisquer outros objetos específicos para o projeto?</strong></h3> <br>
+[checkbox question12 exclusive "Sim" "Não. A Bound Visuals pode usar conteúdos da sua biblioteca"]<br></br>
+
+<h3><strong>12.1 Link para download dos ficheiros CAD, esboços ou layouts (no caso de "Sim" na pergunta 12)</strong></h3> <br>
+<strong>Deixe um link para que eu possa fazer download dos seus ficheiros CAD, esboços ou layouts dos seus outros quaisquer objetos específicos, sempre com medidas e quantidades.</strong><br></br>
+ [text question12a] </label><br></br>
+
+<h3><strong>13. Necessito de captação e integração de imagens e/ou fotografias especificas no projeto? (exemplo: imagens de drone da localização real do projeto)</strong></h3> <br>
+[checkbox question13 exclusive "Sim. Neste caso, iremos discutir melhor este aspecto na reunião de briefing." "Não. A Bound Visuals pode usar imagens e/ou fotografias da sua biblioteca."]<br></br>
+
+<h3><strong>14. Necessito de integração de exteriores e/ou projetos paisagistas especificos no projeto?</strong></h3> <br>
+[checkbox question14 exclusive "Sim. Neste caso, iremos discutir melhor este aspecto na reunião de briefing." "Não. A Bound Visuals pode usar imagens e/ou fotografias da sua biblioteca."]<br></br>
+
+<h3><strong>15. O meu projeto vai necessitar de modelos 3D, texturas, materiais ou outros aspectos especificos?</strong></h3> <br>
+[checkbox question15 exclusive "Sim. Neste caso, iremos discutir melhor este aspecto na reunião de briefing." "Não. A Bound Visuals pode usar imagens e/ou fotografias da sua biblioteca."]<br></br>
+
+<h3><strong>16. Quando é que gostava que o trabalho da Bound Visuals estivesse finalizado?</strong></h3> <br>
+ [text question16] </label><br></br>
+
+<h3><strong>17. Outras notas ou observações</strong></h3> <br>
+    [textarea question17] </label> <br></br>
+
+<h3><strong>18. Que nome pretendo dar a este projeto?</strong></h3> <br>
+ [text question18] </label><br></br>
+
+[acceptance acceptance-921] Dou o meu consentimento para a recolha e tratamento de dados pessoais de acordo com a <a href="https://www.boundvisuals.com/privacycookiesandgdprpolicy/" target="_blank">Política de Cookies, Privacidade e RGPD</a> que li e aceito.[/acceptance]<br></br>
+
+[submit "Enviar"] <br></br>
