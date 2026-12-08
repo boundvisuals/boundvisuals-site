@@ -409,7 +409,7 @@ def build(lang, pk="home", case=None):
     hero_src = PROJ[0]["imgs"][0] if PROJ else M / "portrait.jpg"
     archi = "".join(f'<a class="tile" href="{BV}" target="_blank" rel="noopener">{tag(src, t, 1000)}<span>{e(t)} ↗</span></a>' for src, t in archi_src)
     exp = "".join(f'<li><span class="d">{e(d)}</span><b>{e(r)}</b><span class="o">{e(o)}</span></li>' for d, r, o in T["experience"])
-    recos = "".join(f'<blockquote>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r["text"]).strip() + "”").split(chr(10)) if x.strip())}<cite><b>{e(r["who"])}</b> {e(r["role"])}</cite></blockquote>' for r in CV["recommendations"])
+    recos = "".join(f'<blockquote>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r.get("text_" + lang) or r["text"]).strip() + "”").split(chr(10)) if x.strip())}<cite><b>{e(r["who"])}</b> {e(r.get("role_" + lang) or r["role"])}</cite></blockquote>' for r in CV["recommendations"])
     dl = "".join(f'<a href="files/{f}" target="_blank" rel="noopener">{e(t)} <i>PDF ↓</i></a>' for t, f in zip(T["docs"], DOC_FILES))
     lab = T["contact_labels"]
     links = [(lab[0], CV["phone"], TEL), (lab[1], CV["email"], "mailto:" + CV["email"]),
@@ -541,7 +541,7 @@ def build(lang, pk="home", case=None):
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
-    recos = "".join(f'<blockquote><cite><b>{e(r["who"])}</b><span>{e(r["role"])}</span></cite>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r["text"]).strip() + "”").split(chr(10)) if x.strip())}</blockquote>' for r in CV["recommendations"])
+    recos = "".join(f'<blockquote><cite><b>{e(r["who"])}</b><span>{e(r.get("role_" + lang) or r["role"])}</span></cite>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r.get("text_" + lang) or r["text"]).strip() + "”").split(chr(10)) if x.strip())}</blockquote>' for r in CV["recommendations"])
     dl = "".join(f'<a class="btn" href="files/{f if f.startswith("CV_") else f.replace(".pdf", "_light.pdf")}" target="_blank" rel="noopener">{e(t)} <span>PDF ↓</span></a>' for t, f in zip(T["docs"], DOC_FILES))
     lab = T["contact_labels"]
     links = [(lab[0], CV["phone"], TEL), (lab[2], "criativovitorhugo", "https://www.linkedin.com/in/" + CV["linkedin"]),
