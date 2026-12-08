@@ -1,0 +1,20 @@
+name: site-tour (high-quality screen tour → docs/cases/<name>/video/loop.mp4)
+on:
+  workflow_dispatch:
+    inputs:
+      url_b64: { description: "start URL, base64 (keeps preview links out of the run page)", required: true }
+      name: { description: "case folder, e.g. doarq", required: true }
+permissions: { contents: write }
+jobs:
+  tour:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - env: { U: "${{ inputs.url_b64 }}", N: "${{ inputs.name }}" }
+        run: |
+          echo "::add-mask::$(echo "$U" | base64 -d)"
+          mkdir -p "docs/cases/$N/video" && python3 scripts/site_tour.py "$U" "docs/cases/$N/video/loop.mp4" 4
+          git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
+          git add "docs/cases/$N/video" && git commit -qm "tour: $N (HQ)" && (git pull --rebase -q && git push) || true

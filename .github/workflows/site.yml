@@ -1,0 +1,29 @@
+name: site
+# Personal site only (boundvisuals.com/vitorhugo), built from the FULL-RESOLUTION originals on MEGA (never the 1400 px previews).
+# Images: WebP, whole image (no crops). Old media no longer in the build are removed from i/ and v/ (keeps the server clean).
+on:
+  workflow_dispatch:
+concurrency: { group: site, cancel-in-progress: true }
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: assets, path: assets, sparse-checkout: "brand/fontes" }
+      - run: (timeout 180 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq lftp ffmpeg && pip install -q pyyaml "pillow>=11.3"
+      - name: Full-resolution originals from MEGA (finals of each project)
+        run: |
+          wget -q https://mega.nz/linux/repo/xUbuntu_24.04/amd64/megacmd-xUbuntu_24.04_amd64.deb -O megacmd.deb
+          sudo apt-get install -y -qq ./megacmd.deb >/dev/null
+          python3 -c "
+          import yaml
+          r=yaml.safe_load(open('projects/registry.yml')); r=r.get('projects',r) if isinstance(r,dict) else r
+          print('\n'.join(f\"{p['id']} {p['mega']}\" for p in r if p.get('mega') and p['id']!='daily-study-2026'))" > megas.txt
+          while read id link; do mkdir -p "hires/$id"; (cd /tmp && bash "$GITHUB_WORKSPACE/scripts/fetch_finals.sh" "$link" "$GITHUB_WORKSPACE/hires/$id" | tail -2) || echo "fetch failed $id"; find "hires/$id" -iname '*.mp4' -o -iname '*.mov' | xargs -r rm; done < megas.txt
+          du -sh hires/* || true
+      - run: python scripts/build_vitorhugo.py site assets && du -sh site site/i
+      - env: { H: "${{ secrets.FTP_HOST }}", U: "${{ secrets.FTP_USER }}", P: "${{ secrets.FTP_PASS }}" }
+        run: |
+          echo "::add-mask::$P"
+          lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; mirror -R --delete --parallel=4 site/i /public_html/vitorhugo/i; mirror -R --delete --parallel=2 site/v /public_html/vitorhugo/v; mirror -R --only-newer --parallel=4 --exclude-glob i/* --exclude-glob v/* site /public_html/vitorhugo; bye" "$H" 2>&1 | sed -E 's#ftp://[^ ]*@#ftp://***@#g' | tail -5

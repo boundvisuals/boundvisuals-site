@@ -1,6 +1,8 @@
 #!/bin/bash
 # Personal site only (boundvisuals.com/vitorhugo): light build, no Chromium/PDFs. Triggered by config/site_request.txt.
 set -u
+# RETIRED 08/12: the server only has 1400 px previews, so it would replace the full-quality site. Deploy = GitHub workflow site.yml.
+echo "$(date '+%F %T') server_site.sh retired: use the GitHub workflow site.yml" >> "$HOME/bv/site.log"; exit 0
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MALLOC_ARENA_MAX=2
 B="$HOME/bv"; R="$B/repo"; W="$HOME/public_html"; export PATH="$B/env/bin:$PATH"
 exec 8>"$B/site.lock"; flock -n 8 || exit 0

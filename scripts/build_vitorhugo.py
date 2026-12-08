@@ -28,18 +28,29 @@ TEL = "tel:" + CV["phone"].replace(" ", "")
 _cache = {}
 
 
-def pic(src, w=1600, name=None):
-    """Whole image (never cropped), resized, progressive JPEG. Returns (url, w, h). Each file is written once."""
-    key = (str(src), w, name)
+def pic(src, w=1400, name=None, q=88, fmt="webp"):
+    """Whole image, never cropped (original ratio kept), resized only when larger than w.
+    WebP (method 6, near-lossless quality) = smallest file at full visual quality. fmt="jpg" only for og:image."""
+    key = (str(src), w, name, q, fmt)
     if key in _cache:
         return _cache[key]
-    src = pathlib.Path(src); name = name or (src.stem[:60] + ".jpg")
-    im = Image.open(src).convert("RGB")
+    src = pathlib.Path(src); ext = ".jpg" if fmt == "jpg" else ".webp"
+    name = (pathlib.Path(name).stem if name else src.stem[:60]) + ext
+    im = Image.open(src); im = im.convert("RGB")
     if im.width > w:
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    im.save(OUT / "i" / name, "JPEG", quality=84, optimize=True, progressive=True)
+    if fmt == "jpg":
+        im.save(OUT / "i" / name, "JPEG", quality=90, optimize=True, progressive=True, subsampling=0)
+    else:
+        im.save(OUT / "i" / name, "WEBP", quality=q, method=6)
     _cache[key] = (f"i/{name}", im.width, im.height)
     return _cache[key]
+
+
+def full(src, name=None):
+    """Lightbox version: up to 3000 px, higher quality."""
+    n = (pathlib.Path(name).stem if name else pathlib.Path(src).stem[:60]) + "-f"
+    return pic(src, 3000, n, 92)[0]
 
 
 def tag(src, alt, w=1600, cls=""):
@@ -163,7 +174,7 @@ TX = {
    bv_go="See the 3D work on Bound Visuals",
    tools=TOOLS,
    h_about="Hello, I’m Vítor Hugo.", k_recos="What they say about me", recos_n="{n} recommendations on LinkedIn · drag or scroll sideways", flora="Open the Flora AI canvas", flora_s="See every node of this project in Flora AI, view only.", flora_t="Flora AI canvas", k_method="My method", method_sub="Behind this work there is a written method: production bibles, pipeline notes, plans and decision logs I built and keep improving. These documents stay private. This is what each one covers; I am happy to walk through them in an interview.", method_lock="Private · walkthrough on request", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Design, photography, video and websites.", arc_sub="Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
-   jump="Jump to the archive ↓", more_l="Show more ({n})", legal_t="Legal", privacy_t="Privacy", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Chamada para rede móvel nacional · Call to a national mobile network", lab_link="Lab",
+   jump="Jump to the archive ↓", more_l="Show more ({n})", legal_t="Legal", privacy_t="Privacy", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Call to a national mobile network", lab_link="Lab",
    lab_t="Lab", lab_sub="This is my lab: the place where I work freely. Drafts, experiments, tests and unfinished projects, shown as they are. It’s how I learn, and where new ideas start.", lab_cats={}),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
    sub="Imagens e filmes <b>3D</b>. Imagem, vídeo e áudio com <b>AI</b>, dirigidos como uma produção a sério, nunca genéricos. <b>Multimédia</b>: imagem, vídeo, design, design de performance, anúncios, web, apps e software, para marcas que precisam de vender e de render.",
@@ -202,7 +213,7 @@ def case_docs(c, lang, d):
         pages = sorted((d / (str(pathlib.Path(D[1]).with_suffix("")) + "-pages")).glob("*.jpg"))
         tl = ""
         for i, pg in enumerate(pages):
-            u, W, H = pic(pg, 1800, f"case-{c['id']}-{pdf.stem[:30]}-{i:02d}.jpg".replace(" ", "_"))
+            u, W, H = pic(pg, 1800, f"case-{c['id']}-{pdf.stem[:30]}-{i:02d}".replace(" ", "_"), 90)
             tl += f'<figure class="t" data-c="doc" data-p="doc" data-name="{e(lab)} · {i + 1}/{len(pages)}" data-full="{u}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(lab)} p. {i + 1}" loading="lazy" decoding="async"></div></figure>'
         h += (f'<div class="doc-h"><b>{e(lab)}</b><a class="btn" href="files/cases/{fn}" target="_blank" rel="noopener">PDF ↓</a></div>'
               f'<div class="grid all docg">{tl}</div>')
@@ -217,7 +228,7 @@ def case_method(c, lang, X):
         t = m[1] if lang == "pt" else m[0]; tz = m[4] if lang == "pt" else m[3]
         im = ""
         if (d / m[5]).exists():
-            u, W, H = pic(d / m[5], 640, f"case-{c['id']}-m{i:02d}.jpg")
+            u, W, H = pic(d / m[5], 640, f"case-{c['id']}-m{i:02d}")
             im = f'<div class="mc-im"><img src="{u}" width="{W}" height="{H}" alt="" loading="lazy" decoding="async"><span>🔒</span></div>'
         h += f'<article class="mc">{im}<div><b>{e(t)}</b><i>{e(m[2])}</i><p>{e(tz)}</p></div></article>'
     return (f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>03</i>{e(X["k_method"])}</div><p class="wsub">{e(X["method_sub"])}</p></div></div>'
@@ -232,7 +243,7 @@ def case_html(c, lang, X, UI):
     d = CD / c["dir"]
     vid = ""
     vl = c.get("videos") or ([["", c["video"]]] if c.get("video") else [])
-    pu = pic(d / c["poster"], 2400, f"case-{c['id']}-poster.jpg")[0] if c.get("poster") else ""
+    pu = pic(d / c["poster"], 1920, f"case-{c['id']}-poster", 92)[0] if c.get("poster") else ""
     for k, vv in enumerate(vl):
         lab, f = vv[0], vv[1]
         if lang == "pt" and len(vv) > 2:
@@ -251,10 +262,10 @@ def case_html(c, lang, X, UI):
         h = ""
         for pat in pats:
             for f in sorted(d.glob(pat)):
-                u, W, H = pic(f, 2400, f"case-{c['id']}-{f.parent.name}-{f.stem}.jpg")
+                u, W, H = pic(f, 1400, f"case-{c['id']}-{f.parent.name}-{f.stem}"); uf = full(f, f"case-{c['id']}-{f.parent.name}-{f.stem}")
                 cap = re.sub(r"^\d+_", "", f.stem).replace("-", " ").capitalize() if caps else cfld(c, "title", lang)
                 cap = cap.replace("Floraai", "Flora AI").replace("floraai", "Flora AI")
-                h += f'<figure class="t" data-c="{group}" data-p="{group}" data-name="{e(cap)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"></div>{"<figcaption><b>" + e(cap) + "</b></figcaption>" if caps else ""}</figure>'
+                h += f'<figure class="t" data-c="{group}" data-p="{group}" data-name="{e(cap)}" data-full="{uf}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"></div>{"<figcaption><b>" + e(cap) + "</b></figcaption>" if caps else ""}</figure>'
         return h
     lk = "".join(f'<a class="btn" href="{e(L[1])}" target="_blank" rel="noopener">{e(L[2] if lang == "pt" and len(L) > 2 else L[0])} ↗</a>' for L in c.get("links", []))
     return (f'<div class="cs-h"><a class="bk" href="../">← {e(UI["work"])}</a><div class="k">{e(X["case"])} · {e(cfld(c, "type", lang))}</div>'
@@ -287,13 +298,13 @@ def lab_tiles(lang):
             if f.suffix.lower() == ".mp4":
                 shutil.copy(f, OUT / "i" / (nm + ".mp4"))
                 post = f.with_suffix(".jpg")
-                u, W, H = pic(post, 1600, nm + ".jpg") if post.exists() else ("", 16, 9)
+                u, W, H = pic(post, 1400, nm) if post.exists() else ("", 16, 9)
                 snd = ' data-sound="1"' if it.get("sound") else ""
                 media = f'<video src="i/{nm}.mp4" poster="{u}" width="{W}" height="{H}" muted loop playsinline preload="none" disablepictureinpicture></video>'
-                tiles.append(f'<figure class="t" data-c="{cat}" data-p="lab" data-name="{e(title)}" data-full="i/{nm}.mp4" data-poster="{u}"{snd}><div class="im">{media}{"<span class=pl>🔊</span>" if snd else ""}</div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
+                tiles.append(f'<figure class="t{" w2" if W / H > 1.3 else ""}" data-c="{cat}" data-p="lab" data-name="{e(title)}" data-full="i/{nm}.mp4" data-poster="{u}"{snd}><div class="im">{media}{"<span class=pl>🔊</span>" if snd else ""}</div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
             else:
-                u, W, H = pic(f, 2400, nm + ".jpg")
-                tiles.append(f'<figure class="t" data-c="{cat}" data-p="lab" data-name="{e(title)}" data-full="{u}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(title)}" loading="lazy" decoding="async"></div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
+                u, W, H = pic(f, 1400, nm); uf = full(f, nm)
+                tiles.append(f'<figure class="t{" w2" if W / H > 1.3 else ""}" data-c="{cat}" data-p="lab" data-name="{e(title)}" data-full="{uf}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(title)}" loading="lazy" decoding="async"></div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
     return tiles, cats
 
 
@@ -352,7 +363,7 @@ def legal_html(lang, X):
 <h2 id="legal">Legal notice</h2>
 <dl><dt>Service provider</dt><dd>{L["name"]}, self-employed (Vítor Hugo · Bound Visuals)</dd>
 <dt>Tax number (NIF)</dt><dd>PT {L["nif"]}</dd><dt>Address</dt><dd>{L["addr"]}</dd><dt>Email</dt><dd>{mails}</dd>
-<dt>Phone</dt><dd><a href="{TEL}">{ph}</a> <small>({note} · Call to a national mobile network)</small></dd></dl>
+<dt>Phone</dt><dd><a href="{TEL}">{ph}</a> <small>(Call to a national mobile network)</small></dd></dl>
 <h2 id="complaints">Complaints and dispute resolution</h2>
 <p>You can file a complaint in the Portuguese <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Electronic Complaints Book (Livro de Reclamações)</a>.</p>
 <p>In a consumer dispute, consumers may turn to an Alternative Dispute Resolution entity: <a href="https://www.triave.pt" target="_blank" rel="noopener">TRIAVE · Consumer Arbitration Centre of Ave, Tâmega and Sousa</a>, competent for Penafiel, or <a href="https://www.cniacc.pt" target="_blank" rel="noopener">CNIACC · National Consumer Arbitration Centre</a>. More at the <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">Portuguese Consumer Portal</a>.</p>
@@ -426,7 +437,7 @@ def build(lang, pk="home", case=None):
     for P in PROJ:
         meta = " · ".join(x for x in [str(P["client"] or ""), str(P["year"] or "")] if x)
         for k, src in enumerate(P["imgs"]):
-            u, W, H = pic(src, 2000)
+            u, W, H = pic(src, 1400)
             tiles3.append((k, P, u, W, H, meta))
     tiles3.sort(key=lambda x: (x[0], [q["id"] for q in PROJ].index(x[1]["id"])))
     secmap = {}
@@ -438,7 +449,7 @@ def build(lang, pk="home", case=None):
     for f in (sorted(M.glob("ai-*.jpg")) if VH.get("ai_tiles", True) else []):
         if secmap.get(f.name, "x") == "Workflows" or "workflow" in secmap.get(f.name, "").lower():
             continue
-        u, W, H = pic(f, 2000)
+        u, W, H = pic(f, 1400)
         tilesA.append((u, W, H, secmap.get(f.name, "AI")))
     MMD = M / "mm"
     MM = json.loads((MMD / "catalog.json").read_text(encoding="utf-8"))
@@ -446,11 +457,11 @@ def build(lang, pk="home", case=None):
     for it in MM:
         if it["file"] in HIDE:
             continue
-        u, W, H = pic(MMD / it["file"], 2000)
+        u, W, H = pic(MMD / it["file"], 1400); it["_full"] = full(MMD / it["file"])
         vid = ""
         if it.get("video"):
             shutil.copy(MMD / it["video"], OUT / "i" / it["video"]); vid = f"i/{it['video']}"
-        tilesM[it["cat"]].append((u, W, H, it["cap"], vid, it.get("url", "")))
+        tilesM[it["cat"]].append((u, W, H, it["cap"], vid, it.get("url", ""), it["_full"]))
     out = []
     from itertools import zip_longest
     lists = [("3d", tiles3), ("ai", tilesA)] + [(c, tilesM[c]) for c in ("photo", "web", "video", "design")]
@@ -469,7 +480,7 @@ def build(lang, pk="home", case=None):
                 u, W, H, sname = x
                 out.append(f'<figure class="t" data-c="ai" data-p="ai" data-name="AI · {e(sname)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="AI · {e(sname)}" loading="lazy" decoding="async"></div><figcaption><b>AI</b><span>{e(sname)}</span></figcaption></figure>')
             else:
-                u, W, H, cap, vid, url = x
+                u, W, H, cap, vid, url, uf = x
                 head, _, rest = cap.partition(" · ")
                 if url and not vid:
                     host = url.split("/")[2].replace("www.", "")
@@ -478,8 +489,8 @@ def build(lang, pk="home", case=None):
                     continue
                 media = (f'<video src="{vid}" poster="{u}" width="{W}" height="{H}" muted loop playsinline preload="none" disablepictureinpicture></video>' if vid
                          else f'<img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async">')
-                full = vid or u
-                out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{full}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
+                fl = vid or uf
+                out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-full="{fl}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
     SEL = 12
     cof = lambda h: re.search(r'data-c="(\w+)"', h).group(1)
     ctiles = []
@@ -487,7 +498,7 @@ def build(lang, pk="home", case=None):
         d = CD / c["dir"]
         if not (d / c.get("poster", "x")).exists():
             continue
-        pu, PW_, PH_ = pic(d / c["poster"], 1600, f"case-{c['id']}.jpg")
+        pu, PW_, PH_ = pic(d / c["poster"], 1400, f"case-{c['id']}")
         lp = ""
         if c.get("loop") and (d / c["loop"]).exists():
             shutil.copy(d / c["loop"], OUT / "i" / f"case-{c['id']}-loop.mp4"); lp = f"i/case-{c['id']}-loop.mp4"
@@ -536,7 +547,7 @@ def build(lang, pk="home", case=None):
     lead = "".join(f'<span class="wd"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(str(T["lead"]).split()))
     jsonld = ('{"@context":"https://schema.org","@type":"Person","name":"Vítor Hugo","jobTitle":"3D Artist · AI Image & Video Specialist","url":"%s/vitorhugo/","email":"%s","telephone":"%s","sameAs":["https://www.linkedin.com/in/%s","https://www.behance.net/%s","https://www.instagram.com/%s","%s"]}'
               % (BV, CV["email"], CV["phone"], CV["linkedin"], CV["behance"], ig, BV))
-    pic(M / "portrait.jpg", 900)
+    pic(M / "portrait.jpg", 1200, "portrait", 90)
     page = open("scripts/vitorhugo_template.html", encoding="utf-8").read()
     workurl = ("work/" if lang == "en" else "work/")
     homeurl = ("../" if lang == "en" else "../")
@@ -560,11 +571,11 @@ def build(lang, pk="home", case=None):
         filters_h = bar(lcats, lt) if lt else ""
         grid = "".join(lt)
         workhead = f'<h1 class="wh">Lab<sup>{len(lt)}</sup></h1><p class="wsub">{e(X["lab_sub"])}</p>'
-        page = page.replace('class="grid all" id="grid"', 'class="grid all" id="grid" data-lim="12"')
+        page = page.replace('class="grid all" id="grid"', 'class="grid all lab" id="grid" data-lim="12"')
         more = "" if lt else f'<p class="wsub" style="margin-top:6vh">{e(X["soon"])}…</p>'
         about_href, contact_href, top_href, work_href = "../#about", "#contact", "../", "../work/"
     elif pk == "legal":
-        page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S)
+        page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S).replace('content="index,follow,max-image-preview:large"', 'content="noindex,nofollow"')
         workhead, grid, filters_h, more = legal_html(lang, X), "", "", ""
         about_href, contact_href, top_href, work_href = "../#about", "#contact", "../", "../work/"
     if pk == "home":
@@ -577,12 +588,12 @@ def build(lang, pk="home", case=None):
     feat = ""
     page = page.replace('href="#top" class="sc"', f'href="{top_href}" class="sc"').replace('href="#work"', f'href="{work_href}"').replace('href="#about"', f'href="{about_href}"').replace('href="#contact"', f'href="{contact_href}"')
     tabs = "".join(f'<button role="tab" data-p="{k}"{" class=on" if i == 0 else ""}>{e(l)}</button>' for i, (k, l) in enumerate(X["tabs"]))
-    portrait = f'<img class="pt" src="i/portrait.jpg" alt="Vítor Hugo" width="900" height="900" loading="lazy">'
+    portrait = f'<img class="pt" src="i/portrait.webp" alt="Vítor Hugo" width="1200" height="1200" loading="lazy" decoding="async">'
     nav = {"HOME": base or "./", "WORK_HREF": "#top" if pk == "work" else base + "work/", "LAB_HREF": "#top" if pk == "lab" else base + "lab/",
            "WHAT_HREF": "#what" if pk == "home" else base + "#what", "ABOUT_HREF": "#about" if pk == "home" else base + "#about",
            "ON_WORK": ' class="on"' if pk in ("work", "case") else "", "ON_LAB": ' class="on"' if pk == "lab" else "", "N_WHAT": e(X["what_n"]), "TABS": tabs, "PORTRAIT": portrait}
     rep = {**nav, "LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(f"{cfld(case, "title", lang)} — Vítor Hugo" if pk == "case" else ("Lab — Vítor Hugo" if pk == "lab" else (X["legal_t"] + " — Vítor Hugo" if pk == "legal" else T["title"]))), "DESC": e(cfld(case, "summary", lang) if pk == "case" else T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}{'lab/' if pk == 'lab' else ''}{'legal/' if pk == 'legal' else ''}{('work/' + case['id'] + '/') if pk == 'case' else ''}", "BV": BV,
-           "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": e(X["about_n"]),
+           "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 1600, 'og', 90, 'jpg')[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": e(X["about_n"]),
            "N_CONTACT": UI["contact"], "N_LIGHT": UI["light"], "N_DARK": UI["dark"], "OTHER_HREF": other[1], "OTHER_LANG": other[2], "OTHER": other[0],
            "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters_h, "GRID": grid, "WORKHEAD": workhead, "MORE": more,
            "ABOUT_K": e(T["about_k"]), "ABOUT_WORDS": words, "HOW": e(T["how_i_work"]), "EXP_K": e(T["exp_k"]), "EXP": exp, "DOCS_K": e(T["docs_k"]), "DOCS": dl,
@@ -632,7 +643,7 @@ print("site ok (en + pt)", len(list((OUT / "i").iterdir())), "images")
 
 import datetime as _dt
 _today = _dt.date.today().isoformat()
-_urls = ["", "work/", "lab/", "legal/", "pt/", "pt/work/", "pt/lab/", "pt/legal/"] + [f"{l}work/{c['id']}/" for c in CASES for l in ("", "pt/")]
+_urls = ["", "work/", "lab/", "pt/", "pt/work/", "pt/lab/"] + [f"{l}work/{c['id']}/" for c in CASES for l in ("", "pt/")]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(
     f'<url><loc>{BV}/vitorhugo/{u}</loc><lastmod>{_today}</lastmod>'
     f'<xhtml:link rel="alternate" hreflang="en" href="{BV}/vitorhugo/{u.replace("pt/", "")}"/>'
