@@ -1,5 +1,5 @@
--rw-r--r-- 1026     1029         6777 Nov  2 20:48 /public_html/wp-content/mu-plugins/bv-seo.php
--rw-r--r-- 1026     1029        52487 Oct 10  2024 /public_html/wp-content/mu-plugins/health-check-troubleshooting-mode.php
+-rw-r--r-- 1026     1029         6777 Dec  8 20:24 /public_html/wp-content/mu-plugins/bv-seo.php
+-rw-r--r-- 1026     1029         1022 Dec  8 20:24 /public_html/wp-content/mu-plugins/bv-tweaks.php
 /public_html/wp-content/themes/index.php
 /public_html/wp-content/themes/stockholm/
 /public_html/wp-content/themes/stockholm-child/
