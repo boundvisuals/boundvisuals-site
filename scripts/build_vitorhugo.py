@@ -201,7 +201,7 @@ def case_docs(c, lang, d):
     k = "Documentation" if lang == "en" else "Documentação"
     sub = ("The short note I delivered with the work. Click a page to read it, or download the PDF."
            if lang == "en" else "A nota curta que entreguei com o trabalho. Clica numa página para a ler, ou descarrega o PDF.")
-    h = f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>{"04" if c.get("method") else "03"}</i>{k}</div><p class="wsub">{sub}</p></div></div>'
+    h = f'<div class="sh cs-s"><div><div class="k"><i>{"04" if c.get("method") else "03"}</i>{k}</div><p class="wsub">{sub}</p></div></div>'
     (OUT / "files" / "cases").mkdir(parents=True, exist_ok=True)
     for D in c["docs"]:
         lab = D[2] if lang == "pt" and len(D) > 2 else D[0]
@@ -231,12 +231,20 @@ def case_method(c, lang, X):
             u, W, H = pic(d / m[5], 640, f"case-{c['id']}-m{i:02d}")
             im = f'<div class="mc-im"><img src="{u}" width="{W}" height="{H}" alt="" loading="lazy" decoding="async"><span>🔒</span></div>'
         h += f'<article class="mc">{im}<div><b>{e(t)}</b><i>{e(m[2])}</i><p>{e(tz)}</p></div></article>'
-    return (f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>03</i>{e(X["k_method"])}</div><p class="wsub">{e(X["method_sub"])}</p></div></div>'
+    return (f'<div class="sh cs-s"><div><div class="k"><i>03</i>{e(X["k_method"])}</div><p class="wsub">{e(X["method_sub"])}</p></div></div>'
             f'<div class="mg">{h}</div><p class="lock">{e(X["method_lock"])}</p>')
 
 
 def flora_btn(c, X, cls="btn pri"):
     return f'<a class="{cls} fb" href="{e(c["flora"])}" target="_blank" rel="noopener"><span class="fdot"></span>{e(X["flora"])} ↗</a>' if c.get("flora") else ""
+
+
+def next_case(c, lang):
+    live = [x for x in CASES if (CD / x["dir"] / x.get("poster", "x")).exists()]
+    if len(live) < 2:
+        return ""
+    n = live[(live.index(c) + 1) % len(live)]
+    return f'<a class="nxc" href="../{n["id"]}/"><span>{"Next case" if lang == "en" else "Próximo case"}</span><b>{e(cfld(n, "title", lang))} →</b></a>'
 
 
 def case_html(c, lang, X, UI):
@@ -257,7 +265,7 @@ def case_html(c, lang, X, UI):
         vid += f'<div class="cs-v{" vt" if vert else ""}"><video{" style=view-transition-name:hero" if k == 0 else ""} controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
     facts = [(X["c_for"], cfld(c, "client", lang)), (X["c_year"], c.get("year", "")), (X["c_type"], cfld(c, "type", lang)), (X["c_tools"], c.get("tools", ""))]
     fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
-    txt = "".join(f'<div><div class="k">{e(lab)}</div><p>{e(cfld(c, key, lang))}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
+    txt = "".join(f'<div class="cs-r"><div class="k">{e(lab)}</div><p>{e(cfld(c, key, lang))}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
     def figs(pats, group, caps):
         h = ""
         for pat in pats:
@@ -273,10 +281,10 @@ def case_html(c, lang, X, UI):
             f'{"<div class=cta style=margin-top:18px>" + flora_btn(c, X) + "<span class=fs>" + e(X["flora_s"]) + "</span></div>" if c.get("flora") else ""}<div class="cs-f">{fx}</div>'
             f'{"<p class=cs-n>" + e(cfld(c, "note", lang)) + "</p>" if c.get("note") else ""}</div>{vid}'
             f'<div class="cs-t">{txt}</div>'
-            f'<div class="sh"><div><div class="k"><i>01</i>{e(cfld(c, "finals_label", lang) or X["c_finals"])}</div></div></div><div class="grid all">{figs(c.get("finals", []), "fin", False)}</div>'
-            + (f'<div class="sh" style="margin-top:6vh"><div><div class="k"><i>02</i>{e(cfld(c, "process_label", lang) or X["c_process"])}</div></div>{flora_btn(c, X, "btn")}</div><div class="grid all g4">{figs(c.get("process", []), "proc", True)}</div>' if c.get("process") else "") +
+            f'<div class="sh cs-s"><div><div class="k"><i>01</i>{e(cfld(c, "finals_label", lang) or X["c_finals"])}</div></div></div><div class="grid all">{figs(c.get("finals", []), "fin", False)}</div>'
+            + (f'<div class="sh cs-s"><div><div class="k"><i>02</i>{e(cfld(c, "process_label", lang) or X["c_process"])}</div></div>{flora_btn(c, X, "btn")}</div><div class="grid all g4">{figs(c.get("process", []), "proc", True)}</div>' if c.get("process") else "") +
             f'{case_method(c, lang, X)}{case_docs(c, lang, d)}'
-            f'<div class="cta" style="margin-top:5vh">{flora_btn(c, X)}{lk}</div>')
+            f'<div class="cta" style="margin-top:clamp(40px,8vh,90px)">{flora_btn(c, X)}{lk}</div>' + next_case(c, lang))
 
 
 def lab_tiles(lang):
@@ -475,7 +483,7 @@ def build(lang, pk="home", case=None):
             if kind == "3d":
                 k, P, u, W, H, meta = x
                 href = P.get("bv_url") or BV
-                out.append(f'<a class="t" data-c="3d" data-cur="↗" href="{e(href)}" target="_blank" rel="noopener"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(P["title"])}" loading="lazy" decoding="async"></div><figcaption><b>{e(P["title"])}</b><span>{e(meta)} · Bound Visuals ↗</span></figcaption></a>')
+                out.append(f'<a class="t" data-c="3d" data-g="{P["id"]}" data-cur="↗" href="{e(href)}" target="_blank" rel="noopener"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(P["title"])}" loading="lazy" decoding="async"></div><figcaption><b>{e(P["title"])}</b><span>{e(meta)} · Bound Visuals ↗</span></figcaption></a>')
             elif kind == "ai":
                 u, W, H, sname = x
                 out.append(f'<figure class="t" data-c="ai" data-p="ai" data-name="AI · {e(sname)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="AI · {e(sname)}" loading="lazy" decoding="async"></div><figcaption><b>AI</b><span>{e(sname)}</span></figcaption></figure>')
@@ -505,7 +513,7 @@ def build(lang, pk="home", case=None):
         media = (f'<video src="{lp}" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp
                  else f'<img src="{pu}" width="{PW_}" height="{PH_}" alt="{e(cfld(c, "title", lang))}" loading="lazy">')
         href = (f"work/{c['id']}/" if pk == "home" else f"{c['id']}/")
-        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
+        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" data-g="case-{c['id']}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
     FOCUS_C = ("3d", "ai", "p3d", "aiimg", "aivid", "anim", "app")
     focus = ctiles + [h for h in out if cof(h) in FOCUS_C]
     arch = [h for h in out if cof(h) not in FOCUS_C]
@@ -517,7 +525,7 @@ def build(lang, pk="home", case=None):
             if per.get(key, 0) >= 3:
                 continue
             per[key] = per.get(key, 0) + 1; pick.append(h)
-        grid = "".join(pick[:SEL])
+        grid = "".join(focus)
     else:
         grid = "".join(focus)
     FC = TX[lang]["fcats"]; AC = TX[lang]["acats"]; soon = TX[lang]["soon"]
@@ -529,7 +537,7 @@ def build(lang, pk="home", case=None):
         return h
     filters = bar(FC, focus)
     afl = bar([(c, l) for c, l in AC if any(cof(x) == c for x in arch)], arch)
-    archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="fl">{afl}</div><div class="grid all" data-lim="12">{"".join(arch)}</div></section>' 
+    archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="fl">{afl}</div><div class="grid all" data-lim="12" data-shuffle>{"".join(arch)}</div></section>' 
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
@@ -561,7 +569,7 @@ def build(lang, pk="home", case=None):
         page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S).replace('class="grid" id="grid"', 'class="grid all" id="grid"')
         filters_h = filters
         workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(focus)}</sup></h1><p class="wsub">{e(X["work_sub"])}</p><a class="jmp" href="#archive">{e(X["jump"])}</a>'
-        page = page.replace('class="grid all" id="grid"', 'class="grid all" id="grid" data-lim="12"')
+        page = page.replace('class="grid all" id="grid"', 'class="grid all" id="grid" data-lim="12" data-shuffle')
         more = "</section>" + archive + "<section hidden>"
         about_href, contact_href, top_href = homeurl + "#about", "#contact", homeurl
         work_href = "#top"
@@ -571,7 +579,7 @@ def build(lang, pk="home", case=None):
         filters_h = bar(lcats, lt) if lt else ""
         grid = "".join(lt)
         workhead = f'<h1 class="wh">Lab<sup>{len(lt)}</sup></h1><p class="wsub">{e(X["lab_sub"])}</p>'
-        page = page.replace('class="grid all" id="grid"', 'class="grid all lab" id="grid" data-lim="12"')
+        page = page.replace('class="grid all" id="grid"', 'class="grid all lab" id="grid" data-lim="12" data-shuffle')
         more = "" if lt else f'<p class="wsub" style="margin-top:6vh">{e(X["soon"])}…</p>'
         about_href, contact_href, top_href, work_href = "../#about", "#contact", "../", "../work/"
     elif pk == "legal":
@@ -579,7 +587,7 @@ def build(lang, pk="home", case=None):
         workhead, grid, filters_h, more = legal_html(lang, X), "", "", ""
         about_href, contact_href, top_href, work_href = "../#about", "#contact", "../", "../work/"
     if pk == "home":
-        page = page.replace("<!--H-->", "").replace("<!--/H-->", "")
+        page = page.replace("<!--H-->", "").replace("<!--/H-->", "").replace('class="grid" id="grid"', f'class="grid" id="grid" data-shuffle data-pick="{SEL}"')
         filters_h = ""
         workhead = f'<div class="sh sec rv" style="padding-top:clamp(22px,4vh,48px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])} →</a></div>'
         more = f'<div class="more"><a class="btn pri" href="{workurl}">{e(X["see_all"])} →</a></div>'
