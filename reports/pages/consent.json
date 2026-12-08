@@ -8,9 +8,9 @@
   "https://www.boundvisuals.com/wp-content/plugins/pixelyoursite/dist/scripts/public.js?ver=11.4.7.1",
   "https://stats.wp.com/e-202650.js",
   "https://ssl.google-analytics.com/ga.js",
-  "https://ssl.google-analytics.com/r/__utm.gif?utmwv=5.7.2&utms=1&utmn=1403861502&utmhn=www.boundvisuals.com&utmcs=UTF-8&utmsr=1280x720&utmvp=1280x720&utmsc=24-bi",
-  "https://www.google-analytics.com/g/collect?v=2&tid=G-9CWHCJLG72&gtm=45je6c70v884686470za208zd884686470xf1&_p=1796751416824&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=3219",
-  "https://pixel.wp.com/g.gif?v=ext&blog=200336733&post=2970&tz=0&srv=www.boundvisuals.com&j=1%3A16.4&host=www.boundvisuals.com&ref=&fcp=3312&rand=0.96793779440570"
+  "https://ssl.google-analytics.com/r/__utm.gif?utmwv=5.7.2&utms=1&utmn=564639957&utmhn=www.boundvisuals.com&utmcs=UTF-8&utmsr=1280x720&utmvp=1280x720&utmsc=24-bit",
+  "https://www.google-analytics.com/g/collect?v=2&tid=G-9CWHCJLG72&gtm=45je6c70v884686470za208zd884686470xf1&_p=1796751543848&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=8970",
+  "https://pixel.wp.com/g.gif?v=ext&blog=200336733&post=2970&tz=0&srv=www.boundvisuals.com&j=1%3A16.4&host=www.boundvisuals.com&ref=&fcp=3356&rand=0.28209115655323"
  ],
  "cookies": [
   "_GRECAPTCHA @ www.google.com",
@@ -23,5 +23,19 @@
   "_ga_9CWHCJLG72 @ .boundvisuals.com",
   "_ga @ .boundvisuals.com"
  ],
- "banner_text": ""
+ "banner_text": "",
+ "snippets": [
+  "sha384-Zx8ijUQvi289DhK2tX/VDWxlUZSZu+HvV2ONyCK8kej9PeTMflozlh2lTMpxeTav\"></script><script type=\"text/javascript\" async=\"\" src=\"https://ssl.google-analytics.com/ga.js\"></script><script id=\"pys-bot-detection\">window.pysBotDetection={\"enabled\":true,\"agents\":[\"yandexbot\",\"yandexaccessibilitybot\",\"yandexmobilebot\",\"yandexdirectd",
+  "ldOblique.ttf') format('truetype');     font-weight: 600;     font-style: italic; } </style>  <script async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=G-9CWHCJLG72\"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}gtag('js', new Date()); gtag('set', 'cookie_domain', '",
+  "</style>  <script async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=G-9CWHCJLG72\"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}gtag('js', new Date()); gtag('set', 'cookie_domain', 'auto'); gtag('set', 'cookie_flags', 'SameSite=None;Secure'); window.addEventL",
+  "tps://www.googletagmanager.com/gtag/js?id=G-9CWHCJLG72\"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}gtag('js', new Date()); gtag('set', 'cookie_domain', 'auto'); gtag('set', 'cookie_flags', 'SameSite=None;Secure'); window.addEventListener('load', function () {     ",
+  "er.com/gtag/js?id=G-9CWHCJLG72\"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}gtag('js', new Date()); gtag('set', 'cookie_domain', 'auto'); gtag('set', 'cookie_flags', 'SameSite=None;Secure'); window.addEventListener('load', function () {     var links = document.que",
+  "pt><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}gtag('js', new Date()); gtag('set', 'cookie_domain', 'auto'); gtag('set', 'cookie_flags', 'SameSite=None;Secure'); window.addEventListener('load', function () {     var links = document.querySelectorAll('a');     for (let i = 0",
+  " links[i].addEventListener('click', function(e) {             var n = this.href.includes(\"www.boundvisuals.com\");             if (n == false) {                 gtag('event', 'click', {'event_category': 'external links','event_label' : this.href});             }         });         }     });       gtag('config', \"G-9CWHCJLG7",
+  "se) {                 gtag('event', 'click', {'event_category': 'external links','event_label' : this.href});             }         });         }     });       gtag('config', \"G-9CWHCJLG72\" , {});  </script>  <!-- Bound Visuals SEO --> <meta name=\"description\" content=\"Bound Visuals is Vítor Hugo's 3D brand in Portugal, ded",
+  "      gtag('event', 'click', {'event_category': 'external links','event_label' : this.href});             }         });         }     });       gtag('config', \"G-9CWHCJLG72\" , {});  </script>  <!-- Bound Visuals SEO --> <meta name=\"description\" content=\"Bound Visuals is Vítor Hugo's 3D brand in Portugal, dedicated to architectural",
+  "\"#\"> \t\t\t\t<span class=\"fa-stack\"> \t\t\t\t\t<i class=\"fa fa-angle-up\"></i>\t\t\t\t</span> \t\t\t</a> \t\t\t\t\t<script> \t\t\t\tvar _gaq = _gaq || []; \t\t\t\t_gaq.push(['_setAccount', 'G-9CWHCJLG72']); \t\t\t\t_gaq.push(['_trackPageview']); \t\t\t\t \t\t\t\t(function () { \t\t\t\t\tvar ga = document.createElement('script'); \t\t\t\t\tga.type = 'text/javascript'; \t\t\t\t\tga.async ",
+  ".type = 'text/javascript'; \t\t\t\t\tga.async = true; \t\t\t\t\tga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js'; \t\t\t\t\tvar s = document.getElementsByTagName('script')[0]; \t\t\t\t\ts.parentNode.insertBefore(ga, s); \t\t\t\t})(); \t\t\t</script> \t\t\t<header class=\"page_header scrolled",
+  "256-js\" defer=\"\" src=\"https://www.boundvisuals.com/wp-content/plugins/pixelyoursite/dist/scripts/sha256.js?ver=0.11.0\"></script> <script id=\"pys-js-extra\"> var pysOptions = {\"staticEvents\":{\"facebook\":{\"init_event\":[{\"delay\":0,\"type\":\"static\",\"ajaxFire\":false,\"name\":\"PageView\",\"pixelIds\":[\"461289242247349\"],\"eventID\":\"b1d653b0-a"
+ ]
 }
