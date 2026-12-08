@@ -1,0 +1,16 @@
+      1 CookieBoxConfig
+      1 Cookies
+     18 cookie
+      1 cookie-
+      4 cookie-consent-box
+      1 cookie-consent-box-css
+      1 cookie-consent-box-js
+      2 cookie-consent-box-js-extra
+      1 cookie-pys-js
+      1 cookieExpireInDays
+      8 cookiebot
+      1 cookieconsent
+      2 cookiesandgdprpolicy
+      1 livroreclamacoes.pt/Inicio/
+      2 mailto:info@boundvisuals.com
+      2 tel:+351913215170
