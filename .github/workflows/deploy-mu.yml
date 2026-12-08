@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       target: { description: "staging or production", default: staging }
-      action: { description: "upload | remove-mu | remove-theme", default: upload }
+      action: { description: "upload | remove-mu | robots | remove-theme", default: upload }
       file: { description: "mu-plugin file for remove-mu", default: bv-seo.php }
 permissions:
   contents: write
@@ -24,6 +24,7 @@ jobs:
           case "${{ inputs.action }}" in
             upload) CMD="mkdir -pf $R/wp-content/mu-plugins; mput -O $R/wp-content/mu-plugins mu-plugins/*.php" ;;
             remove-mu) CMD="rm -f $R/wp-content/mu-plugins/${{ inputs.file || 'bv-seo.php' }}" ;;
+            robots) CMD="get $R/robots.txt -o reports/deploy/robots.before.txt; put -O $R site-root/robots.txt" ;;
             remove-theme) CMD="rm -rf $R/wp-content/themes/boundvisuals" ;;
           esac
           mkdir -p reports/deploy

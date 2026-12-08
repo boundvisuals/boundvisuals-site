@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /painel/
+
+Sitemap: https://www.boundvisuals.com/sitemaps.xml
+Sitemap: https://www.boundvisuals.com/vitorhugo/sitemap.xml
