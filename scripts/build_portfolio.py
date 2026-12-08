@@ -103,7 +103,7 @@ TOOLS = [("3D", "3ds Max · Chaos Corona · Unreal Engine · Blender · Bridge �
          ("Design & edit", "Photoshop · Illustrator · InDesign · Premiere Pro · After Effects · Lightroom · Media Encoder · Figma"),
          ("Ads, web & assistants", "Meta Ads · Google Ads · LinkedIn Ads · WordPress · HTML · CSS · JS · Claude · ChatGPT · Gemini")]
 DISC = [("3D", "3D for still and moving images, with maximum attention to detail and an experience built on emotion. Published under my 3D brand, Bound Visuals."),
-        ("AI", "Image, video and audio made with AI. Always directed and art-directed, never generic. No AI slop."),
+        ("AI", "Image, video and audio made with AI. Always directed and art-directed, never generic."),
         ("Multimedia", "Image, video, design, performance design, ads, web, apps and software. Often hybrid work, built faster with AI, for brands that need to sell and perform.")]
 SELECT = []   # filled later: best images for the CV strip
 

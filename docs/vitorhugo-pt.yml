@@ -4,11 +4,11 @@ title: "Vítor Hugo — Artista 3D de ArchViz e Produto · Imagem e Vídeo com I
 description: "Vítor Hugo é artista 3D em Portugal: visualização de arquitetura e CGI de produto, finalizados com imagem e vídeo com IA. Também anúncios de performance e design multimédia. Trabalho 3D na Bound Visuals."
 nav: { work: "Trabalho", ai: "IA", about: "Sobre", contact: "Contacto" }
 where: "Portugal · disponível para todo o mundo"
-lead: "Faço imagens e filmes com 3D, IA e olhar de designer."
+lead: "Faço imagens, filmes e trabalho digital que ficam na memória."
 cats:
   - ["3D", ["Estático", "Filme"]]
-  - ["IA", ["Filme", "Publicidade", "Animação", "Anúncios", "Imagem", "Vídeo", "Áudio"]]
-  - ["Multimédia", ["Design", "Design de anúncios de performance", "Imagem", "Vídeo", "Web", "App", "Software"]]
+  - ["AI", ["Filme", "Publicidade", "Animação", "Imagem", "Vídeo", "Áudio"]]
+  - ["Multimédia", ["Design", "Design de anúncios de performance", "Imagem", "Vídeo", "Web", "Web design", "App", "Software"]]
 ticker: "Imagem e Vídeo com IA · Arquitetura 3D · Anúncios de Performance · Design · Vídeo · ComfyUI · Seedance · Kling · Veo · Nano Banana · Unreal · Corona"
 work_k: "O que faço"
 work_h: "Uma pessoa,<br>cinco disciplinas."
@@ -63,6 +63,7 @@ docs: ["CV — longo", "CV — curto", "Portfólio — Todo o trabalho", "Portf�
 recos_k: "Recomendações · {n} no LinkedIn"
 recos_h: "O que dizem sobre mim."
 contact_k: "Contacto"
-contact_big: "Vamos criar<br>algo novo."
+contact_big: "Tens um brief que assusta?<br>Traz-me o difícil."
+contact_sub: "Eu trato dos detalhes que mais ninguém vê."
 contact_labels: ["Telefone", "Email", "LinkedIn", "Behance", "Instagram", "Marca 3D"]
 footer_bv: "A minha marca 3D → Bound Visuals ↗"

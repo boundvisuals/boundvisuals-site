@@ -220,13 +220,26 @@
   done: true
 - id: v-bio-paste
   owner: vitor
-  title: "Colar a descrição nova (docs/bio.yml) na secção Team do site da Bound Visuals (WordPress) e no About do LinkedIn"
+  title: "Atualizar o texto sobre ti em TODO o lado (descrição nova de 08/12, docs/bio.yml): WordPress Bound Visuals (About me), LinkedIn (Acerca), Behance x2, Chaos CG Connect, Indústria Criativa, Facebook, Pinterest, YouTube"
+  detail: "Texto EN e PT em https://github.com/boundvisuals/boundvisuals-site/blob/main/docs/bio.yml (LinkedIn completo no Painel → Perfil). Instagram já feito por ti (08/12). Lembrar-te até estar tudo."
 - id: v-repo-history
   owner: vitor
-  title: "Decidir: os PDFs privados (brief PixieLabs, Studio Bible, etc.) ainda estão no histórico do repositório público e no ramo 'cases'. Limpar o ramo e/ou tornar o repo privado?"
+  title: "PDFs privados no histórico do repositório: decidido 05/12 deixar como está (ramo cases apagado)"
+  done: true
 - id: c-lab-0412
   owner: claude
   title: "Lab: renders de teste CrankBrothers Stamp 2 Large (3D) + tudo de 'Working Processes' (AI) por categorias"
+  done: true
+- id: c-site-notes-0812
+  owner: claude
+  title: "Site pessoal 08/12: frase nova, descrição nova, grelhas a 3 colunas (1 no telemóvel), 'Ver mais', atalho para o Arquivo, menu mobile, recomendações com a mesma altura, CV numa faixa, letra mais pequena, 8 efeitos, páginas legais"
+  done: true
+- id: v-bv-legal
+  owner: vitor
+  title: "Site da Bound Visuals: colar a identificação legal e a nota RAL no rodapé/página de privacidade (textos prontos em docs/bv-legal-textos.md)"
+- id: v-crank-wireframes
+  owner: vitor
+  title: "(Opcional) Wireframes do CrankBrothers no Blender para a Lab"
 - id: v-instagram-bio
   owner: vitor
   title: "Instagram: nome 'Vítor Hugo · 3D | AI | Multimedia', biografia nova e 1.º link = boundvisuals.com/vitorhugo"

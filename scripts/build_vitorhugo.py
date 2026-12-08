@@ -57,9 +57,9 @@ EN = {
     "description": "Vítor Hugo is a 3D artist in Portugal: architectural visualisation and product CGI, finished with AI image and video. Also performance ads and multimedia design. 3D work at Bound Visuals.",
     "nav": {"work": "Work", "ai": "AI", "about": "About", "contact": "Contact"},
     "where": "Portugal · available worldwide",
-    "lead": "I make images and films with 3D, AI and a designer’s eye.",
+    "lead": "I make images, films and digital work that people remember.",
     "ticker": "AI Image & Video · 3D Architecture · Performance Ads · Design · Video · ComfyUI · Seedance · Kling · Veo · Nano Banana · Unreal · Corona",
-    "cats": [["3D", ["Static", "Film"]], ["AI", ["Film", "Advertising", "Animation", "Ads", "Image", "Video", "Audio"]], ["Multimedia", ["Design", "Performance ads design", "Image", "Video", "Web", "App", "Software"]]],
+    "cats": [["3D", ["Static", "Film"]], ["AI", ["Film", "Advertising", "Animation", "Image", "Video", "Audio"]], ["Multimedia", ["Design", "Performance ads design", "Image", "Video", "Web", "Web design", "App", "Software"]]],
     "work_k": "What I do", "work_h": "One person,<br>five disciplines.",
     "disc": [["AI Image & Video", "Photoreal characters, products and spaces. Lip-sync, motion, consistency across shots. ComfyUI · Seedance · Kling · Veo · Nano Banana."],
              ["3D Architecture", "Photoreal archviz — exteriors, interiors, animation. Lives at my 3D studio, Bound Visuals."],
@@ -76,7 +76,7 @@ EN = {
     "experience": [[x["dates"], x["role"], x["org"]] for x in CV["experience"]],
     "docs_k": "CV & portfolios", "docs": ["CV — long", "CV — short", "Portfolio — All work", "Portfolio — 3D", "Portfolio — AI", "Portfolio — Multimedia", "Portfolio — Design"],
     "recos_k": "Recommendations · {n} on LinkedIn", "recos_h": "What they say about me.",
-    "contact_k": "Contact", "contact_big": "Let’s make<br>something new.",
+    "contact_k": "Contact", "contact_big": "Got a brief that scares you?<br>Bring me the hard one.", "contact_sub": "I’ll sweat the details nobody else will see.",
     "contact_labels": ["Phone", "Email", "LinkedIn", "Behance", "Instagram", "3D brand"],
     "footer_bv": "My 3D brand → Bound Visuals ↗",
 }
@@ -154,26 +154,28 @@ BIO = yaml.safe_load(open("docs/bio.yml", encoding="utf-8"))
 LAB = (yaml.safe_load(open("config/lab.yml", encoding="utf-8")) or {}) if os.path.exists("config/lab.yml") else {}
 TX = {
  "en": dict(role_short="3D · AI · Multimedia", avail="Available for work", see="See the work", talk="Let’s talk", see_all="See all work",
-   sub="<b>3D</b> images and films for architecture and products. <b>AI</b> image, video and film, directed like a real production. <b>Multimedia</b>: design, web and apps for brands that need to sell.",
+   sub="<b>3D</b> images and films. <b>AI</b> image, video and audio, directed like a real production, never generic. <b>Multimedia</b>: image, video, design, performance design, ads, web, apps and software, for brands that need to sell and perform.",
    k_sel="Selected work", h_sel="Work across 3D, AI and Multimedia.", work_sub="3D projects open on Bound Visuals, my 3D brand. Design, photography, video and websites are in the archive below.",
-   k_what="What I do", h_what="Three disciplines, one eye.", k_tools="Tools",
+   k_what="What I do", h_what="Three disciplines, one eye.", k_tools="Some tools that I work with",
    what_d=["3D for still and moving images, with maximum attention to detail and an experience built on emotion. Published under my 3D brand, Bound Visuals.",
-           "Image, video and audio made with AI. Always directed and art-directed, never generic. No AI slop.",
+           "Image, video and audio made with AI. Always directed and art-directed, never generic.",
            "Image, video, design, performance design, ads, web, apps and software. Often hybrid work, built faster with AI, for brands that need to sell and perform."],
    bv_go="See the 3D work on Bound Visuals",
    tools=TOOLS,
    h_about="Hello, I’m Vítor Hugo.", k_recos="What they say about me", recos_n="{n} recommendations on LinkedIn · drag or scroll sideways", flora="Open the Flora AI canvas", flora_s="See every node of this project in Flora AI, view only.", flora_t="Flora AI canvas", k_method="My method", method_sub="Behind this work there is a written method: production bibles, pipeline notes, plans and decision logs I built and keep improving. These documents stay private. This is what each one covers; I am happy to walk through them in an interview.", method_lock="Private · walkthrough on request", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Design, photography, video and websites.", arc_sub="Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
+   jump="Jump to the archive ↓", more_l="Show more ({n})", legal_t="Legal", privacy_t="Privacy", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Chamada para rede móvel nacional · Call to a national mobile network", lab_link="Lab",
    lab_t="Lab", lab_sub="This is my lab: the place where I work freely. Drafts, experiments, tests and unfinished projects, shown as they are. It’s how I learn, and where new ideas start.", lab_cats={}),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
-   sub="Imagens e filmes <b>3D</b> de arquitetura e produto. Imagem, vídeo e filme com <b>AI</b>, dirigidos como uma produção a sério. <b>Multimédia</b>: design, web e apps para marcas que precisam de vender.",
+   sub="Imagens e filmes <b>3D</b>. Imagem, vídeo e áudio com <b>AI</b>, dirigidos como uma produção a sério, nunca genéricos. <b>Multimédia</b>: imagem, vídeo, design, design de performance, anúncios, web, apps e software, para marcas que precisam de vender e de render.",
    k_sel="Trabalho selecionado", h_sel="Trabalho em 3D, AI e Multimédia.", work_sub="Os projetos 3D abrem na Bound Visuals, a minha marca 3D. Design, fotografia, vídeo e sites estão no arquivo, mais abaixo.",
-   k_what="O que faço", h_what="Três disciplinas, um só olhar.", k_tools="Ferramentas",
+   k_what="O que faço", h_what="Três disciplinas, um só olhar.", k_tools="Algumas ferramentas com que trabalho",
    what_d=["3D para imagem fixa e em movimento, com atenção máxima ao detalhe e uma experiência construída sobre a emoção. Publicado na minha marca 3D, a Bound Visuals.",
-           "Imagem, vídeo e áudio feitos com AI. Sempre com direção e direção de arte, nunca genéricos. Nada de AI slop.",
+           "Imagem, vídeo e áudio feitos com AI. Sempre com direção e direção de arte, nunca genéricos.",
            "Imagem, vídeo, design, design de performance, anúncios, web, apps e software. Muitas vezes trabalho híbrido, feito mais depressa com AI, para marcas que precisam de vender e de render."],
    bv_go="Ver o trabalho 3D na Bound Visuals",
    tools=TOOLS,
    h_about="Olá, sou o Vítor Hugo.", k_recos="O que dizem sobre mim", recos_n="{n} recomendações no LinkedIn · arrasta ou desliza para o lado", flora="Abrir o canvas no Flora AI", flora_s="Vê todos os nós deste projeto no Flora AI, só para visualizar.", flora_t="Canvas Flora AI", k_method="O meu método", method_sub="Por trás deste trabalho há um método escrito: bíblias de produção, notas de pipeline, planos e registos de decisões que construí e continuo a melhorar. Estes documentos ficam privados. Isto é o que cada um cobre; mostro-os com gosto numa entrevista.", method_lock="Privado · mostro a pedido", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Design, fotografia, vídeo e sites.", arc_sub="Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios.", tabs=[("story", "A minha história"), ("exp", "Experiência"), ("recos", "Recomendações"), ("docs", "CV e portfólios")], what_n="O que faço", about_n="Sobre mim",
+   jump="Ir para o arquivo ↓", more_l="Ver mais ({n})", legal_t="Informação legal", privacy_t="Privacidade", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Chamada para rede móvel nacional", lab_link="Lab",
    lab_t="Lab", lab_sub="Este é o meu laboratório: o sítio onde trabalho em liberdade. Rascunhos, experiências, testes e projetos por acabar, mostrados tal como estão. É assim que aprendo, e é aqui que nascem as ideias novas.", lab_cats={}),
 }
 
@@ -241,7 +243,7 @@ def case_html(c, lang, X, UI):
         shutil.copy(d / f, OUT / "i" / fn)
         vert = "9x16" in f or "vertical" in f
         cap = f'<p class="vc">{e(lab)}</p>' if lab else ""
-        vid += f'<div class="cs-v{" vt" if vert else ""}"><video controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
+        vid += f'<div class="cs-v{" vt" if vert else ""}"><video{" style=view-transition-name:hero" if k == 0 else ""} controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
     facts = [(X["c_for"], cfld(c, "client", lang)), (X["c_year"], c.get("year", "")), (X["c_type"], cfld(c, "type", lang)), (X["c_tools"], c.get("tools", ""))]
     fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
     txt = "".join(f'<div><div class="k">{e(lab)}</div><p>{e(cfld(c, key, lang))}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
@@ -295,12 +297,88 @@ def lab_tiles(lang):
     return tiles, cats
 
 
+def marquee(groups):
+    """Tools as two slow rows that never end (second copy hidden from screen readers). Pauses on hover."""
+    items = [(g, ts) for g, ts in groups]
+    rows = [items[:1] + items[2:], items[1:2]] if len(items) > 2 else [items]
+    out = ""
+    for k, row in enumerate(rows):
+        one = "".join(f'<b>{e(g)}</b>' + "".join(f"<span>{e(t)}</span>" for t in ts) for g, ts in row)
+        out += f'<div class="mq{" r" if k else ""}"><div class="mq-t"><div style="display:flex">{one}</div><div style="display:flex" aria-hidden="true">{one}</div></div></div>'
+    return out
+
+
+LEGAL = {"name": "Vítor Hugo Barros da Silva", "nif": "237 021 153",
+         "addr": "Largo Santa Maria de Coreixas nº 76, 4560-173 Irivo, Penafiel, Portugal",
+         "mails": ["info@boundvisuals.com", "vitorhugobs@hotmail.com"], "updated": "08/12/2026"}
+
+
+def footer(lang, base, X, T):
+    lg = base + "legal/"
+    return (f'<span>© 2026 Vítor Hugo · Portugal</span>'
+            f'<span class="fo"><a href="{lg}">{e(X["legal_t"])}</a><a href="{lg}#privacy">{e(X["privacy_t"])}</a><a href="{lg}#cookies">{e(X["cookies_t"])}</a>'
+            f'<a class="lre" href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">{e(X["lre"])}</a></span>'
+            f'<a href="{BV}" target="_blank" rel="noopener">{e(T["footer_bv"])}</a>')
+
+
+def legal_html(lang, X):
+    L = LEGAL; ph = CV["phone"]; mails = " · ".join(f'<a href="mailto:{m}">{m}</a>' for m in L["mails"])
+    note = "Chamada para rede móvel nacional"
+    if lang == "pt":
+        body = f"""
+<h2 id="legal">Identificação</h2>
+<dl><dt>Prestador de serviços</dt><dd>{L["name"]}, trabalhador independente (Vítor Hugo · Bound Visuals)</dd>
+<dt>NIF</dt><dd>{L["nif"]}</dd><dt>Morada</dt><dd>{L["addr"]}</dd><dt>Email</dt><dd>{mails}</dd>
+<dt>Telefone</dt><dd><a href="{TEL}">{ph}</a> <small>({note})</small></dd></dl>
+<h2 id="complaints">Reclamações e resolução de litígios</h2>
+<p>Pode apresentar uma reclamação no <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações Eletrónico</a>.</p>
+<p>Em caso de litígio de consumo, o consumidor pode recorrer a uma entidade de Resolução Alternativa de Litígios (RAL): o <a href="https://www.triave.pt" target="_blank" rel="noopener">TRIAVE · Centro de Arbitragem de Conflitos de Consumo do Ave, Tâmega e Sousa</a>, competente para Penafiel, ou o <a href="https://www.cniacc.pt" target="_blank" rel="noopener">CNIACC · Centro Nacional de Informação e Arbitragem de Conflitos de Consumo</a>. Mais informação no <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">Portal do Consumidor</a>.</p>
+<h2 id="privacy">Política de privacidade</h2>
+<p>O responsável pelo tratamento dos dados é {L["name"]} (contactos acima).</p>
+<p><b>Que dados recolho.</b> Este site não tem formulários, contas, publicidade nem ferramentas de estatística ou rastreio. Só recebo os dados que me envia por iniciativa própria: por email, telefone ou redes sociais (normalmente nome, contacto e o conteúdo da mensagem).</p>
+<p><b>Para quê.</b> Para responder ao seu contacto e, se trabalharmos juntos, para preparar propostas, cumprir o contrato e emitir faturas.</p>
+<p><b>Fundamento.</b> As suas diligências pré-contratuais e o contrato; o cumprimento de obrigações legais (faturação e contabilidade).</p>
+<p><b>Durante quanto tempo.</b> As mensagens são guardadas enquanto forem necessárias para o contacto ou para o projeto. Os documentos de faturação são guardados durante o prazo exigido pela lei fiscal.</p>
+<p><b>Partilha.</b> Não vendo nem cedo dados a ninguém. O alojamento do site (PTServidor) regista dados técnicos de acesso (como o endereço IP, a data e a página pedida) por razões de segurança e funcionamento. Os links para LinkedIn, Behance, Instagram, YouTube, Flora AI e outros levam a sites com políticas próprias.</p>
+<p><b>Os seus direitos.</b> Pode pedir acesso, retificação, apagamento, limitação, portabilidade dos seus dados ou opor-se ao tratamento, escrevendo para {mails}. Pode também apresentar queixa à <a href="https://www.cnpd.pt" target="_blank" rel="noopener">CNPD · Comissão Nacional de Proteção de Dados</a>.</p>
+<h2 id="cookies">Cookies</h2>
+<p>Este site não usa cookies. Guarda apenas, no seu próprio navegador, a escolha entre modo claro e escuro (chave <code>vh-theme</code>). Essa informação nunca sai do seu dispositivo e pode apagá-la a qualquer momento nas definições do navegador. Por isso não é pedido consentimento.</p>
+<h2 id="copyright">Direitos de autor</h2>
+<p>Imagens, filmes e textos deste site são de Vítor Hugo, salvo indicação em contrário. Nos trabalhos para clientes, marcas e testes de emprego, os direitos são partilhados ou pertencem a essas entidades, como indicado em cada projeto. Não é permitido reutilizar este conteúdo sem autorização escrita.</p>
+<p><small>Última atualização: {L["updated"]}</small></p>"""
+        head = "Informação legal"; sub = "Identificação, reclamações, privacidade, cookies e direitos de autor."
+    else:
+        body = f"""
+<h2 id="legal">Legal notice</h2>
+<dl><dt>Service provider</dt><dd>{L["name"]}, self-employed (Vítor Hugo · Bound Visuals)</dd>
+<dt>Tax number (NIF)</dt><dd>PT {L["nif"]}</dd><dt>Address</dt><dd>{L["addr"]}</dd><dt>Email</dt><dd>{mails}</dd>
+<dt>Phone</dt><dd><a href="{TEL}">{ph}</a> <small>({note} · Call to a national mobile network)</small></dd></dl>
+<h2 id="complaints">Complaints and dispute resolution</h2>
+<p>You can file a complaint in the Portuguese <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Electronic Complaints Book (Livro de Reclamações)</a>.</p>
+<p>In a consumer dispute, consumers may turn to an Alternative Dispute Resolution entity: <a href="https://www.triave.pt" target="_blank" rel="noopener">TRIAVE · Consumer Arbitration Centre of Ave, Tâmega and Sousa</a>, competent for Penafiel, or <a href="https://www.cniacc.pt" target="_blank" rel="noopener">CNIACC · National Consumer Arbitration Centre</a>. More at the <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">Portuguese Consumer Portal</a>.</p>
+<h2 id="privacy">Privacy policy</h2>
+<p>The data controller is {L["name"]} (contacts above).</p>
+<p><b>What I collect.</b> This site has no forms, accounts, ads, analytics or tracking tools. I only receive the data you choose to send me by email, phone or social media (usually your name, contact details and your message).</p>
+<p><b>Why.</b> To reply to you and, if we work together, to prepare proposals, carry out the contract and issue invoices.</p>
+<p><b>Legal basis.</b> Steps you ask for before a contract, and the contract itself; legal obligations (invoicing and accounting).</p>
+<p><b>How long.</b> Messages are kept for as long as the conversation or the project needs them. Invoicing records are kept for the period required by Portuguese tax law.</p>
+<p><b>Sharing.</b> I never sell or hand over your data. The hosting provider (PTServidor) logs technical access data (such as IP address, date and page requested) for security and operation. Links to LinkedIn, Behance, Instagram, YouTube, Flora AI and others lead to sites with their own policies.</p>
+<p><b>Your rights.</b> You can ask to access, correct, erase, restrict or port your data, or object to its use, by writing to {mails}. You can also complain to the Portuguese data protection authority, <a href="https://www.cnpd.pt" target="_blank" rel="noopener">CNPD</a>.</p>
+<h2 id="cookies">Cookies</h2>
+<p>This site uses no cookies. It only stores, in your own browser, your light or dark mode choice (key <code>vh-theme</code>). It never leaves your device and you can clear it any time in your browser settings, so no consent banner is needed.</p>
+<h2 id="copyright">Copyright</h2>
+<p>Images, films and texts on this site are by Vítor Hugo unless stated otherwise. For client work, brand work and job tests, rights are shared with or belong to those parties, as stated on each project. Please do not reuse this content without written permission.</p>
+<p><small>Last updated: {L["updated"]}</small></p>"""
+        head = "Legal"; sub = "Legal notice, complaints, privacy, cookies and copyright."
+    return f'<h1 class="wh">{head}</h1><p class="wsub">{sub}</p><div class="lg-b">{body}</div>'
+
+
 def build(lang, pk="home", case=None):
     T = dict(EN)
     if lang == "pt":
         T.update({k: v for k, v in PT.items() if v})
-    pre = ("../" if lang == "pt" else "") + ("../" if pk in ("work", "lab") else "") + ("../../" if pk == "case" else "")
-    base = {"home": "", "work": "../", "lab": "../", "case": "../../"}[pk]
+    pre = ("../" if lang == "pt" else "") + ("../" if pk in ("work", "lab", "legal") else "") + ("../../" if pk == "case" else "")
+    base = {"home": "", "work": "../", "lab": "../", "legal": "../", "case": "../../"}[pk]
     projs = []
     for P in PROJ:
         meta = " · ".join(x for x in [str(P["client"] or ""), str(P["year"] or ""), "3D + AI", f'{len(P["imgs"])} {T.get("images", "images")}'] if x)
@@ -340,6 +418,8 @@ def build(lang, pk="home", case=None):
         other = ("PT", f"../../pt/work/{case['id']}/", "pt-PT") if lang == "en" else ("EN", f"../../../work/{case['id']}/", "en")
     if pk == "lab":
         other = ("PT", "../pt/lab/", "pt-PT") if lang == "en" else ("EN", "../../lab/", "en")
+    if pk == "legal":
+        other = ("PT", "../pt/legal/", "pt-PT") if lang == "en" else ("EN", "../../legal/", "en")
     nn = lambda i: f"{i + 1:02d}"
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     tiles3, tilesA = [], []
@@ -414,7 +494,7 @@ def build(lang, pk="home", case=None):
         media = (f'<video src="{lp}" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp
                  else f'<img src="{pu}" width="{PW_}" height="{PH_}" alt="{e(cfld(c, "title", lang))}" loading="lazy">')
         href = (f"work/{c['id']}/" if pk == "home" else f"{c['id']}/")
-        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span>{("<span class=pl2>" + e(TX[lang]["flora_t"]) + "</span>") if c.get("flora") else ""}</div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
+        ctiles.append(f'<a class="t cs" data-c="{c.get("cat", "aivid")}" href="{href}"><div class="im">{media}<span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
     FOCUS_C = ("3d", "ai", "p3d", "aiimg", "aivid", "anim", "app")
     focus = ctiles + [h for h in out if cof(h) in FOCUS_C]
     arch = [h for h in out if cof(h) not in FOCUS_C]
@@ -438,17 +518,17 @@ def build(lang, pk="home", case=None):
         return h
     filters = bar(FC, focus)
     afl = bar([(c, l) for c, l in AC if any(cof(x) == c for x in arch)], arch)
-    archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="fl">{afl}</div><div class="grid all">{"".join(arch)}</div></section>' 
+    archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="fl">{afl}</div><div class="grid all" data-lim="12">{"".join(arch)}</div></section>' 
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())
     exp = "".join(f'<div class="row"><i>{e(d)}</i><b>{e(r)}</b><span>{e(o)}</span></div>' for d, r, o in T["experience"])
-    recos = "".join(f'<blockquote>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r["text"]).strip() + "”").split(chr(10)) if x.strip())}<cite><b>{e(r["who"])}</b> {e(r["role"])}</cite></blockquote>' for r in CV["recommendations"])
-    dl = "".join(f'<a href="files/{f if f.startswith("CV_") else f.replace(".pdf", "_light.pdf")}" target="_blank" rel="noopener">{e(t)} <span>PDF</span></a>' for t, f in zip(T["docs"], DOC_FILES))
+    recos = "".join(f'<blockquote><cite><b>{e(r["who"])}</b><span>{e(r["role"])}</span></cite>{"".join("<p>" + e(x.strip()) + "</p>" for x in ("“" + str(r["text"]).strip() + "”").split(chr(10)) if x.strip())}</blockquote>' for r in CV["recommendations"])
+    dl = "".join(f'<a class="btn" href="files/{f if f.startswith("CV_") else f.replace(".pdf", "_light.pdf")}" target="_blank" rel="noopener">{e(t)} <span>PDF ↓</span></a>' for t, f in zip(T["docs"], DOC_FILES))
     lab = T["contact_labels"]
     links = [(lab[0], CV["phone"], TEL), (lab[2], "criativovitorhugo", "https://www.linkedin.com/in/" + CV["linkedin"]),
              (lab[3], "criativovitorhugo", "https://www.behance.net/" + CV["behance"]),
              (lab[4], CV["instagram"], "https://www.instagram.com/" + ig), (lab[5], "boundvisuals.com", BV)]
-    contact = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}><span>{l}</span>{e(t)}</a>' for l, t, h in links)
+    contact = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}><span>{l}</span>{e(t)}{("<small>" + e(TX[lang]["phone_note"]) + "</small>") if h.startswith("tel:") else ""}</a>' for l, t, h in links)
     cat_names = [n for n, _ in T["cats"]]
     mq = "".join(f'<span class="{"o" if i % 2 else ""}">{e(n)}</span><i>/</i>' for i, n in enumerate(cat_names * 4))
     mq = mq * 2
@@ -469,7 +549,8 @@ def build(lang, pk="home", case=None):
     elif pk == "work":
         page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S).replace('class="grid" id="grid"', 'class="grid all" id="grid"')
         filters_h = filters
-        workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(focus)}</sup></h1><p class="wsub">{e(X["work_sub"])}</p>'
+        workhead = f'<h1 class="wh">{e(UI["work"])}<sup>{len(focus)}</sup></h1><p class="wsub">{e(X["work_sub"])}</p><a class="jmp" href="#archive">{e(X["jump"])}</a>'
+        page = page.replace('class="grid all" id="grid"', 'class="grid all" id="grid" data-lim="12"')
         more = "</section>" + archive + "<section hidden>"
         about_href, contact_href, top_href = homeurl + "#about", "#contact", homeurl
         work_href = "#top"
@@ -479,7 +560,12 @@ def build(lang, pk="home", case=None):
         filters_h = bar(lcats, lt) if lt else ""
         grid = "".join(lt)
         workhead = f'<h1 class="wh">Lab<sup>{len(lt)}</sup></h1><p class="wsub">{e(X["lab_sub"])}</p>'
+        page = page.replace('class="grid all" id="grid"', 'class="grid all" id="grid" data-lim="12"')
         more = "" if lt else f'<p class="wsub" style="margin-top:6vh">{e(X["soon"])}…</p>'
+        about_href, contact_href, top_href, work_href = "../#about", "#contact", "../", "../work/"
+    elif pk == "legal":
+        page = re.sub(r"<!--H-->.*?<!--/H-->", "", page, flags=re.S)
+        workhead, grid, filters_h, more = legal_html(lang, X), "", "", ""
         about_href, contact_href, top_href, work_href = "../#about", "#contact", "../", "../work/"
     if pk == "home":
         page = page.replace("<!--H-->", "").replace("<!--/H-->", "")
@@ -495,7 +581,7 @@ def build(lang, pk="home", case=None):
     nav = {"HOME": base or "./", "WORK_HREF": "#top" if pk == "work" else base + "work/", "LAB_HREF": "#top" if pk == "lab" else base + "lab/",
            "WHAT_HREF": "#what" if pk == "home" else base + "#what", "ABOUT_HREF": "#about" if pk == "home" else base + "#about",
            "ON_WORK": ' class="on"' if pk in ("work", "case") else "", "ON_LAB": ' class="on"' if pk == "lab" else "", "N_WHAT": e(X["what_n"]), "TABS": tabs, "PORTRAIT": portrait}
-    rep = {**nav, "LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(f"{cfld(case, "title", lang)} — Vítor Hugo" if pk == "case" else ("Lab — Vítor Hugo" if pk == "lab" else T["title"])), "DESC": e(cfld(case, "summary", lang) if pk == "case" else T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}{'lab/' if pk == 'lab' else ''}{('work/' + case['id'] + '/') if pk == 'case' else ''}", "BV": BV,
+    rep = {**nav, "LANG": "pt-PT" if lang == "pt" else "en", "TITLE": e(f"{cfld(case, "title", lang)} — Vítor Hugo" if pk == "case" else ("Lab — Vítor Hugo" if pk == "lab" else (X["legal_t"] + " — Vítor Hugo" if pk == "legal" else T["title"]))), "DESC": e(cfld(case, "summary", lang) if pk == "case" else T["description"]), "CANON": f"{BV}/vitorhugo/{'pt/' if lang == 'pt' else ''}{'work/' if pk == 'work' else ''}{'lab/' if pk == 'lab' else ''}{'legal/' if pk == 'legal' else ''}{('work/' + case['id'] + '/') if pk == 'case' else ''}", "BV": BV,
            "OGIMG": f"{BV}/vitorhugo/{pic(hero_src, 2800)[0]}", "JSONLD": jsonld, "VIEW": UI["view"], "N_DISC": UI["disc"], "N_WORK": UI["work"], "N_ABOUT": e(X["about_n"]),
            "N_CONTACT": UI["contact"], "N_LIGHT": UI["light"], "N_DARK": UI["dark"], "OTHER_HREF": other[1], "OTHER_LANG": other[2], "OTHER": other[0],
            "LEAD": lead, "MQ": "", "WHERE": e(T["where"]), "SCROLL": UI["scroll"], "CATS": cats, "FILTERS": filters_h, "GRID": grid, "WORKHEAD": workhead, "MORE": more,
@@ -503,12 +589,12 @@ def build(lang, pk="home", case=None):
            "RECOS_K": e(T["recos_k"].format(n=len(CV["recommendations"]))), "RECOS_H": e(T["recos_h"]), "RECOS": recos, "CONTACT_K": e(T["contact_k"]), "EMAIL": CV["email"], "CONTACT": contact,
            "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"],
            "ROLE_SHORT": e(X["role_short"]), "AVAIL": e(X["avail"]), "SUB": X["sub"], "SEE": e(X["see"]), "TALK": e(X["talk"]), "FEAT": feat,
-           "K_WHAT": e(X["k_what"]), "H_WHAT": e(X["h_what"]), "WHAT": what, "K_TOOLS": e(X["k_tools"]), "TOOLS": "".join(f'<div class="tg"><b>{e(g)}</b><div class="chips">{"".join("<span>" + e(t) + "</span>" for t in ts)}</div></div>' for g, ts in X["tools"]),
-           "H_ABOUT": e(X["h_about"]), "ABOUT": "".join(f"<p>{e(x)}</p>" for x in BIO[lang]), "K_RECOS": e(X["k_recos"]), "RECOS_N": e(X["recos_n"].format(n=len(CV["recommendations"]))), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "N_CT": "04" if pk == "home" else ""}
+           "K_WHAT": e(X["k_what"]), "H_WHAT": e(X["h_what"]), "WHAT": what, "K_TOOLS": e(X["k_tools"]), "TOOLS": marquee(X["tools"]),
+           "H_ABOUT": e(X["h_about"]), "ABOUT": "".join(f"<p>{e(x)}</p>" for x in BIO[lang]).replace(" Lab:", f' <a href="{base}lab/">Lab</a>:', 1), "K_RECOS": e(X["k_recos"]), "RECOS_N": e(X["recos_n"].format(n=len(CV["recommendations"]))), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "CONTACT_SUB": e(T.get("contact_sub", "")), "MORE_L": e(X["more_l"]), "FOOT": footer(lang, base, X, T), "N_CT": "04" if pk == "home" else ""}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
-    if pk in ("work", "case", "lab"):
-        sub_ = {"work": "work/", "lab": "lab/"}.get(pk) or f"work/{case['id']}/"
+    if pk in ("work", "case", "lab", "legal"):
+        sub_ = {"work": "work/", "lab": "lab/", "legal": "legal/"}.get(pk) or f"work/{case['id']}/"
         for hl, u in (("en", "vitorhugo/"), ("pt-PT", "vitorhugo/pt/"), ("x-default", "vitorhugo/")):
             page = page.replace(f'hreflang="{hl}" href="{BV}/{u}"', f'hreflang="{hl}" href="{BV}/{u}{sub_}"')
     if pre:
@@ -539,11 +625,14 @@ for _l, _d in (("en", OUT / "work"), ("pt", OUT / "pt" / "work")):
 for _l, _d in (("en", OUT / "lab"), ("pt", OUT / "pt" / "lab")):
     _d.mkdir(parents=True, exist_ok=True)
     (_d / "index.html").write_text(build(_l, "lab"), encoding="utf-8")
+for _l, _d in (("en", OUT / "legal"), ("pt", OUT / "pt" / "legal")):
+    _d.mkdir(parents=True, exist_ok=True)
+    (_d / "index.html").write_text(build(_l, "legal"), encoding="utf-8")
 print("site ok (en + pt)", len(list((OUT / "i").iterdir())), "images")
 
 import datetime as _dt
 _today = _dt.date.today().isoformat()
-_urls = ["", "work/", "lab/", "pt/", "pt/work/", "pt/lab/"] + [f"{l}work/{c['id']}/" for c in CASES for l in ("", "pt/")]
+_urls = ["", "work/", "lab/", "legal/", "pt/", "pt/work/", "pt/lab/", "pt/legal/"] + [f"{l}work/{c['id']}/" for c in CASES for l in ("", "pt/")]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(
     f'<url><loc>{BV}/vitorhugo/{u}</loc><lastmod>{_today}</lastmod>'
     f'<xhtml:link rel="alternate" hreflang="en" href="{BV}/vitorhugo/{u.replace("pt/", "")}"/>'
