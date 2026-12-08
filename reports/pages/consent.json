@@ -1,0 +1,27 @@
+{
+ "url": "https://www.boundvisuals.com/info/",
+ "requests": [
+  "https://www.googletagmanager.com/gtag/js?id=G-9CWHCJLG72",
+  "https://www.boundvisuals.com/wp-content/plugins/pixelyoursite/dist/scripts/jquery.bind-first-0.2.3.min.js?ver=0.2.3",
+  "https://www.boundvisuals.com/wp-content/plugins/pixelyoursite/dist/scripts/js.cookie-2.1.3.min.js?ver=2.1.3",
+  "https://www.boundvisuals.com/wp-content/plugins/pixelyoursite/dist/scripts/sha256.js?ver=0.11.0",
+  "https://www.boundvisuals.com/wp-content/plugins/pixelyoursite/dist/scripts/public.js?ver=11.4.7.1",
+  "https://stats.wp.com/e-202650.js",
+  "https://ssl.google-analytics.com/ga.js",
+  "https://ssl.google-analytics.com/r/__utm.gif?utmwv=5.7.2&utms=1&utmn=1403861502&utmhn=www.boundvisuals.com&utmcs=UTF-8&utmsr=1280x720&utmvp=1280x720&utmsc=24-bi",
+  "https://www.google-analytics.com/g/collect?v=2&tid=G-9CWHCJLG72&gtm=45je6c70v884686470za208zd884686470xf1&_p=1796751416824&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=3219",
+  "https://pixel.wp.com/g.gif?v=ext&blog=200336733&post=2970&tz=0&srv=www.boundvisuals.com&j=1%3A16.4&host=www.boundvisuals.com&ref=&fcp=3312&rand=0.96793779440570"
+ ],
+ "cookies": [
+  "_GRECAPTCHA @ www.google.com",
+  "PHPSESSID @ www.boundvisuals.com",
+  "__utma @ .boundvisuals.com",
+  "__utmc @ .boundvisuals.com",
+  "__utmz @ .boundvisuals.com",
+  "__utmt @ .boundvisuals.com",
+  "__utmb @ .boundvisuals.com",
+  "_ga_9CWHCJLG72 @ .boundvisuals.com",
+  "_ga @ .boundvisuals.com"
+ ],
+ "banner_text": ""
+}
