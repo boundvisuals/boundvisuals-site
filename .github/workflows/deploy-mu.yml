@@ -6,6 +6,7 @@ on:
     inputs:
       target: { description: "staging or production", default: staging }
       action: { description: "upload | remove-mu | remove-theme", default: upload }
+      file: { description: "mu-plugin file for remove-mu", default: bv-seo.php }
 permissions:
   contents: write
 jobs:
@@ -21,8 +22,8 @@ jobs:
         run: |
           if [ "${{ inputs.target }}" = production ]; then R=/public_html; else R=/public_html/novo; fi
           case "${{ inputs.action }}" in
-            upload) CMD="mkdir -pf $R/wp-content/mu-plugins; put -O $R/wp-content/mu-plugins mu-plugins/bv-seo.php" ;;
-            remove-mu) CMD="rm -f $R/wp-content/mu-plugins/bv-seo.php" ;;
+            upload) CMD="mkdir -pf $R/wp-content/mu-plugins; mput -O $R/wp-content/mu-plugins mu-plugins/*.php" ;;
+            remove-mu) CMD="rm -f $R/wp-content/mu-plugins/${{ inputs.file || 'bv-seo.php' }}" ;;
             remove-theme) CMD="rm -rf $R/wp-content/themes/boundvisuals" ;;
           esac
           mkdir -p reports/deploy
