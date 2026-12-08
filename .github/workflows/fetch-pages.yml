@@ -1,0 +1,23 @@
+name: fetch-pages (save public page text for review)
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { description: "space-separated URLs", required: true }
+      name: { description: "folder under reports/pages", required: true }
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env: { URLS: "${{ inputs.urls }}", N: "${{ inputs.name }}" }
+        run: |
+          pip install -q html2text >/dev/null
+          mkdir -p "reports/pages/$N"; i=0
+          for u in $URLS; do i=$((i+1)); curl -sL -A "Mozilla/5.0" "$u" -o p.html
+            { echo "URL: $u"; python3 -c "import html2text,sys;h=html2text.HTML2Text();h.body_width=0;print(h.handle(open('p.html',encoding='utf-8',errors='ignore').read()))"; } > "reports/pages/$N/$i.md"
+            grep -oiE 'livroreclamacoes[^"]*|tel:[^"]*|cookie[a-z-]*|mailto:[^"]*' p.html | sort | uniq -c > "reports/pages/$N/$i.links.txt"; done
+          git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
+          git add reports/pages && git commit -qm "pages: $N" && (git pull --rebase -q && git push) || true
