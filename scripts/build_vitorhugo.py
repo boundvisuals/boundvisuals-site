@@ -313,7 +313,7 @@ def lab_tiles(lang, cpre="../work/"):
                 d = CD / c["dir"]
                 pu, PW_, PH_ = pic(d / c["poster"], 1400, f"case-{c['id']}")
                 shutil.copy(d / c["loop"], OUT / "i" / f"case-{c['id']}-loop.mp4")
-                tiles.append(f'<a class="t cs{" w2" if PW_ / PH_ > 1.3 else ""}" data-c="{cat}" data-p="lab" href="{cpre}{c["id"]}/"><div class="im"><video src="i/case-{c["id"]}-loop.mp4" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video><span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
+                tiles.append(f'<a class="t cs{" w2" if PW_ / PH_ > 1.3 else ""}" data-c="{cat}" data-p="lab" data-g="case-{c['id']}" href="{cpre}{c["id"]}/"><div class="im"><video src="i/case-{c["id"]}-loop.mp4" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video><span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
             continue
         for f in it.get("files", []):
             f = pathlib.Path("docs/lab") / f
@@ -326,10 +326,10 @@ def lab_tiles(lang, cpre="../work/"):
                 u, W, H = pic(post, 1400, nm) if post.exists() else ("", 16, 9)
                 snd = ' data-sound="1"' if it.get("sound") else ""
                 media = f'<video src="i/{nm}.mp4" poster="{u}" width="{W}" height="{H}" muted loop playsinline preload="none" disablepictureinpicture></video>'
-                tiles.append(f'<figure class="t{" w2" if W / H > 1.3 else ""}" data-c="{cat}" data-p="lab" data-name="{e(title)}" data-full="i/{nm}.mp4" data-poster="{u}"{snd}><div class="im">{media}{"<span class=pl>🔊</span>" if snd else ""}</div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
+                tiles.append(f'<figure class="t{" w2" if W / H > 1.3 else ""}" data-c="{cat}" data-p="lab" data-g="lab-{it.get('id', title)}" data-name="{e(title)}" data-full="i/{nm}.mp4" data-poster="{u}"{snd}><div class="im">{media}{"<span class=pl>🔊</span>" if snd else ""}</div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
             else:
                 u, W, H = pic(f, 1400, nm); uf = full(f, nm)
-                tiles.append(f'<figure class="t{" w2" if W / H > 1.3 else ""}" data-c="{cat}" data-p="lab" data-name="{e(title)}" data-full="{uf}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(title)}" loading="lazy" decoding="async"></div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
+                tiles.append(f'<figure class="t{" w2" if W / H > 1.3 else ""}" data-c="{cat}" data-p="lab" data-g="lab-{it.get('id', title)}" data-name="{e(title)}" data-full="{uf}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(title)}" loading="lazy" decoding="async"></div><figcaption><b>{e(title)}</b><span>{e(note or lab)}</span></figcaption></figure>')
     return tiles, cats
 
 
