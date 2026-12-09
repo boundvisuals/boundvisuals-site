@@ -53,3 +53,4 @@ html.bv-light #seopress-user-consent-customize{color:var(--D0)!important}
 /* 404 */
 html.bv-light .title.position_left{background-color:var(--L1)!important}
 html.bv-light .title h1,html.bv-light .title span{color:var(--D0)!important}
+html.bv-light body .elementor-widget-social-icons:not(.bvx1):not(.bvx2):not(.bvx3):not(.bvx4) .elementor-social-icon i,html.bv-light body .elementor-widget-social-icons:not(.bvx1):not(.bvx2):not(.bvx3):not(.bvx4) .elementor-social-icon svg{color:var(--D0)!important;fill:var(--D0)!important}
