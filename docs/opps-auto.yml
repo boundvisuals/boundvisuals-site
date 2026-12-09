@@ -1,6 +1,50 @@
-updated: 2026-12-08 10:01 UTC
-new_today: 2
+updated: 2026-12-09 10:01 UTC
+new_today: 4
 leads:
+- id: auto-e0abf24b40
+  title: Lead Creative Manager - Gaming
+  org: Voodoo
+  kind: vaga
+  url: https://www.arbeitnow.fr/jobs/companies/voodoo/lead-creative-manager-gaming-paris-268063
+  axis: ai
+  score: 4
+  where: Paris
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-09'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 09/12) · Paris · eixo AI · About Voodoo Founded in 2013, Voodoo is a tech company that creates mobile games and apps with a mission to entertain the world. Gathering 800 employees, 7 billion downloads, and over 200 million active users, Voodoo…
+- id: auto-01141f7f3b
+  title: 2D UI Motion Designer / Spine Animator
+  org: Jobgether
+  kind: vaga
+  url: https://www.arbeitnow.fr/jobs/companies/jobgether/2d-ui-motion-designer-spine-animator-france-296407
+  axis: ads
+  score: 2
+  where: France
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-09'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 09/12) · France · eixo ADS · This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a 2D UI Motion Designer / Spine Animator based in France. This is an opportunity to join a…
+- id: auto-2bfb105c6d
+  title: 2D UI Motion Designer / Spine Animator
+  org: Jobgether
+  kind: vaga
+  url: https://www.arbeitnow.ch/jobs/companies/jobgether/2d-ui-motion-designer-spine-animator-switzerland-149334
+  axis: ads
+  score: 2
+  where: Switzerland
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-09'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 09/12) · Switzerland · eixo ADS · This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a 2D UI Motion Designer / Spine Animator based in Switzerland. This is an opportunity to…
+- id: auto-2349c7f072
+  title: Staff Motion Designer, Design Innovation
+  org: Pinterest
+  kind: vaga
+  url: https://weworkremotely.com/remote-jobs/pinterest-staff-motion-designer-design-innovation?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs
+  axis: ads
+  score: 2
+  where: Anywhere in the World
+  src: We Work Remotely
+  first_seen: '2026-12-09'
+  notes: '🤖 Encontrada pelo robô (We Work Remotely, 09/12) · Anywhere in the World · eixo ADS · Headquarters: San Francisco, CA, US; Remote, US About Pinterest: Millions of people around the world come to our platform to find creative ideas, dream about new possibilities and plan for memories that will last a…'
 - id: auto-0cfca99bf7
   title: Senior Marketing Designer
   org: TrustedHousesitters
@@ -397,47 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-18'
   notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Belgium · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-9c2cd9853c
-  title: Mid/Senior AI Cinematic Video Editor (Freelance - Remote - Romania)
-  org: EverAI
-  kind: vaga
-  url: https://jobicy.com/jobs/162807-mid-senior-ai-cinematic-video-editor-freelance-remote-romania
-  axis: ai
-  score: 6
-  where: Romania
-  src: Jobicy
-  first_seen: '2026-11-18'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Romania · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-cf2b60255e
-  title: Mid/Senior AI Cinematic Video Editor (Freelance - Remote - Greece)
-  org: EverAI
-  kind: vaga
-  url: https://jobicy.com/jobs/162805-mid-senior-ai-cinematic-video-editor-freelance-remote-greece
-  axis: ai
-  score: 6
-  where: Greece
-  src: Jobicy
-  first_seen: '2026-11-18'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Greece · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-2102f81e73
-  title: Marketing Video Artist - Growth
-  org: Voodoo
-  kind: vaga
-  url: https://www.arbeitnow.fr/jobs/companies/voodoo/marketing-video-artist-growth-paris-233297
-  axis: ai
-  score: 4
-  where: Paris
-  src: Arbeitnow (EU)
-  first_seen: '2026-11-18'
-  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 18/11) · Paris · eixo AI · About Voodoo Founded in 2013, Voodoo is a tech company that creates mobile games and apps with a mission to entertain the world. Gathering 800 employees, 7 billion downloads, and over 200 million active users, Voodoo…
-- id: auto-aad5370365
-  title: Mid/Senior AI Cinematic Video Editor (Freelance - Full Remote - Mexico)
-  org: EverAI
-  kind: vaga
-  url: https://jobicy.com/jobs/162397-mid-senior-ai-cinematic-video-editor-freelance-full-remote-mexico
-  axis: ai
-  score: 7
-  where: Mexico
-  src: Jobicy
-  first_seen: '2026-11-16'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 16/11) · Mexico · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top 15 Largest & Fastest-Growing AI Companies in the World 50 Million Users in 2 years — Help Us Reach 100M first, 500M next At EverAI,…
