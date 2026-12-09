@@ -121,3 +121,15 @@ add_action('template_redirect', function () {
 		exit;
 	}
 }, 0);
+
+/* (5) Language switch (EN / PT) + light/dark switch in the header. Dark = default (the site as always).
+   Light = whole page inverted with photos/videos re-inverted (CSS in Appearance > Custom CSS, block "MODO CLARO").
+   Choice remembered in localStorage "bv-theme". */
+add_action('wp_head', function () {
+	echo "<script>try{if(localStorage.getItem('bv-theme')==='light')document.documentElement.classList.add('bv-light')}catch(e){}</script>\n";
+}, 1);
+add_action('wp_footer', function () {
+	?>
+<script>(function(){var H=document.documentElement,pt=/^\/pt(\/|$)/.test(location.pathname),other=pt?location.pathname.replace(/^\/pt/,'')||'/':'/pt'+location.pathname;var icon='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>';function mk(){var w=document.createElement('span');w.className='bv-ut';w.innerHTML='<a class="bv-lang" href="'+other+location.search+location.hash+'" hreflang="'+(pt?'en':'pt')+'">'+(pt?'EN':'PT')+'</a><button type="button" class="bv-theme" aria-label="'+(pt?'Modo claro/escuro':'Light/dark mode')+'">'+icon+'</button>';w.querySelector('.bv-theme').addEventListener('click',function(e){e.preventDefault();var l=H.classList.toggle('bv-light');try{localStorage.setItem('bv-theme',l?'light':'dark')}catch(x){}});return w}var ul=document.querySelector('nav.main_menu > ul');if(ul){var li=document.createElement('li');li.className='menu-item bv-ut-li';li.appendChild(mk());ul.appendChild(li)}var mb=document.querySelector('.mobile_menu_button');if(mb&&mb.parentNode){var m=mk();m.classList.add('bv-ut-m');mb.parentNode.insertBefore(m,mb)}})();</script>
+	<?php
+}, 98);
