@@ -4,6 +4,7 @@ html.bv-light body,html.bv-light .wrapper,html.bv-light .wrapper_inner,html.bv-l
 html.bv-light section.elementor-top-section,html.bv-light .elementor-section,html.bv-light .e-con{background-image:none!important;background-color:transparent!important}
 html.bv-light .elementor-background-overlay{background:none!important}
 /* cabeçalho */
+html.bv-light header.fixed.scrolled .header_bottom,html.bv-light header.fixed_hiding.scrolled .header_bottom,html.bv-light header.sticky .header_bottom{background-color:var(--L0)!important;box-shadow:0 1px 0 var(--L2)!important}
 html.bv-light header.page_header,html.bv-light .header_bottom,html.bv-light .header_inner,html.bv-light .header_top_bottom_holder{background-color:var(--L0)!important;border-color:var(--L2)!important}
 html.bv-light nav.main_menu > ul > li > a,html.bv-light nav.main_menu > ul > li > a span,html.bv-light .bv-vh-n,html.bv-light .bv-vh-s{color:var(--D0)!important}
 html.bv-light nav.main_menu > ul > li:not(.bv-vh) > a:hover span{color:var(--D2)!important}
