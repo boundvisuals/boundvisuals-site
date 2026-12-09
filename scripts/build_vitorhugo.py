@@ -409,7 +409,7 @@ def legal_html(lang, X):
     return f'<h1 class="wh">{head}</h1><p class="wsub">{sub}</p><div class="lg-b">{body}</div>'
 
 
-def build(lang, pk="home", case=None):
+def _build(lang, pk="home", case=None):
     T = dict(EN)
     if lang == "pt":
         T.update({k: v for k, v in PT.items() if v})
@@ -645,6 +645,13 @@ def build(lang, pk="home", case=None):
         page = page.replace('href="files/', f'href="{pre}files/')
     return page
 
+
+def build(lang, *a, **k):
+    html = _build(lang, *a, **k)
+    if lang == "pt":  # Bound Visuals is bilingual too (TranslatePress, /pt/): send Portuguese visitors to its Portuguese pages
+        html = re.sub(r'href="https://www\.boundvisuals\.com/(?!vitorhugo|pt/|wp-content)', 'href="https://www.boundvisuals.com/pt/', html)
+        html = html.replace('href="https://www.boundvisuals.com"', 'href="https://www.boundvisuals.com/pt/"')
+    return html
 
 (OUT / "index.html").write_text(build("en"), encoding="utf-8")
 (OUT / "pt" / "index.html").write_text(build("pt"), encoding="utf-8")
