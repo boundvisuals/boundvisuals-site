@@ -262,7 +262,7 @@ def case_html(c, lang, X, UI):
         shutil.copy(d / f, OUT / "i" / fn)
         vert = "9x16" in f or "vertical" in f
         cap = f'<p class="vc">{e(lab)}</p>' if lab else ""
-        vid += f'<div class="cs-v{" vt" if vert else ""}"><video{" style=view-transition-name:hero" if k == 0 else ""} controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
+        vid += f'<div class="cs-v{" vt" if vert else ""}"><video{" style=view-transition-name:hero" if k == 0 else ""} muted loop autoplay playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
     facts = [(X["c_for"], cfld(c, "client", lang)), (X["c_year"], c.get("year", "")), (X["c_type"], cfld(c, "type", lang)), (X["c_tools"], c.get("tools", ""))]
     fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
     row = lambda lab, body: f'<div class="cs-r"><div class="k">{e(lab)}</div>{body}</div>'
