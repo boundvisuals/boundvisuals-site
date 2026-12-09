@@ -1122,5 +1122,14 @@
   "at": "2026-12-09T12:00:08+00:00",
   "inflight": true,
   "inflight_error": "POST 17841450386900546/media_publish -> 400 {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":220700"
+ },
+ "2026-12-09_12:30_reel_apartamentos-gondomar-2-reel.mp4": {
+  "at": "2026-12-09T15:01:53+00:00",
+  "ig": "17981339019149841",
+  "ig_link": "https://www.instagram.com/reel/Dgu2kNCSwDD/"
+ },
+ "2026-12-09_15:00_story_palette-15_-_Interior_8_15-interior8_edit_0001.jpg": {
+  "at": "2026-12-09T15:02:07+00:00",
+  "ig": "17919424233473771"
  }
 }
