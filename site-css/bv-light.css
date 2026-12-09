@@ -1,0 +1,55 @@
+/* MODO CLARO (sem inversão; cores próprias por elemento; fotos e vídeos intocados) — 09/12 */
+html.bv-light{--L0:#f3f2ef;--L1:#e9e8e4;--L2:#dcdad4;--D0:#0b0c0c;--D1:#3d3b37;--D2:#6b6861;color-scheme:light}
+html.bv-light body,html.bv-light .wrapper,html.bv-light .wrapper_inner,html.bv-light .content,html.bv-light .content_inner,html.bv-light .full_width,html.bv-light .container,html.bv-light .two_columns_75_25{background-color:var(--L0)!important}
+html.bv-light section.elementor-top-section,html.bv-light .elementor-section,html.bv-light .e-con{background-image:none!important;background-color:transparent!important}
+html.bv-light .elementor-background-overlay{background:none!important}
+/* cabeçalho */
+html.bv-light header.page_header,html.bv-light .header_bottom,html.bv-light .header_inner,html.bv-light .header_top_bottom_holder{background-color:var(--L0)!important;border-color:var(--L2)!important}
+html.bv-light nav.main_menu > ul > li > a,html.bv-light nav.main_menu > ul > li > a span,html.bv-light .bv-vh-n,html.bv-light .bv-vh-s{color:var(--D0)!important}
+html.bv-light nav.main_menu > ul > li:not(.bv-vh) > a:hover span{color:var(--D2)!important}
+html.bv-light nav.main_menu li.bv-vh > a .menu-text,html.bv-light nav.mobile_menu li.bv-vh > a > span{border-color:var(--D0)!important}
+html.bv-light nav.main_menu li.bv-vh > a:hover .menu-text{background:var(--D0)!important;border-color:var(--D0)!important}
+html.bv-light nav.main_menu li.bv-vh > a:hover .menu-text span{color:var(--L0)!important}
+html.bv-light a.bv-lang,html.bv-light button.bv-theme{color:var(--D0)!important}
+html.bv-light .mobile_menu_button span::before,html.bv-light .mobile_menu_button span::after{background:var(--D0)!important}
+html.bv-light nav.mobile_menu,html.bv-light nav.mobile_menu ul,html.bv-light nav.mobile_menu li{background-color:var(--L0)!important;border-color:var(--L2)!important}
+html.bv-light nav.mobile_menu a,html.bv-light nav.mobile_menu span{color:var(--D0)!important}
+/* logótipos (PNG branco / cinzento) passam a escuros */
+html.bv-light img[src*="BV_logo"]{filter:brightness(0)!important}
+html.bv-light img[src*="Bound_Visuals_PNG"]{filter:brightness(.42)!important}
+/* textos */
+html.bv-light .content :is(p,li,h1,h2,h3,h4,h5,h6,strong,b,em,span,mark,label,legend,td,th,div.elementor-heading-title):not(.elementor-button *):not(.portfolio_shader *):not(.qbutton *):not(input):not(textarea),
+html.bv-light footer :is(p,li,h1,h2,h3,h4,h5,h6,strong,span,mark,a):not(.wp-social-link *),
+html.bv-light .content [style*="color: #ffffff"],html.bv-light .content [style*="color:#ffffff"],html.bv-light .content [style*="color: #fff"],html.bv-light .has-white-color{color:var(--D0)!important}
+html.bv-light .content :is(p,li,span) a,html.bv-light .content a[style*="c5c1b7"],html.bv-light footer a{color:var(--D1)!important}
+html.bv-light .content [style*="c5c1b7"]:not(a){color:var(--D1)!important}
+html.bv-light .portfolio_detail span,html.bv-light .info_portfolio_item span,html.bv-light .content h6,html.bv-light .content .project_category,html.bv-light .filter_holder span{color:var(--D2)!important}
+html.bv-light .filter_holder .active span,html.bv-light .filter_holder .current span,html.bv-light .filter_holder li.active span{color:var(--D0)!important}
+html.bv-light .elementor-divider-separator{border-color:var(--L2)!important}
+/* botões */
+html.bv-light .elementor-button,html.bv-light a.qbutton{background-color:var(--D0)!important;border-color:var(--D0)!important}
+html.bv-light .elementor-button .elementor-button-text,html.bv-light .elementor-button,html.bv-light a.qbutton{color:var(--L0)!important}
+html.bv-light .elementor-button:hover{background-color:var(--D1)!important}
+html.bv-light #back_to_top span{background-color:var(--D0)!important;border-color:var(--D0)!important}
+html.bv-light #back_to_top i{color:var(--L0)!important}
+/* formulários */
+html.bv-light .wpcf7 input:not([type=submit]):not([type=checkbox]),html.bv-light .wpcf7 textarea,html.bv-light .wpcf7 select{background:#fff!important;border:1px solid var(--L2)!important;color:var(--D0)!important}
+html.bv-light .wpcf7 input[type=submit]{background:var(--D0)!important;border-color:var(--D0)!important;color:var(--L0)!important}
+html.bv-light .wpcf7 ::placeholder{color:var(--D2)!important}
+/* rodapé */
+html.bv-light .footer_top_holder,html.bv-light .footer_bottom_holder,html.bv-light footer{background-color:var(--L1)!important;border-color:var(--L2)!important}
+html.bv-light .bv-legal-line,html.bv-light .bv-legal-line a{color:var(--D2)!important}
+html.bv-light .wp-social-link{background-color:var(--D0)!important}
+html.bv-light .wp-social-link svg,html.bv-light .wp-social-link a{color:var(--L0)!important;fill:var(--L0)!important}
+html.bv-light .elementor-social-icon i,html.bv-light .elementor-social-icon svg{color:var(--D0)!important;fill:var(--D0)!important}
+html.bv-light span.fa-stack{background-color:var(--D0)!important;border-color:var(--D0)!important}
+html.bv-light span.fa-stack i{color:var(--L0)!important}
+/* barra de cookies */
+html.bv-light .seopress-user-consent.seopress-user-message{background:#fff!important;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+html.bv-light .seopress-user-consent :is(p,span,strong,a,legend){color:var(--D0)!important}
+html.bv-light #seopress-user-consent-accept{background:var(--D0)!important;color:var(--L0)!important;border-color:var(--D0)!important}
+html.bv-light #seopress-user-consent-close,html.bv-light #seopress-user-consent-save{background:transparent!important;color:var(--D0)!important;border-color:var(--D0)!important}
+html.bv-light #seopress-user-consent-customize{color:var(--D0)!important}
+/* 404 */
+html.bv-light .title.position_left{background-color:var(--L1)!important}
+html.bv-light .title h1,html.bv-light .title span{color:var(--D0)!important}
