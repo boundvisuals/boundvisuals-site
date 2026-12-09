@@ -227,15 +227,58 @@ cases:
   title_pt: HappyWan · teste 1
   client: Personal test
   client_pt: Teste pessoal
-  type: AI video test · 5 s · 21:9
-  type_pt: Teste de vídeo AI · 5 s · 21:9
+  type: AI model and workflow test · 5 s · 21:9
+  type_pt: Teste de modelo e de fluxo de trabalho AI · 5 s · 21:9
   tools: HappyWan · Adobe Premiere Pro
-  summary: 'One 5-second text-to-video shot, followed through the three steps that took it from a 480p generation to a finished 1080p shot. The loop wipes between them.'
-  summary_pt: 'Um plano de 5 segundos feito com texto para vídeo, seguido pelos três passos que o levaram de uma geração em 480p a um plano final em 1080p. O loop passa de um para o outro.'
-  approach: 'Step 1: text-to-video with the HappyWan model, 5 seconds, 480p, 21:9. Step 2: the result upscaled to 1080p. Step 3: additional adjustments in Adobe Premiere.'
-  approach_pt: 'Passo 1: texto para vídeo com o modelo HappyWan, 5 segundos, 480p, 21:9. Passo 2: o resultado com upscale para 1080p. Passo 3: ajustes adicionais no Adobe Premiere.'
-  note: 'Scope and credits: a personal test (2026). Idea, generation, upscale and finishing: me.'
-  note_pt: 'Âmbito e créditos: teste pessoal (2026). Ideia, geração, upscale e acabamento: eu.'
+  summary: 'A test of HappyWan, Alibaba’s new video model, and of a low-cost workflow: generate at 480p, upscale, refine, deliver. One 5-second shot, followed through every step.'
+  summary_pt: 'Um teste ao HappyWan, o novo modelo de vídeo da Alibaba, e a um fluxo de trabalho de baixo custo: gerar em 480p, fazer upscale, refinar, entregar. Um plano de 5 segundos, seguido em todos os passos.'
+  brief: 'I wanted to test an AI platform and HappyWan, Alibaba’s new video model. So I went straight to one random idea built to show quickly whether the model is good: a woman under a transparent umbrella in a neon-lit alley says one line while a delivery cyclist rides past behind her.'
+  brief_pt: 'Queria testar uma plataforma de AI e o HappyWan, o novo modelo de vídeo da Alibaba. Por isso fui direto a uma ideia aleatória feita para mostrar depressa se o modelo é bom: uma mulher debaixo de um guarda-chuva transparente, numa ruela com néon, diz uma frase enquanto um estafeta de bicicleta passa atrás dela.'
+  tested:
+  - 'Lip-sync and audio: is the line exact, with the mouth closing afterwards? Is there unwanted music?'
+  - 'Text: does the “OPEN” sign stay readable for the full 5 seconds?'
+  - 'Hands: five fingers on the umbrella handle?'
+  - 'Physics: water, wet hair, the splash from the bicycle.'
+  - 'Depth: does the cyclist really ride towards the camera, or slide sideways?'
+  - 'Headcount: does a third person appear?'
+  - 'Light and camera: does the pink stay stable, and is the dolly-in smooth?'
+  tested_pt:
+  - 'Lip-sync e áudio: a frase sai exata, com a boca a fechar depois? Há música indesejada?'
+  - 'Texto: o “OPEN” mantém-se legível durante os 5 segundos?'
+  - 'Mãos: cinco dedos no cabo do guarda-chuva?'
+  - 'Física: água, cabelo molhado, o salpico da bicicleta.'
+  - 'Profundidade: o ciclista vem mesmo em direção à câmara ou desliza para o lado?'
+  - 'Contagem: surge uma terceira pessoa?'
+  - 'Luz e câmara: o rosa mantém-se estável e o dolly-in é suave?'
+  prompt: |
+    One continuous shot, real-time, the camera does not cut. Cinematic 21:9 night scene in a narrow rain-soaked alley, one neon-lit corner. EXACTLY TWO PEOPLE in frame: a woman and a delivery cyclist. Nobody else.
+
+    FIRST FRAME: a woman in a glossy red raincoat stands on the frame-left third, torso turned toward screen-right, holding a transparent umbrella in her right hand, five separate visible fingers on the handle. Above her, a pink neon sign reads "OPEN" in clean block letters. Wet asphalt reflects the sign. Rain falls steadily in the foreground, midground and background.
+
+    CAMERA: 47 degree lens, lens at hip height, 3 metres from the woman, slow steady dolly-in of about 1 metre over the full 5 seconds, locked focus on her face, shallow depth of field. One lens, no drift.
+
+    ACTION:
+    0.0-1.2s: She looks down at her phone, then lifts her eyes to a point just right of the lens.
+    1.2-2.6s: She says her line. Her lips move only for the line, then her mouth closes. Water runs off the umbrella rim in falling droplets.
+    2.6-5.0s: Behind her, a cyclist in a yellow jacket rides along the depth axis from the far end of the alley toward camera, passes on the screen-right side of the woman, and his tyre throws a splash from a puddle. Her red raincoat shifts with the passing air.
+
+    PHYSICS: rain beads and runs down the raincoat, hair is wet and clings to her cheek, puddles ripple on every raindrop, the umbrella stays rigid.
+
+    LIGHTING: one key light, pink neon from above frame-left at about 3200 K, cool blue ambient bounce from the wet ground, warm skin highlights, deep shadows on the right.
+
+    AUDIO: steady rain, neon buzz, tyre hiss on wet asphalt and a soft splash. She says, in a calm low voice, "You're late." Only this one line is spoken, nobody else speaks. No music.
+
+    STYLE: photorealistic, anamorphic look, fine film grain, natural colors, stable picture.
+
+    LOCKS: HEADCOUNT: exactly two people. SPEECH COUNT: exactly one spoken line of two words. The sign reads OPEN. If a third person appears, it is a failed take.
+  settings: HappyWan · text-to-video · 5 s · 21:9 · 480p
+  settings_pt: HappyWan · texto para vídeo · 5 s · 21:9 · 480p
+  approach: 'The second test was the upscale: the cheapest way to take a weak 480p clip to final resolution, to build a complete workflow of generate → upscale → refine → final result. Generate at 480p to keep costs down and land the perfect shot: iterate cheaply and approve only what I want. Upscale to final resolution without changing anything in the approved shot. Refine the final details. Deliver the final result.'
+  approach_pt: 'O segundo teste foi o upscale: a forma mais barata de levar um vídeo fraco de 480p à resolução final, para montar um fluxo completo de gerar → upscale → refinar → resultado final. Gerar em 480p para conter custos e acertar no plano perfeito: iterar a baixo custo e aprovar só o que quero. Fazer upscale para a resolução final sem alterar nada no plano aprovado. Refinar os detalhes finais. Entregar o resultado final.'
+  result: 'After testing several upscalers, the one used here was the cheapest, for an absurdly good result. The comparison above wipes from the 480p generation to the upscale and to the finished shot.'
+  result_pt: 'Depois de testar vários upscalers, o usado aqui foi o mais barato, com um resultado absurdo de bom. A comparação acima passa da geração em 480p para o upscale e para o plano final.'
+  note: 'Scope and credits: a personal test (2026). Idea, prompt, generation, upscale and finishing: me.'
+  note_pt: 'Âmbito e créditos: teste pessoal (2026). Ideia, prompt, geração, upscale e acabamento: eu.'
   finals_label: Final frames
   finals_label_pt: Fotogramas finais
   process_label: The three steps
@@ -245,9 +288,12 @@ cases:
   process:
   - process/*.jpg
   videos:
-  - - Final shot · 1080p
+  - - Comparison · step 1 (480p) → step 2 (upscale) → step 3 (finished)
+    - video/loop.mp4
+    - Comparação · passo 1 (480p) → passo 2 (upscale) → passo 3 (final)
+  - - Final shot · 1080p · with sound
     - video/happywan-final.mp4
-    - Plano final · 1080p
+    - Plano final · 1080p · com som
   - - Step 1 · as generated, 480p
     - video/happywan-step1.mp4
     - Passo 1 · como saiu, 480p

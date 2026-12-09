@@ -173,7 +173,7 @@ TX = {
            "Image, video, design, performance design, ads, web, apps and software. Often hybrid work, built faster with AI, for brands that need to sell and perform."],
    bv_go="See the 3D work on Bound Visuals",
    tools=TOOLS,
-   h_about="Hello, I’m Vítor Hugo.", k_recos="What they say about me", recos_n="{n} recommendations on LinkedIn · drag or scroll sideways", flora="Open the Flora AI canvas", flora_s="See every node of this project in Flora AI, view only.", flora_t="Flora AI canvas", k_method="My method", method_sub="Behind this work there is a written method: production bibles, pipeline notes, plans and decision logs I built and keep improving. These documents stay private. This is what each one covers; I am happy to walk through them in an interview.", method_lock="Private · walkthrough on request", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Design, photography, video and websites.", arc_sub="Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
+   h_about="Hello, I’m Vítor Hugo.", k_recos="What they say about me", recos_n="{n} recommendations on LinkedIn · drag or scroll sideways", flora="Open the Flora AI canvas", flora_s="See every node of this project in Flora AI, view only.", flora_t="Flora AI canvas", k_method="My method", method_sub="Behind this work there is a written method: production bibles, pipeline notes, plans and decision logs I built and keep improving. These documents stay private. This is what each one covers; I am happy to walk through them in an interview.", method_lock="Private · walkthrough on request", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_tested="What I tested", c_prompt="Prompt", c_settings="Settings", lab_k="Lab", lab_hh="Tests, experiments and work in progress.", lab_hs="Where I work freely: model tests, workflows and unfinished projects, shown as they are.", lab_go="Enter the Lab", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design")], k_arc="Archive", h_arc="Design, photography, video and websites.", arc_sub="Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
    jump="Jump to the archive ↓", more_l="Show more ({n})", legal_t="Legal", privacy_t="Privacy", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Call to a national mobile network", lab_link="Lab",
    lab_t="Lab", lab_sub="This is my lab: the place where I work freely. Drafts, experiments, tests and unfinished projects, shown as they are. It’s how I learn, and where new ideas start.", lab_cats={}),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
@@ -185,7 +185,7 @@ TX = {
            "Imagem, vídeo, design, design de performance, anúncios, web, apps e software. Muitas vezes trabalho híbrido, feito mais depressa com AI, para marcas que precisam de vender e de render."],
    bv_go="Ver o trabalho 3D na Bound Visuals",
    tools=TOOLS,
-   h_about="Olá, sou o Vítor Hugo.", k_recos="O que dizem sobre mim", recos_n="{n} recomendações no LinkedIn · arrasta ou desliza para o lado", flora="Abrir o canvas no Flora AI", flora_s="Vê todos os nós deste projeto no Flora AI, só para visualizar.", flora_t="Canvas Flora AI", k_method="O meu método", method_sub="Por trás deste trabalho há um método escrito: bíblias de produção, notas de pipeline, planos e registos de decisões que construí e continuo a melhorar. Estes documentos ficam privados. Isto é o que cada um cobre; mostro-os com gosto numa entrevista.", method_lock="Privado · mostro a pedido", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Design, fotografia, vídeo e sites.", arc_sub="Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios.", tabs=[("story", "A minha história"), ("exp", "Experiência"), ("recos", "Recomendações"), ("docs", "CV e portfólios")], what_n="O que faço", about_n="Sobre mim",
+   h_about="Olá, sou o Vítor Hugo.", k_recos="O que dizem sobre mim", recos_n="{n} recomendações no LinkedIn · arrasta ou desliza para o lado", flora="Abrir o canvas no Flora AI", flora_s="Vê todos os nós deste projeto no Flora AI, só para visualizar.", flora_t="Canvas Flora AI", k_method="O meu método", method_sub="Por trás deste trabalho há um método escrito: bíblias de produção, notas de pipeline, planos e registos de decisões que construí e continuo a melhorar. Estes documentos ficam privados. Isto é o que cada um cobre; mostro-os com gosto numa entrevista.", method_lock="Privado · mostro a pedido", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_tested="O que testei", c_prompt="Prompt", c_settings="Definições", lab_k="Lab", lab_hh="Testes, experiências e trabalho em curso.", lab_hs="Onde trabalho em liberdade: testes de modelos, fluxos de trabalho e projetos por acabar, mostrados tal como estão.", lab_go="Entrar no Lab", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social")], k_arc="Arquivo", h_arc="Design, fotografia, vídeo e sites.", arc_sub="Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios.", tabs=[("story", "A minha história"), ("exp", "Experiência"), ("recos", "Recomendações"), ("docs", "CV e portfólios")], what_n="O que faço", about_n="Sobre mim",
    jump="Ir para o arquivo ↓", more_l="Ver mais ({n})", legal_t="Informação legal", privacy_t="Privacidade", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Chamada para rede móvel nacional", lab_link="Lab",
    lab_t="Lab", lab_sub="Este é o meu laboratório: o sítio onde trabalho em liberdade. Rascunhos, experiências, testes e projetos por acabar, mostrados tal como estão. É assim que aprendo, e é aqui que nascem as ideias novas.", lab_cats={}),
 }
@@ -265,7 +265,16 @@ def case_html(c, lang, X, UI):
         vid += f'<div class="cs-v{" vt" if vert else ""}"><video{" style=view-transition-name:hero" if k == 0 else ""} controls playsinline preload="metadata"{" poster=" + chr(34) + pu + chr(34) if k == 0 else ""} src="i/{fn}"></video>{cap}</div>'
     facts = [(X["c_for"], cfld(c, "client", lang)), (X["c_year"], c.get("year", "")), (X["c_type"], cfld(c, "type", lang)), (X["c_tools"], c.get("tools", ""))]
     fx = "".join(f'<div><span>{e(k)}</span>{e(v)}</div>' for k, v in facts if v)
-    txt = "".join(f'<div class="cs-r"><div class="k">{e(lab)}</div><p>{e(cfld(c, key, lang))}</p></div>' for key, lab in (("brief", X["c_brief"]), ("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
+    row = lambda lab, body: f'<div class="cs-r"><div class="k">{e(lab)}</div>{body}</div>'
+    txt = row(X["c_brief"], f'<p>{e(cfld(c, "brief", lang))}</p>') if c.get("brief") else ""
+    tl = c.get("tested_" + lang) or c.get("tested")
+    if tl:
+        txt += row(X["c_tested"], '<ul class="cs-l">' + "".join(f"<li>{e(x)}</li>" for x in tl) + "</ul>")
+    if c.get("prompt"):
+        txt += row(X["c_prompt"], f'<pre class="cs-pr">{e(c["prompt"].strip())}</pre>')
+    if c.get("settings"):
+        txt += row(X["c_settings"], f'<p>{e(cfld(c, "settings", lang))}</p>')
+    txt += "".join(row(lab, f'<p>{e(cfld(c, key, lang))}</p>') for key, lab in (("approach", X["c_approach"]), ("result", X["c_result"])) if c.get(key))
     def figs(pats, group, caps):
         h = ""
         for pat in pats:
@@ -287,7 +296,7 @@ def case_html(c, lang, X, UI):
             f'<div class="cta" style="margin-top:clamp(40px,8vh,90px)">{flora_btn(c, X)}{lk}</div>' + next_case(c, lang))
 
 
-def lab_tiles(lang):
+def lab_tiles(lang, cpre="../work/"):
     """Lab items from config/lab.yml (only publish: true). Files live in docs/lab/. Returns (tiles, [(cat, label)])."""
     tiles, cats = [], []
     for it in LAB.get("items") or []:
@@ -304,7 +313,7 @@ def lab_tiles(lang):
                 d = CD / c["dir"]
                 pu, PW_, PH_ = pic(d / c["poster"], 1400, f"case-{c['id']}")
                 shutil.copy(d / c["loop"], OUT / "i" / f"case-{c['id']}-loop.mp4")
-                tiles.append(f'<a class="t cs{" w2" if PW_ / PH_ > 1.3 else ""}" data-c="{cat}" data-p="lab" href="../work/{c["id"]}/"><div class="im"><video src="i/case-{c["id"]}-loop.mp4" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video><span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
+                tiles.append(f'<a class="t cs{" w2" if PW_ / PH_ > 1.3 else ""}" data-c="{cat}" data-p="lab" href="{cpre}{c["id"]}/"><div class="im"><video src="i/case-{c["id"]}-loop.mp4" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video><span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
             continue
         for f in it.get("files", []):
             f = pathlib.Path("docs/lab") / f
@@ -599,6 +608,12 @@ def build(lang, pk="home", case=None):
         filters_h = ""
         workhead = f'<div class="sh sec rv" style="padding-top:clamp(22px,4vh,48px)"><div><div class="k"><i>01</i>{e(X["k_sel"])}</div><h2 class="h2">{e(X["h_sel"])}</h2></div><a href="{workurl}">{e(UI["all_work"])} →</a></div>'
         more = f'<div class="more"><a class="btn pri" href="{workurl}">{e(X["see_all"])} →</a></div>'
+        hl, _ = lab_tiles(lang, "work/")
+        if hl:
+            more += ('</section><section class="w sec" id="lab"><div class="sh rv"><div>'
+                     f'<div class="k"><i>02</i>{e(X["lab_k"])}</div><h2 class="h2">{e(X["lab_hh"])}</h2><p class="wsub">{e(X["lab_hs"])}</p></div>'
+                     f'<a href="lab/">{e(X["lab_go"])} →</a></div><div class="grid all lab" data-shuffle data-pick="6">{"".join(hl)}</div>'
+                     f'<div class="more"><a class="btn pri" href="lab/">{e(X["lab_go"])} →</a></div></section><section hidden>')
         about_href, contact_href, top_href, work_href = "#about", "#contact", "#top", workurl
     what = "".join(f'<article class="card"><span class="n">0{i+1}</span><h3>{e(n)}</h3><p>{e(X["what_d"][i])}</p><div class="chips">{"".join("<span>" + e(x) + "</span>" for x in subs)}</div>{(chr(60) + "a class=go href=" + BV + " target=_blank rel=noopener>" + e(X["bv_go"]) + " ↗</a>") if i == 0 else ""}</article>' for i, (n, subs) in enumerate(T["cats"]))
     feat = ""
@@ -617,7 +632,7 @@ def build(lang, pk="home", case=None):
            "FOOTER_BV": e(T["footer_bv"]), "CLOSE": UI["close"],
            "ROLE_SHORT": e(X["role_short"]), "AVAIL": e(X["avail"]), "SUB": X["sub"], "SEE": e(X["see"]), "TALK": e(X["talk"]), "FEAT": feat,
            "K_WHAT": e(X["k_what"]), "H_WHAT": e(X["h_what"]), "WHAT": what, "K_TOOLS": e(X["k_tools"]), "TOOLS": marquee(X["tools"]),
-           "H_ABOUT": e(X["h_about"]), "ABOUT": "".join(f"<p>{e(x)}</p>" for x in BIO[lang]).replace(" Lab:", f' <a href="{base}lab/">Lab</a>:', 1), "K_RECOS": e(X["k_recos"]), "RECOS_N": e(X["recos_n"].format(n=len(CV["recommendations"]))), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "CONTACT_SUB": e(T.get("contact_sub", "")), "MORE_L": e(X["more_l"]), "FOOT": footer(lang, base, X, T), "N_CT": "04" if pk == "home" else ""}
+           "H_ABOUT": e(X["h_about"]), "ABOUT": "".join(f"<p>{e(x)}</p>" for x in BIO[lang]).replace(" Lab:", f' <a href="{base}lab/">Lab</a>:', 1), "K_RECOS": e(X["k_recos"]), "RECOS_N": e(X["recos_n"].format(n=len(CV["recommendations"]))), "H_DOCS": e(X["h_docs"]), "CONTACT_BIG": T["contact_big"], "CONTACT_SUB": e(T.get("contact_sub", "")), "MORE_L": e(X["more_l"]), "FOOT": footer(lang, base, X, T), "N_CT": "05" if pk == "home" else ""}
     for k, v in rep.items():
         page = page.replace(f"__{k}__", str(v))
     if pk in ("work", "case", "lab", "legal"):

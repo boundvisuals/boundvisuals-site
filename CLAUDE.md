@@ -361,3 +361,10 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - NUNCA APAGAR o plugin Simple CSS: guarda CSS POR PÁGINA (fundo preto dos projetos, título escondido, campos dos formulários, ícones do rodapé). Apaguei-o por engano (o campo global estava vazio) → faixas cinzentas, formulários preto sobre preto, ícones partidos. Reinstalado, tudo voltou. Antes de apagar qualquer plugin de CSS/código: verificar meta por página.
 - H1 nos projetos REVERTIDO (título do tema escondido de propósito). Ícones sociais do rodapé = originais (pílulas brancas, ícone preto). Faixa "Webdesign by Maionese Design" removida. Sem botão "Cookie settings" flutuante. Team: "Founder & 3D Artist · 3D | AI | Multimedia".
 - Design decidido: menu ganha "Vítor Hugo" → /vitorhugo/ (FEITO); formulários de orçamento CURTOS (FEITO, EN+PT); Visby CF em todo o lado (FEITO: SiteOrigin CSS + Google Fonts do Elementor desligadas). NÃO mexer: frase de entrada, filtros/projetos antigos (show off), páginas de projeto. Ponto 7 (nome no hover) ficou ambíguo → perguntar.
+
+## 09/12 (chat 5) — HappyWan + Lab na home + dados legais
+- Dados legais (nome, morada, NIF): Vítor Hugo decidiu MANTER como está nos dois sites (o art. 10.º do DL 7/2004 exige nome, morada geográfica, email e NIF). Não voltar a perguntar.
+- Lab items podem apontar para um case (`case: <id>` em config/lab.yml) → miniatura = loop do case, abre página dedicada. Cases com `lab_only: true` não aparecem na grelha Work nem no "Next case".
+- Case pages suportam `tested`/`tested_pt` (lista), `prompt` (bloco de texto, inglês) e `settings`/`settings_pt`.
+- HappyWan teste 1 (docs/cases/happywan-test-1): loop de comparação passo 1→2→3 (etiqueta só à esquerda, entra com a barra), página com comparação + final + passos, brief/testes/prompt/fluxo. NUNCA nomear a plataforma (Kolbo AI), o upscaler nem os valores do Premiere (segredo dele).
+- Home: nova secção 02 Lab (6 itens aleatórios do Lab + "Enter the Lab"); What I do = 03, About = 04, Contact = 05.
