@@ -240,8 +240,8 @@ def flora_btn(c, X, cls="btn pri"):
 
 
 def next_case(c, lang):
-    live = [x for x in CASES if (CD / x["dir"] / x.get("poster", "x")).exists()]
-    if len(live) < 2:
+    live = [x for x in CASES if (CD / x["dir"] / x.get("poster", "x")).exists() and not x.get("lab_only")]
+    if c not in live or len(live) < 2:
         return ""
     n = live[(live.index(c) + 1) % len(live)]
     return f'<a class="nxc" href="../{n["id"]}/"><span>{"Next case" if lang == "en" else "Próximo case"}</span><b>{e(cfld(n, "title", lang))} →</b></a>'
@@ -298,6 +298,14 @@ def lab_tiles(lang):
             cats.append((cat, lab))
         title = (it.get("title_pt") if lang == "pt" else None) or it.get("title", "")
         note = (it.get("note_pt") if lang == "pt" else None) or it.get("note", "")
+        if it.get("case"):
+            c = next((x for x in CASES if x["id"] == it["case"]), None)
+            if c:
+                d = CD / c["dir"]
+                pu, PW_, PH_ = pic(d / c["poster"], 1400, f"case-{c['id']}")
+                shutil.copy(d / c["loop"], OUT / "i" / f"case-{c['id']}-loop.mp4")
+                tiles.append(f'<a class="t cs{" w2" if PW_ / PH_ > 1.3 else ""}" data-c="{cat}" data-p="lab" href="../work/{c["id"]}/"><div class="im"><video src="i/case-{c["id"]}-loop.mp4" poster="{pu}" width="{PW_}" height="{PH_}" muted loop playsinline preload="none" disablepictureinpicture></video><span class="pl">{e(TX[lang]["case"])}</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))} · {e(c.get("year", ""))}</span></figcaption></a>')
+            continue
         for f in it.get("files", []):
             f = pathlib.Path("docs/lab") / f
             if not f.exists():
@@ -504,7 +512,7 @@ def build(lang, pk="home", case=None):
     ctiles = []
     for c in CASES:
         d = CD / c["dir"]
-        if not (d / c.get("poster", "x")).exists():
+        if not (d / c.get("poster", "x")).exists() or c.get("lab_only"):
             continue
         pu, PW_, PH_ = pic(d / c["poster"], 1400, f"case-{c['id']}")
         lp = ""

@@ -218,3 +218,42 @@ cases:
   process: []
   loop: video/loop.mp4
   poster: video/poster.jpg
+- id: happywan-test-1
+  dir: happywan-test-1
+  lab_only: true
+  cat: aivid
+  year: 2026
+  title: HappyWan · test 1
+  title_pt: HappyWan · teste 1
+  client: Personal test
+  client_pt: Teste pessoal
+  type: AI video test · 5 s · 21:9
+  type_pt: Teste de vídeo AI · 5 s · 21:9
+  tools: HappyWan · Adobe Premiere Pro
+  summary: 'One 5-second text-to-video shot, followed through the three steps that took it from a 480p generation to a finished 1080p shot. The loop wipes between them.'
+  summary_pt: 'Um plano de 5 segundos feito com texto para vídeo, seguido pelos três passos que o levaram de uma geração em 480p a um plano final em 1080p. O loop passa de um para o outro.'
+  approach: 'Step 1: text-to-video with the HappyWan model, 5 seconds, 480p, 21:9. Step 2: the result upscaled to 1080p. Step 3: additional adjustments in Adobe Premiere.'
+  approach_pt: 'Passo 1: texto para vídeo com o modelo HappyWan, 5 segundos, 480p, 21:9. Passo 2: o resultado com upscale para 1080p. Passo 3: ajustes adicionais no Adobe Premiere.'
+  note: 'Scope and credits: a personal test (2026). Idea, generation, upscale and finishing: me.'
+  note_pt: 'Âmbito e créditos: teste pessoal (2026). Ideia, geração, upscale e acabamento: eu.'
+  finals_label: Final frames
+  finals_label_pt: Fotogramas finais
+  process_label: The three steps
+  process_label_pt: Os três passos
+  finals:
+  - finals/*.jpg
+  process:
+  - process/*.jpg
+  videos:
+  - - Final shot · 1080p
+    - video/happywan-final.mp4
+    - Plano final · 1080p
+  - - Step 1 · as generated, 480p
+    - video/happywan-step1.mp4
+    - Passo 1 · como saiu, 480p
+  - - Step 2 · upscaled to 1080p
+    - video/happywan-step2.mp4
+    - Passo 2 · upscale para 1080p
+  loop: video/loop.mp4
+  poster: video/poster.jpg
+  links: []

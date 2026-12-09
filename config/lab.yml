@@ -14,26 +14,10 @@ items:
     files: [ai-film/jesus-walks-on-water-pt.mp4]
   - id: happywan-test-1
     publish: true
+    case: happywan-test-1
     cat: aifilm
     cat_label: "AI film"
     cat_pt: "Filme AI"
-    title: "HappyWan · test 1"
-    title_pt: "HappyWan · teste 1"
-    note: "Text-to-video, 5 s, 480p 21:9 → upscaled to 1080p → finished in Adobe Premiere"
-    note_pt: "Texto para vídeo, 5 s, 480p 21:9 → upscale para 1080p → acabamento no Adobe Premiere"
-    sound: true
-    files: [ai-film/happywan-test-1.mp4]
-  - id: happywan-test-1-raw
-    publish: true
-    cat: aifilm
-    cat_label: "AI film"
-    cat_pt: "Filme AI"
-    title: "HappyWan · test 1 · raw generation"
-    title_pt: "HappyWan · teste 1 · geração em bruto"
-    note: "Step 1 as generated: 480p, before upscale and finishing"
-    note_pt: "Passo 1 como saiu: 480p, antes do upscale e do acabamento"
-    sound: true
-    files: [ai-film/happywan-test-1-raw.mp4]
   - id: crankbrothers-stamp-2
     publish: true
     cat: p3d
