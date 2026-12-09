@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bound Visuals Tweaks
  * Description: Small invisible fixes. (1) Google reCAPTCHA (Contact Form 7) loads only on pages that have a form. (2) Images keep original resolution/quality; they load lazily (when about to appear) so pages with 100+ MB of originals do not choke. (3) On phones the header slides back in when you scroll up. Delete this file to undo.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: Vítor Hugo · Bound Visuals
  */
 defined('ABSPATH') || exit;
@@ -43,7 +43,7 @@ function bvtw_lazy_images(string $html): string {
 add_action('template_redirect', function () {
 	if (is_admin() || wp_doing_ajax() || is_feed() || (defined('REST_REQUEST') && REST_REQUEST)) return;
 	if (isset($_GET['elementor-preview']) || isset($_GET['trp-edit-translation'])) return;
-	ob_start('bvtw_lazy_images');
+	ob_start(function ($h) { $h = bvtw_lazy_images($h); return bvtw_is_pt() ? bvtw_pt_fix($h) : $h; });
 }, 1);
 
 /* (3) Phones: header comes back (fixed) when scrolling up, hides when scrolling down. CSS lives in Appearance > Custom CSS ("MENU NO TELEMÓVEL"). */
@@ -52,3 +52,72 @@ add_action('wp_footer', function () {
 <script>(function(){var mq=matchMedia('(max-width:1000px)'),h=document.querySelector('header.page_header');if(!h)return;var sp=document.createElement('div');h.parentNode.insertBefore(sp,h);var y0=scrollY;addEventListener('scroll',function(){if(!mq.matches){h.classList.remove('bv-up');sp.style.height='0';return}var y=scrollY,up=y<y0;if(y<120){h.classList.remove('bv-up');sp.style.height='0'}else if(up&&!h.classList.contains('bv-up')){sp.style.height=h.offsetHeight+'px';h.classList.add('bv-up')}else if(!up&&y-y0>4&&h.classList.contains('bv-up')&&!document.querySelector('.mobile_menu.opened, nav.mobile_menu[style*="block"]')){h.classList.remove('bv-up');sp.style.height='0'}y0=y},{passive:true})})();</script>
 	<?php
 }, 99);
+
+
+/* (4) Portuguese version (TranslatePress, /pt/): strings that the translation editor cannot reach
+   (page titles, meta descriptions, hidden cookie panel, 404 page) + links to the personal site
+   must go to /vitorhugo/pt/ (TranslatePress would make them /pt/vitorhugo/, which does not exist). */
+function bvtw_pt_fix(string $html): string {
+	static $map = [
+		'>Choose which cookies you allow<' => '>Escolha os cookies que permite<',
+		'>Necessary<' => '>Necessários<',
+		'Required for the site to work, such as remembering this choice.' => 'Indispensáveis para o site funcionar, como lembrar esta escolha.',
+		'>Always active<' => '>Sempre ativos<',
+		'>Analytics<' => '>Estatísticas<',
+		'Help us understand how visitors use the site, with audience measurement and visit statistics.' => 'Ajudam-me a perceber como o site é usado, com medição de audiência e estatísticas de visitas.',
+		'>Advertising<' => '>Publicidade<',
+		'Used to measure ad performance and show you relevant ads, including on other sites.' => 'Servem para medir o desempenho de anúncios e mostrar anúncios relevantes, também noutros sites.',
+		'>Save my choices<' => '>Guardar as minhas escolhas<',
+		'Bound Visuals · 3D Architectural Visualisation & CGI Studio, Portugal' => 'Bound Visuals · Visualização Arquitetónica 3D e CGI, Portugal',
+		'Bound Visuals · 3D Architectural Visualisation &amp; CGI Studio, Portugal' => 'Bound Visuals · Visualização Arquitetónica 3D e CGI, Portugal',
+		'Bound Visuals is Vítor Hugo\'s 3D brand in Portugal, dedicated to architectural visualisation and product CGI: photoreal images, animation and 360º for developers, architects and brands.' => 'A Bound Visuals é a marca 3D do Vítor Hugo, em Portugal, dedicada à visualização arquitetónica e ao CGI de produto: imagens fotorrealistas, animação e 360º para promotores, arquitetos e marcas.',
+		'Bound Visuals is Vítor Hugo&#039;s 3D brand in Portugal, dedicated to architectural visualisation and product CGI: photoreal images, animation and 360º for developers, architects and brands.' => 'A Bound Visuals é a marca 3D do Vítor Hugo, em Portugal, dedicada à visualização arquitetónica e ao CGI de produto: imagens fotorrealistas, animação e 360º para promotores, arquitetos e marcas.',
+		'About, Services & Pricing · Bound Visuals 3D Visualisation' => 'Sobre, serviços e preços · Bound Visuals, visualização 3D',
+		'About, Services &amp; Pricing · Bound Visuals 3D Visualisation' => 'Sobre, serviços e preços · Bound Visuals, visualização 3D',
+		'How I work at Bound Visuals: 3D architectural and product visualisation, animation and 360º. Two service levels, Direct and Studio, my process and pricing. Portugal.' => 'Como trabalho na Bound Visuals: visualização 3D de arquitetura e produto, animação e 360º. Dois níveis de serviço, Direct e Studio, o meu processo e os preços. Portugal.',
+		'Get a Quote for 3D Visualisation · Bound Visuals' => 'Pedir orçamento de visualização 3D · Bound Visuals',
+		'Tell me about your project and I will send a precise quote for 3D architectural or product images, animation or 360º. Plans or sketches are enough to start.' => 'Fala-me do teu projeto e envio-te um orçamento rigoroso para imagens 3D de arquitetura ou produto, animação ou 360º. Plantas ou esboços chegam para começar.',
+		'Legal, Privacy & Cookies · Bound Visuals' => 'Legal, privacidade e cookies · Bound Visuals',
+		'Legal, Privacy &amp; Cookies · Bound Visuals' => 'Legal, privacidade e cookies · Bound Visuals',
+		'Who runs Bound Visuals, what personal data I collect and why, cookies, your rights and how to resolve a complaint.' => 'Quem gere a Bound Visuals, que dados pessoais recolho e porquê, cookies, os seus direitos e como resolver uma reclamação.',
+		'>Error 404<' => '>Erro 404<',
+		'>Page you are looking is Not Found<' => '>A página que procura não existe<',
+		'The page you are looking for does not exist. It may have been moved, or removed altogether. Perhaps you can return back to the site’s homepage and see if you can find what you are looking for.' => 'A página que procura não existe. Pode ter sido movida ou apagada. Volte à página inicial e veja se encontra o que procura.',
+		'The page you are looking for does not exist. It may have been moved, or removed altogether. Perhaps you can return back to the site&#8217;s homepage and see if you can find what you are looking for.' => 'A página que procura não existe. Pode ter sido movida ou apagada. Volte à página inicial e veja se encontra o que procura.',
+		'>Back to homepage<' => '>Voltar à página inicial<',
+		'>404 - Page not found · Bound Visuals<' => '>404 - Página não encontrada · Bound Visuals<',
+		'School Building · Architectural Visualisation · Bound Visuals' => 'School Building · Visualização arquitetónica · Bound Visuals',
+		'School Building, architectural visualisation by Bound Visuals, 3D studio in Portugal. 2026.' => 'School Building, visualização arquitetónica da Bound Visuals, marca 3D em Portugal. 2026.',
+		'Apartamentos Gondomar 2 · Architectural Visualisation · Bound Visuals' => 'Apartamentos Gondomar 2 · Visualização arquitetónica · Bound Visuals',
+		'Apartamentos Gondomar 2, architectural visualisation by Bound Visuals, 3D studio in Portugal. 2024.' => 'Apartamentos Gondomar 2, visualização arquitetónica da Bound Visuals, marca 3D em Portugal. 2024.',
+		'Vivendas Duas Igrejas · Architectural Visualisation · Bound Visuals' => 'Vivendas Duas Igrejas · Visualização arquitetónica · Bound Visuals',
+		'Vivendas Duas Igrejas, architectural visualisation by Bound Visuals, 3D studio in Portugal. Client: Space Emotions. 2023.' => 'Vivendas Duas Igrejas, visualização arquitetónica da Bound Visuals, marca 3D em Portugal. Cliente: Space Emotions. 2023.',
+		'Gold Village · Architectural Visualisation · Bound Visuals' => 'Gold Village · Visualização arquitetónica · Bound Visuals',
+		'Gold Village, architectural visualisation by Bound Visuals, 3D studio in Portugal. Client: Dape. 2023.' => 'Gold Village, visualização arquitetónica da Bound Visuals, marca 3D em Portugal. Cliente: Dape. 2023.',
+		'Agência Funerária Santa Marta – Webdesign · 3D Animation · Bound Visuals' => 'Agência Funerária Santa Marta – Webdesign · Animação 3D · Bound Visuals',
+		'Vivendas Cête · Architectural Visualisation · Bound Visuals' => 'Vivendas Cête · Visualização arquitetónica · Bound Visuals',
+		'Vivendas Cête, architectural visualisation by Bound Visuals, 3D studio in Portugal. Client: Joaquim & Sofia Barroso Imobiliária. 2023.' => 'Vivendas Cête, visualização arquitetónica da Bound Visuals, marca 3D em Portugal. Cliente: Joaquim & Sofia Barroso Imobiliária. 2023.',
+		'Vivendas Cête, architectural visualisation by Bound Visuals, 3D studio in Portugal. Client: Joaquim &amp; Sofia Barroso Imobiliária. 2023.' => 'Vivendas Cête, visualização arquitetónica da Bound Visuals, marca 3D em Portugal. Cliente: Joaquim &amp; Sofia Barroso Imobiliária. 2023.',
+		'Audi RS 6 Avant 2020 · Automotive CGI · Bound Visuals' => 'Audi RS 6 Avant 2020 · CGI automóvel · Bound Visuals',
+		'Audi RS 6 Avant 2020, automotive and marketing visualisation by Bound Visuals, 3D studio in Portugal. 2023.' => 'Audi RS 6 Avant 2020, visualização automóvel e de marketing da Bound Visuals, marca 3D em Portugal. 2023.',
+		'Agência Funerária Santa Marta – Design · 3D Animation · Bound Visuals' => 'Agência Funerária Santa Marta – Design · Animação 3D · Bound Visuals',
+	];
+	$html = strtr($html, $map);
+	return preg_replace('~(https?://(?:www\.)?boundvisuals\.com)(?:/pt)?/vitorhugo/(?!pt/)~i', '$1/vitorhugo/pt/', $html);
+}
+function bvtw_is_pt(): bool {
+	global $TRP_LANGUAGE;
+	return isset($TRP_LANGUAGE) && $TRP_LANGUAGE === 'pt_PT';
+}
+add_filter('trp_translated_html', function ($html, $lang = null) {
+	return ($lang === 'pt_PT' || bvtw_is_pt()) ? bvtw_pt_fix($html) : $html;
+}, 20, 2);
+
+/* Old Portuguese budget page → the translated budget page. */
+add_action('template_redirect', function () {
+	$p = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+	if ($p === 'obteromeuorcamento' || $p === 'pt/obteromeuorcamento') {
+		wp_redirect(home_url('/pt/getmybudget/'), 301);
+		exit;
+	}
+}, 0);
