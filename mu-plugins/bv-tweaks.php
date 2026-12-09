@@ -26,24 +26,12 @@ add_action('wp_enqueue_scripts', function () {
 }, 100);
 
 
-/* (2) Images keep ORIGINAL resolution and quality (Vítor Hugo 09/12). Only loading order changes:
-   every content image gets loading="lazy" + decoding="async" (except the first 2 of the page), so the
-   browser downloads each image when it is about to appear instead of all 100+ MB at once. */
-function bvtw_lazy_images(string $html): string {
-	$n = 0;
-	return preg_replace_callback('~<img\b[^>]*>~i', function ($m) use (&$n) {
-		$tag = $m[0];
-		if (stripos($tag, 'wp-content/uploads') === false && stripos($tag, 'wp.com/') === false) return $tag;
-		if (++$n <= 2) return $tag;
-		$tag = preg_replace('~\sloading=("|\')[^"\']*\1~i', '', $tag);
-		if (stripos($tag, 'decoding=') === false) $tag = str_replace('<img', '<img decoding="async"', $tag);
-		return str_replace('<img', '<img loading="lazy"', $tag);
-	}, $html);
-}
+/* (2) Images keep ORIGINAL resolution and quality and load all at once, no lazy loading (Vítor Hugo 09/12).
+   The output buffer only applies the PT fixes. */
 add_action('template_redirect', function () {
 	if (is_admin() || wp_doing_ajax() || is_feed() || (defined('REST_REQUEST') && REST_REQUEST)) return;
 	if (isset($_GET['elementor-preview']) || isset($_GET['trp-edit-translation'])) return;
-	ob_start(function ($h) { $h = bvtw_lazy_images($h); return bvtw_is_pt() ? bvtw_pt_fix($h) : $h; });
+	ob_start(function ($h) { return bvtw_is_pt() ? bvtw_pt_fix($h) : $h; });
 }, 1);
 
 /* (3) Phones: header comes back (fixed) when scrolling up, hides when scrolling down. CSS lives in Appearance > Custom CSS ("MENU NO TELEMÓVEL"). */
@@ -137,7 +125,7 @@ add_action('template_redirect', function () {
    Light = whole page inverted with photos/videos re-inverted (CSS in Appearance > Custom CSS, block "MODO CLARO").
    Choice remembered in localStorage "bv-theme". */
 add_action('wp_head', function () {
-	echo "<script>try{if(localStorage.getItem('bv-theme')==='light')document.documentElement.classList.add('bv-light')}catch(e){}</script>\n";
+	echo "<script>(function(){var t=null;try{t=localStorage.getItem('bv-theme')}catch(e){}if(t!=='dark')document.documentElement.classList.add('bv-light')})()</script>\n";
 }, 1);
 add_action('wp_footer', function () {
 	?>
@@ -149,4 +137,4 @@ add_action('wp_footer', function () {
 /* (6) ORIGINAL images everywhere (Vítor Hugo 09/12): no srcset, so browsers never swap in a smaller resized copy.
    Jetpack's image accelerator is switched off in Jetpack settings; images come straight from /wp-content/uploads. */
 add_filter('wp_calculate_image_srcset', '__return_false');
-add_filter('wp_lazy_loading_enabled', '__return_true');
+add_filter('wp_lazy_loading_enabled', '__return_false'); // Vítor Hugo 09/12: everything loads at once, as before

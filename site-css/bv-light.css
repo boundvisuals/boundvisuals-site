@@ -37,7 +37,7 @@ html.bv-light .wpcf7 input:not([type=submit]):not([type=checkbox]),html.bv-light
 html.bv-light .wpcf7 input[type=submit]{background:var(--D0)!important;border-color:var(--D0)!important;color:var(--L0)!important}
 html.bv-light .wpcf7 ::placeholder{color:var(--D2)!important}
 /* rodapé */
-html.bv-light .footer_top_holder,html.bv-light .footer_bottom_holder,html.bv-light footer{background-color:var(--L1)!important;border-color:var(--L2)!important}
+html.bv-light .footer_top_holder,html.bv-light .footer_bottom_holder,html.bv-light footer{background-color:var(--L0)!important;border-color:var(--L2)!important}
 html.bv-light .bv-legal-line,html.bv-light .bv-legal-line a{color:var(--D2)!important}
 html.bv-light .wp-social-link{background-color:var(--D0)!important}
 html.bv-light .wp-social-link svg,html.bv-light .wp-social-link a{color:var(--L0)!important;fill:var(--L0)!important}
