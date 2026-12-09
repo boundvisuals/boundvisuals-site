@@ -610,10 +610,10 @@ def build(lang, pk="home", case=None):
         more = f'<div class="more"><a class="btn pri" href="{workurl}">{e(X["see_all"])} →</a></div>'
         hl, _ = lab_tiles(lang, "work/")
         if hl:
-            more += ('</section><section class="w sec" id="lab"><div class="sh rv"><div>'
-                     f'<div class="k"><i>02</i>{e(X["lab_k"])}</div><h2 class="h2">{e(X["lab_hh"])}</h2><p class="wsub">{e(X["lab_hs"])}</p></div>'
-                     f'<a href="lab/">{e(X["lab_go"])} →</a></div><div class="grid all lab" data-shuffle data-pick="6">{"".join(hl)}</div>'
-                     f'<div class="more"><a class="btn pri" href="lab/">{e(X["lab_go"])} →</a></div></section><section hidden>')
+            more += ('</section><section class="w sec" id="lab"><div class="sh rv lab-h"><div>'
+                     f'<div class="k"><i>02</i>{e(X["lab_k"])}</div><h2 class="wh">Lab<sup>{len(hl)}</sup></h2><p class="wsub">{e(X["lab_sub"])}</p></div>'
+                     f'<a class="btn lab-go" href="lab/">{e(X["lab_go"])} →</a></div><div class="grid all lab lab3" data-shuffle data-pick="6">{"".join(hl)}</div>'
+                     f'<div class="more"><a class="btn lab-go" href="lab/">{e(X["lab_go"])} →</a></div></section><section hidden>')
         about_href, contact_href, top_href, work_href = "#about", "#contact", "#top", workurl
     what = "".join(f'<article class="card"><span class="n">0{i+1}</span><h3>{e(n)}</h3><p>{e(X["what_d"][i])}</p><div class="chips">{"".join("<span>" + e(x) + "</span>" for x in subs)}</div>{(chr(60) + "a class=go href=" + BV + " target=_blank rel=noopener>" + e(X["bv_go"]) + " ↗</a>") if i == 0 else ""}</article>' for i, (n, subs) in enumerate(T["cats"]))
     feat = ""
