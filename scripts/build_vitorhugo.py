@@ -82,8 +82,29 @@ def pic(src, w=None, name=None, q=None, fmt="webp"):
             im.convert(mode).save(dst, "WEBP", quality=92, method=6, icc_profile=im.info.get("icc_profile"))
         if ext == ".png" and src.stat().st_size < dst.stat().st_size:
             dst.unlink(); dst = OUT / "i" / (stem + ".png"); shutil.copyfile(src, dst)
+    # light preview shown first (progressive): the ORIGINAL replaces it as soon as it is near the screen
+    if max(W, H) > 1800:
+        pv = OUT / "i" / "p" / (stem + ".webp"); pv.parent.mkdir(exist_ok=True)
+        if not pv.exists():
+            from PIL import ImageOps
+            sm = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            sm.thumbnail((1400, 10 ** 6) if W >= H else (10 ** 6, 1800), Image.LANCZOS)
+            sm.save(pv, "WEBP", quality=86, method=4)
+        PREV[f"i/{dst.name}"] = f"i/p/{pv.name}"
     _cache[key] = (f"i/{dst.name}", W, H)
     return _cache[key]
+
+
+PREV = {}
+
+
+def progressive(html):
+    """<img src="…i/X"> → src = light preview, data-o = ORIGINAL (swapped in by the page script)."""
+    def rep(m):
+        pre, path = m.group(1), m.group(2)
+        pv = PREV.get(path)
+        return f'<img data-o="{pre}{path}" src="{pre}{pv}"' if pv else m.group(0)
+    return re.sub(r'<img src="((?:\.\./)*)(i/[^"]+)"', rep, html)
 
 
 def full(src, name=None):
@@ -684,7 +705,7 @@ def _build(lang, pk="home", case=None):
 
 
 def build(lang, *a, **k):
-    html = _build(lang, *a, **k)
+    html = progressive(_build(lang, *a, **k))
     if lang == "pt":  # Bound Visuals is bilingual too (TranslatePress, /pt/): send Portuguese visitors to its Portuguese pages
         html = re.sub(r'href="https://www\.boundvisuals\.com/(?!vitorhugo|pt/|wp-content)', 'href="https://www.boundvisuals.com/pt/', html)
         html = html.replace('href="https://www.boundvisuals.com"', 'href="https://www.boundvisuals.com/pt/"')

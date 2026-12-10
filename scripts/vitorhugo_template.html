@@ -196,6 +196,11 @@ const tiles=$$(".t"),rvs=$$(".rv");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;if(el.classList.contains("t"))el.style.transitionDelay=(rm?0:(tiles.indexOf(el)%3)*80)+"ms";el.classList.add("in");io.unobserve(el)}}),{rootMargin:"0px 0px -5% 0px"});
 tiles.concat(rvs,$$(".card"),$$(".sp")).forEach(el=>{if(el.classList.contains("card"))el.classList.add("rv");io.observe(el)});
 /* loops play only while visible */
+/* progressive: light preview first, ORIGINAL swapped in when near the screen (3 at a time, decoded before showing) */
+(()=>{const q=[];let busy=0;const pump=()=>{while(busy<3&&q.length){const im=q.shift(),u=im.dataset.o;if(!u||im.dataset.ld)continue;im.dataset.ld=1;busy++;const n=new Image();n.decoding="async";n.src=u;const fin=()=>{im.src=u;delete im.dataset.o;busy--;pump()};(n.decode?n.decode():new Promise((r,j)=>{n.onload=r;n.onerror=j})).then(fin,fin)}};
+const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){po.unobserve(e.target);q.unshift(e.target);pump()}}),{rootMargin:"600px 0px"});
+document.querySelectorAll("img[data-o]").forEach(im=>po.observe(im));
+window.__vhOrig=im=>{if(im&&im.dataset&&im.dataset.o){q.unshift(im);pump()}}})();
 const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{rootMargin:"150px"});$$(".t video,.feat video").forEach(v=>vio.observe(v));
 const SND=document.documentElement.lang==="pt"?"Clique para ouvir":"Click for sound";
 const quiet=v=>{v.muted=true;v.controls=false;const w=v.closest(".cs-v,.lb");w&&w.classList.remove("snd")};
