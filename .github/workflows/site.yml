@@ -23,6 +23,14 @@ jobs:
         with:
           path: hires
           key: hires-${{ hashFiles('projects/registry.yml') }}-${{ inputs.refresh }}
+      - name: Built media cache (images already encoded are reused, not re-encoded)
+        uses: actions/cache@v4
+        with:
+          path: |
+            site/i
+            site/v
+          key: media-${{ github.run_id }}
+          restore-keys: media-
       - name: Full-resolution originals from MEGA (finals of each project)
         if: ${{ steps.hires.outputs.cache-hit != 'true' }}
         run: |

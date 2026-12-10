@@ -56,7 +56,12 @@ def pic(src, w=None, name=None, q=None, fmt="webp"):
         _cache[key] = (f"i/{stem}.jpg", rgb.width, rgb.height)
         return _cache[key]
     ext = src.suffix.lower()
-    if ext in (".jpg", ".jpeg"):
+    # already built in a previous run (site.yml caches site/i): reuse it, never re-encode
+    prev = [OUT / "i" / (stem + x) for x in ((".jpg",) if ext in (".jpg", ".jpeg") else (ext,) if ext in (".webp", ".gif") else (".webp", ".png"))]
+    prev = [x for x in prev if x.exists() and x.stat().st_size > 0 and x.stat().st_mtime >= src.stat().st_mtime]
+    if prev:
+        dst = prev[0]
+    elif ext in (".jpg", ".jpeg"):
         dst = OUT / "i" / (stem + ".jpg")
         shutil.copyfile(src, dst)
         if shutil.which("jpegtran"):
