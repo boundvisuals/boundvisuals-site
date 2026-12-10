@@ -21,6 +21,18 @@ HIDE = set(VH.get("hide") or [])
 CASES = (yaml.safe_load(open("docs/cases.yml", encoding="utf-8")) or {}).get("cases", []) if os.path.exists("docs/cases.yml") else []
 CD = pathlib.Path("docs/cases")
 BEH = pathlib.Path("behance")
+_CAPPT = [("Social content design", "Design de conteúdo social"), ("Digital content", "Conteúdo digital"), ("Product animation", "Animação de produto"),
+          ("Promotional", "Promocional"), ("Institutional", "Institucional"), ("Documentary", "Documentário"), ("Animation", "Animação"),
+          ("Product", "Produto"), ("Interior", "Interiores"), ("Sports", "Desporto"), ("Video", "Vídeo"), ("Personal training", "Treino personalizado"),
+          ("National downhill", "Downhill nacional"), ("with Maionese Design", "com Maionese Design"), ("Fashion", "Moda")]
+def tcap(cap, lang):
+    if lang != "pt":
+        return cap
+    for a, b in _CAPPT:
+        cap = cap.replace(a, b)
+    return cap
+
+
 def _slug(t):
     import unicodedata
     return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()).strip("-")
@@ -32,13 +44,15 @@ if BEH.exists() and os.path.exists("config/behance_archive.yml"):
         _still = [f for f in _fl if not f.endswith(".gif")] or _fl
         _kind = {"design": ("Design", "Design"), "web": ("Web design", "Web design"), "3d": ("3D", "3D")}[_bp["cat"]]
         _lk = [["Behance", _bp["url"]]] + ([["Visit the website", _bp["site"], "Ver o site"]] if _bp.get("site") else [])
-        CASES.append({"id": "b-" + _slug(_bp["title"]), "dir": str((BEH / _bp["id"]).resolve()), "title": _bp["title"], "title_pt": _bp["title"],
+        CASES.append({"id": "b-" + _slug(_bp.get("title_pt", _bp["title"])), "dir": str((BEH / _bp["id"]).resolve()), "title": _bp["title"], "title_pt": _bp.get("title_pt", _bp["title"]),
                       "year": _bp.get("year", ""), "type": _kind[0] + " · " + str(len(_fl)) + " images", "type_pt": _kind[1] + " · " + str(len(_fl)) + " imagens",
                       "summary": _bp.get("summary", ""), "summary_pt": _bp.get("summary_pt", _bp.get("summary", "")), "cat": {"design": "design", "web": "web", "3d": "a3d"}[_bp["cat"]],
                       "archive": True, "poster": _still[0], "client": "Maionese Design" if "Maionese Design" in (_bp.get("credits") or []) else "",
                       "note": ("Credits: team project with " + ", ".join(_bp["credits"]) + ". Vítor Hugo was part of the team.") if _bp.get("credits") else "Credits: Vítor Hugo.",
                       "note_pt": ("Créditos: projeto de equipa com " + ", ".join(_bp["credits"]) + ". O Vítor Hugo fez parte da equipa.") if _bp.get("credits") else "Créditos: Vítor Hugo.", "finals": _fl, "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": _lk, "_n": len(_fl),
-                      **({"videos": [["", str((M / "mm" / (_bp["loop"] + ".mp4")).resolve())]], "_hide": [_bp["loop"] + ".jpg"]} if _bp.get("loop") else {})})
+                      **({"videos": [["", str(pathlib.Path(_bp["tour"]).resolve()) if _bp.get("tour") and pathlib.Path(_bp["tour"]).exists() else str((M / "mm" / (_bp["loop"] + ".mp4")).resolve())]]} if (_bp.get("tour") and pathlib.Path(_bp["tour"]).exists()) or _bp.get("loop") else {}),
+                      **({"_hide": [_bp["loop"] + ".jpg"]} if _bp.get("loop") else {}),
+                      **({"_tour": str(pathlib.Path(_bp["tour"]).resolve())} if _bp.get("tour") and pathlib.Path(_bp["tour"]).exists() else {})})
 # Archive originals (branch archive-hi, checked out by site.yml into ./archive_hi): same stem as the catalog file, full resolution.
 AHI = pathlib.Path("archive_hi")
 def mmsrc(fname):
@@ -72,12 +86,13 @@ for _cap, _fs in _grp.items():
     _fs = [_mx(f) for f in _fs]
     _kind, _, _cl = _cap.partition(" · ")
     _ttl = f"{_cl} · {_kind}" if _cl else _kind
-    _ttl_pt = f"{_cl} · {_TPT.get(_kind, _kind)}" if _cl else _TPT.get(_kind, _kind)
+    _ttl_pt = f"{tcap(_cl, 'pt')} · {_TPT.get(_kind, _kind)}" if _cl else _TPT.get(_kind, _kind)
     _isd = _kind.startswith("Social")
     CASES.append({"id": "a-" + _slug(_ttl), "dir": str((M / "mm").resolve()), "title": _ttl, "title_pt": _ttl_pt, "year": "",
                   "type": ("Design" if _isd else "Photography") + f" · {len(_fs)} images", "type_pt": ("Design" if _isd else "Fotografia") + f" · {len(_fs)} imagens",
                   "summary": "", "cat": "design" if _isd else "photo", "archive": True, "poster": _fs[0], "finals": _fs, "dir": str(_MX),
-                  "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": [], "_n": len(_fs)})
+                  "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": [], "_n": len(_fs),
+                  "note": "Credits: made at Anca Design Studio, where I created this work.", "note_pt": "Créditos: feito na Anca Design Studio, onde criei este trabalho."})
     _GROUPED.update(pathlib.Path(f).stem + ".jpg" for f in _fs)
 reg = yaml.safe_load(open("projects/registry.yml")) or {}
 reg = reg.get("projects", reg) if isinstance(reg, dict) else reg
@@ -295,7 +310,7 @@ TX = {
            "Image, video, design, performance ads design, web, apps and software. Often hybrid work, built faster with AI, for brands that need to sell and perform."],
    bv_go="See the 3D work on Bound Visuals",
    tools=TOOLS,
-   h_about="Hello, I’m Vítor Hugo.", k_recos="What they say about me", recos_n="{n} recommendations on LinkedIn · drag or scroll sideways", flora="Open the Flora AI canvas", flora_s="See every node of this project in Flora AI, view only.", flora_t="Flora AI canvas", k_method="My method", method_sub="Behind this work there is a written method: production bibles, pipeline notes, plans and decision logs I built and keep improving. These documents stay private. This is what each one covers; I am happy to walk through them in an interview.", method_lock="Private · walkthrough on request", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_tested="What I tested", c_prompt="Prompt", c_settings="Settings", lab_k="Lab", lab_hh="Tests, experiments and work in progress.", lab_hs="Where I work freely: model tests, workflows and unfinished projects, shown as they are.", lab_go="Enter the Lab", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design"), ("a3d", "3D")], k_arc="Archive", h_arc="Design, photography, video and websites.", arc_sub="Not my focus today, but proof of the craft behind everything I make now.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
+   h_about="Hello, I’m Vítor Hugo.", k_recos="What they say about me", recos_n="{n} recommendations on LinkedIn · drag or scroll sideways", flora="Open the Flora AI canvas", flora_s="See every node of this project in Flora AI, view only.", flora_t="Flora AI canvas", k_method="My method", method_sub="Behind this work there is a written method: production bibles, pipeline notes, plans and decision logs I built and keep improving. These documents stay private. This is what each one covers; I am happy to walk through them in an interview.", method_lock="Private · walkthrough on request", case="Case study", c_for="For", c_year="Year", c_type="Format", c_tools="Tools", c_brief="Brief", c_approach="Approach", c_result="Result", c_tested="What I tested", c_prompt="Prompt", c_settings="Settings", lab_k="Lab", lab_hh="Tests, experiments and work in progress.", lab_hs="Where I work freely: model tests, workflows and unfinished projects, shown as they are.", lab_go="Enter the Lab", c_finals="Frames from the film", c_process="Process", soon="soon", fcats=[("3d", "3D Architecture"), ("p3d", "3D Product"), ("aiimg", "AI Image"), ("aivid", "AI Film & Video"), ("anim", "Animation"), ("app", "Web & Apps")], acats=[("photo", "Photography"), ("video", "Video"), ("web", "Websites"), ("design", "Social design"), ("a3d", "3D")], k_arc="Archive", h_arc="Design, photography, video and websites.", arc_sub="Not my focus today, but proof of the craft behind everything I make now. Made at Anca Design Studio and Maionese Design, with credits on every project.", h_docs="Download my CV and portfolios.", tabs=[("story", "My story"), ("exp", "Experience"), ("recos", "Recommendations"), ("docs", "CV & portfolios")], what_n="What I do", about_n="About me",
    jump="Jump to the archive ↓", more_l="Show more ({n})", legal_t="Legal", privacy_t="Privacy", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Call to a national mobile network", lab_link="Lab",
    lab_t="Lab", lab_sub="This is my lab: the place where I work freely. Making-ofs, behind the scenes, drafts, experiments, tests and unfinished projects, shown as they are. It’s how I learn, and where new ideas start.", lab_cats={}),
  "pt": dict(role_short="3D · AI · Multimédia", avail="Disponível para trabalhar", see="Ver o trabalho", talk="Vamos falar", see_all="Ver todo o trabalho",
@@ -307,7 +322,7 @@ TX = {
            "Imagem, vídeo, design, design de anúncios de performance, web, apps e software. Muitas vezes trabalho híbrido, feito mais depressa com AI, para marcas que precisam de vender e de render."],
    bv_go="Ver o trabalho 3D na Bound Visuals",
    tools=TOOLS,
-   h_about="Olá, sou o Vítor Hugo.", k_recos="O que dizem sobre mim", recos_n="{n} recomendações no LinkedIn · arrasta ou desliza para o lado", flora="Abrir o canvas no Flora AI", flora_s="Vê todos os nós deste projeto no Flora AI, só para visualizar.", flora_t="Canvas Flora AI", k_method="O meu método", method_sub="Por trás deste trabalho há um método escrito: bíblias de produção, notas de pipeline, planos e registos de decisões que construí e continuo a melhorar. Estes documentos ficam privados. Isto é o que cada um cobre; mostro-os com gosto numa entrevista.", method_lock="Privado · mostro a pedido", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_tested="O que testei", c_prompt="Prompt", c_settings="Definições", lab_k="Lab", lab_hh="Testes, experiências e trabalho em curso.", lab_hs="Onde trabalho em liberdade: testes de modelos, fluxos de trabalho e projetos por acabar, mostrados tal como estão.", lab_go="Entrar no Lab", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social"), ("a3d", "3D")], k_arc="Arquivo", h_arc="Design, fotografia, vídeo e sites.", arc_sub="Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora.", h_docs="Descarrega o meu CV e portfólios.", tabs=[("story", "A minha história"), ("exp", "Experiência"), ("recos", "Recomendações"), ("docs", "CV e portfólios")], what_n="O que faço", about_n="Sobre mim",
+   h_about="Olá, sou o Vítor Hugo.", k_recos="O que dizem sobre mim", recos_n="{n} recomendações no LinkedIn · arrasta ou desliza para o lado", flora="Abrir o canvas no Flora AI", flora_s="Vê todos os nós deste projeto no Flora AI, só para visualizar.", flora_t="Canvas Flora AI", k_method="O meu método", method_sub="Por trás deste trabalho há um método escrito: bíblias de produção, notas de pipeline, planos e registos de decisões que construí e continuo a melhorar. Estes documentos ficam privados. Isto é o que cada um cobre; mostro-os com gosto numa entrevista.", method_lock="Privado · mostro a pedido", case="Case study", c_for="Para", c_year="Ano", c_type="Formato", c_tools="Ferramentas", c_brief="Brief", c_approach="Abordagem", c_result="Resultado", c_tested="O que testei", c_prompt="Prompt", c_settings="Definições", lab_k="Lab", lab_hh="Testes, experiências e trabalho em curso.", lab_hs="Onde trabalho em liberdade: testes de modelos, fluxos de trabalho e projetos por acabar, mostrados tal como estão.", lab_go="Entrar no Lab", c_finals="Fotogramas do filme", c_process="Processo", soon="em breve", fcats=[("3d", "3D Arquitetura"), ("p3d", "3D Produto"), ("aiimg", "Imagem AI"), ("aivid", "Filme e vídeo AI"), ("anim", "Animação"), ("app", "Web e apps")], acats=[("photo", "Fotografia"), ("video", "Vídeo"), ("web", "Sites"), ("design", "Design social"), ("a3d", "3D")], k_arc="Arquivo", h_arc="Design, fotografia, vídeo e sites.", arc_sub="Hoje não é o meu foco, mas é a prova do ofício por trás de tudo o que faço agora. Feito na Anca Design Studio e na Maionese Design, com créditos em cada projeto.", h_docs="Descarrega o meu CV e portfólios.", tabs=[("story", "A minha história"), ("exp", "Experiência"), ("recos", "Recomendações"), ("docs", "CV e portfólios")], what_n="O que faço", about_n="Sobre mim",
    jump="Ir para o arquivo ↓", more_l="Ver mais ({n})", legal_t="Informação legal", privacy_t="Privacidade", cookies_t="Cookies", lre="Livro de Reclamações", phone_note="Chamada para rede móvel nacional", lab_link="Lab",
    lab_t="Lab", lab_sub="Este é o meu laboratório: o sítio onde trabalho em liberdade. Making-ofs, bastidores, rascunhos, experiências, testes e projetos por acabar, mostrados tal como estão. É assim que aprendo, e é aqui que nascem as ideias novas.", lab_cats={}),
 }
@@ -644,6 +659,7 @@ def _build(lang, pk="home", case=None):
                 out.append(f'<figure class="t" data-c="ai" data-p="ai" data-name="AI · {e(sname)}" data-full="{u}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="AI · {e(sname)}" loading="lazy" decoding="async"></div><figcaption><b>AI</b><span>{e(sname)}</span></figcaption></figure>')
             else:
                 u, W, H, cap, vid, url, uf = x
+                cap = tcap(cap, lang)
                 head, _, rest = cap.partition(" · ")
                 if url and not vid:
                     host = url.split("/")[2].replace("www.", "")
@@ -675,10 +691,13 @@ def _build(lang, pk="home", case=None):
     for c in CASES:
         if c.get("archive"):
             pu_, PW2, PH2 = pic(CD / c["dir"] / c["poster"], 1400, f"case-{c['id']}")
-            lp_ = arch_loop(c, PW2 / PH2)
+            if c.get("_tour"):
+                shutil.copy(c["_tour"], OUT / "i" / f"tour-{c['id']}.mp4"); lp_ = f"i/tour-{c['id']}.mp4"; PW2, PH2 = 1920, 1080
+            else:
+                lp_ = arch_loop(c, PW2 / PH2)
             med_ = (f'<video src="{lp_}" poster="{pu_}" width="{PW2}" height="{PH2}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp_
-                    else f'<img src="{pu_}" width="{PW2}" height="{PH2}" alt="{e(c["title"])}" loading="lazy" decoding="async">')
-            arch.append(f'<a class="t cs" data-c="{c["cat"]}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im">{med_}<span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(c["title"])}</b><span>{e(cfld(c, "type", lang))}{(" · " + ("with " if lang == "en" else "com ") + e(c["client"])) if c.get("client") else ""}</span></figcaption></a>')
+                    else f'<img src="{pu_}" width="{PW2}" height="{PH2}" alt="{e(cfld(c, "title", lang))}" loading="lazy" decoding="async">')
+            arch.append(f'<a class="t cs" data-c="{c["cat"]}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im">{med_}<span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))}{(" · " + ("with " if lang == "en" else "com ") + e(c["client"])) if c.get("client") else ""}</span></figcaption></a>')
     if pk == "home":
         pick, per = [], {}
         for h in focus:
