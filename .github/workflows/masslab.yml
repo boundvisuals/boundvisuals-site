@@ -1,0 +1,27 @@
+name: masslab
+# CV + ArchViz portfolio + cover letter for the MASSLAB application, built from the MEGA originals; delivered as a release asset.
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: masslab, cancel-in-progress: true }
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyyaml pillow playwright && python -m playwright install --with-deps chromium >/dev/null
+      - name: Originals from MEGA (finals of the 5 projects used)
+        run: |
+          wget -q https://mega.nz/linux/repo/xUbuntu_24.04/amd64/megacmd-xUbuntu_24.04_amd64.deb -O megacmd.deb
+          sudo apt-get install -y -qq ./megacmd.deb >/dev/null
+          python3 -c "
+          import yaml
+          r=yaml.safe_load(open('projects/registry.yml')); r=r.get('projects',r) if isinstance(r,dict) else r
+          ids={'vivendas-duas-igrejas','gold-village','apartamentos-gondomar-2','school-building','vivendas-cete'}
+          print('\n'.join(f\"{p['id']} {p['mega']}\" for p in r if p['id'] in ids and p.get('mega')))" > megas.txt
+          while read id link; do mkdir -p "hires/$id"; (cd /tmp && bash "$GITHUB_WORKSPACE/scripts/fetch_finals.sh" "$link" "$GITHUB_WORKSPACE/hires/$id" | tail -2) || echo "fetch failed $id"; done < megas.txt
+          du -sh hires/* || true
+      - run: python scripts/build_masslab.py out && ls -la out/*.pdf
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view masslab-pack >/dev/null 2>&1 || gh release create masslab-pack --title "MASSLAB pack" --notes "CV, portfolio and letter for the MASSLAB ArchViz application."
+          gh release upload masslab-pack out/*.pdf --clobber
