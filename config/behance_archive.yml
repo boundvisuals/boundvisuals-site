@@ -464,10 +464,8 @@ projects:
   - Daniel Oliveira
   year: 2023
   summary: 'dany.pt: a distinctive browsing experience with modern design and online booking, to bring the client closer and make communication easier.'
-  site: https://dany.pt/
   title_pt: Dany — Web design (2023)
   summary_pt: Em dany.pt, uma navegação única com design moderno e marcação online, para aproximar o cliente e facilitar a comunicação.
-  tour: docs/cases/web-dany/video/loop.mp4
 - id: '140158573'
   title: Dany — Web design (2022)
   cat: web
@@ -479,7 +477,6 @@ projects:
   title_pt: Dany — Web design (2022)
   summary: ''
   summary_pt: ''
-  site: https://dany.pt/
 - id: '140167729'
   title: Izi Boutique Gym — Web design
   cat: web
