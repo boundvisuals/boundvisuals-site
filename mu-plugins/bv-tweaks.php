@@ -157,13 +157,28 @@ function bvtw_thumb(string $rel, int $w): array {
 	$t = 'bv-thumbs/' . preg_replace('/\.[a-z0-9]+$/i', '', $rel) . "-w$w.webp";
 	return [$up['basedir'] . '/' . $t, $up['baseurl'] . '/' . str_replace('%2F', '/', rawurlencode($t))];
 }
+function bvtw_grid_map(): array {
+	static $m = null;
+	if ($m === null) { $f = wp_get_upload_dir()['basedir'] . '/bv-thumbs/map.json'; $m = is_file($f) ? (array) json_decode((string) file_get_contents($f), true) : []; }
+	return $m;
+}
 function bvtw_grid_thumbs(string $h): string {
-	$missing = [];
-	$h = preg_replace_callback('/<img\b[^>]*\bwp-post-image\b[^>]*>/i', function ($m) use (&$missing) {
-		$tag = $m[0];
+	$missing = []; $n = 0;
+	$h = preg_replace_callback('/<img\b[^>]*\bwp-post-image\b[^>]*>/i', function ($m) use (&$missing, &$n) {
+		$tag = $m[0]; $n++;
+		$prio = $n <= 9 ? 'high' : 'low';   // first screen first, the rest right after (no lazy loading)
+		$tag = preg_replace('/<img\b/i', '<img fetchpriority="' . $prio . '"', $tag, 1);
 		if (!preg_match('/\ssrc="([^"]+)"/', $tag, $s)) return $tag;
 		$rel = bvtw_rel($s[1]);
 		if (!$rel) return $tag;
+		/* (a) FULL RESOLUTION, light WebP made by the robot (bv-grid.yml, cwebp): one file, original pixel size. */
+		$map = bvtw_grid_map();
+		if (isset($map[$rel])) {
+			if ($map[$rel] === 'orig') return $tag;               // the original is already the lightest version
+			$url = wp_get_upload_dir()['baseurl'] . '/bv-thumbs/' . str_replace('%2F', '/', rawurlencode($map[$rel]));
+			return str_replace($s[0], ' src="' . esc_url($url) . '"', $tag);
+		}
+		/* (b) fallback until the robot has run for a new image: sized copies */
 		$ow = preg_match('/\swidth="(\d+)"/', $tag, $w) ? (int) $w[1] : 99999;
 		$set = []; $need = false;
 		foreach (BVTW_TW as $tw) {
@@ -173,7 +188,7 @@ function bvtw_grid_thumbs(string $h): string {
 		}
 		if ($need) $missing[] = $rel;
 		if (!$set) return $tag;
-		$src = $set[1400] ?? end($set);
+		$src = end($set);
 		$ss = implode(', ', array_map(fn($w, $u) => "$u {$w}w", array_keys($set), $set));
 		$tag = str_replace($s[0], ' src="' . esc_url($src) . '"', $tag);
 		return preg_replace('/<img\b/i', '<img srcset="' . esc_attr($ss) . '" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 34vw"', $tag, 1);
@@ -237,6 +252,12 @@ add_action('rest_api_init', function () {
 				$q = (array) get_option('bvtw_thumb_queue', []);
 				foreach ($ids as $id) { $u = wp_get_attachment_url((int) get_post_thumbnail_id($id)); if ($u && ($x = bvtw_rel($u))) $q[] = $x; }
 				update_option('bvtw_thumb_queue', array_values(array_unique($q)), false);
+			}
+			if ($r->get_param('list')) {
+				$ids = get_posts(['post_type' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_thumbnail_id', 'post_status' => 'publish']);
+				$out = [];
+				foreach ($ids as $id) { $u = wp_get_attachment_url((int) get_post_thumbnail_id($id)); if ($u && ($x = bvtw_rel($u))) $out[] = $x; }
+				return ['rels' => array_values(array_unique($out))];
 			}
 			$t = microtime(true);
 			$left = bvtw_make_thumbs((int) ($r->get_param('n') ?: 2));
