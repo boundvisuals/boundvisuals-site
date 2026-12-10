@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       target: { description: "staging or production", default: staging }
-      action: { description: "upload | remove-mu | robots | remove-theme", default: upload }
+      action: { description: "upload | remove-mu | robots | remove-theme | inspect | userini", default: upload }
       file: { description: "mu-plugin file for remove-mu", default: bv-seo.php }
 permissions:
   contents: write
@@ -21,11 +21,16 @@ jobs:
           P: ${{ secrets.FTP_PASS }}
         run: |
           if [ "${{ inputs.target }}" = production ]; then R=/public_html; else R=/public_html/novo; fi
+          mkdir -p reports/deploy
           case "${{ inputs.action }}" in
             upload) CMD="mkdir -pf $R/wp-content/mu-plugins; mput -O $R/wp-content/mu-plugins mu-plugins/*.php" ;;
             remove-mu) CMD="rm -f $R/wp-content/mu-plugins/${{ inputs.file || 'bv-seo.php' }}" ;;
             robots) CMD="get $R/robots.txt -o reports/deploy/robots.before.txt; put -O $R site-root/robots.txt" ;;
             remove-theme) CMD="rm -rf $R/wp-content/themes/boundvisuals" ;;
+            userini) CMD="get $R/.user.ini -o reports/deploy/user.ini.before.txt; put -O $R site-root/.user.ini" ;;
+            inspect) mkdir -p /tmp/insp /tmp/th; lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; cls -la $R/; get $R/.user.ini -o /tmp/insp/user.ini; get $R/php.ini -o /tmp/insp/php.ini; get $R/.htaccess -o /tmp/insp/htaccess; mirror --parallel=6 -X '*.jpg' -X '*.png' -X '*.webp' -X '*.gif' -X '*.svg' -X '*.woff*' -X '*.ttf' -X '*.eot' -X '*.css' -X '*.js' -X '*.mo' -X '*.po' $R/wp-content/themes/stockholm /tmp/th; bye" "$H" > /tmp/insp/ls.txt 2>&1 || true
+              { echo "== ls root"; grep -v -i pass /tmp/insp/ls.txt | head -60; for f in user.ini php.ini; do echo "== $f"; [ -f /tmp/insp/$f ] && grep -v -i -E "pass|secret|key" /tmp/insp/$f; done; echo "== htaccess php/wordfence lines"; grep -n -i -E "php_value|auto_prepend|wordfence|LSPHP|AddHandler" /tmp/insp/htaccess 2>/dev/null; echo "== theme version"; grep -m1 -i "^Version" /tmp/th/style.css 2>/dev/null; grep -rn -m1 "Version" /tmp/th/style.css 2>/dev/null | head -2; echo "== post_max_size checks"; grep -rn "post_max_size" /tmp/th | head -10; echo "== include/require with request vars"; grep -rnE "(include|require)(_once)?[ (].*\$_(GET|POST|REQUEST)" /tmp/th | head -20; echo "== ajax actions"; grep -rnoE "wp_ajax_nopriv_[a-z0-9_]+" /tmp/th | sort -u | head -40; } > reports/deploy/inspect.txt 2>&1
+              CMD="echo inspected" ;;
           esac
           mkdir -p reports/deploy
           lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; $CMD; cls -l $R/wp-content/mu-plugins/; cls -1 $R/wp-content/themes/; bye" "$H" 2>&1 | tee reports/deploy/mu-${{ inputs.target }}.txt
