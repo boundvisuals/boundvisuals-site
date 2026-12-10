@@ -1,0 +1,32 @@
+name: bv-thumbs
+# Makes the sized WebP copies used ONLY by the Bound Visuals home grid (bv-tweaks.php section 7).
+# Calls POST /wp-json/bv/v1/thumbs until the queue is empty. Originals are never touched.
+on:
+  workflow_dispatch:
+    inputs:
+      scan: { description: "1 = queue every featured image first", default: "1" }
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+        run: |
+          B=https://www.boundvisuals.com/wp-json/bv/v1/thumbs
+          mkdir -p reports/deploy; : > reports/deploy/thumbs.txt
+          S=${{ inputs.scan }}
+          for i in $(seq 1 120); do
+            R=$(curl -s -m 290 -X POST -u "$WP_USER:$WP_APP_PASS" -d "scan=$S&n=2" "$B")
+            S=0; echo "$i $R" | tee -a reports/deploy/thumbs.txt
+            L=$(echo "$R" | python3 -c "import json,sys;print(json.load(sys.stdin).get('left',-9))" 2>/dev/null || echo -9)
+            [ "$L" = "0" ] && break
+            [ "$L" = "-1" ] && break
+            [ "$L" = "-9" ] && sleep 20
+          done
+          git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
+          git add reports && git commit -qm "Report: bv-thumbs" && (git pull --rebase -q && git push) || true

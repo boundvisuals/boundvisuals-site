@@ -227,3 +227,21 @@ add_action('wp_ajax_bvtw_thumbs', function () {
 	}
 	wp_send_json(['left' => bvtw_make_thumbs((int) ($_GET['n'] ?? 2)), 'webp' => wp_image_editor_supports(['mime_type' => 'image/webp'])]);
 });
+
+/* Same batch runner for the robot (REST, Editor+): POST /wp-json/bv/v1/thumbs {scan:1, n:2} */
+add_action('rest_api_init', function () {
+	register_rest_route('bv/v1', '/thumbs', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('edit_others_posts'),
+		'callback' => function ($r) {
+			if ($r->get_param('scan')) {
+				$ids = get_posts(['post_type' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_thumbnail_id', 'post_status' => 'publish']);
+				$q = (array) get_option('bvtw_thumb_queue', []);
+				foreach ($ids as $id) { $u = wp_get_attachment_url((int) get_post_thumbnail_id($id)); if ($u && ($x = bvtw_rel($u))) $q[] = $x; }
+				update_option('bvtw_thumb_queue', array_values(array_unique($q)), false);
+			}
+			$t = microtime(true);
+			$left = bvtw_make_thumbs((int) ($r->get_param('n') ?: 2));
+			$e = wp_get_image_editor(ABSPATH . 'wp-admin/images/wordpress-logo.png');
+			return ['left' => $left, 'secs' => round(microtime(true) - $t, 1), 'webp' => wp_image_editor_supports(['mime_type' => 'image/webp']),
+				'editor' => is_wp_error($e) ? $e->get_error_message() : get_class($e), 'cron_next' => wp_next_scheduled('bvtw_make_thumbs')];
+		}]);
+});
