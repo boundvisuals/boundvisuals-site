@@ -1,0 +1,32 @@
+name: bv-previews-fast
+# Same light previews as bv-previews.yml, but made on GitHub with cwebp (much faster than the shared server) and
+# uploaded by FTP. Only images that still have no preview. Do not run while another FTP robot runs.
+on: { workflow_dispatch: {} }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - run: (timeout 180 sudo apt-get update -qq || true) && sudo apt-get install -y -qq webp lftp
+      - env: { H: "${{ secrets.FTP_HOST }}", U: "${{ secrets.FTP_USER }}", P: "${{ secrets.FTP_PASS }}" }
+        run: |
+          echo "::add-mask::$P"
+          curl -s "https://www.boundvisuals.com/?nc=$(date +%s)" -o home.html
+          python3 - <<'PY'
+          import re
+          h=open('home.html').read()
+          rels=[re.search(r'uploads/([^"]+)"',t).group(1) for t in re.findall(r'<img[^>]*wp-post-image[^>]*>',h) if 'data-full' not in t and re.search(r'uploads/([^"]+)"',t)]
+          open('rels.txt','w').write("\n".join(r for r in rels if not r.startswith('bv-thumbs/'))+"\n")
+          print(len(rels),"without preview")
+          PY
+          mkdir -p out src
+          while read rel; do [ -z "$rel" ] && continue
+            f="src/$rel"; mkdir -p "$(dirname "$f")"; curl -s "https://www.boundvisuals.com/wp-content/uploads/$rel" -o "$f"
+            o="out/${rel%.*}-p.webp"; mkdir -p "$(dirname "$o")"
+            in="$f"; case "$f" in *.webp) dwebp -quiet "$f" -o "$f.png"; in="$f.png";; esac
+            W=$(identify -format %w "$in" 2>/dev/null || echo 0); Hh=$(identify -format %h "$in" 2>/dev/null || echo 0)
+            if [ "$W" -ge "$Hh" ]; then R="-resize 1400 0"; else R="-resize 0 1800"; fi
+            cwebp -quiet -q 86 -m 5 -sharp_yuv $R "$in" -o "$o" && echo "ok $rel $(stat -c %s "$o")"
+          done < rels.txt
+          lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 4; mirror -R --parallel=2 out /public_html/wp-content/uploads/bv-thumbs; bye" "$H" > up.log 2>&1 || true
+          grep -v -i pass up.log | tail -3
