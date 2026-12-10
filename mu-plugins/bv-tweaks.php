@@ -165,13 +165,69 @@ add_action('wp_footer', function () {
    Each tile first shows WordPress's own "large" copy (made at upload, ~1024 px) so the grid is complete at once,
    then the ORIGINAL file replaces it, top of the page first, 3 at a time, already decoded (no flash).
    End result on screen and in "open image in new tab" = the original file. */
+/* WordPress made no smaller copies of these WebP uploads, so the light previews are made here, once, from the
+   originals (GD, WebP q86, 1400 px wide / 1800 px tall max) into uploads/bv-thumbs/…-p.webp. New uploads get one
+   automatically (queued on the first home visit, made by wp-cron or the robot bv-previews.yml). */
+function bvtw_rel(string $url): ?string {
+	$p = strpos($url, '/wp-content/uploads/');
+	if ($p === false) return null;
+	$rel = strtok(substr($url, $p + 20), '?#');
+	return (strpos($rel, 'bv-thumbs/') === 0) ? null : rawurldecode($rel);
+}
+function bvtw_prev(string $rel): array {
+	$up = wp_get_upload_dir();
+	$t = 'bv-thumbs/' . preg_replace('/\.[a-z0-9]+$/i', '', $rel) . '-p.webp';
+	return [$up['basedir'] . '/' . $t, $up['baseurl'] . '/' . str_replace('%2F', '/', rawurlencode($t))];
+}
+function bvtw_make_prev(int $limit = 3): int {
+	$q = (array) get_option('bvtw_prev_queue', []);
+	$up = wp_get_upload_dir();
+	@set_time_limit(280);
+	$done = 0;
+	while ($q && $done < $limit) {
+		$rel = array_shift($q); $done++;
+		update_option('bvtw_prev_queue', $q, false);
+		[$path] = bvtw_prev($rel);
+		$src = $up['basedir'] . '/' . $rel;
+		if (is_file($path) || !is_file($src)) continue;
+		$ed = wp_get_image_editor($src);
+		if (is_wp_error($ed)) continue;
+		$sz = $ed->get_size();
+		$land = $sz['width'] >= $sz['height'];
+		$ed->set_quality(86);
+		$ed->resize($land ? 1400 : null, $land ? null : 1800, false);
+		wp_mkdir_p(dirname($path));
+		$ed->save($path, 'image/webp');
+	}
+	if ($q && !wp_next_scheduled('bvtw_make_prev')) wp_schedule_single_event(time() + 60, 'bvtw_make_prev');
+	return count($q);
+}
+add_action('bvtw_make_prev', function () { bvtw_make_prev(3); });
 add_filter('wp_get_attachment_image_attributes', function ($attr, $att, $size) {
-	if (is_admin() || !is_front_page() || $size !== 'full' || strpos($attr['class'] ?? '', 'wp-post-image') === false) return $attr;
-	$big = $attr['src'] ?? '';
-	$small = wp_get_attachment_image_url($att->ID, 'large');
-	if ($big && $small && $small !== $big) { $attr['data-full'] = $big; $attr['src'] = $small; unset($attr['srcset'], $attr['sizes']); }
+	if (is_admin() || !is_front_page() || strpos($attr['class'] ?? '', 'wp-post-image') === false) return $attr;
+	$big = $attr['src'] ?? ''; $rel = $big ? bvtw_rel($big) : null;
+	if (!$rel) return $attr;
+	[$path, $url] = bvtw_prev($rel);
+	if (is_file($path)) { $attr['data-full'] = $big; $attr['src'] = $url; unset($attr['srcset'], $attr['sizes']); }
+	else {
+		$q = (array) get_option('bvtw_prev_queue', []);
+		if (!in_array($rel, $q, true)) { $q[] = $rel; update_option('bvtw_prev_queue', $q, false); }
+		if (!wp_next_scheduled('bvtw_make_prev')) wp_schedule_single_event(time() + 30, 'bvtw_make_prev');
+	}
 	return $attr;
 }, 20, 3);
+add_action('rest_api_init', function () {
+	register_rest_route('bv/v1', '/previews', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('edit_others_posts'),
+		'callback' => function ($r) {
+			if ($r->get_param('scan')) {
+				$ids = get_posts(['post_type' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_thumbnail_id', 'post_status' => 'publish']);
+				$q = (array) get_option('bvtw_prev_queue', []);
+				foreach ($ids as $id) { $u = wp_get_attachment_url((int) get_post_thumbnail_id($id)); if ($u && ($x = bvtw_rel($u))) $q[] = $x; }
+				update_option('bvtw_prev_queue', array_values(array_unique($q)), false);
+			}
+			return ['left' => bvtw_make_prev((int) ($r->get_param('n') ?: 3))];
+		}]);
+});
 add_action('wp_footer', function () {
 	if (!is_front_page()) return;
 	echo "<script>(function(){var q=[],busy=0,MAX=3;function pump(){while(busy<MAX&&q.length){var im=q.shift();var u=im.getAttribute('data-full');if(!u||im.dataset.ld)continue;im.dataset.ld='1';busy++;(function(im,u){var n=new Image();n.decoding='async';n.src=u;var done=function(){busy--;pump()};(n.decode?n.decode():new Promise(function(r,j){n.onload=r;n.onerror=j})).then(function(){im.src=u;im.removeAttribute('data-full');done()}).catch(function(){im.src=u;im.removeAttribute('data-full');done()})})(im,u)}}function front(im){var i=q.indexOf(im);if(i>=0)q.splice(i,1);q.unshift(im);pump()}var all=[].slice.call(document.querySelectorAll('img[data-full]'));if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);front(e.target)}})},{rootMargin:'800px 0px'});all.forEach(function(im){io.observe(im)})}window.addEventListener('load',function(){setTimeout(function(){all.forEach(function(im){if(q.indexOf(im)<0)q.push(im)});pump()},1500)})})();</script>\n";

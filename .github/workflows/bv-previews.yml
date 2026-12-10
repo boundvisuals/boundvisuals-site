@@ -1,0 +1,17 @@
+name: bv-previews
+# Light previews for the Bound Visuals home grid (bv-tweaks 7b). The ORIGINAL replaces each preview in the browser.
+# Runs the server-side maker until the queue is empty. Re-run after adding new projects (or let wp-cron do it).
+on: { workflow_dispatch: {} }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - env: { WP_USER: "${{ secrets.WP_USER }}", WP_APP_PASS: "${{ secrets.WP_APP_PASS }}" }
+        run: |
+          S=1
+          for i in $(seq 1 80); do
+            R=$(curl -s -m 290 -X POST -u "$WP_USER:$WP_APP_PASS" -d "scan=$S&n=3" https://www.boundvisuals.com/wp-json/bv/v1/previews); S=0
+            echo "$i $R"; echo "$R" | grep -q '"left":0' && break
+            echo "$R" | grep -q '"left"' || sleep 20
+          done
