@@ -38,15 +38,22 @@ def _slug(t):
     return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()).strip("-")
 if BEH.exists() and os.path.exists("config/behance_archive.yml"):
     for _bp in yaml.safe_load(open("config/behance_archive.yml", encoding="utf-8"))["projects"]:
-        _fl = [f for f in _bp["files"] if (BEH / _bp["id"] / f).exists() and not f.lower().endswith(".gif")]
+        _bdir = BEH / _bp["id"]
+        if _bp.get("extra_ids"):
+            _bdir = pathlib.Path("/tmp/beh_merged") / _bp["id"]; _bdir.mkdir(parents=True, exist_ok=True)
+            for _i in [_bp["id"]] + _bp["extra_ids"]:
+                for _f in (BEH / _i).glob("*"):
+                    if not (_bdir / _f.name).exists():
+                        os.symlink(_f.resolve(), _bdir / _f.name)
+        _fl = [f for f in _bp["files"] if (_bdir / f).exists() and not f.lower().endswith(".gif")]
         if not _fl:
             continue
         _still = [f for f in _fl if not f.endswith(".gif")] or _fl
         _kind = {"design": ("Design", "Design"), "web": ("Web design", "Web design"), "3d": ("3D", "3D")}[_bp["cat"]]
-        _lk = [["Behance", _bp["url"]]] + ([["Visit the website", _bp["site"], "Ver o site"]] if _bp.get("site") else [])
-        CASES.append({"id": "b-" + _slug(_bp.get("title_pt", _bp["title"])), "dir": str((BEH / _bp["id"]).resolve()), "title": _bp["title"], "title_pt": _bp.get("title_pt", _bp["title"]),
+        _lk = [["Behance", _bp["url"]]] + [[a, b] for a, b in _bp.get("extra_urls", [])] + ([["Visit the website", _bp["site"], "Ver o site"]] if _bp.get("site") else [])
+        CASES.append({"id": "b-" + _slug(_bp.get("title_pt", _bp["title"])), "dir": str(_bdir.resolve()), "title": _bp["title"], "title_pt": _bp.get("title_pt", _bp["title"]),
                       "year": _bp.get("year", ""), "type": _kind[0] + " · " + str(len(_fl)) + " images", "type_pt": _kind[1] + " · " + str(len(_fl)) + " imagens",
-                      "summary": _bp.get("summary", ""), "summary_pt": _bp.get("summary_pt", _bp.get("summary", "")), "cat": {"design": "design", "web": "web", "3d": "a3d"}[_bp["cat"]],
+                      "summary": _bp.get("summary", ""), "summary_pt": _bp.get("summary_pt", _bp.get("summary", "")), "cat": {"design": "design", "web": "web", "3d": "a3d"}[_bp["cat"]], "also": _bp.get("also", ""),
                       "archive": True, "poster": _still[0], "client": "Maionese Design" if "Maionese Design" in (_bp.get("credits") or []) else "",
                       "note": ("Credits: team project with " + ", ".join(_bp["credits"]) + ". Vítor Hugo was part of the team.") if _bp.get("credits") else "Credits: Vítor Hugo.",
                       "note_pt": ("Créditos: projeto de equipa com " + ", ".join(_bp["credits"]) + ". O Vítor Hugo fez parte da equipa.") if _bp.get("credits") else "Créditos: Vítor Hugo.", "finals": _fl, "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": _lk, "_n": len(_fl),
@@ -682,7 +689,8 @@ def _build(lang, pk="home", case=None):
                 fl = vid or uf
                 out.append(f'<figure class="t" data-c="{kind}" data-p="{kind}" data-name="{e(cap)}" data-url="{e(url)}" data-full="{fl}" data-poster="{u}" data-cur="{e(UI["view"])}"><div class="im">{media}</div><figcaption><b>{e(head)}</b><span>{e(rest)}</span></figcaption></figure>')
     SEL = 12
-    cof = lambda h: re.search(r'data-c="(\w+)"', h).group(1)
+    cof = lambda h: re.search(r'data-c="(\w+)', h).group(1)
+    cofs = lambda h: re.search(r'data-c="([\w ]+)"', h).group(1).split()
     ctiles = []
     for c in CASES:
         d = CD / c["dir"]
@@ -708,7 +716,7 @@ def _build(lang, pk="home", case=None):
                 lp_ = arch_loop(c, PW2 / PH2)
             med_ = (f'<video src="{lp_}" poster="{pu_}" width="{PW2}" height="{PH2}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp_
                     else f'<img src="{pu_}" width="{PW2}" height="{PH2}" alt="{e(cfld(c, "title", lang))}" loading="lazy" decoding="async">')
-            arch.append(f'<a class="t cs" data-c="{c["cat"]}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im">{med_}<span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))}{(" · " + ("with " if lang == "en" else "com ") + e(c["client"])) if c.get("client") else ""}</span></figcaption></a>')
+            arch.append(f'<a class="t cs" data-c="{c["cat"]}{(" " + c["also"]) if c.get("also") else ""}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im">{med_}<span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(cfld(c, "title", lang))}</b><span>{e(cfld(c, "type", lang))}{(" · " + ("with " if lang == "en" else "com ") + e(c["client"])) if c.get("client") else ""}</span></figcaption></a>')
     if pk == "home":
         pick, per = [], {}
         for h in focus:
@@ -724,11 +732,11 @@ def _build(lang, pk="home", case=None):
     def bar(items, pool):
         h = f'<button class="on" data-c="all">{UI["all"]}<sup>{len(pool)}</sup></button>'
         for c, lab in items:
-            n = sum(cof(x) == c for x in pool)
+            n = sum(c in cofs(x) for x in pool)
             h += f'<button data-c="{c}">{e(lab)}<sup>{n}</sup></button>' if n else f'<button data-c="{c}" disabled>{e(lab)}<sup>{soon}</sup></button>'
         return h
     filters = bar(FC, focus)
-    afl = bar([(c, l) for c, l in AC if any(cof(x) == c for x in arch)], arch)
+    afl = bar([(c, l) for c, l in AC if any(c in cofs(x) for x in arch)], arch)
     archive = f'<section class="w sec arc" id="archive"><div class="sh"><div><div class="k"><i>+</i>{e(TX[lang]["k_arc"])}</div><h2 class="h2">{e(TX[lang]["h_arc"])}</h2><p class="wsub">{e(TX[lang]["arc_sub"])}</p></div></div><div class="fl">{afl}</div><div class="grid all" data-lim="12" data-shuffle>{"".join(arch)}</div></section>' 
     cats = "".join(f'<div>{"<a href=" + BV + " target=_blank rel=noopener>" if i == 0 else ""}<b>{e(n)}{" ↗" if i == 0 else ""}</b>{"</a>" if i == 0 else ""}<ul>{"".join("<li>" + e(x) + "</li>" for x in subs)}</ul></div>' for i, (n, subs) in enumerate(T["cats"]))
     words = "".join(f'<span class="aw">{e(w)}</span> ' for w in str(T["presentation"]).split())

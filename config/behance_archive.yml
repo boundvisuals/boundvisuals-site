@@ -275,6 +275,8 @@ projects:
   summary: 'Identity, website, app and social media for the 2022 event, built on blue and yellow: the dream of winning the trophy, and energy.'
   title_pt: Penafiel Racing Fest
   summary_pt: 'Identidade, website, aplicação e gestão das redes sociais do evento de 2022, a partir do azul e do amarelo: o sonho da conquista do troféu e a energia.'
+  also: web
+  site: https://racingfest.pt/
 - id: '160652963'
   title: Loja dos Tamancos
   cat: design
@@ -328,8 +330,9 @@ projects:
   summary_pt: O APAR é uma escola de línguas com mais de 40 anos de formação para alunos dos 8 aos 80.
   site: https://www.apar-institutodelinguas.pt/
   tour: docs/cases/web-apar/video/loop.mp4
+  also: web
 - id: '163878643'
-  title: Santa Marta Funeral Home (2)
+  title: Santa Marta Funeral Home
   cat: design
   url: https://www.behance.net/gallery/163878643/Agencia-Funeraria-Santa-Marta
   files:
@@ -341,6 +344,13 @@ projects:
   - 515676163878643.63ed2ec1cd143.jpg
   - 0d68f3163878643.63ed2ec1c9a98.jpg
   - 788f63163878643.63ed2ec1ca6a6.jpg
+  - 7c3965172686433.6483375a0dc9d.png
+  - 0031d8172686433.6483375a0ed93.png
+  - 9e72c2172686433.6483375a0fe6e.png
+  - 98f906172689359.648340e89e24d.png
+  - 81085a172689359.648340e89b902.png
+  - 0ae1ae172689359.648340e89c540.png
+  - 753381172689359.648340e89d3ba.png
   credits:
   - Maionese Design
   - Alexandra Barbosa
@@ -349,38 +359,19 @@ projects:
   year: 2023
   summary: 'Santa Marta Funeral Home has 30 years dedicated to more than funeral services. The brand communication was restructured around its slogan: paying homage, in memory of those we love.'
   loop: loop-01
-  title_pt: Agência Funerária Santa Marta (2)
-  summary_pt: 'A Agência Funerária Santa Marta tem 30 anos dedicados a mais do que serviços fúnebres. A comunicação da marca foi reestruturada em torno do seu slogan: prestar homenagem, em memória de quem
-    amamos.'
+  title_pt: Agência Funerária Santa Marta
+  summary_pt: 'A Agência Funerária Santa Marta tem 30 anos dedicados a mais do que serviços fúnebres. A comunicação da marca foi reestruturada em torno do seu slogan: prestar homenagem, em memória de quem amamos.'
   site: https://www.funerariasantamarta.pt/
   tour: docs/cases/web-funeraria/video/loop.mp4
-- id: '172686433'
-  title: Santa Marta Funeral Home (3)
-  cat: design
-  url: https://www.behance.net/gallery/172686433/Agencia-Funeraria-Santa-Marta
-  files:
-  - 7c3965172686433.6483375a0dc9d.png
-  - 0031d8172686433.6483375a0ed93.png
-  - 9e72c2172686433.6483375a0fe6e.png
-  credits: []
-  year: 2023
-  title_pt: Agência Funerária Santa Marta (3)
-  summary: ''
-  summary_pt: ''
-- id: '172689359'
-  title: Santa Marta Funeral Home (1)
-  cat: design
-  url: https://www.behance.net/gallery/172689359/Agencia-Funeraria-de-Santa-Marta
-  files:
-  - 98f906172689359.648340e89e24d.png
-  - 81085a172689359.648340e89b902.png
-  - 0ae1ae172689359.648340e89c540.png
-  - 753381172689359.648340e89d3ba.png
-  credits: []
-  year: 2023
-  title_pt: Agência Funerária de Santa Marta (1)
-  summary: ''
-  summary_pt: ''
+  extra_urls:
+  - - Behance (2)
+    - https://www.behance.net/gallery/172686433/Agencia-Funeraria-Santa-Marta
+  - - Behance (3)
+    - https://www.behance.net/gallery/172689359/Agencia-Funeraria-de-Santa-Marta
+  extra_ids:
+  - '172686433'
+  - '172689359'
+  also: web
 - id: '165040339'
   title: GJR — Pyrotechnics and Explosives
   cat: design
@@ -403,6 +394,7 @@ projects:
   summary_pt: Website num estilo moderno e minimalista que destaca os serviços e produtos, inspirado no universo pirotécnico.
   site: https://gjr.pt/
   tour: docs/cases/web-gjr/video/loop.mp4
+  also: web
 - id: '171588661'
   title: Stu.dere — Website
   cat: web
@@ -464,39 +456,7 @@ projects:
   summary: 'dany.pt: a distinctive browsing experience with modern design and online booking, to bring the client closer and make communication easier.'
   title_pt: Dany — Web design (2023)
   summary_pt: Em dany.pt, uma navegação única com design moderno e marcação online, para aproximar o cliente e facilitar a comunicação.
-- id: '140158573'
-  title: Dany — Web design (2022)
-  cat: web
-  url: https://www.behance.net/gallery/140158573/Dany-WebDesign
-  files:
-  - c43a1b140158573.623c65b7358ab.jpg
-  credits: []
-  year: 2022
-  title_pt: Dany — Web design (2022)
-  summary: ''
-  summary_pt: ''
-- id: '140167729'
-  title: Izi Boutique Gym — Web design
-  cat: web
-  url: https://www.behance.net/gallery/140167729/Izi-Boutique-Gym-WebDesign
-  files:
-  - dc4cec140167729.623c82bea3eba.jpg
-  credits: []
-  year: 2022
-  title_pt: Izi Boutique Gym — Web design
-  summary: ''
-  summary_pt: ''
-- id: '140159885'
-  title: FashionLab — Web design
-  cat: web
-  url: https://www.behance.net/gallery/140159885/FashionLab-WebDesign
-  files:
-  - eae25c140159885.623c6a1c4d8a4.jpg
-  credits: []
-  year: 2022
-  title_pt: FashionLab — Web design
-  summary: ''
-  summary_pt: ''
+  site: https://dany.pt/
 - id: '172688955'
   title: Audi RS6 Avant 2020
   cat: 3d

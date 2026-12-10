@@ -221,7 +221,7 @@ b.onclick=()=>{lim+=L;g._ap();labs.length&&lay()};g._ap()});
 const EZ="cubic-bezier(.16,1,.3,1)";
 $$(".fl").forEach(bar=>{const sec=bar.closest("section"),g=$(".grid",sec),ts=$$(".t",sec),bs=$$("button:not([disabled])",bar);
 bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle("on",x===b));const p=b.dataset.c,first=new Map();ts.forEach(t=>{if(t.offsetParent)first.set(t,t.getBoundingClientRect())});
-ts.forEach(t=>t.classList.toggle("hid",p!=="all"&&t.dataset.c!==p));g&&g._ap&&g._ap(1);labs.length&&lay();
+ts.forEach(t=>t.classList.toggle("hid",p!=="all"&&!(" "+t.dataset.c+" ").includes(" "+p+" ")));g&&g._ap&&g._ap(1);labs.length&&lay();
 ts.forEach(t=>{if(!t.offsetParent)return;t.style.transitionDelay="0ms";t.classList.add("in");if(rm)return;const a=first.get(t),z=t.getBoundingClientRect();
 if(a){const dx=a.left-z.left,dy=a.top-z.top;if(dx||dy)t.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:700,easing:EZ})}else t.animate([{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:550,easing:EZ})});
 const top=bar.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top-10,behavior:rm?"auto":"smooth"})})});

@@ -3,3 +3,17 @@
 ai_tiles: false          # true volta a mostrar as imagens AI de docs/ai-portfolio.yml
 hide:                    # ficheiros de docs/cv-source/media/mm/ que não entram na grelha
   - mm-002.jpg
+  - mm-013.jpg
+  - mm-014.jpg
+  - mm-015.jpg
+  - mm-034.jpg
+  - mm-035.jpg
+  - mm-053.jpg
+  - mm-057.jpg
+  - mm-062.jpg
+  - mm-063.jpg
+  - mm-064.jpg
+  - mm-065.jpg
+  - mm-067.jpg
+  - mm-068.jpg
+  - mm-069.jpg
