@@ -542,10 +542,20 @@ def _build(lang, pk="home", case=None):
     MMD = M / "mm"
     MM = json.loads((MMD / "catalog.json").read_text(encoding="utf-8"))
     tilesM = {c: [] for c in ("photo", "web", "video", "design")}
+    # Behance (criativovitorhugo) originals: config/behance_archive.yml + ./behance/<id>/<file> (fetch-behance.yml -> release behance-latest)
+    BEH = pathlib.Path("behance")
+    if BEH.exists() and pathlib.Path("config/behance_archive.yml").exists():
+        import yaml as _y
+        for bp in _y.safe_load(open("config/behance_archive.yml", encoding="utf-8"))["projects"]:
+            fl = [f for f in bp["files"] if (BEH / bp["id"] / f).exists()]
+            for n, f in enumerate(fl, 1):
+                MM.append({"file": f, "path": BEH / bp["id"] / f, "cat": "web" if bp["cat"] == "web" else "design",
+                           "cap": f"{bp['title']} · {n}/{len(fl)}"})
     for it in MM:
         if it["file"] in HIDE:
             continue
-        u, W, H = pic(MMD / it["file"], 1400); it["_full"] = full(MMD / it["file"])
+        _src = it.get("path") or (MMD / it["file"])
+        u, W, H = pic(_src, 1400); it["_full"] = full(_src)
         vid = ""
         if it.get("video"):
             shutil.copy(MMD / it["video"], OUT / "i" / it["video"]); vid = f"i/{it['video']}"
