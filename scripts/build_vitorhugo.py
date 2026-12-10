@@ -123,8 +123,8 @@ for f in ["Light", "Medium", "DemiBold", "Bold"]:
         shutil.copy(s, OUT / "f" / s.name)
 
 EN = {
-    "title": "Vítor Hugo — ArchViz & Product 3D Artist · AI Image & Video | Portugal",
-    "description": "Vítor Hugo is a 3D artist in Portugal: architectural visualisation and product CGI, finished with AI image and video. Also performance ads and multimedia design. 3D work at Bound Visuals.",
+    "title": "Vítor Hugo — 3D · AI · Multimedia | Portugal",
+    "description": "Vítor Hugo is a creative in Portugal: 3D architecture and product, AI image and video, design and content. His 3D work lives at Bound Visuals.",
     "nav": {"work": "Work", "ai": "AI", "about": "About", "contact": "Contact"},
     "where": "Portugal · available worldwide",
     "lead": "I make images, films and digital work that people remember.",
@@ -132,13 +132,13 @@ EN = {
     "cats": [["3D", ["Static", "Film"]], ["AI", ["Film", "Advertising", "Animation", "Image", "Video", "Audio"]], ["Multimedia", ["Design", "Performance ads design", "Image", "Video", "Web", "Web design", "App", "Software"]]],
     "work_k": "What I do", "work_h": "One person,<br>five disciplines.",
     "disc": [["AI Image & Video", "Photoreal characters, products and spaces. Lip-sync, motion, consistency across shots. ComfyUI · Seedance · Kling · Veo · Nano Banana."],
-             ["3D Architecture", "Photoreal archviz — exteriors, interiors, animation. Lives at my 3D studio, Bound Visuals."],
+             ["3D Architecture", "Photoreal archviz — exteriors, interiors, animation. Lives at my 3D brand, Bound Visuals."],
              ["Performance Ads", "Multi-format ad creative (1:1, 9:16, 16:9), UGC and AI avatars, speed-to-creative, data-guided iteration."],
              ["Design & Video", "Brand, layout, motion, editing and sound. From the idea to the delivered file."],
              ["Lab", "Daily Study — a small 3D + AI piece, three times a week, in public."]],
     "ai_k": "AI Image & Video", "ai_h": "From text, image<br>and 3D to final.",
     "before": "Before", "after": "After", "reference": "Reference", "ai_sections": {},
-    "arch_k": "3D Architecture · Bound Visuals", "arch_h": "Architecture lives<br>at my 3D studio.", "arch_btn": "See all 3D work at boundvisuals.com ↗",
+    "arch_k": "3D Architecture · Bound Visuals", "arch_h": "Architecture lives<br>at my 3D brand.", "arch_btn": "See all 3D work at boundvisuals.com ↗",
     "ads_k": "Performance Ads · Design · Video", "ads_h": "Creative that<br>performs.", "deliver": CV["deliver"],
     "lab_h": "Daily Study.", "lab_p": "A real mini 3D project, three times a week: a near-ready model, my cameras and light, a basic render — then AI and edit. Simple, beautiful, in public.",
     "lab_btn": "Follow on Instagram ↗", "about_k": "About me", "about_h": "Hello —<br>I’m Vítor Hugo.",

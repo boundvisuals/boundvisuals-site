@@ -1,7 +1,7 @@
 # Portuguese (PT-PT) texts for boundvisuals.com/vitorhugo/pt/ — used by scripts/build_vitorhugo.py.
 # Edit freely: anything missing here falls back to the English text.
-title: "Vítor Hugo — Artista 3D de ArchViz e Produto · Imagem e Vídeo com IA | Portugal"
-description: "Vítor Hugo é artista 3D em Portugal: visualização de arquitetura e CGI de produto, finalizados com imagem e vídeo com IA. Também anúncios de performance e design multimédia. Trabalho 3D na Bound Visuals."
+title: "Vítor Hugo — 3D · AI · Multimédia | Portugal"
+description: "Vítor Hugo é um criativo em Portugal: 3D de arquitetura e produto, imagem e vídeo com IA, design e conteúdo. O trabalho 3D vive na Bound Visuals."
 nav: { work: "Trabalho", ai: "IA", about: "Sobre", contact: "Contacto" }
 where: "Portugal · disponível para todo o mundo"
 lead: "Faço imagens, filmes e trabalho digital que ficam na memória."
@@ -14,7 +14,7 @@ work_k: "O que faço"
 work_h: "Uma pessoa,<br>cinco disciplinas."
 disc:
   - ["Imagem e Vídeo com IA", "Personagens, produtos e espaços fotorrealistas. Lip-sync, movimento, consistência entre planos. ComfyUI · Seedance · Kling · Veo · Nano Banana."]
-  - ["Arquitetura 3D", "Archviz fotorrealista — exteriores, interiores, animação. Vive no meu estúdio 3D, a Bound Visuals."]
+  - ["Arquitetura 3D", "Archviz fotorrealista — exteriores, interiores, animação. Vive na minha marca 3D, a Bound Visuals."]
   - ["Anúncios de Performance", "Criativos em vários formatos (1:1, 9:16, 16:9), UGC e avatares IA, rapidez do brief ao criativo, iteração guiada por dados."]
   - ["Design e Vídeo", "Marca, paginação, motion, edição e som. Da ideia ao ficheiro entregue."]
   - ["Lab", "Daily Study — uma pequena peça 3D + IA, três vezes por semana, em público."]
@@ -31,7 +31,7 @@ ai_sections:
   "ControlNET": ["ControlNet", "Guia estrutural com profundidade, mapas de arestas, canny, lineart e pose — manter a geometria e ganhar realismo. Usado aqui para mostrar composição e luz controladas."]
   "Workflows": ["Workflows", "Gravei uma visita guiada aos meus workflows — a melhor forma de perceber tudo de uma vez."]
 arch_k: "Arquitetura 3D · Bound Visuals"
-arch_h: "A arquitetura vive<br>no meu estúdio 3D."
+arch_h: "A arquitetura vive<br>na minha marca 3D."
 arch_btn: "Ver todo o trabalho 3D em boundvisuals.com ↗"
 ads_k: "Anúncios de Performance · Design · Vídeo"
 ads_h: "Criativos que<br>dão resultado."
