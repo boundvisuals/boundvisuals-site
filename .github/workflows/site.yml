@@ -3,6 +3,10 @@ name: site
 # Images: WebP, whole image (no crops). Old media no longer in the build are removed from i/ and v/ (keeps the server clean).
 on:
   workflow_dispatch:
+    inputs:
+      method: { description: "pkg = server downloads ONE file from GitHub (fast) · ftp = old push by FTP", default: pkg }
+permissions:
+  contents: write
 concurrency: { group: site, cancel-in-progress: true }
 jobs:
   site:
@@ -23,7 +27,18 @@ jobs:
           while read id link; do mkdir -p "hires/$id"; (cd /tmp && bash "$GITHUB_WORKSPACE/scripts/fetch_finals.sh" "$link" "$GITHUB_WORKSPACE/hires/$id" | tail -2) || echo "fetch failed $id"; find "hires/$id" -iname '*.mp4' -o -iname '*.mov' | xargs -r rm; done < megas.txt
           du -sh hires/* || true
       - run: python scripts/build_vitorhugo.py site assets && du -sh site site/i
-      - env: { H: "${{ secrets.FTP_HOST }}", U: "${{ secrets.FTP_USER }}", P: "${{ secrets.FTP_PASS }}" }
+      - name: Publish package (fast path) — the server downloads it from GitHub
+        if: ${{ inputs.method != 'ftp' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          tar -C site -cf vitorhugo-site.tar . && ls -la vitorhugo-site.tar
+          gh release view site-latest >/dev/null 2>&1 || gh release create site-latest --title "Personal site package" --notes "Built by site.yml from the MEGA originals; downloaded by the server (scripts/server_site.sh). Public site files only."
+          gh release upload site-latest vitorhugo-site.tar --clobber
+          echo "$(date -u '+%F %T') run ${{ github.run_id }}" > config/site_request.txt
+          git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
+          git add config/site_request.txt && git commit -qm "Site package ready (server deploys it)" && (git pull --rebase -q && git push)
+      - if: ${{ inputs.method == 'ftp' }}
+        env: { H: "${{ secrets.FTP_HOST }}", U: "${{ secrets.FTP_USER }}", P: "${{ secrets.FTP_PASS }}" }
         run: |
           echo "::add-mask::$P"
           ls -la site/i/portrait.webp; du -sh site/i

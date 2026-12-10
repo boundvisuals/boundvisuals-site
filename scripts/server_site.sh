@@ -1,28 +1,26 @@
 #!/bin/bash
-# Personal site only (boundvisuals.com/vitorhugo): light build, no Chromium/PDFs. Triggered by config/site_request.txt.
+# Personal site deploy — FAST path (10/12). The GitHub robot site.yml builds the site from the MEGA originals and
+# publishes it as ONE file (release "site-latest", asset vitorhugo-site.tar), then bumps config/site_request.txt.
+# server_run.sh (every minute) sees the bump and runs this: download straight from GitHub (much faster than
+# pushing hundreds of files by FTP), unpack, swap in. i/ and v/ are replaced whole (old media gone), the rest is copied over.
 set -u
-# RETIRED 08/12: the server only has 1400 px previews, so it would replace the full-quality site. Deploy = GitHub workflow site.yml.
-echo "$(date '+%F %T') server_site.sh retired: use the GitHub workflow site.yml" >> "$HOME/bv/site.log"; exit 0
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MALLOC_ARENA_MAX=2
-B="$HOME/bv"; R="$B/repo"; W="$HOME/public_html"; export PATH="$B/env/bin:$PATH"
+B="$HOME/bv"; W="$HOME/public_html"; D="$W/vitorhugo"; T="$B/site-pkg"
 exec 8>"$B/site.lock"; flock -n 8 || exit 0
-LOGF="$W/painel/files/site-status.txt"; mkdir -p "$W/painel/files"; exec > >(tee -a "$B/site.log" >> "$LOGF") 2>&1
-echo "$(date '+%F %T') site start"
-if [ ! -d "$B/assets/.git" ]; then
-  git clone -q --depth 1 --filter=blob:none --sparse -b assets git@github.com:boundvisuals/boundvisuals-site.git "$B/assets" &&
-  (cd "$B/assets" && git sparse-checkout set brand/fontes brand/portfolio-ai/package)
-else (cd "$B/assets" && git pull -q); fi
-[ -f "$B/assets/brand/fontes/FONTES/Visby CF/VisbyCF-Regular.woff2" ] || echo "fonts missing"
-T="$B/site-build"; rm -rf "$T"; mkdir -p "$T/site"
-cd "$R" && python3 scripts/build_vitorhugo.py "$T/site" "$B/assets" || { echo "site build failed"; rm -rf "$T"; exit 1; }
-mkdir -p "$W/vitorhugo"
-[ -f "$T/site/index.html" ] && cp -r "$T"/site/. "$W/vitorhugo/"
-# drop case pages and case media that are no longer in the build (e.g. renamed or anonymised cases)
-if [ -f "$T/site/index.html" ]; then
-  for d in "$W"/vitorhugo/work/*/ "$W"/vitorhugo/pt/work/*/; do [ -d "$d" ] || continue; rel="${d#$W/vitorhugo/}"; [ -d "$T/site/$rel" ] || rm -rf "$d"; done
-  for f in "$W"/vitorhugo/i/case-*; do [ -e "$f" ] || continue; [ -e "$T/site/i/$(basename "$f")" ] || rm -f "$f"; done
-  for f in "$W"/vitorhugo/files/cases/*; do [ -e "$f" ] || continue; [ -e "$T/site/files/cases/$(basename "$f")" ] || rm -f "$f"; done
-  for f in "$W"/vitorhugo/i/lab-*; do [ -e "$f" ] || continue; [ -e "$T/site/i/$(basename "$f")" ] || rm -f "$f"; done
-fi
-echo "$(date '+%F %T') site done: $(ls "$W/vitorhugo/i" | wc -l) files in i/"
-rm -rf "$T" "$B/assets"
+ST="$W/painel/files/site-status.txt"; mkdir -p "$W/painel/files"
+say() { echo "$(date '+%F %T') $*" | tee -a "$B/site.log" > "$ST"; }
+URL="https://github.com/boundvisuals/boundvisuals-site/releases/download/site-latest/vitorhugo-site.tar"
+say "site: downloading package"
+rm -rf "$T"; mkdir -p "$T/x"
+t0=$(date +%s)
+curl -fsSL --retry 3 --retry-delay 5 -o "$T/site.tar" "$URL" || { say "site: download FAILED"; rm -rf "$T"; exit 1; }
+tar -xf "$T/site.tar" -C "$T/x" && rm -f "$T/site.tar" || { say "site: unpack FAILED"; rm -rf "$T"; exit 1; }
+[ -f "$T/x/index.html" ] || { say "site: package has no index.html — kept the live site"; rm -rf "$T"; exit 1; }
+mkdir -p "$D"
+for d in i v; do
+  [ -d "$T/x/$d" ] || continue
+  rm -rf "$D/$d.old"; [ -d "$D/$d" ] && mv "$D/$d" "$D/$d.old"
+  mv "$T/x/$d" "$D/$d" && rm -rf "$D/$d.old"
+done
+cp -a "$T/x/." "$D/"
+rm -rf "$T"
+say "site: LIVE ($(( $(date +%s) - t0 )) s, $(du -sh "$D" | cut -f1))"
