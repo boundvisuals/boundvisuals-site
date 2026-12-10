@@ -245,3 +245,36 @@ add_action('rest_api_init', function () {
 				'editor' => is_wp_error($e) ? $e->get_error_message() : get_class($e), 'cron_next' => wp_next_scheduled('bvtw_make_thumbs')];
 		}]);
 });
+
+/* (8) Maintenance helpers for the robot (Editor+). Nothing here is public or changes the site.
+   backup-options: copies the theme/Elementor settings to /home/<user>/bv-backups (outside the website) before a theme update.
+   sizetest: measures how heavy full-resolution WebP copies would be (writes to temp, deletes, reports bytes). */
+add_action('rest_api_init', function () {
+	$perm = fn() => current_user_can('edit_others_posts');
+	register_rest_route('bv/v1', '/backup-options', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function () {
+		global $wpdb;
+		$rows = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE '%stockholm%' OR option_name LIKE 'qode%' OR option_name LIKE 'theme_mods_%' OR option_name LIKE 'elementor%' OR option_name LIKE 'widget_%' OR option_name LIKE 'sidebars_widgets' OR option_name IN ('template','stylesheet','current_theme')", ARRAY_A);
+		$dir = dirname(untrailingslashit(ABSPATH)) . '/bv-backups';
+		wp_mkdir_p($dir);
+		$f = $dir . '/options-' . gmdate('Ymd-His') . '.json';
+		$ok = file_put_contents($f, wp_json_encode($rows));
+		return ['file' => basename($f), 'rows' => count($rows), 'bytes' => $ok, 'theme' => wp_get_theme()->get('Version'), 'parent' => wp_get_theme(get_template())->get('Version'),
+			'core' => (function () { if (!function_exists('get_plugins')) require_once ABSPATH . 'wp-admin/includes/plugin.php'; foreach (get_plugins() as $k => $p) if (strpos($k, 'stockholm-core') === 0) return $p['Version']; return null; })()];
+	}]);
+	register_rest_route('bv/v1', '/sizetest', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function ($r) {
+		$up = wp_get_upload_dir(); $out = [];
+		foreach ((array) $r->get_param('rel') as $rel) {
+			$src = $up['basedir'] . '/' . $rel;
+			if (!is_file($src)) { $out[$rel] = 'missing'; continue; }
+			$row = ['orig' => filesize($src)];
+			foreach ([92, 85] as $q) {
+				$ed = wp_get_image_editor($src); if (is_wp_error($ed)) break;
+				$ed->set_quality($q); $t = get_temp_dir() . 'bvst-' . wp_generate_password(6, false) . '.webp';
+				$sv = $ed->save($t, 'image/webp'); $row["q$q"] = is_file($t) ? filesize($t) : 'err'; @unlink($t);
+			}
+			$sz = getimagesize($src); $row['px'] = $sz[0] . 'x' . $sz[1];
+			$out[$rel] = $row;
+		}
+		return $out;
+	}]);
+});

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       target: { description: "staging or production", default: staging }
-      action: { description: "upload | remove-mu | robots | remove-theme | inspect | userini | postmax", default: upload }
+      action: { description: "upload | remove-mu | robots | remove-theme | inspect | userini | postmax | backup-stockholm | restore-stockholm", default: upload }
       file: { description: "mu-plugin file for remove-mu", default: bv-seo.php }
 permissions:
   contents: write
@@ -19,6 +19,8 @@ jobs:
           H: ${{ secrets.FTP_HOST }}
           U: ${{ secrets.FTP_USER }}
           P: ${{ secrets.FTP_PASS }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
         run: |
           if [ "${{ inputs.target }}" = production ]; then R=/public_html; else R=/public_html/novo; fi
           mkdir -p reports/deploy
@@ -31,6 +33,16 @@ jobs:
               grep -q "php_value post_max_size" /tmp/ht; cp /tmp/ht /tmp/ht.bak; sed -i -E 's/^php_value post_max_size .*/php_value post_max_size 2G/' /tmp/ht
               diff /tmp/ht.bak /tmp/ht > reports/deploy/postmax.txt || true
               CMD="put /tmp/ht.bak -o $R/.htaccess.bak-postmax; put /tmp/ht -o $R/.htaccess" ;;
+            backup-stockholm) set +e; mkdir -p /tmp/bk/stockholm /tmp/bk/stockholm-core
+              lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; mirror --parallel=8 $R/wp-content/themes/stockholm /tmp/bk/stockholm; mirror --parallel=8 $R/wp-content/plugins/stockholm-core /tmp/bk/stockholm-core; mkdir -pf /bv-backups; mirror -R --parallel=8 /tmp/bk/stockholm /bv-backups/stockholm-8.10; mirror -R --parallel=8 /tmp/bk/stockholm-core /bv-backups/stockholm-core-old; cls -l /bv-backups/; bye" "$H" > /tmp/bk.log 2>&1
+              { echo "theme files: $(find /tmp/bk/stockholm -type f | wc -l)  core files: $(find /tmp/bk/stockholm-core -type f | wc -l)"; grep -m1 "^Version" /tmp/bk/stockholm/style.css; grep -m1 -i "Version:" /tmp/bk/stockholm-core/stockholm-core.php; grep -v -i pass /tmp/bk.log | tail -8
+                B=https://www.boundvisuals.com/wp-json/bv/v1
+                echo "== options backup"; curl -s -m 120 -X POST -u "$WP_USER:$WP_APP_PASS" "$B/backup-options"; echo
+                echo "== sizetest (full resolution WebP)"; curl -s -m 280 -X POST -u "$WP_USER:$WP_APP_PASS" -H 'Content-Type: application/json' -d '{"rel":["2023/07/2-back_webp.webp","2026/11/3-exterior5_result.webp","2026/11/10-exterior8_edit_0001_result.webp","2026/11/14-interior3_edit_0001_result.webp"]}' "$B/sizetest"; echo
+              } > reports/deploy/backup-stockholm.txt 2>&1
+              set -e; CMD="echo backed-up" ;;
+            restore-stockholm) mkdir -p /tmp/rs; lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; mirror --parallel=8 /bv-backups/stockholm-8.10 /tmp/rs/stockholm; mirror --parallel=8 /bv-backups/stockholm-core-old /tmp/rs/stockholm-core; bye" "$H" >/dev/null 2>&1
+              CMD="mirror -R --parallel=8 /tmp/rs/stockholm $R/wp-content/themes/stockholm-restore; mirror -R --parallel=8 /tmp/rs/stockholm-core $R/wp-content/plugins/stockholm-core-restore; mv $R/wp-content/themes/stockholm /bv-backups/stockholm-failed; mv $R/wp-content/themes/stockholm-restore $R/wp-content/themes/stockholm; mv $R/wp-content/plugins/stockholm-core /bv-backups/stockholm-core-failed; mv $R/wp-content/plugins/stockholm-core-restore $R/wp-content/plugins/stockholm-core" ;;
             userini) CMD="get $R/.user.ini -o reports/deploy/user.ini.before.txt; put -O $R site-root/.user.ini" ;;
             inspect) set +e; mkdir -p /tmp/insp /tmp/th; lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; cls -la $R/; get $R/.user.ini -o /tmp/insp/user.ini; get $R/php.ini -o /tmp/insp/php.ini; get $R/.htaccess -o /tmp/insp/htaccess; mirror --parallel=6 -X '*.jpg' -X '*.png' -X '*.webp' -X '*.gif' -X '*.svg' -X '*.woff*' -X '*.ttf' -X '*.eot' -X '*.css' -X '*.js' -X '*.mo' -X '*.po' $R/wp-content/themes/stockholm /tmp/th; bye" "$H" > /tmp/insp/ls.txt 2>&1 || true
               { echo "== ls root"; grep -v -i pass /tmp/insp/ls.txt | head -60; for f in user.ini php.ini; do echo "== $f"; [ -f /tmp/insp/$f ] && grep -v -i -E "pass|secret|key" /tmp/insp/$f; done; echo "== htaccess php/wordfence lines"; grep -n -i -E "php_value|auto_prepend|wordfence|LSPHP|AddHandler" /tmp/insp/htaccess 2>/dev/null; echo "== theme version"; grep -m1 -i "^Version" /tmp/th/style.css 2>/dev/null; grep -rn -m1 "Version" /tmp/th/style.css 2>/dev/null | head -2; echo "== post_max_size checks"; grep -rn "post_max_size" /tmp/th | head -10; echo "== include/require with request vars"; grep -rnE "(include|require)(_once)?[ (].*\$_(GET|POST|REQUEST)" /tmp/th | head -20; echo "== ajax actions"; grep -rnoE "wp_ajax_nopriv_[a-z0-9_]+" /tmp/th | sort -u | head -40; } > reports/deploy/inspect.txt 2>&1
