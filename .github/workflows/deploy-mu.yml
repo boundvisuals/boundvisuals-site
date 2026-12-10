@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       target: { description: "staging or production", default: staging }
-      action: { description: "upload | remove-mu | robots | remove-theme | inspect | userini | postmax | backup-stockholm | restore-stockholm | rm-thumbs", default: upload }
+      action: { description: "upload | remove-mu | robots | remove-theme | inspect | userini | postmax | backup-stockholm | restore-stockholm | rm-thumbs | lsvh", default: upload }
       file: { description: "mu-plugin file for remove-mu", default: bv-seo.php }
 permissions:
   contents: write
@@ -45,6 +45,7 @@ jobs:
               set -e; CMD="echo backed-up" ;;
             restore-stockholm) mkdir -p /tmp/rs; lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; get /bv-backups/stockholm-8.10.zip -o /tmp/rs/t.zip; get /bv-backups/stockholm-core-old.zip -o /tmp/rs/c.zip; bye" "$H" >/dev/null 2>&1; (cd /tmp/rs && unzip -q t.zip && unzip -q c.zip)
               CMD="mirror -R --parallel=8 /tmp/rs/stockholm $R/wp-content/themes/stockholm-restore; mirror -R --parallel=8 /tmp/rs/stockholm-core $R/wp-content/plugins/stockholm-core-restore; mv $R/wp-content/themes/stockholm /bv-backups/stockholm-failed; mv $R/wp-content/themes/stockholm-restore $R/wp-content/themes/stockholm; mv $R/wp-content/plugins/stockholm-core /bv-backups/stockholm-core-failed; mv $R/wp-content/plugins/stockholm-core-restore $R/wp-content/plugins/stockholm-core" ;;
+            lsvh) CMD="cls -l --sort=date /public_html/vitorhugo/i/portrait.webp /public_html/vitorhugo/i/5-exterior11_edit_0001.webp /public_html/vitorhugo/i/4-exterior4.webp; cls -l --sort=date /public_html/vitorhugo/i/ | head -8; du -s /public_html/vitorhugo/i" ;;
             rm-thumbs) CMD="rm -rf $R/wp-content/uploads/bv-thumbs; cls -1 $R/wp-content/uploads/ | tail -5" ;;
             userini) CMD="get $R/.user.ini -o reports/deploy/user.ini.before.txt; put -O $R site-root/.user.ini" ;;
             inspect) set +e; mkdir -p /tmp/insp /tmp/th; lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; cls -la $R/; get $R/.user.ini -o /tmp/insp/user.ini; get $R/php.ini -o /tmp/insp/php.ini; get $R/.htaccess -o /tmp/insp/htaccess; mirror --parallel=6 -X '*.jpg' -X '*.png' -X '*.webp' -X '*.gif' -X '*.svg' -X '*.woff*' -X '*.ttf' -X '*.eot' -X '*.css' -X '*.js' -X '*.mo' -X '*.po' $R/wp-content/themes/stockholm /tmp/th; bye" "$H" > /tmp/insp/ls.txt 2>&1 || true
