@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bound Visuals Tweaks
  * Description: Small invisible fixes. (1) Google reCAPTCHA (Contact Form 7) loads only on pages that have a form. (2) ORIGINAL images everywhere (home grid included), first screen loads first. (3) On phones the header slides back in when you scroll up. (4) Grid video loops autoplay (muted). Delete this file to undo.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Author: Vítor Hugo · Bound Visuals
  */
 defined('ABSPATH') || exit;
@@ -161,6 +161,21 @@ function bvtw_fix_videos(string $h): string {
 add_action('wp_footer', function () {
 	echo "<script>(function(){function go(){document.querySelectorAll('video.pfv_htmlvideo,video[autoplay]').forEach(function(v){v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}go();window.addEventListener('load',go);setTimeout(go,1500);setTimeout(go,4000)})();</script>\n";
 }, 99);
+/* (7b) PROGRESSIVE GRID (Vítor Hugo 10/12: blank holes while 140 MB of originals download).
+   Each tile first shows WordPress's own "large" copy (made at upload, ~1024 px) so the grid is complete at once,
+   then the ORIGINAL file replaces it, top of the page first, 3 at a time, already decoded (no flash).
+   End result on screen and in "open image in new tab" = the original file. */
+add_filter('wp_get_attachment_image_attributes', function ($attr, $att, $size) {
+	if (is_admin() || !is_front_page() || $size !== 'full' || strpos($attr['class'] ?? '', 'wp-post-image') === false) return $attr;
+	$big = $attr['src'] ?? '';
+	$small = wp_get_attachment_image_url($att->ID, 'large');
+	if ($big && $small && $small !== $big) { $attr['data-full'] = $big; $attr['src'] = $small; unset($attr['srcset'], $attr['sizes']); }
+	return $attr;
+}, 20, 3);
+add_action('wp_footer', function () {
+	if (!is_front_page()) return;
+	echo "<script>(function(){var q=[],busy=0,MAX=3,seen=new WeakSet();function pump(){while(busy<MAX&&q.length){var im=q.shift();busy++;(function(im){var u=im.getAttribute('data-full'),n=new Image();n.decoding='async';n.src=u;var done=function(){busy--;pump()};(n.decode?n.decode():new Promise(function(r,j){n.onload=r;n.onerror=j})).then(function(){im.src=u;im.removeAttribute('data-full');done()}).catch(done)})(im)}}function add(im){if(seen.has(im)||!im.getAttribute('data-full'))return;seen.add(im);q.push(im);pump()}var all=[].slice.call(document.querySelectorAll('img[data-full]'));if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);q.unshift(e.target);seen.add(e.target);pump()}})},{rootMargin:'800px 0px'});all.forEach(function(im){io.observe(im)})}window.addEventListener('load',function(){setTimeout(function(){all.forEach(add)},1500)})})();</script>\n";
+}, 98);
 /* one-time cleanup of the old sized-copies queue (10/12) */
 add_action('init', function () {
 	if (get_option('bvtw_thumb_queue') !== false) delete_option('bvtw_thumb_queue');
