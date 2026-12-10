@@ -261,3 +261,13 @@
   owner: vitor
   title: "Behance → Arquivo do site: escolher que trabalhos antigos entram (identidade gráfica, design, sites)"
   detail: "Revisão de 10/12 (68 projetos na conta criativovitorhugo): em falta no Arquivo do site — sites Studere, Dany, Stuff, Izi Boutique Gym, FashionLab; ~15 identidades/design (Agência Funerária Santa Marta ×3, Ritual Norte, Menos Pausa Mais Movimento, Edifício São Martinho ×3, GJR Pirotecnia, APAR, Loja dos Tamancos, Penafiel Racing Fest, Troféu Aplauso, Expositor Taça, Little Daisy, Espaço Tempo, Marionets, AC, SUKI). Precisamos das imagens originais (pasta MEGA)."
+- id: d-seo-sites
+  owner: claude
+  title: "SEO completo dos dois sites (Bound Visuals + Vítor Hugo) quando estiverem alinhados e afinados"
+  note: "Pedido do Vítor Hugo 10/12. Títulos, descrições, schema, alt text, sitemap, hreflang, velocidade, páginas de projeto do Arquivo."
+  status: todo
+- id: d-credits-rule
+  owner: claude
+  title: "Créditos 100% obrigatórios em todo o trabalho de equipa (site, PDFs, Painel)"
+  note: "Regra 10/12. Behance: co-owners em config/behance_archive.yml (Maionese Design, Alexandra Barbosa, António Moreira, Daniel Oliveira, Jorge Vieira). Rever também o resto do Arquivo (catalog.json) com o Vítor Hugo."
+  status: doing

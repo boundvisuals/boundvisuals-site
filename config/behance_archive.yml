@@ -1,133 +1,451 @@
-# Behance (criativovitorhugo) → Arquivo do site. Lista de imagens ORIGINAIS (variante 'source' do CDN do Behance). 10/12/2026.
-# Decidido pelo Vítor Hugo 10/12: entram design (todo), sites novos + mais conteúdo de Studere/Stuff, Audi RS6 e The path. Fora: Space Emotions (redes sociais).
+# Behance (criativovitorhugo) → Archive project pages. Originals = 'source' CDN variant (fetch-behance.yml).
+# credits = Behance co-owners (MANDATORY on the site, rule Vítor Hugo 10/12). GIFs removed: they are the Maionese Design logo animation, not project content.
 projects:
-  - id: "129849219"
-    title: "Ritual Norte"
-    cat: design
-    url: "https://www.behance.net/gallery/129849219"
-    files: ["0d67e5129849219.61735a8ac0e4f.png", "431f1e129849219.6308fa4905f0d.gif", "b87c3b129849219.61735a8abfb36.png", "73aa76129849219.61735a8ac0789.png", "3808f2129849219.61735a8ac0266.png"]
-  - id: "129849287"
-    title: "Menos Pausa Mais Movimento"
-    cat: design
-    url: "https://www.behance.net/gallery/129849287"
-    files: ["3d8c1c129849287.61735b420ff5a.jpg", "11b255129849287.6308f7570aae2.gif", "c88127129849287.61735b420fa04.jpg", "739af4129849287.61735b420e64f.jpg", "bc4641129849287.61735b420f370.jpg", "6fbf9e129849287.61735b420ed7b.jpg"]
-  - id: "129849441"
-    title: "Edifício São Martinho — 2.º aniversário"
-    cat: design
-    url: "https://www.behance.net/gallery/129849441"
-    files: ["d13013129849441.61735cd8a6631.png", "746c22129849441.6308f413dabef.gif", "741f30129849441.61735cd8a5d03.png", "5153c6129849441.62fbb894a55f6.jpg"]
-  - id: "149540107"
-    title: "Edifício São Martinho — 3.º aniversário"
-    cat: design
-    url: "https://www.behance.net/gallery/149540107"
-    files: ["b2c6af149540107.62e95cc5dac0a.jpg", "d951fd149540107.63065cd72d1cf.gif", "e66a4d149540107.62e95cc5db4e4.jpg"]
-  - id: "150663341"
-    title: "AC — Identidade gráfica"
-    cat: design
-    url: "https://www.behance.net/gallery/150663341"
-    files: ["77255d150663341.62fe6a7e7f319.png", "658842150663341.63065d7ea9bd0.gif", "38dfeb150663341.62fe6a7e82df2.png", "b60eac150663341.62fe6a7e8153d.png", "0fe94c150663341.62fe6a7e804d3.png", "c5aed4150663341.6304a1f5e9210.jpg", "773b56150663341.62fe6a7e81d50.jpg", "574ac3150663341.62fe6a7e825bb.jpg", "81c326150663341.62fe6a7e80d05.jpg"]
-  - id: "150760737"
-    title: "SUKI — Design de produto"
-    cat: design
-    url: "https://www.behance.net/gallery/150760737"
-    files: ["efc77a150760737.62ffb727cffef.jpg", "cbbe36150760737.63065dae9e6b8.gif", "4f3b51150760737.62ffb727d0ad4.jpg", "33ae7e150760737.62ffb727cfa95.jpg", "85423c150760737.62ffb727cf463.jpg", "48528a150760737.62ffb727d104b.jpg", "d4ccec150760737.62ffb727d0593.jpg", "bb1e7c150760737.62ffba85eb972.jpg", "b4509e150760737.62ffba85eaf70.jpg", "a14bcb150760737.62ffba85ed01a.jpg"]
-  - id: "153622643"
-    title: "Expositor Taça Joaquim Santos"
-    cat: design
-    url: "https://www.behance.net/gallery/153622643"
-    files: ["c100ca153622643.633321c48c1c0.jpg", "300563153622643.633321c48b9e1.gif", "55552b153622643.633321c48d105.jpg", "1fc00c153622643.634ffce731bed.jpg"]
-  - id: "157069261"
-    title: "28.º Troféu Aplauso — Jornal Imediato"
-    cat: design
-    url: "https://www.behance.net/gallery/157069261"
-    files: ["ac743c157069261.6372897814b14.jpg", "3f470c157069261.63728978166d0.gif", "d9450b157069261.63728978174a0.jpg", "934594157069261.637289781589d.jpg"]
-  - id: "157569335"
-    title: "Little Daisy — Identidade gráfica"
-    cat: design
-    url: "https://www.behance.net/gallery/157569335"
-    files: ["d78738157569335.637b9ed63c068.jpg", "cd54de157569335.637b9ed63dc90.gif", "dd4148157569335.637b9ed64b317.jpg", "8ea7c8157569335.637b9ed655023.jpg", "798d2b157569335.637b9ed652250.jpg", "f7cf2c157569335.637b9ed642e78.jpg", "cd0e2e157569335.637b9ed6488e7.jpg", "f0512c157569335.637b9ed64edbe.jpg", "4dece6157569335.637cacac36c48.jpg", "700127157569335.637cacac37c09.jpg", "ff1098157569335.6494771067df9.jpg", "54925a157569335.637b9ed64c596.jpg", "410c49157569335.637cacac35cd7.jpg", "524f96157569335.637cacac34c9f.jpg", "3246e1157569335.637b9ed6501d0.jpg", "92372c157569335.637b9ed653722.jpg", "fa355d157569335.637b9ed647382.jpg", "2b3dde157569335.637b9ed644bb5.jpg", "8fc815157569335.637b9ed649d71.jpg", "cface3157569335.637b9ed640cb5.jpg"]
-  - id: "157572687"
-    title: "Espaço Tempo — Identidade gráfica"
-    cat: design
-    url: "https://www.behance.net/gallery/157572687"
-    files: ["10c444157572687.637ba9a6bf9b5.png", "dc76d3157572687.637ba9a6c810f.gif", "6c3b85157572687.637ba9a6c0981.png", "7c5eb3157572687.637ba9a6c2192.png", "b46603157572687.637ba9a6ca72d.png", "5e424b157572687.637ba9a6cc0ad.png", "ec0b61157572687.637ba9a6cfeb1.png", "000bf2157572687.637ba9a6c37cd.png", "eb3fbc157572687.637ba9a6cea2f.png", "f1282d157572687.637caa7d75574.png", "b5088c157572687.637ba9a6c4e44.png", "5a043a157572687.637ba9a6cd588.png", "904b84157572687.637ba9a6d3c77.png", "7e1f7c157572687.637ba9a6c653b.png", "5289cb157572687.637ba9a6c8f1c.png", "9038aa157572687.637ba9a6c742c.png", "2e7d74157572687.637ba9a6d1366.png"]
-  - id: "157574709"
-    title: "Marionet's — Identidade gráfica"
-    cat: design
-    url: "https://www.behance.net/gallery/157574709"
-    files: ["5801c9157574709.637bb045488e8.png", "83e0be157574709.637bb0455331f.gif", "d1333f157574709.63a5cfb37b808.png", "b186de157574709.637bb04558ab1.png", "4eb934157574709.637bb045552b9.png", "cb4284157574709.637bb0455735f.png", "1c9eed157574709.637bb0454ff12.png", "c1d2d7157574709.637bb0455a240.png", "e93933157574709.637bb0454b64b.png", "74daff157574709.637bb04551e14.png", "9760d4157574709.637bb045563ac.png", "1ce889157574709.637bb04549a02.png", "12a6a2157574709.637bb0454f06c.png", "b0babd157574709.637bb04550e0a.png", "cd3b80157574709.637bb0454c487.png", "849ef2157574709.637bb0454d2ff.png", "2776f1157574709.637bb045542e5.png", "784298157574709.637bb0454a803.png", "5a3f51157574709.637bb0454e1ea.png"]
-  - id: "159664839"
-    title: "Penafiel Racing Fest"
-    cat: design
-    url: "https://www.behance.net/gallery/159664839"
-    files: ["b8532a159664839.63a31b036c212.jpg", "b51e3c159664839.63a31b036d900.gif", "2136da159664839.63a31b0370854.jpg", "300d0c159664839.63a31b0374dbb.jpg", "c239e1159664839.63a31b0372b75.jpg", "53dc23159664839.63a31b03770d1.jpg", "28d991159664839.63a31b036fb7a.jpg", "69e263159664839.63a31b036cdb9.jpg", "126dc3159664839.63a31b037148b.jpg", "adfa23159664839.63a31b037590d.jpg", "e9acf2159664839.63a31b0376508.jpg", "169fae159664839.63a31b0372040.jpg", "6c595a159664839.63a31b03782d3.jpg", "be098d159664839.63a31b0374286.jpg", "e53d58159664839.63a31b03736ef.jpg", "c130ce159664839.63a31b036e49e.jpg", "835a87159664839.63a31b036efe3.jpg"]
-  - id: "160652963"
-    title: "Loja dos Tamancos"
-    cat: design
-    url: "https://www.behance.net/gallery/160652963"
-    files: ["1076c6160652963.63b8006290191.jpg", "830ed3160652963.63b80062914e4.gif", "2b7045160652963.63b800629cb95.jpg", "1241d1160652963.63b80062974c2.jpg", "410d71160652963.63b80062984d3.jpg", "08bdd6160652963.63b80062925f4.jpg", "4f2a93160652963.63b800629a903.jpg", "cb43f3160652963.63b8006296456.jpg", "17a089160652963.63b80062945a7.jpg", "981aa4160652963.63b800629548f.jpg", "52bfb4160652963.63b800629ba66.jpg", "95de26160652963.63b8006293601.jpg", "e68bad160652963.63b80062995e5.jpg"]
-  - id: "163874941"
-    title: "APAR — Instituto de Línguas"
-    cat: design
-    url: "https://www.behance.net/gallery/163874941"
-    files: ["28515e163874941.63ed23ceb1d45.jpg", "6f8b7f163874941.63ed25aeb730b.gif", "4c5fd5163874941.63ed23cebb821.jpg", "1cfcb6163874941.63ed23ceb8775.jpg", "cc13ec163874941.63ed23ceb70d5.jpg", "506c87163874941.63ed23cebdd78.jpg", "994a99163874941.63ed23ceb59e1.jpg", "e0d1d6163874941.63ed23ceb9fb4.jpg", "706125163874941.63ed23cebf651.jpg", "284aaf163874941.63ed23ceb427b.jpg", "8997f4163874941.63ed25aeb648c.jpg"]
-  - id: "163878643"
-    title: "Agência Funerária Santa Marta (2)"
-    cat: design
-    url: "https://www.behance.net/gallery/163878643"
-    files: ["371ca2163878643.63ed2ec1c759a.jpg", "0e5ed4163878643.63ef6de6ed583.gif", "88ef16163878643.63ed2ec1c81b3.gif", "15ae77163878643.63ed2ec1cc301.jpg", "313d56163878643.63ed2ec1c8e84.jpg", "1a0bd2163878643.63ed2ec1cb33a.jpg", "d0368d163878643.63ed2ec1c6913.jpg", "515676163878643.63ed2ec1cd143.jpg", "0d68f3163878643.63ed2ec1c9a98.jpg", "788f63163878643.63ed2ec1ca6a6.jpg"]
-  - id: "172686433"
-    title: "Agência Funerária Santa Marta (3)"
-    cat: design
-    url: "https://www.behance.net/gallery/172686433"
-    files: ["7c3965172686433.6483375a0dc9d.png", "0031d8172686433.6483375a0ed93.png", "9e72c2172686433.6483375a0fe6e.png"]
-  - id: "172689359"
-    title: "Agência Funerária de Santa Marta (1)"
-    cat: design
-    url: "https://www.behance.net/gallery/172689359"
-    files: ["98f906172689359.648340e89e24d.png", "81085a172689359.648340e89b902.png", "0ae1ae172689359.648340e89c540.png", "753381172689359.648340e89d3ba.png"]
-  - id: "165040339"
-    title: "GJR — Pirotecnia e Explosivos"
-    cat: design
-    url: "https://www.behance.net/gallery/165040339"
-    files: ["bba3b9165040339.64009b7ae33ad.jpg", "4acdc6165040339.64009b7ae5431.gif", "846d74165040339.64009b7ae7496.jpg", "a29aba165040339.64009b7ae8448.jpg", "92b397165040339.64009b7ae63a9.jpg", "f5638a165040339.64009b7ae445b.jpg"]
-  - id: "171588661"
-    title: "Stu.dere Website"
-    cat: web
-    url: "https://www.behance.net/gallery/171588661"
-    files: ["2d6bc6171588661.6470e49dc8c8b.jpg", "3a7e0f171588661.6470e49dc7c85.gif", "e16a0f171588661.6470e49dc9d43.jpg", "754046171588661.6470e49dcacfa.jpg", "2515b9171588661.6470e49dc6b67.jpg"]
-  - id: "171783089"
-    title: "Stu.ff Webdesign"
-    cat: web
-    url: "https://www.behance.net/gallery/171783089"
-    files: ["dfab30171783089.6474c7f07fcea.jpg", "bf2d8a171783089.6474c7f0794b3.gif", "da69d0171783089.6474c7f07d0bb.jpg", "c3d18a171783089.6474c7f07bcf5.jpg", "8ba2d2171783089.6474c7f07ec3e.jpg"]
-  - id: "171588951"
-    title: "Dany Webdesign (2023)"
-    cat: web
-    url: "https://www.behance.net/gallery/171588951"
-    files: ["4cec4c171588951.6470e5bba5a32.png", "bd4278171588951.6470e6e7d0953.gif", "68a99b171588951.6470e5bba8bbe.png", "e176b2171588951.6470e5bba7574.png", "b479af171588951.6470e5bbabd35.png", "136b9b171588951.6470e5bbae158.png"]
-  - id: "140158573"
-    title: "Dany WebDesign (2022)"
-    cat: web
-    url: "https://www.behance.net/gallery/140158573"
-    files: ["c43a1b140158573.623c65b7358ab.jpg"]
-  - id: "140167729"
-    title: "Izi Boutique Gym"
-    cat: web
-    url: "https://www.behance.net/gallery/140167729"
-    files: ["dc4cec140167729.623c82bea3eba.jpg"]
-  - id: "140159885"
-    title: "FashionLab"
-    cat: web
-    url: "https://www.behance.net/gallery/140159885"
-    files: ["eae25c140159885.623c6a1c4d8a4.jpg"]
-  - id: "172688955"
-    title: "Audi RS6 Avant 2020"
-    cat: 3d
-    url: "https://www.behance.net/gallery/172688955"
-    files: ["c853ea172688955.64833f6ac865d.png", "0b3052172688955.64833f6ace4fc.png", "8b78b2172688955.64833f6ac9829.png", "64dbf2172688955.64833f6acc078.png", "40f9ef172688955.64833f6ac722e.png", "3b4400172688955.64833f6acaa5b.png", "7ca922172688955.64833f6acd3fd.png", "83480a172688955.64833f6acf79b.png"]
-  - id: "140028233"
-    title: "The path — 3D"
-    cat: 3d
-    url: "https://www.behance.net/gallery/140028233"
-    files: ["126f1e140028233.623a3a3e9e512.jpg"]
+- id: '129849219'
+  title: Ritual Norte
+  cat: design
+  url: https://www.behance.net/gallery/129849219
+  files:
+  - 0d67e5129849219.61735a8ac0e4f.png
+  - b87c3b129849219.61735a8abfb36.png
+  - 73aa76129849219.61735a8ac0789.png
+  - 3808f2129849219.61735a8ac0266.png
+  credits:
+  - Maionese Design
+  - Jorge Vieira
+  - António Moreira
+  - Daniel Oliveira
+  year: 2021
+- id: '129849287'
+  title: Menos Pausa Mais Movimento
+  cat: design
+  url: https://www.behance.net/gallery/129849287
+  files:
+  - 3d8c1c129849287.61735b420ff5a.jpg
+  - c88127129849287.61735b420fa04.jpg
+  - 739af4129849287.61735b420e64f.jpg
+  - bc4641129849287.61735b420f370.jpg
+  - 6fbf9e129849287.61735b420ed7b.jpg
+  credits:
+  - Maionese Design
+  - Jorge Vieira
+  - António Moreira
+  - Daniel Oliveira
+  year: 2021
+- id: '129849441'
+  title: Edifício São Martinho — 2.º aniversário
+  cat: design
+  url: https://www.behance.net/gallery/129849441
+  files:
+  - d13013129849441.61735cd8a6631.png
+  - 741f30129849441.61735cd8a5d03.png
+  - 5153c6129849441.62fbb894a55f6.jpg
+  credits:
+  - Maionese Design
+  - Jorge Vieira
+  - António Moreira
+  year: 2021
+- id: '149540107'
+  title: Edifício São Martinho — 3.º aniversário
+  cat: design
+  url: https://www.behance.net/gallery/149540107
+  files:
+  - b2c6af149540107.62e95cc5dac0a.jpg
+  - e66a4d149540107.62e95cc5db4e4.jpg
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2022
+  summary: O Edifício São Martinho é um espaço emblemático da cidade de Penafiel, ligado à cultura. Foi desenvolvida uma nova identidade para assinalar o seu 3.º aniversário, bem como a gestão das suas
+    redes sociais.
+- id: '150663341'
+  title: AC — Identidade gráfica
+  cat: design
+  url: https://www.behance.net/gallery/150663341
+  files:
+  - 77255d150663341.62fe6a7e7f319.png
+  - 38dfeb150663341.62fe6a7e82df2.png
+  - b60eac150663341.62fe6a7e8153d.png
+  - 0fe94c150663341.62fe6a7e804d3.png
+  - c5aed4150663341.6304a1f5e9210.jpg
+  - 773b56150663341.62fe6a7e81d50.jpg
+  - 574ac3150663341.62fe6a7e825bb.jpg
+  - 81c326150663341.62fe6a7e80d05.jpg
+  credits:
+  - Maionese Design
+  - António Moreira
+  - Daniel Oliveira
+  - Jorge Vieira
+  year: 2022
+  summary: 'Identidade gráfica criada para a AC – Sociedade de Advogados, que retrata os seus valores: equidade, ordem e julgamento.'
+- id: '150760737'
+  title: SUKI — Design de produto
+  cat: design
+  url: https://www.behance.net/gallery/150760737
+  files:
+  - efc77a150760737.62ffb727cffef.jpg
+  - 4f3b51150760737.62ffb727d0ad4.jpg
+  - 33ae7e150760737.62ffb727cfa95.jpg
+  - 85423c150760737.62ffb727cf463.jpg
+  - 48528a150760737.62ffb727d104b.jpg
+  - d4ccec150760737.62ffb727d0593.jpg
+  - bb1e7c150760737.62ffba85eb972.jpg
+  - b4509e150760737.62ffba85eaf70.jpg
+  - a14bcb150760737.62ffba85ed01a.jpg
+  credits:
+  - Maionese Design
+  - António Moreira
+  - Daniel Oliveira
+  - Jorge Vieira
+  year: 2022
+  summary: Para a identidade das peças fizemos a ponte com a filosofia wabi-sabi; o espaço e a decoração foram tidos em conta no desenvolvimento das peças.
+- id: '153622643'
+  title: Expositor Taça Joaquim Santos
+  cat: design
+  url: https://www.behance.net/gallery/153622643
+  files:
+  - c100ca153622643.633321c48c1c0.jpg
+  - 55552b153622643.633321c48d105.jpg
+  - 1fc00c153622643.634ffce731bed.jpg
+  credits:
+  - Maionese Design
+  - António Moreira
+  - Daniel Oliveira
+  year: 2022
+  summary: Creation and design of the display for the Taça Joaquim Santos, the Rally cup of the Penafiel Racing Fest motor sports festival.
+- id: '157069261'
+  title: 28.º Troféu Aplauso — Jornal Imediato
+  cat: design
+  url: https://www.behance.net/gallery/157069261
+  files:
+  - ac743c157069261.6372897814b14.jpg
+  - d9450b157069261.63728978174a0.jpg
+  - 934594157069261.637289781589d.jpg
+  credits:
+  - Maionese Design
+  - António Moreira
+  - Daniel Oliveira
+  year: 2022
+  summary: O Aplauso do Jornal Imediato premeia o esforço individual e coletivo dos atletas profissionais e amadores da região.
+- id: '157569335'
+  title: Little Daisy — Identidade gráfica
+  cat: design
+  url: https://www.behance.net/gallery/157569335
+  files:
+  - d78738157569335.637b9ed63c068.jpg
+  - dd4148157569335.637b9ed64b317.jpg
+  - 8ea7c8157569335.637b9ed655023.jpg
+  - 798d2b157569335.637b9ed652250.jpg
+  - f7cf2c157569335.637b9ed642e78.jpg
+  - cd0e2e157569335.637b9ed6488e7.jpg
+  - f0512c157569335.637b9ed64edbe.jpg
+  - 4dece6157569335.637cacac36c48.jpg
+  - 700127157569335.637cacac37c09.jpg
+  - ff1098157569335.6494771067df9.jpg
+  - 54925a157569335.637b9ed64c596.jpg
+  - 410c49157569335.637cacac35cd7.jpg
+  - 524f96157569335.637cacac34c9f.jpg
+  - 3246e1157569335.637b9ed6501d0.jpg
+  - 92372c157569335.637b9ed653722.jpg
+  - fa355d157569335.637b9ed647382.jpg
+  - 2b3dde157569335.637b9ed644bb5.jpg
+  - 8fc815157569335.637b9ed649d71.jpg
+  - cface3157569335.637b9ed640cb5.jpg
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2022
+  summary: A identidade nasce de um desenho de criança, a Margarida, apresentado pelo cliente, simplificado, colorido e transformado na Little Daisy.
+- id: '157572687'
+  title: Espaço Tempo — Identidade gráfica
+  cat: design
+  url: https://www.behance.net/gallery/157572687
+  files:
+  - 10c444157572687.637ba9a6bf9b5.png
+  - 6c3b85157572687.637ba9a6c0981.png
+  - 7c5eb3157572687.637ba9a6c2192.png
+  - b46603157572687.637ba9a6ca72d.png
+  - 5e424b157572687.637ba9a6cc0ad.png
+  - ec0b61157572687.637ba9a6cfeb1.png
+  - 000bf2157572687.637ba9a6c37cd.png
+  - eb3fbc157572687.637ba9a6cea2f.png
+  - f1282d157572687.637caa7d75574.png
+  - b5088c157572687.637ba9a6c4e44.png
+  - 5a043a157572687.637ba9a6cd588.png
+  - 904b84157572687.637ba9a6d3c77.png
+  - 7e1f7c157572687.637ba9a6c653b.png
+  - 5289cb157572687.637ba9a6c8f1c.png
+  - 9038aa157572687.637ba9a6c742c.png
+  - 2e7d74157572687.637ba9a6d1366.png
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  - Jorge Vieira
+  year: 2022
+  summary: 'A marca parte dos termos Espaço e Tempo: a tridimensionalidade do espaço e a ininterrupção do tempo, num logótipo tridimensional com letras interligadas.'
+- id: '157574709'
+  title: Marionet's — Identidade gráfica
+  cat: design
+  url: https://www.behance.net/gallery/157574709
+  files:
+  - 5801c9157574709.637bb045488e8.png
+  - d1333f157574709.63a5cfb37b808.png
+  - b186de157574709.637bb04558ab1.png
+  - 4eb934157574709.637bb045552b9.png
+  - cb4284157574709.637bb0455735f.png
+  - 1c9eed157574709.637bb0454ff12.png
+  - c1d2d7157574709.637bb0455a240.png
+  - e93933157574709.637bb0454b64b.png
+  - 74daff157574709.637bb04551e14.png
+  - 9760d4157574709.637bb045563ac.png
+  - 1ce889157574709.637bb04549a02.png
+  - 12a6a2157574709.637bb0454f06c.png
+  - b0babd157574709.637bb04550e0a.png
+  - cd3b80157574709.637bb0454c487.png
+  - 849ef2157574709.637bb0454d2ff.png
+  - 2776f1157574709.637bb045542e5.png
+  - 784298157574709.637bb0454a803.png
+  - 5a3f51157574709.637bb0454e1ea.png
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2022
+  summary: 'O universo da marca parte do termo Marioneta e da arte do entretenimento: o boneco movido por cordas.'
+- id: '159664839'
+  title: Penafiel Racing Fest
+  cat: design
+  url: https://www.behance.net/gallery/159664839
+  files:
+  - b8532a159664839.63a31b036c212.jpg
+  - 2136da159664839.63a31b0370854.jpg
+  - 300d0c159664839.63a31b0374dbb.jpg
+  - c239e1159664839.63a31b0372b75.jpg
+  - 53dc23159664839.63a31b03770d1.jpg
+  - 28d991159664839.63a31b036fb7a.jpg
+  - 69e263159664839.63a31b036cdb9.jpg
+  - 126dc3159664839.63a31b037148b.jpg
+  - adfa23159664839.63a31b037590d.jpg
+  - e9acf2159664839.63a31b0376508.jpg
+  - 169fae159664839.63a31b0372040.jpg
+  - 6c595a159664839.63a31b03782d3.jpg
+  - be098d159664839.63a31b0374286.jpg
+  - e53d58159664839.63a31b03736ef.jpg
+  - c130ce159664839.63a31b036e49e.jpg
+  - 835a87159664839.63a31b036efe3.jpg
+  credits:
+  - Maionese Design
+  - António Moreira
+  - Alexandra Barbosa
+  - Daniel Oliveira
+  year: 2022
+  summary: 'Identidade, website, aplicação e gestão das redes sociais do evento de 2022, a partir do azul e do amarelo: o sonho da conquista do troféu e a energia.'
+- id: '160652963'
+  title: Loja dos Tamancos
+  cat: design
+  url: https://www.behance.net/gallery/160652963
+  files:
+  - 1076c6160652963.63b8006290191.jpg
+  - 2b7045160652963.63b800629cb95.jpg
+  - 1241d1160652963.63b80062974c2.jpg
+  - 410d71160652963.63b80062984d3.jpg
+  - 08bdd6160652963.63b80062925f4.jpg
+  - 4f2a93160652963.63b800629a903.jpg
+  - cb43f3160652963.63b8006296456.jpg
+  - 17a089160652963.63b80062945a7.jpg
+  - 981aa4160652963.63b800629548f.jpg
+  - 52bfb4160652963.63b800629ba66.jpg
+  - 95de26160652963.63b8006293601.jpg
+  - e68bad160652963.63b80062995e5.jpg
+  credits:
+  - Maionese Design
+  - António Moreira
+  - Alexandra Barbosa
+  - Daniel Oliveira
+  year: 2023
+  summary: 'Uma homenagem ao Sr. Pita, José Inácio Couto, que comercializa e confeciona calçado típico: uma vida dedicada a uma arte em vias de extinção.'
+- id: '163874941'
+  title: APAR — Instituto de Línguas
+  cat: design
+  url: https://www.behance.net/gallery/163874941
+  files:
+  - 28515e163874941.63ed23ceb1d45.jpg
+  - 4c5fd5163874941.63ed23cebb821.jpg
+  - 1cfcb6163874941.63ed23ceb8775.jpg
+  - cc13ec163874941.63ed23ceb70d5.jpg
+  - 506c87163874941.63ed23cebdd78.jpg
+  - 994a99163874941.63ed23ceb59e1.jpg
+  - e0d1d6163874941.63ed23ceb9fb4.jpg
+  - 706125163874941.63ed23cebf651.jpg
+  - 284aaf163874941.63ed23ceb427b.jpg
+  - 8997f4163874941.63ed25aeb648c.jpg
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2023
+  summary: The Language Institute APAR is a language school with over 40 years of training for students from 8 to 80.
+- id: '163878643'
+  title: Agência Funerária Santa Marta (2)
+  cat: design
+  url: https://www.behance.net/gallery/163878643
+  files:
+  - 371ca2163878643.63ed2ec1c759a.jpg
+  - 15ae77163878643.63ed2ec1cc301.jpg
+  - 313d56163878643.63ed2ec1c8e84.jpg
+  - 1a0bd2163878643.63ed2ec1cb33a.jpg
+  - d0368d163878643.63ed2ec1c6913.jpg
+  - 515676163878643.63ed2ec1cd143.jpg
+  - 0d68f3163878643.63ed2ec1c9a98.jpg
+  - 788f63163878643.63ed2ec1ca6a6.jpg
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2023
+  summary: 'The Santa Marta Funeral Home has 30 years dedicated to more than funeral services. The brand communication was restructured around its slogan: paying homage, in memory of those we love.'
+- id: '172686433'
+  title: Agência Funerária Santa Marta (3)
+  cat: design
+  url: https://www.behance.net/gallery/172686433
+  files:
+  - 7c3965172686433.6483375a0dc9d.png
+  - 0031d8172686433.6483375a0ed93.png
+  - 9e72c2172686433.6483375a0fe6e.png
+  credits: []
+  year: 2023
+- id: '172689359'
+  title: Agência Funerária de Santa Marta (1)
+  cat: design
+  url: https://www.behance.net/gallery/172689359
+  files:
+  - 98f906172689359.648340e89e24d.png
+  - 81085a172689359.648340e89b902.png
+  - 0ae1ae172689359.648340e89c540.png
+  - 753381172689359.648340e89d3ba.png
+  credits: []
+  year: 2023
+- id: '165040339'
+  title: GJR — Pirotecnia e Explosivos
+  cat: design
+  url: https://www.behance.net/gallery/165040339
+  files:
+  - bba3b9165040339.64009b7ae33ad.jpg
+  - 846d74165040339.64009b7ae7496.jpg
+  - a29aba165040339.64009b7ae8448.jpg
+  - 92b397165040339.64009b7ae63a9.jpg
+  - f5638a165040339.64009b7ae445b.jpg
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2023
+  summary: The website was designed in a modern minimalist style highlighting its services and products, inspired by the pyrotechnic universe.
+- id: '171588661'
+  title: Stu.dere Website
+  cat: web
+  url: https://www.behance.net/gallery/171588661
+  files:
+  - 2d6bc6171588661.6470e49dc8c8b.jpg
+  - e16a0f171588661.6470e49dc9d43.jpg
+  - 754046171588661.6470e49dcacfa.jpg
+  - 2515b9171588661.6470e49dc6b67.jpg
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2023
+  summary: Reformulação do studere.pt para melhorar a experiência do utilizador, com nova Área de Cliente, interface mais moderna e interativa e navegação mais fluida.
+  site: https://studere.pt/
+- id: '171783089'
+  title: Stu.ff Webdesign
+  cat: web
+  url: https://www.behance.net/gallery/171783089
+  files:
+  - dfab30171783089.6474c7f07fcea.jpg
+  - da69d0171783089.6474c7f07d0bb.jpg
+  - c3d18a171783089.6474c7f07bcf5.jpg
+  - 8ba2d2171783089.6474c7f07ec3e.jpg
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2023
+  summary: Website minimalista e moderno, à procura do equilíbrio entre ordem e complexidade.
+- id: '171588951'
+  title: Dany Webdesign (2023)
+  cat: web
+  url: https://www.behance.net/gallery/171588951
+  files:
+  - 4cec4c171588951.6470e5bba5a32.png
+  - 68a99b171588951.6470e5bba8bbe.png
+  - e176b2171588951.6470e5bba7574.png
+  - b479af171588951.6470e5bbabd35.png
+  - 136b9b171588951.6470e5bbae158.png
+  credits:
+  - Maionese Design
+  - Alexandra Barbosa
+  - António Moreira
+  - Daniel Oliveira
+  year: 2023
+  summary: Em dany.pt, uma navegação única com design moderno e marcação online, para aproximar o cliente e facilitar a comunicação.
+  site: https://www.dany.pt/
+- id: '140158573'
+  title: Dany WebDesign (2022)
+  cat: web
+  url: https://www.behance.net/gallery/140158573
+  files:
+  - c43a1b140158573.623c65b7358ab.jpg
+  credits: []
+  year: 2022
+- id: '140167729'
+  title: Izi Boutique Gym
+  cat: web
+  url: https://www.behance.net/gallery/140167729
+  files:
+  - dc4cec140167729.623c82bea3eba.jpg
+  credits: []
+  year: 2022
+- id: '140159885'
+  title: FashionLab
+  cat: web
+  url: https://www.behance.net/gallery/140159885
+  files:
+  - eae25c140159885.623c6a1c4d8a4.jpg
+  credits: []
+  year: 2022
+- id: '172688955'
+  title: Audi RS6 Avant 2020
+  cat: 3d
+  url: https://www.behance.net/gallery/172688955
+  files:
+  - c853ea172688955.64833f6ac865d.png
+  - 0b3052172688955.64833f6ace4fc.png
+  - 8b78b2172688955.64833f6ac9829.png
+  - 64dbf2172688955.64833f6acc078.png
+  - 40f9ef172688955.64833f6ac722e.png
+  - 3b4400172688955.64833f6acaa5b.png
+  - 7ca922172688955.64833f6acd3fd.png
+  - 83480a172688955.64833f6acf79b.png
+  credits: []
+  year: 2023
+- id: '140028233'
+  title: The path — 3D
+  cat: 3d
+  url: https://www.behance.net/gallery/140028233
+  files:
+  - 126f1e140028233.623a3a3e9e512.jpg
+  credits: []
+  year: 2022

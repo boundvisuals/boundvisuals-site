@@ -390,3 +390,10 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Ordem combinada: sites BV + Vítor Hugo → Behance → Instagram e redes → LinkedIn (tags, a partir de "Three disciplines, one eye") → CV e portfólios.
 - WordPress: wp-login.php está escondido (404); o Vítor Hugo inicia sessão ele no navegador integrado quando eu precisar.
 - site.yml: originais do MEGA em cache (chave = registry.yml + input refresh) e media já codificada reaproveitada (pic() salta ficheiros já feitos). A lentidão era a codificação das imagens (~25 min), não o MEGA (3,5 min). 1ª corrida depois disto ainda é lenta (enche a cache); as seguintes, minutos.
+
+## 10/12 19:45 (Vítor Hugo) — CRÉDITOS OBRIGATÓRIOS + Behance no Arquivo
+- RULE: whenever there is credit information for any work, it MUST be shown (site, PDFs, everywhere). Behance co-owners are in config/behance_archive.yml `credits:` → shown as "Credits: team project with …" on each project page and "with Maionese Design" on the tile.
+- Behance projects (26, originals via fetch-behance.yml → release behance-latest) = one dedicated page each in the Archive (like case studies), categories design / web / 3D (new "3D" archive category for Audi RS6 + The path). The animated GIFs in the galleries are the Maionese Design logo animation → never used.
+- Lightbox: fills the screen at the original ratio, click = zoom 2.4x following the mouse; items with a website get "Visit the website ↗".
+- TODO later (task d-seo-sites): full SEO of both sites once they are aligned.
+- MASSLAB pack: scripts/build_masslab.py + workflow masslab.yml → release masslab-pack (CV 2 p, ArchViz portfolio, cover letter EN). Max+Corona expert, Revit basic (Vítor Hugo 10/12).

@@ -26,16 +26,18 @@ def _slug(t):
     return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()).strip("-")
 if BEH.exists() and os.path.exists("config/behance_archive.yml"):
     for _bp in yaml.safe_load(open("config/behance_archive.yml", encoding="utf-8"))["projects"]:
-        _fl = [f for f in _bp["files"] if (BEH / _bp["id"] / f).exists()]
+        _fl = [f for f in _bp["files"] if (BEH / _bp["id"] / f).exists() and not f.lower().endswith(".gif")]
         if not _fl:
             continue
         _still = [f for f in _fl if not f.endswith(".gif")] or _fl
         _kind = {"design": ("Design", "Design"), "web": ("Web design", "Web design"), "3d": ("3D", "3D")}[_bp["cat"]]
         _lk = [["Behance ↗", _bp["url"]]] + ([["Visit the website", _bp["site"], "Ver o site"]] if _bp.get("site") else [])
         CASES.append({"id": "b-" + _slug(_bp["title"]), "dir": str((BEH / _bp["id"]).resolve()), "title": _bp["title"], "title_pt": _bp["title"],
-                      "client": "", "year": _bp.get("year", ""), "type": _kind[0] + " · " + str(len(_fl)) + " images", "type_pt": _kind[1] + " · " + str(len(_fl)) + " imagens",
+                      "year": _bp.get("year", ""), "type": _kind[0] + " · " + str(len(_fl)) + " images", "type_pt": _kind[1] + " · " + str(len(_fl)) + " imagens",
                       "summary": _bp.get("summary", ""), "summary_pt": _bp.get("summary_pt", _bp.get("summary", "")), "cat": {"design": "design", "web": "web", "3d": "a3d"}[_bp["cat"]],
-                      "archive": True, "poster": _still[0], "finals": _fl, "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": _lk, "_n": len(_fl)})
+                      "archive": True, "poster": _still[0], "client": "Maionese Design" if "Maionese Design" in (_bp.get("credits") or []) else "",
+                      "note": ("Credits: team project with " + ", ".join(_bp["credits"]) + ". Vítor Hugo was part of the team.") if _bp.get("credits") else "Credits: Vítor Hugo.",
+                      "note_pt": ("Créditos: projeto de equipa com " + ", ".join(_bp["credits"]) + ". O Vítor Hugo fez parte da equipa.") if _bp.get("credits") else "Créditos: Vítor Hugo.", "finals": _fl, "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": _lk, "_n": len(_fl)})
 reg = yaml.safe_load(open("projects/registry.yml")) or {}
 reg = reg.get("projects", reg) if isinstance(reg, dict) else reg
 e = lambda s: html.escape(str(s or ""))
@@ -616,7 +618,7 @@ def _build(lang, pk="home", case=None):
     for c in CASES:
         if c.get("archive"):
             pu_, PW2, PH2 = pic(CD / c["dir"] / c["poster"], 1400, f"case-{c['id']}")
-            arch.append(f'<a class="t cs" data-c="{c["cat"]}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im"><img src="{pu_}" width="{PW2}" height="{PH2}" alt="{e(c["title"])}" loading="lazy" decoding="async"><span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(c["title"])}</b><span>{e(cfld(c, "type", lang))}</span></figcaption></a>')
+            arch.append(f'<a class="t cs" data-c="{c["cat"]}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im"><img src="{pu_}" width="{PW2}" height="{PH2}" alt="{e(c["title"])}" loading="lazy" decoding="async"><span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(c["title"])}</b><span>{e(cfld(c, "type", lang))}{(" · " + ("with " if lang == "en" else "com ") + e(c["client"])) if c.get("client") else ""}</span></figcaption></a>')
     if pk == "home":
         pick, per = [], {}
         for h in focus:
