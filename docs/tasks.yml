@@ -271,3 +271,8 @@
   title: "Créditos 100% obrigatórios em todo o trabalho de equipa (site, PDFs, Painel)"
   note: "Regra 10/12. Behance: co-owners em config/behance_archive.yml (Maionese Design, Alexandra Barbosa, António Moreira, Daniel Oliveira, Jorge Vieira). Rever também o resto do Arquivo (catalog.json) com o Vítor Hugo."
   status: doing
+- id: d-3d-anim-prompts
+  owner: claude
+  title: "Lembrar o Vítor Hugo: prompts para animar 2–3 planos 3D por projeto (miniaturas animadas da Bound Visuals)"
+  note: "Ele disse 10/12: 'lembra-me disso mas para já não'. Lembrar depois da MassLab e do CV/portfólios."
+  status: todo
