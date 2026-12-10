@@ -42,6 +42,8 @@ jobs:
           print('\n'.join(f\"{p['id']} {p['mega']}\" for p in r if p.get('mega') and p['id']!='daily-study-2026'))" > megas.txt
           while read id link; do mkdir -p "hires/$id"; (cd /tmp && bash "$GITHUB_WORKSPACE/scripts/fetch_finals.sh" "$link" "$GITHUB_WORKSPACE/hires/$id" | tail -2) || echo "fetch failed $id"; find "hires/$id" -iname '*.mp4' -o -iname '*.mov' | xargs -r rm; done < megas.txt
           du -sh hires/* || true
+      - uses: actions/checkout@v4
+        with: { ref: archive-hi, path: archive_hi }
       - name: Behance originals (public release package, made by fetch-behance.yml)
         run: |
           mkdir -p behance && curl -sfL "https://github.com/${{ github.repository }}/releases/download/behance-latest/behance-originals.tar" | tar -x -C behance && find behance -type f | wc -l

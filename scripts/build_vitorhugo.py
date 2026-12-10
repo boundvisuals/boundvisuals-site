@@ -39,6 +39,14 @@ if BEH.exists() and os.path.exists("config/behance_archive.yml"):
                       "note": ("Credits: team project with " + ", ".join(_bp["credits"]) + ". Vítor Hugo was part of the team.") if _bp.get("credits") else "Credits: Vítor Hugo.",
                       "note_pt": ("Créditos: projeto de equipa com " + ", ".join(_bp["credits"]) + ". O Vítor Hugo fez parte da equipa.") if _bp.get("credits") else "Créditos: Vítor Hugo.", "finals": _fl, "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": _lk, "_n": len(_fl),
                       **({"videos": [["", str((M / "mm" / (_bp["loop"] + ".mp4")).resolve())]], "_hide": [_bp["loop"] + ".jpg"]} if _bp.get("loop") else {})})
+# Archive originals (branch archive-hi, checked out by site.yml into ./archive_hi): same stem as the catalog file, full resolution.
+AHI = pathlib.Path("archive_hi")
+def mmsrc(fname):
+    st = pathlib.Path(fname).stem
+    for ext in (".jpg", ".webp", ".png"):
+        if (AHI / (st + ext)).exists():
+            return (AHI / (st + ext)).resolve()
+    return (M / "mm" / fname).resolve()
 # Archive groups: catalog images with the same caption (type · client) become ONE project page (Vítor Hugo 10/12: e.g. Aveleda product photos).
 _GROUPED = set(f for c in CASES for f in c.get("_hide", []))
 _HIDE0 = set((yaml.safe_load(open("config/vitorhugo.yml")) or {}).get("hide", [])) if os.path.exists("config/vitorhugo.yml") else set()
@@ -49,18 +57,28 @@ for _it in _cat0:
         continue
     _grp.setdefault(_it["cap"], []).append(_it["file"])
 _TPT = {"Product": "Produto", "Interior": "Interiores", "Sports": "Desporto", "Editorial": "Editorial", "Digital content": "Conteúdo digital", "Social content design": "Design de conteúdo social"}
+_MX = pathlib.Path("/tmp/mm_merged"); _MX.mkdir(parents=True, exist_ok=True)
+def _mx(fname):
+    src = mmsrc(fname); dst = _MX / (pathlib.Path(fname).stem + src.suffix)
+    if not dst.exists():
+        os.symlink(src, dst)
+    return dst.name
+if (AHI / "mm-070.webp").exists() or (AHI / "mm-070.jpg").exists():
+    _cat0.append({"file": "mm-070.jpg", "cat": "photo", "cap": "Sports · National downhill"})
+    _grp.setdefault("Sports · National downhill", []).append("mm-070.jpg")
 for _cap, _fs in _grp.items():
     if len(_fs) < 2:
         continue
+    _fs = [_mx(f) for f in _fs]
     _kind, _, _cl = _cap.partition(" · ")
     _ttl = f"{_cl} · {_kind}" if _cl else _kind
     _ttl_pt = f"{_cl} · {_TPT.get(_kind, _kind)}" if _cl else _TPT.get(_kind, _kind)
     _isd = _kind.startswith("Social")
     CASES.append({"id": "a-" + _slug(_ttl), "dir": str((M / "mm").resolve()), "title": _ttl, "title_pt": _ttl_pt, "year": "",
                   "type": ("Design" if _isd else "Photography") + f" · {len(_fs)} images", "type_pt": ("Design" if _isd else "Fotografia") + f" · {len(_fs)} imagens",
-                  "summary": "", "cat": "design" if _isd else "photo", "archive": True, "poster": _fs[0], "finals": _fs,
+                  "summary": "", "cat": "design" if _isd else "photo", "archive": True, "poster": _fs[0], "finals": _fs, "dir": str(_MX),
                   "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": [], "_n": len(_fs)})
-    _GROUPED.update(_fs)
+    _GROUPED.update(pathlib.Path(f).stem + ".jpg" for f in _fs)
 reg = yaml.safe_load(open("projects/registry.yml")) or {}
 reg = reg.get("projects", reg) if isinstance(reg, dict) else reg
 e = lambda s: html.escape(str(s or ""))
@@ -602,7 +620,7 @@ def _build(lang, pk="home", case=None):
     for it in MM:
         if it["file"] in HIDE or it["file"] in _GROUPED:
             continue
-        u, W, H = pic(MMD / it["file"], 1400); it["_full"] = full(MMD / it["file"])
+        u, W, H = pic(mmsrc(it["file"]), 1400); it["_full"] = full(mmsrc(it["file"]))
         vid = ""
         if it.get("video"):
             shutil.copy(MMD / it["video"], OUT / "i" / it["video"]); vid = f"i/{it['video']}"
