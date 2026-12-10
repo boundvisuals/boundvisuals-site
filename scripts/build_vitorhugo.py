@@ -4,7 +4,7 @@ Everything 3D Architecture links to boundvisuals.com; this site holds AI, Ads, D
 Two languages: EN at /vitorhugo/ and PT at /vitorhugo/pt/ (texts in docs/vitorhugo-pt.yml; missing PT keys fall back to EN).
 usage: build_vitorhugo.py <out_dir> <assets_dir>     (deployed by .github/workflows/portfolio.yml)
 """
-import re, os
+import re, os, subprocess
 import sys, pathlib, shutil, html, yaml, glob, os, json
 from PIL import Image
 
@@ -28,29 +28,67 @@ TEL = "tel:" + CV["phone"].replace(" ", "")
 _cache = {}
 
 
-def pic(src, w=1400, name=None, q=88, fmt="webp"):
-    """Whole image, never cropped (original ratio kept), resized only when larger than w.
-    WebP (method 6, near-lossless quality) = smallest file at full visual quality. fmt="jpg" only for og:image."""
-    key = (str(src), w, name, q, fmt)
+def pic(src, w=None, name=None, q=None, fmt="webp"):
+    """ORIGINAL resolution and ORIGINAL quality, smallest file possible (Vítor Hugo 10/12: no thumbnails).
+    JPEG -> the original pixels, re-packed losslessly by jpegtran when that is smaller (identical image).
+    WebP/GIF -> the original file, untouched. PNG/TIFF masters -> WebP quality 92 at the original resolution.
+    The same file serves the grid and the lightbox. w/q are ignored (kept for old calls).
+    fmt="jpg" is only the og:image for social previews (1200 px JPEG)."""
+    src = pathlib.Path(src)
+    stem = pathlib.Path(name).stem if name else src.stem[:60]
+    if stem.endswith("-f"):
+        stem = stem[:-2]
+    key = (str(src), stem, fmt)
     if key in _cache:
         return _cache[key]
-    src = pathlib.Path(src); ext = ".jpg" if fmt == "jpg" else ".webp"
-    name = (pathlib.Path(name).stem if name else src.stem[:60]) + ext
-    im = Image.open(src); im = im.convert("RGB")
-    if im.width > w:
-        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    im = Image.open(src)
+    W, H = im.size
+    try:
+        if im.getexif().get(0x0112, 1) in (5, 6, 7, 8):
+            W, H = H, W
+    except Exception:
+        pass
     if fmt == "jpg":
-        im.save(OUT / "i" / name, "JPEG", quality=90, optimize=True, progressive=True, subsampling=0)
+        rgb = im.convert("RGB")
+        if rgb.width > 1200:
+            rgb = rgb.resize((1200, round(rgb.height * 1200 / rgb.width)), Image.LANCZOS)
+        rgb.save(OUT / "i" / (stem + ".jpg"), "JPEG", quality=90, optimize=True, progressive=True, subsampling=0)
+        _cache[key] = (f"i/{stem}.jpg", rgb.width, rgb.height)
+        return _cache[key]
+    ext = src.suffix.lower()
+    if ext in (".jpg", ".jpeg"):
+        dst = OUT / "i" / (stem + ".jpg")
+        shutil.copyfile(src, dst)
+        if shutil.which("jpegtran"):
+            tmp = dst.with_suffix(".opt.jpg")
+            r = subprocess.run(["jpegtran", "-copy", "all", "-optimize", "-progressive", "-outfile", str(tmp), str(src)], capture_output=True)
+            if r.returncode == 0 and tmp.exists() and tmp.stat().st_size < dst.stat().st_size:
+                tmp.replace(dst)
+            else:
+                tmp.unlink(missing_ok=True)
+    elif ext in (".webp", ".gif"):
+        dst = OUT / "i" / (stem + ext)
+        shutil.copyfile(src, dst)
     else:
-        im.save(OUT / "i" / name, "WEBP", quality=q, method=6)
-    _cache[key] = (f"i/{name}", im.width, im.height)
+        # PNG/TIFF masters (e.g. 3D renders, upscales): WebP "high" at the ORIGINAL resolution
+        # (Vítor Hugo's own export habit) — quality 92, slowest/best method, sharp colour edges.
+        dst = OUT / "i" / (stem + ".webp")
+        done = False
+        if shutil.which("cwebp") and ext in (".png", ".tif", ".tiff"):
+            r = subprocess.run(["cwebp", "-quiet", "-q", "92", "-m", "6", "-sharp_yuv", "-metadata", "icc", str(src), "-o", str(dst)], capture_output=True)
+            done = r.returncode == 0 and dst.exists()
+        if not done:
+            mode = "RGBA" if (im.mode in ("RGBA", "LA") or "transparency" in im.info) else "RGB"
+            im.convert(mode).save(dst, "WEBP", quality=92, method=6, icc_profile=im.info.get("icc_profile"))
+        if ext == ".png" and src.stat().st_size < dst.stat().st_size:
+            dst.unlink(); dst = OUT / "i" / (stem + ".png"); shutil.copyfile(src, dst)
+    _cache[key] = (f"i/{dst.name}", W, H)
     return _cache[key]
 
 
 def full(src, name=None):
-    """Lightbox version: up to 3000 px, higher quality."""
-    n = (pathlib.Path(name).stem if name else pathlib.Path(src).stem[:60]) + "-f"
-    return pic(src, 3000, n, 92)[0]
+    """Lightbox = the same original-quality file as the grid."""
+    return pic(src, None, name)[0]
 
 
 def tag(src, alt, w=1600, cls=""):
@@ -124,11 +162,10 @@ def web_reel(pid):
     out = OUT / "v" / f"{pid}.mp4"; poster = OUT / "v" / f"{pid}.jpg"
     if not out.exists() or out.stat().st_size < 10000:
         tmp = out.with_suffix(".tmp.mp4")
-        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", reels[0], "-t", "30", "-vf", "scale=720:-2", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "24",
-                            "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart", str(tmp)], check=False)
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", reels[0], "-t", "30", "-c", "copy", "-an", "-movflags", "+faststart", str(tmp)], check=False)
         if r.returncode == 0 and tmp.exists():
             tmp.replace(out)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(out), "-frames:v", "1", "-q:v", "3", str(poster)], check=False)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(out), "-frames:v", "1", "-q:v", "1", str(poster)], check=False)
         else:
             tmp.unlink(missing_ok=True); print("  reel skipped (bad source):", reels[0])
     return (f"v/{pid}.mp4", f"v/{pid}.jpg") if out.exists() else None
@@ -437,7 +474,7 @@ def _build(lang, pk="home", case=None):
     contact = ""
     contact_l = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{l} <span>{e(t)}</span></a>' for l, t, h in links[:1] + links[2:])
     hero_img = tag(hero_src, "Vítor Hugo — 3D + AI", 2800, "heroimg").replace("loading=\"lazy\"", "fetchpriority=\"high\"")
-    portrait = tag(M / "portrait.jpg", "Vítor Hugo", 900, "portrait")
+    portrait = tag(M / "portrait.webp", "Vítor Hugo", 900, "portrait")
     hrefs = ["#projects", BV, "#ads", "#ads", "#lab"]
     dhtml = "".join(f'<a class="disc" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}><span class="n">0{i+1}</span><b>{e(t)}{" ↗" if h.startswith("http") else ""}</b><p>{e(d)}</p></a>'
                     for i, ((t, d), h) in enumerate(zip(T["disc"], hrefs)))
@@ -572,7 +609,7 @@ def _build(lang, pk="home", case=None):
     lead = "".join(f'<span class="wd"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(str(T["lead"]).split()))
     jsonld = ('{"@context":"https://schema.org","@type":"Person","name":"Vítor Hugo","jobTitle":"3D Artist · AI Image & Video Specialist","url":"%s/vitorhugo/","email":"%s","telephone":"%s","sameAs":["https://www.linkedin.com/in/%s","https://www.behance.net/%s","https://www.instagram.com/%s","%s"]}'
               % (BV, CV["email"], CV["phone"], CV["linkedin"], CV["behance"], ig, BV))
-    pic(M / "portrait.jpg", 1200, "portrait", 90)
+    pic(M / "portrait.webp", None, "portrait")
     page = open("scripts/vitorhugo_template.html", encoding="utf-8").read()
     workurl = ("work/" if lang == "en" else "work/")
     homeurl = ("../" if lang == "en" else "../")

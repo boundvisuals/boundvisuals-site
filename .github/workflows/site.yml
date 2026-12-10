@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: { ref: assets, path: assets, sparse-checkout: "brand/fontes" }
-      - run: (timeout 180 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq lftp ffmpeg && pip install -q pyyaml "pillow>=11.3"
+      - run: (timeout 180 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq lftp ffmpeg libjpeg-turbo-progs webp && pip install -q pyyaml "pillow>=11.3"
       - name: Full-resolution originals from MEGA (finals of each project)
         run: |
           wget -q https://mega.nz/linux/repo/xUbuntu_24.04/amd64/megacmd-xUbuntu_24.04_amd64.deb -O megacmd.deb
