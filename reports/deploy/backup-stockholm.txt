@@ -1,0 +1,9 @@
+download 114s; theme files: 625  core files: 444; zips: 27090095 /tmp/bk/stockholm-8.10.zip 693960 /tmp/bk/stockholm-core-old.zip 
+Version: 8.10
+Version: 2.3.2
+-rw-r--r-- 1026     1029     27090095 Dec 10 11:28 /bv-backups/stockholm-8.10.zip
+-rw-r--r-- 1026     1029       693960 Dec 10 11:28 /bv-backups/stockholm-core-old.zip
+== options backup
+{"file":"options-20261210-112837.json","rows":100,"bytes":542541,"theme":"8.10","parent":"8.10","core":"2.3.2"}
+== sizetest (full resolution WebP)
+{"2023\/07\/2-back_webp.webp":{"orig":14220458,"q92":8798460,"q85":6436144,"px":"6720x3776"},"2026\/11\/3-exterior5_result.webp":{"orig":7991494,"q92":10801150,"q85":9440454,"px":"5568x6912"},"2026\/11\/10-exterior8_edit_0001_result.webp":{"orig":2443666,"q92":4118542,"q85":2800936,"px":"5568x6912"},"2026\/11\/14-interior3_edit_0001_result.webp":{"orig":4449326,"q92":7899680,"q85":5185684,"px":"5568x6912"}}
