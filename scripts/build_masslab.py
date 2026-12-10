@@ -108,7 +108,7 @@ section{{margin-top:5mm}}h2{{font-size:7pt;letter-spacing:.2em;text-transform:up
 <div class="ct"><a href="mailto:{CV['email']}">{CV['email']}</a><br><a href="tel:{CV['phone'].replace(' ', '')}">{CV['phone']}</a><br>Penafiel, Portugal · Greater Porto<br><a href="{SITE}">boundvisuals.com/vitorhugo</a><br><a href="https://www.behance.net/{CV['behance']}">behance.net/{CV['behance']}</a></div></div>
 <div class="strip">{strip}</div><div class="cap">Selected work: Vivendas Duas Igrejas, Gold Village, School Building. Full ArchViz portfolio attached; more at <a href="{SITE}">boundvisuals.com/vitorhugo</a>.</div>
 <section><h2>Profile</h2><div class="pr"><p>I turn architecture into images people believe. Six years as an HVAC technician taught me how buildings are really put together; since 2021 I have been rendering them in 3ds Max and Corona, and I can’t leave a detail alone.</p>
-<p>I check every image at full size, I keep the architecture and the materials exactly as designed, and I use AI the way a studio uses post-production: to finish, not to invent. I am looking for a team that measures its work and wants the visualisation to be as rigorous as the design.</p></div></section>
+<p>I check every image at full size, I keep the architecture and the materials exactly as designed, and I use AI the way a studio uses post-production: to finish, not to invent. Storytelling is the last phase of an architecture process; that is where I work, and I would like to do it inside a team that measures everything, as MASSLAB does.</p></div></section>
 <section><h2>What the role asks, what I bring</h2><div class="mm">{mt}</div></section>
 <section><h2>Experience</h2>{jobs.split('<div class="job">')[1] and '<div class="job">' + '<div class="job">'.join(jobs.split('<div class="job">')[1:2])}</section>
 <div class="foot"><span>Vítor Hugo · CV for MASSLAB</span><span>1 / 2</span></div></div>
@@ -135,48 +135,49 @@ def proj(num, title, meta, text, ai, hero, rest, layout):
 
 def portfolio_html():
     pages = []
-    pages.append(f"""<div class="pl cover"><div class="cv-l"><div class="k">ArchViz portfolio · prepared for MASSLAB</div><h1>Vítor Hugo</h1><div class="sub">ArchViz Artist. Architecture shown as it will be built, then made desirable.</div>
+    pages.append(f"""<div class="pl cover"><div class="cv-l"><div class="k">ArchViz portfolio · prepared for MASSLAB · Porto</div><h1>Vítor Hugo</h1><div class="sub">Storytelling is the last phase of your process. It is the phase I work in: images that make a decision taken with data easy to believe.</div>
 <div class="ci"><a href="mailto:{CV['email']}">{CV['email']}</a> · <a href="tel:{CV['phone'].replace(' ', '')}">{CV['phone']}</a><br><a href="{SITE}">boundvisuals.com/vitorhugo</a> · <a href="https://www.behance.net/{CV['behance']}">behance.net/{CV['behance']}</a></div></div><div class="cv-r">{fig(*DI_FRONT, cls="c")}</div></div>""")
-    pages.append(f"""<div class="pl intro"><div><div class="k">How I work</div><h2>Numbers, not adjectives.</h2><p class="lead">Five projects, about fifty finished images, one rule: the architecture is never touched.</p></div>
-<div class="steps"><div><b>01 · 3D base</b><span>Model, camera and light in 3ds Max and Corona. Geometry and materials are decided here and never change afterwards.</span></div>
-<div><b>02 · Lock</b><span>Every project gets a written list of what must not move: facade colours, materials, vegetation, positions. It is checked on every image.</span></div>
-<div><b>03 · Finish</b><span>People, vegetation, weather and mood are added with AI (ComfyUI, Nano Banana, Flux), then upscaled with SeedVR2 to full resolution.</span></div>
-<div><b>04 · Check</b><span>Each image is reviewed at 100%. Anything that differs between two views of the same space goes back. I prefer not publishing to publishing an inconsistency.</span></div></div></div>""")
-    pages.append(proj("01 · Vivendas Duas Igrejas", "Terraced houses, Penafiel", "Client: Space Emotions · 2023, reworked 2026",
-        "Residential scheme of terraced houses. The hero view and the garden view share the same planting, the same open lawn corridor and the same light, so the two angles read as one place.",
-        "3D renders by me. AI used for garden, people and light; facade, car and ground untouched. Final upscale with SeedVR2.", DI_FRONT, [DI_BACK, DI_STREET], "a"))
-    pages.append(proj("02 · Gold Village", "Residential block", "Client: Dape · 2023, reworked 2026",
-        "Apartment block with timber-clad balconies and planting. Exterior and interior views keep the same material palette and the same façade.",
-        "3D renders by me. AI used to finish vegetation, people and atmosphere; architecture and materials untouched.", GV_E2, [GV_E3, GV_I1], "b"))
-    pages.append(proj("03 · Apartamentos Gondomar 2", "Residential building", "Client: Dape · 2024, reworked 2026",
-        "Dark-cladding apartment building. The planting, the slim planters and the Photinia balcony dividers are identical in every image of the set.",
-        "3D renders by me. AI used for vegetation, light and people; every material kept as designed.", G2_E5, [G2_E1, G2_I3], "a"))
-    pages.append(proj("04 · School Building", "School campus, aerial and ground views", "2026 · personal project",
-        "A large-scale test: one 3D render, then every other angle produced from clay renders so the geometry never drifts, including aerial master-plan views of the campus.",
-        "One 3D hero render by me; the other views are AI-generated on top of clay renders (geometry from 3D). Base model: SketchUp 3D Warehouse, author credited on my site.", SB_AIR, [SB_E3, SB_LIB], "b"))
-    pages.append(f"""<div class="pl endp"><div class="e1"><div class="k">04 b · Vivendas Cête, 2023 · reworked 2026</div>{fig(*CT_E1, cls="h")}<p class="cp">Client: Joaquim &amp; Sofia Barroso Imobiliária. 3D renders by me, AI finishing, architecture untouched.</p></div>
-<div class="e2"><div class="k">Contact</div><h2>Let’s talk about your next image.</h2><p>I would be glad to do an art test or walk you through any project, including the Corona scenes and the process files.</p><div class="ci"><a href="mailto:{CV['email']}">{CV['email']}</a><br><a href="tel:{CV['phone'].replace(' ', '')}">{CV['phone']}</a><br><a href="{SITE}">boundvisuals.com/vitorhugo</a><br><a href="https://www.behance.net/{CV['behance']}">behance.net/{CV['behance']}</a></div></div></div>""")
-    css = BASE + """@page{size:A4 landscape;margin:0}.pl{width:297mm;height:210mm;padding:13mm 14mm;overflow:hidden;page-break-after:always;display:grid}
-h1{font-size:46pt;font-weight:300;line-height:1}h2{font-size:19pt;font-weight:500;line-height:1.1;margin:2mm 0 2mm}
+    pages.append(f"""<div class="pl intro"><div><div class="k">Numbers, not adjectives</div><h2>5 projects. 55 final images. 0 changes to the architecture.</h2><p class="lead">Every view of the same space matches every other view. When two images disagree, the weaker one goes back. Feed the strong, starve the weak.</p></div>
+<div class="steps"><div><b>01 · 3D base</b><span>Model, camera and light in 3ds Max and Corona. Geometry, materials and facade colours are decided here and never change afterwards.</span></div>
+<div><b>02 · Lock</b><span>A written list of what must not move (materials, planting, positions, light) is checked on every image of the project.</span></div>
+<div><b>03 · Finish</b><span>People in everyday activity, vegetation, weather and mood are added with AI (ComfyUI, Flux, Nano Banana), then upscaled with SeedVR2 to full resolution.</span></div>
+<div><b>04 · Check</b><span>Each image is reviewed at 100%. I would rather not publish than publish an inconsistency.</span></div></div></div>""")
+    pages.append(proj("01 · Design for everyday life", "Vivendas Duas Igrejas", "Terraced houses · Penafiel · client: Space Emotions · 2023, reworked 2026",
+        "Front, garden and street share the same planting, the same open lawn corridor and the same late-afternoon light, so three angles read as one place where people actually live.",
+        "3D renders by me. AI for garden, people and light; facade, car and ground untouched. Final upscale with SeedVR2.", DI_FRONT, [DI_BACK, DI_STREET], "a"))
+    pages.append(proj("02 · Designing public before private", "School Building", "School campus · aerial and ground views · 2026 · personal project",
+        "A large-scale exercise: a whole campus seen from the air like a masterplan, then from the playground and inside the library, at the scale of the people who use it.",
+        "One 3D hero render by me; the other views are built on clay renders from the same 3D model, so the geometry never drifts. Base model: SketchUp 3D Warehouse, author credited.", SB_AIR, [SB_E3, SB_LIB], "b"))
+    pages.append(proj("03 · Calling for a sustainable and affordable living", "Gold Village", "Residential block · client: Dape · 2023, reworked 2026",
+        "Apartment block with timber-clad balconies and planting. Exterior and interior views keep the same material palette and the same facade.",
+        "3D renders by me. AI used to finish vegetation, people and atmosphere; architecture and materials untouched.", GV_E2, [GV_E3, GV_I1], "a"))
+    pages.append(proj("04 · Unfolding nature", "Apartamentos Gondomar 2", "Residential building · client: Dape · 2024, reworked 2026",
+        "A dark-clad block softened by planting. The planters and the Photinia balcony dividers are identical in every image of the set, outside and in.",
+        "3D renders by me. AI for vegetation, light and people; every material kept as designed.", G2_E5, [G2_E1, G2_I3], "b"))
+    pages.append(f"""<div class="pl endp"><div class="e1"><div class="k">05 · Vivendas Cête · terraced houses · 2023, reworked 2026</div>{fig(*CT_E1, cls="h")}<p class="cp">Client: Joaquim &amp; Sofia Barroso Imobiliária. 3D renders by me, AI finishing, architecture untouched.</p></div>
+<div class="e2"><div class="k">What I would bring</div><h2>Competition images, in-house, on your deadlines.</h2><p>Luminous exteriors with people and planting, aerial masterplan views and interiors, coherent across a whole set. Happy to do an art test, or to walk you through the Corona scenes and process files behind these images.</p><div class="ci"><a href="mailto:{CV['email']}">{CV['email']}</a><br><a href="tel:{CV['phone'].replace(' ', '')}">{CV['phone']}</a><br><a href="{SITE}">boundvisuals.com/vitorhugo</a><br><a href="https://www.behance.net/{CV['behance']}">behance.net/{CV['behance']}</a></div></div></div>""")
+    css = BASE + """@page{size:A4 landscape;margin:0}.pl{width:297mm;height:210mm;padding:12mm 13mm;overflow:hidden;page-break-after:always;display:grid}
+h1{font-size:46pt;font-weight:300;line-height:1}h2{font-size:19pt;font-weight:500;line-height:1.12;margin:2mm 0 2mm}
 figure{overflow:hidden;background:#fff}figure img{width:100%;height:100%;object-fit:contain;object-position:left top;display:block}
-.cover{grid-template-columns:1fr 1.35fr;gap:10mm;align-content:center}.cv-l{align-self:center}.sub{font-family:V;font-weight:300;font-size:13pt;margin:5mm 0 8mm;max-width:90mm;line-height:1.35}.ci{font-size:8.5pt;line-height:1.7;color:var(--mid)}.ci a{color:var(--ink)}
-.cv-r figure.c{width:100%;height:176mm;aspect-ratio:auto!important}.cv-r figure.c img{object-fit:contain;object-position:center}
-.intro{grid-template-columns:1fr 1.3fr;gap:14mm;align-content:center}.intro h2{font-size:30pt;font-weight:300}.lead{font-family:V;font-weight:300;font-size:13pt;line-height:1.4;margin-top:6mm;max-width:95mm}
+.cover{grid-template-columns:82mm 1fr;gap:9mm;align-items:center}.sub{font-family:V;font-weight:300;font-size:12.5pt;margin:5mm 0 8mm;line-height:1.4}.ci{font-size:8.5pt;line-height:1.7;color:var(--mid)}.ci a{color:var(--ink)}
+.cv-r figure.c{width:100%;height:auto}
+.intro{grid-template-columns:1fr 1.25fr;gap:14mm;align-content:center}.intro h2{font-size:27pt;font-weight:300;line-height:1.1}.lead{font-family:V;font-weight:300;font-size:12.5pt;line-height:1.4;margin-top:6mm;max-width:105mm}
 .steps{display:grid;gap:6mm}.steps b{font-family:V;font-weight:600;font-size:11pt;display:block;margin-bottom:1mm}.steps span{font-size:9pt;color:#3b3a37}
-.a,.b{grid-template-columns:62mm 1fr;gap:9mm}.side{display:flex;flex-direction:column}.side p{font-size:8.6pt;margin:2mm 0 4mm;color:#2c2b29}.meta{font-size:7.8pt;color:var(--mid)}
+.a,.b{grid-template-columns:60mm 1fr;gap:8mm}.side{display:flex;flex-direction:column}.side p{font-size:8.6pt;margin:2mm 0 4mm;color:#2c2b29}.meta{font-size:7.8pt;color:var(--mid)}.side .k{color:var(--acc)}
 .ai{margin-top:auto;border-top:.5pt solid var(--ink);padding-top:2mm}.ai b{font-family:V;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:1mm}.ai span{font-size:8pt;line-height:1.45;color:#3b3a37}
-.imgs{display:flex;flex-direction:column;gap:2.5mm;height:184mm}.imgs>figure.h{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto!important}.rr{display:flex;gap:2.5mm;height:62mm}.rr figure{height:62mm}
-.b .imgs{flex-direction:column}.endp{grid-template-columns:1.6fr 1fr;gap:12mm}.e1 figure.h{width:100%;height:158mm;aspect-ratio:auto!important}.cp{font-size:8pt;color:var(--mid);margin-top:2mm}.e2{align-self:end}.e2 p{font-size:9pt;margin:3mm 0 5mm}"""
+.imgs{display:flex;flex-direction:column;gap:2.5mm;height:186mm}.imgs>figure.h{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto!important}.rr{display:flex;gap:2.5mm;height:60mm}.rr figure{height:60mm}
+.endp{grid-template-columns:1.7fr 1fr;gap:10mm;align-items:center}.e1{display:flex;flex-direction:column}.e1 figure.h{width:100%;height:auto}.e1 .k{margin-bottom:3mm}.cp{font-size:8pt;color:var(--mid);margin-top:2mm}.e2{align-self:end}.e2 p{font-size:9pt;margin:3mm 0 5mm}"""
     return f"<!doctype html><meta charset=utf-8><style>{css}</style>" + "".join(pages)
 
 # ---- Cover letter -------------------------------------------------------------------------------
 LETTER = [
  "Dear MASSLAB team,",
- "I am applying for the ArchViz Artist position in Porto. Your culture document says you prefer numbers to adjectives, so I will keep to facts.",
- "I work in 3ds Max and Corona every day, and I am at expert level in both. I have basic knowledge of Revit and I am comfortable working from the models and plans an architecture team sends. In 2026 I reworked five residential and mixed-use projects, about fifty final images, with one rule: the architecture and the materials are never touched, and every view of the same space matches every other view. My School Building project goes further: aerial and ground views of a whole campus, all built on clay renders so the geometry does not drift.",
- "I use AI as a significant plus, not as a shortcut. Geometry, camera and light are decided in 3D; ComfyUI, Flux and Nano Banana finish people, vegetation, weather and mood; SeedVR2 brings everything to full resolution. Each image is checked at 100% and each project documented from brief to delivery. That is how I would like to work with your architects: as a visualisation team that is as rigorous as the design.",
- "Before 3D I spent six years as an HVAC technician, installing and maintaining the systems inside buildings. It is the reason I ask how a space is built before I decide how to light it. I also work today as a performance ads designer, so I am used to weekly deadlines and clear briefs.",
- "I would welcome an art test, a conversation about the contract terms and the team, and the chance to show you the Corona scenes behind these images. My portfolio is attached and online at boundvisuals.com/vitorhugo.",
+ "I am applying for the ArchViz Artist position in Porto. I read MASS DIRECTION from start to finish, and one line stayed with me: numbers, not adjectives. So, facts first.",
+ "I work in 3ds Max and Corona every day, at expert level, and I have basic Revit knowledge: I am used to receiving models and plans from architects and turning them into images without touching the design. In 2026 I reworked five residential projects, 55 final images, with one rule: the architecture and the materials never change, and every view of a space matches every other view. My School Building project goes further, with aerial masterplan views and ground-level images of a whole campus, all built on clay renders from one 3D model so the geometry never drifts.",
+ "Your process ends with storytelling, and that is the phase I work in: the image that makes a decision taken with data easy to believe for someone who is not an architect. Your projects ask for exactly the images I like making: luminous exteriors with people in everyday life, dense planting, public space at eye level, and masterplans seen from above. ADRO, the ETAR in Bragança and the Barrosinha masterplan are the kind of work I would love to help tell.",
+ "AI, for me, is a finishing tool and not a shortcut. Geometry, camera and light are decided in 3D; ComfyUI, Flux and Nano Banana finish people, vegetation, weather and mood; SeedVR2 takes everything to full resolution; and each image is checked at 100%. I iterate quickly, keep the strongest version and drop the rest, which I suspect fits a studio that feeds the strong and starves the weak.",
+ "Before 3D I spent six years as an HVAC technician, inside the buildings that architects draw. It is why I ask how a space is built before I decide how to light it. Today I also work as a performance ads designer on weekly deadlines, so competition timings do not scare me.",
+ "I would welcome an art test, and the chance to show you the Corona scenes behind these images. My portfolio is attached and online at boundvisuals.com/vitorhugo.",
  "With thanks,",
 ]
 
@@ -184,8 +185,8 @@ def letter_html():
     body = "".join(f"<p>{e(x)}</p>" for x in LETTER)
     return f"""<!doctype html><meta charset=utf-8><style>{BASE}@page{{size:A4;margin:0}}.pg{{width:210mm;height:297mm;padding:22mm 24mm}}
 h1{{font-size:24pt;font-weight:300}}.hd{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.5pt solid var(--ink);padding-bottom:5mm;margin-bottom:12mm}}
-.ct{{font-size:8pt;text-align:right;color:var(--mid);line-height:1.6}}.ct a{{border:0;color:var(--ink)}}p{{margin-bottom:4.4mm;font-size:10pt;line-height:1.62;max-width:150mm}}.sg{{font-family:V;font-size:15pt;font-weight:300;margin-top:8mm}}</style>
-<div class="pg"><div class="hd"><div><div class="k">Cover letter · ArchViz Artist · Porto</div><h1>Vítor Hugo</h1></div><div class="ct"><a href="mailto:{CV['email']}">{CV['email']}</a><br>{CV['phone']}<br><a href="{SITE}">boundvisuals.com/vitorhugo</a></div></div>{body}<div class="sg">Vítor Hugo</div></div>"""
+.ct{{font-size:8pt;text-align:right;color:var(--mid);line-height:1.6}}.ct a{{border:0;color:var(--ink)}}p{{margin-bottom:3.6mm;font-size:9.6pt;line-height:1.58;max-width:155mm}}.sg{{font-family:V;font-size:15pt;font-weight:300;margin-top:8mm}}</style>
+<div class="pg"><div class="hd"><div><div class="k">Cover letter · ArchViz Artist · MASSLAB Porto</div><h1>Vítor Hugo</h1></div><div class="ct"><a href="mailto:{CV['email']}">{CV['email']}</a><br>{CV['phone']}<br><a href="{SITE}">boundvisuals.com/vitorhugo</a></div></div>{body}<div class="sg">Vítor Hugo</div></div>"""
 
 # ---- render -------------------------------------------------------------------------------------
 async def render(items):
