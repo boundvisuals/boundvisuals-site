@@ -71,6 +71,17 @@ for _it in _cat0:
         continue
     _grp.setdefault(_it["cap"], []).append(_it["file"])
 _TPT = {"Product": "Produto", "Interior": "Interiores", "Sports": "Desporto", "Editorial": "Editorial", "Digital content": "Conteúdo digital", "Social content design": "Design de conteúdo social"}
+if os.path.exists("config/archive_extra.yml"):
+    for _x in (yaml.safe_load(open("config/archive_extra.yml", encoding="utf-8")) or {}).get("projects", []):
+        _d = AHI / _x["dir"]
+        _fl = sorted(f.name for f in _d.glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")) if _d.exists() else []
+        if len(_fl) < 1:
+            continue
+        CASES.append({"id": "x-" + _x["id"], "dir": str(_d.resolve()), "title": _x["title"], "title_pt": _x["title_pt"], "year": _x.get("year", ""),
+                      "type": "Design · " + str(len(_fl)) + " images", "type_pt": "Design · " + str(len(_fl)) + " imagens", "summary": _x.get("summary", ""),
+                      "summary_pt": _x.get("summary_pt", ""), "cat": _x.get("cat", "design"), "archive": True, "poster": _fl[0], "finals": _fl,
+                      "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": [], "_n": len(_fl),
+                      **({"note": _x["note"], "note_pt": _x.get("note_pt", _x["note"])} if _x.get("note") else {})})
 _MX = pathlib.Path("/tmp/mm_merged"); _MX.mkdir(parents=True, exist_ok=True)
 def _mx(fname):
     src = mmsrc(fname); dst = _MX / (pathlib.Path(fname).stem + src.suffix)

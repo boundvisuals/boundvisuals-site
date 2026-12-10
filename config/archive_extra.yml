@@ -1,0 +1,18 @@
+# Extra Archive projects from Vítor Hugo's own folder (originals in branch archive-hi under design/<dir>/). One dedicated page each.
+projects:
+  - id: cm-penafiel
+    dir: design/cm-penafiel
+    cat: design
+    year: "2017–2018"
+    title: "Penafiel City Council · Sentir o Verão and events"
+    title_pt: "Câmara Municipal de Penafiel · Sentir o Verão e eventos"
+    summary: "Summer programme identity for the city of Penafiel: posters, folded programmes, pins, water bottles, vehicle wraps and outdoor boards, plus local arts and theatre festivals."
+    summary_pt: "Identidade do programa de verão da cidade de Penafiel: cartazes, programas desdobráveis, pins, garrafas de água, decoração de viaturas e outdoors, e ainda festivais de arte local e de teatro."
+  - id: museu-penafiel
+    dir: design/museu-penafiel
+    cat: design
+    year: "2017–2018"
+    title: "Penafiel Municipal Museum · exhibitions"
+    title_pt: "Museu Municipal de Penafiel · exposições"
+    summary: "Exhibition design for the Penafiel Municipal Museum: the museum’s 70th anniversary, the Geração Ramalho exhibition, a 5-metre timeline, archaeology panels and invitations, shown as mockups and as installed in the museum."
+    summary_pt: "Design de exposições para o Museu Municipal de Penafiel: os 70 anos do museu, a exposição Geração Ramalho, uma timeline de 5 metros, painéis de arqueologia e convites, em mockup e montados no museu."
