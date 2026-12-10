@@ -1,3 +1,4 @@
+inspected
 -rw-r--r-- 1026     1029         6777 Dec  9 19:43 /public_html/wp-content/mu-plugins/bv-seo.php
 -rw-r--r-- 1026     1029        13661 Dec  9 19:43 /public_html/wp-content/mu-plugins/bv-tweaks.php
 /public_html/wp-content/themes/index.php

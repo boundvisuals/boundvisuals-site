@@ -1,0 +1,47 @@
+== ls root
+drwxr-x--- 1026     65534             Dec 10 09:41 /public_html/./
+drwx--x--x 1026     1029              Nov  6 10:31 /public_html/../
+-rw-r--r-- 1026     1029         1374 Nov  2 17:44 /public_html/.htaccess
+drwxr-xr-x 1026     1029              Nov  9  2021 /public_html/.well-known/
+drwxr-xr-x 1026     1029              Nov  9 12:58 /public_html/bv-fila/
+drwxr-xr-x 1026     1029              Nov  9  2021 /public_html/cgi-bin/
+-rw-r--r-- 1026     1029      1428330 Nov  9 15:52 /public_html/error_log
+-rw-r--r-- 1026     1029          405 Feb  6  2020 /public_html/index.php
+-rw-r--r-- 1026     1029        19903 Dec  9 03:19 /public_html/license.txt
+drwxr-xr-x 1026     1029              Dec  4 16:06 /public_html/painel/
+-rw-r--r-- 1026     1029         7407 Dec  9 03:19 /public_html/readme.html
+-rw-r--r-- 1026     1029          198 Dec  8 20:35 /public_html/robots.txt
+drwxr-xr-x 1026     1029              Dec  9 19:58 /public_html/vitorhugo/
+-rw-r--r-- 1026     1029         7799 Dec  9 03:19 /public_html/wp-activate.php
+drwxr-xr-x 1026     1029              Jul 23 14:21 /public_html/wp-admin/
+-rw-r--r-- 1026     1029          351 Feb  6  2020 /public_html/wp-blog-header.php
+-rw-r--r-- 1026     1029         2323 Aug  9  2023 /public_html/wp-comments-post.php
+-rw-r--r-- 1026     1029         3339 Dec  3  2025 /public_html/wp-config-sample.php
+-rw-r--r-- 1026     1029         3551 Feb 18  2025 /public_html/wp-config.php
+drwxr-xr-x 1026     1029              Dec 10 09:51 /public_html/wp-content/
+-rw-r--r-- 1026     1029         5617 Nov 13  2024 /public_html/wp-cron.php
+drwxr-xr-x 1026     1029              Dec  9 03:19 /public_html/wp-includes/
+-rw-r--r-- 1026     1029         2493 Dec  3  2025 /public_html/wp-links-opml.php
+-rw-r--r-- 1026     1029         3938 Dec  9 03:19 /public_html/wp-load.php
+-rw-r--r-- 1026     1029        52420 Dec  9 03:19 /public_html/wp-login.php
+-rw-r--r-- 1026     1029         8774 Dec  9 03:19 /public_html/wp-mail.php
+-rw-r--r-- 1026     1029        34697 Dec  9 03:19 /public_html/wp-settings.php
+-rw-r--r-- 1026     1029        35164 Dec  9 03:19 /public_html/wp-signup.php
+-rw-r--r-- 1026     1029         5545 Dec  9 03:19 /public_html/wp-trackback.php
+-rw-r--r-- 1026     1029         3205 Apr 16  2025 /public_html/xmlrpc.php
+get: Access failed: 550 Sorry, but that file doesn't exist (/public_html/.user.ini)
+get: Access failed: 550 Sorry, but that file doesn't exist (/public_html/php.ini)
+== user.ini
+== php.ini
+== htaccess php/wordfence lines
+10:php_value upload_max_filesize 1024M
+11:php_value post_max_size 1024M
+12:php_value memory_limit 2048M
+13:php_value max_execution_time 300
+14:php_value max_input_time 600
+== theme version
+== post_max_size checks
+== include/require with request vars
+== ajax actions
+/tmp/th/framework/modules/woocommerce/plugins/yith-wishlist/yith-wishlist-functions.php:31:wp_ajax_nopriv_stockholm_qode_action_product_ajax_wishlist
+/tmp/th/framework/modules/woocommerce/woocommerce-functions.php:167:wp_ajax_nopriv_stockholm_qode_action_product_ajax_load_category
