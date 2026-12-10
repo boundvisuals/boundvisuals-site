@@ -31,7 +31,7 @@ if BEH.exists() and os.path.exists("config/behance_archive.yml"):
             continue
         _still = [f for f in _fl if not f.endswith(".gif")] or _fl
         _kind = {"design": ("Design", "Design"), "web": ("Web design", "Web design"), "3d": ("3D", "3D")}[_bp["cat"]]
-        _lk = [["Behance ↗", _bp["url"]]] + ([["Visit the website", _bp["site"], "Ver o site"]] if _bp.get("site") else [])
+        _lk = [["Behance", _bp["url"]]] + ([["Visit the website", _bp["site"], "Ver o site"]] if _bp.get("site") else [])
         CASES.append({"id": "b-" + _slug(_bp["title"]), "dir": str((BEH / _bp["id"]).resolve()), "title": _bp["title"], "title_pt": _bp["title"],
                       "year": _bp.get("year", ""), "type": _kind[0] + " · " + str(len(_fl)) + " images", "type_pt": _kind[1] + " · " + str(len(_fl)) + " imagens",
                       "summary": _bp.get("summary", ""), "summary_pt": _bp.get("summary_pt", _bp.get("summary", "")), "cat": {"design": "design", "web": "web", "3d": "a3d"}[_bp["cat"]],
@@ -513,6 +513,22 @@ def legal_html(lang, X):
     return f'<h1 class="wh">{head}</h1><p class="wsub">{sub}</p><div class="lg-b">{body}</div>'
 
 
+def arch_loop(c, ratio):
+    """Animated thumbnail of an archive project (all its images, whole, crossfading). Built once, reused (site/i cache)."""
+    imgs = [CD / c["dir"] / f for f in c.get("finals", []) if not str(f).lower().endswith(".gif")]
+    imgs = [x for x in imgs if x.exists()]
+    if len(imgs) < 2:
+        return ""
+    fn = OUT / "i" / f"arch-{c['id']}.mp4"
+    if not fn.exists():
+        try:
+            sys.path.insert(0, "scripts"); import make_archive_loop
+            make_archive_loop.make(imgs, fn, ratio)
+        except Exception as ex:
+            print("archive loop failed", c["id"], ex); return ""
+    return f"i/{fn.name}"
+
+
 def _build(lang, pk="home", case=None):
     T = dict(EN)
     if lang == "pt":
@@ -641,7 +657,10 @@ def _build(lang, pk="home", case=None):
     for c in CASES:
         if c.get("archive"):
             pu_, PW2, PH2 = pic(CD / c["dir"] / c["poster"], 1400, f"case-{c['id']}")
-            arch.append(f'<a class="t cs" data-c="{c["cat"]}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im"><img src="{pu_}" width="{PW2}" height="{PH2}" alt="{e(c["title"])}" loading="lazy" decoding="async"><span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(c["title"])}</b><span>{e(cfld(c, "type", lang))}{(" · " + ("with " if lang == "en" else "com ") + e(c["client"])) if c.get("client") else ""}</span></figcaption></a>')
+            lp_ = arch_loop(c, PW2 / PH2)
+            med_ = (f'<video src="{lp_}" poster="{pu_}" width="{PW2}" height="{PH2}" muted loop playsinline preload="none" disablepictureinpicture></video>' if lp_
+                    else f'<img src="{pu_}" width="{PW2}" height="{PH2}" alt="{e(c["title"])}" loading="lazy" decoding="async">')
+            arch.append(f'<a class="t cs" data-c="{c["cat"]}" data-g="case-{c["id"]}" href="{("work/" if pk == "home" else "")}{c["id"]}/"><div class="im">{med_}<span class="pl">{c["_n"]} ↗</span></div><figcaption><b>{e(c["title"])}</b><span>{e(cfld(c, "type", lang))}{(" · " + ("with " if lang == "en" else "com ") + e(c["client"])) if c.get("client") else ""}</span></figcaption></a>')
     if pk == "home":
         pick, per = [], {}
         for h in focus:

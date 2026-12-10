@@ -397,3 +397,4 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Lightbox: fills the screen at the original ratio, click = zoom 2.4x following the mouse; items with a website get "Visit the website ↗".
 - TODO later (task d-seo-sites): full SEO of both sites once they are aligned.
 - MASSLAB pack: scripts/build_masslab.py + workflow masslab.yml → release masslab-pack (CV 2 p, ArchViz portfolio, cover letter EN). Max+Corona expert, Revit basic (Vítor Hugo 10/12).
+- 10/12 20:30: Vítor Hugo LIVES in Póvoa de Varzim (legal address stays Penafiel on the legal pages). MASSLAB CV says "Póvoa de Varzim · Greater Porto". Portfolio v3 = editorial (dark full-bleed heroes + light detail pages, 1–2 justified rows, never cropped, big numbers, MASSLAB themes). Archive projects get ANIMATED thumbnails (scripts/make_archive_loop.py: every image whole on its own blurred copy, crossfades) — rule: animated thumbnails first, everywhere.
