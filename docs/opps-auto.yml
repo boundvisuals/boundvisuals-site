@@ -1,6 +1,17 @@
-updated: 2026-12-09 10:01 UTC
-new_today: 4
+updated: 2026-12-10 09:51 UTC
+new_today: 1
 leads:
+- id: auto-c6d9417a2e
+  title: 3D Artist (weapon skins)
+  org: HyperHug
+  kind: vaga
+  url: https://jobicy.com/jobs/160283-3d-artist-weapon-skins
+  axis: 3d
+  score: 3
+  where: Cyprus
+  src: Jobicy
+  first_seen: '2026-12-10'
+  notes: '🤖 Encontrada pelo robô (Jobicy, 10/12) · Cyprus · eixo 3D · HyperHug is an international game development studio specializing in the shooter genre. Our main office is based in Cyprus, but our talented team works remotely from around the world. We’re developing Oxide: Survival…'
 - id: auto-e0abf24b40
   title: Lead Creative Manager - Gaming
   org: Voodoo
@@ -430,14 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-18'
   notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Türkiye · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-ef9b06dae3
-  title: Mid/Senior AI Cinematic Video Editor (Freelance - Remote - Belgium)
-  org: EverAI
-  kind: vaga
-  url: https://jobicy.com/jobs/162809-mid-senior-ai-cinematic-video-editor-freelance-remote-belgium
-  axis: ai
-  score: 6
-  where: Belgium
-  src: Jobicy
-  first_seen: '2026-11-18'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Belgium · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
