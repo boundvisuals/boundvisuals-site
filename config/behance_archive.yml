@@ -275,8 +275,6 @@ projects:
   summary: 'Identity, website, app and social media for the 2022 event, built on blue and yellow: the dream of winning the trophy, and energy.'
   title_pt: Penafiel Racing Fest
   summary_pt: 'Identidade, website, aplicação e gestão das redes sociais do evento de 2022, a partir do azul e do amarelo: o sonho da conquista do troféu e a energia.'
-  site: https://racingfest.pt/
-  tour: docs/cases/web-racingfest/video/loop.mp4
 - id: '160652963'
   title: Loja dos Tamancos
   cat: design
