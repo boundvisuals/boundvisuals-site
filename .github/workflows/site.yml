@@ -26,4 +26,7 @@ jobs:
       - env: { H: "${{ secrets.FTP_HOST }}", U: "${{ secrets.FTP_USER }}", P: "${{ secrets.FTP_PASS }}" }
         run: |
           echo "::add-mask::$P"
-          lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; mirror -R --delete --parallel=4 site/i /public_html/vitorhugo/i; mirror -R --delete --parallel=2 site/v /public_html/vitorhugo/v; mirror -R --only-newer --parallel=4 --exclude-glob i/* --exclude-glob v/* site /public_html/vitorhugo; bye" "$H" 2>&1 | sed -E 's#ftp://[^ ]*@#ftp://***@#g' | tail -5
+          ls -la site/i/portrait.webp; du -sh site/i
+          lftp -u "$U","$P" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 6; set net:timeout 60; set net:reconnect-interval-base 10; set net:persist-retries 3; mirror -R --delete --parallel=3 --verbose=1 site/i /public_html/vitorhugo/i; mirror -R --delete --parallel=2 --verbose=1 site/v /public_html/vitorhugo/v; mirror -R --only-newer --parallel=3 --exclude-glob i/* --exclude-glob v/* site /public_html/vitorhugo; cls -l /public_html/vitorhugo/i/portrait.webp; bye" "$H" > /tmp/up.log 2>&1 || true
+          sed -E 's#ftp://[^ ]*@#ftp://***@#g' /tmp/up.log | grep -v -i pass | grep -ciE "^Transferring|^Sending|^Removing" || true
+          sed -E 's#ftp://[^ ]*@#ftp://***@#g' /tmp/up.log | grep -v -i pass | grep -iE "error|fatal|timed out|portrait" | tail -15
