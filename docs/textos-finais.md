@@ -35,19 +35,19 @@ I’m Vítor Hugo, a creative who can’t leave a detail alone. 3D is my obsessi
 ### 100 caracteres (74 caracteres)
 
 ```
-Creative. 3D is my obsession, AI runs through everything I make. Portugal.
+3D · AI · Multimedia. A creative who can’t leave a detail alone. Portugal.
 ```
 
-### 160 caracteres (137 caracteres)
+### 160 caracteres (121 caracteres)
 
 ```
-Vítor Hugo, a creative who can’t leave a detail alone. 3D is my obsession, AI runs through it all, and I design, edit and build the rest.
+Vítor Hugo: 3D, AI and Multimedia. A creative who can’t leave a detail alone. 3D is my obsession, AI runs through it all.
 ```
 
-### Curto (312 caracteres)
+### Curto (335 caracteres)
 
 ```
-Vítor Hugo, a creative who can’t leave a detail alone. 3D is my obsession, AI runs through everything I make, and I design, edit and build the rest: images, films, content and campaigns. Six years as an HVAC technician, inside real buildings, before I rendered my first one. Based in Portugal, working worldwide.
+Vítor Hugo: 3D, AI and Multimedia. A creative who can’t leave a detail alone. 3D is my obsession, AI runs through everything I make, and I design, edit and build the rest: images, films, content and campaigns. Six years as an HVAC technician, inside real buildings, before I rendered my first one. Based in Portugal, working worldwide.
 ```
 
 ### Completo (1582 caracteres)
@@ -77,22 +77,22 @@ Before 3D and AI, and alongside them, came years of design and multimedia: photo
 Sou o Vítor Hugo, um criativo que não consegue largar um detalhe. O 3D é a minha obsessão, a AI atravessa tudo o que faço, e eu desenho, edito e construo o resto: imagens, filmes, conteúdo e campanhas.
 ```
 
-### 100 caracteres (76 caracteres)
+### 100 caracteres (79 caracteres)
 
 ```
-Criativo. O 3D é a minha obsessão, a AI atravessa tudo o que faço. Portugal.
+3D · AI · Multimédia. Um criativo que não consegue largar um detalhe. Portugal.
 ```
 
-### 160 caracteres (144 caracteres)
+### 160 caracteres (116 caracteres)
 
 ```
-Vítor Hugo, um criativo que não consegue largar um detalhe. O 3D é a minha obsessão, a AI atravessa tudo e eu desenho, edito e construo o resto.
+Vítor Hugo: 3D, AI e Multimédia. Um criativo que não larga um detalhe. O 3D é a minha obsessão, a AI atravessa tudo.
 ```
 
-### Curto (330 caracteres)
+### Curto (351 caracteres)
 
 ```
-Vítor Hugo, um criativo que não consegue largar um detalhe. O 3D é a minha obsessão, a AI atravessa tudo o que faço, e eu desenho, edito e construo o resto: imagens, filmes, conteúdo e campanhas. Seis anos como técnico de AVAC, dentro de edifícios reais, antes de renderizar o primeiro. Em Portugal, a trabalhar para todo o mundo.
+Vítor Hugo: 3D, AI e Multimédia. Um criativo que não consegue largar um detalhe. O 3D é a minha obsessão, a AI atravessa tudo o que faço, e eu desenho, edito e construo o resto: imagens, filmes, conteúdo e campanhas. Seis anos como técnico de AVAC, dentro de edifícios reais, antes de renderizar o primeiro. Em Portugal, a trabalhar para todo o mundo.
 ```
 
 ### Completo (1661 caracteres)

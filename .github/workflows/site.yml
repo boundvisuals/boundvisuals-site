@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       method: { description: "pkg = server downloads ONE file from GitHub (fast) · ftp = old push by FTP", default: pkg }
+      refresh: { description: "change this value to force a fresh download of the MEGA originals (new finals inside an existing project)", default: "1" }
 permissions:
   contents: write
 concurrency: { group: site, cancel-in-progress: true }
@@ -16,7 +17,14 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: assets, path: assets, sparse-checkout: "brand/fontes" }
       - run: (timeout 180 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq lftp ffmpeg libjpeg-turbo-progs webp && pip install -q pyyaml "pillow>=11.3"
+      - name: Originals cache (same MEGA list = no download; text-only changes take minutes)
+        id: hires
+        uses: actions/cache@v4
+        with:
+          path: hires
+          key: hires-${{ hashFiles('projects/registry.yml') }}-${{ inputs.refresh }}
       - name: Full-resolution originals from MEGA (finals of each project)
+        if: ${{ steps.hires.outputs.cache-hit != 'true' }}
         run: |
           wget -q https://mega.nz/linux/repo/xUbuntu_24.04/amd64/megacmd-xUbuntu_24.04_amd64.deb -O megacmd.deb
           sudo apt-get install -y -qq ./megacmd.deb >/dev/null
