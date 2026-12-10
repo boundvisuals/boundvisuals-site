@@ -1,11 +1,18 @@
-/public_html/wp-content/uploads/so-css/
-/public_html/wp-content/uploads/stockholm/
-/public_html/wp-content/uploads/wpcf7_uploads/
-/public_html/wp-content/uploads/wpforms/
-/public_html/wp-content/uploads/wpvr/
+-rw-r--r-- 1026     1029        86038 Dec 10 11:52 /public_html/vitorhugo/i/portrait.webp
+-rw-r--r-- 1026     1029       227840 Dec 10 11:51 /public_html/vitorhugo/i/5-exterior11_edit_0001.webp
+-rw-r--r-- 1026     1029       281842 Dec 10 11:50 /public_html/vitorhugo/i/4-exterior4.webp
+-rw-r--r-- 1026     1029       709894 Dec 10 11:53 /public_html/vitorhugo/i/case-capslock-loop.mp4
+-rw-r--r-- 1026     1029      6668012 Dec 10 11:53 /public_html/vitorhugo/i/case-doarq-loop.mp4
+-rw-r--r-- 1026     1029     12705815 Dec 10 11:53 /public_html/vitorhugo/i/case-happywan-test-1-1.mp4
+-rw-r--r-- 1026     1029      1935346 Dec 10 11:53 /public_html/vitorhugo/i/case-happywan-test-1-2.mp4
+-rw-r--r-- 1026     1029      3190928 Dec 10 11:53 /public_html/vitorhugo/i/case-happywan-test-1-3.mp4
+-rw-r--r-- 1026     1029      8249564 Dec 10 11:53 /public_html/vitorhugo/i/case-happywan-test-1-loop.mp4
+-rw-r--r-- 1026     1029      1153953 Dec 10 11:53 /public_html/vitorhugo/i/case-painel-loop.mp4
+-rw-r--r-- 1026     1029       490342 Dec 10 11:53 /public_html/vitorhugo/i/case-pixielabs-loop.mp4
 -rw-r--r-- 1026     1029         6777 Dec 10 12:12 /public_html/wp-content/mu-plugins/bv-seo.php
 -rw-r--r-- 1026     1029        16800 Dec 10 12:12 /public_html/wp-content/mu-plugins/bv-tweaks.php
 /public_html/wp-content/themes/index.php
 /public_html/wp-content/themes/ipsum/
 /public_html/wp-content/themes/stockholm/
 /public_html/wp-content/themes/stockholm-child/
+185325	/public_html/vitorhugo/i
