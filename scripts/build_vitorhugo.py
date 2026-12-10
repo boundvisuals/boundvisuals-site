@@ -37,7 +37,30 @@ if BEH.exists() and os.path.exists("config/behance_archive.yml"):
                       "summary": _bp.get("summary", ""), "summary_pt": _bp.get("summary_pt", _bp.get("summary", "")), "cat": {"design": "design", "web": "web", "3d": "a3d"}[_bp["cat"]],
                       "archive": True, "poster": _still[0], "client": "Maionese Design" if "Maionese Design" in (_bp.get("credits") or []) else "",
                       "note": ("Credits: team project with " + ", ".join(_bp["credits"]) + ". Vítor Hugo was part of the team.") if _bp.get("credits") else "Credits: Vítor Hugo.",
-                      "note_pt": ("Créditos: projeto de equipa com " + ", ".join(_bp["credits"]) + ". O Vítor Hugo fez parte da equipa.") if _bp.get("credits") else "Créditos: Vítor Hugo.", "finals": _fl, "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": _lk, "_n": len(_fl)})
+                      "note_pt": ("Créditos: projeto de equipa com " + ", ".join(_bp["credits"]) + ". O Vítor Hugo fez parte da equipa.") if _bp.get("credits") else "Créditos: Vítor Hugo.", "finals": _fl, "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": _lk, "_n": len(_fl),
+                      **({"videos": [["", str((M / "mm" / (_bp["loop"] + ".mp4")).resolve())]], "_hide": [_bp["loop"] + ".jpg"]} if _bp.get("loop") else {})})
+# Archive groups: catalog images with the same caption (type · client) become ONE project page (Vítor Hugo 10/12: e.g. Aveleda product photos).
+_GROUPED = set(f for c in CASES for f in c.get("_hide", []))
+_HIDE0 = set((yaml.safe_load(open("config/vitorhugo.yml")) or {}).get("hide", [])) if os.path.exists("config/vitorhugo.yml") else set()
+_cat0 = json.loads((M / "mm" / "catalog.json").read_text(encoding="utf-8"))
+_grp = {}
+for _it in _cat0:
+    if _it["file"] in _HIDE0 or _it.get("video") or _it.get("url") or _it["cat"] not in ("photo", "design"):
+        continue
+    _grp.setdefault(_it["cap"], []).append(_it["file"])
+_TPT = {"Product": "Produto", "Interior": "Interiores", "Sports": "Desporto", "Editorial": "Editorial", "Digital content": "Conteúdo digital", "Social content design": "Design de conteúdo social"}
+for _cap, _fs in _grp.items():
+    if len(_fs) < 2:
+        continue
+    _kind, _, _cl = _cap.partition(" · ")
+    _ttl = f"{_cl} · {_kind}" if _cl else _kind
+    _ttl_pt = f"{_cl} · {_TPT.get(_kind, _kind)}" if _cl else _TPT.get(_kind, _kind)
+    _isd = _kind.startswith("Social")
+    CASES.append({"id": "a-" + _slug(_ttl), "dir": str((M / "mm").resolve()), "title": _ttl, "title_pt": _ttl_pt, "year": "",
+                  "type": ("Design" if _isd else "Photography") + f" · {len(_fs)} images", "type_pt": ("Design" if _isd else "Fotografia") + f" · {len(_fs)} imagens",
+                  "summary": "", "cat": "design" if _isd else "photo", "archive": True, "poster": _fs[0], "finals": _fs,
+                  "finals_label": "Project images", "finals_label_pt": "Imagens do projeto", "links": [], "_n": len(_fs)})
+    _GROUPED.update(_fs)
 reg = yaml.safe_load(open("projects/registry.yml")) or {}
 reg = reg.get("projects", reg) if isinstance(reg, dict) else reg
 e = lambda s: html.escape(str(s or ""))
@@ -366,7 +389,7 @@ def case_html(c, lang, X, UI):
                 h += f'<figure class="t" data-c="{group}" data-p="{group}" data-name="{e(cap)}" data-full="{uf}" data-cur="{e(UI["view"])}"><div class="im"><img src="{u}" width="{W}" height="{H}" alt="{e(cap)}" loading="lazy" decoding="async"></div>{"<figcaption><b>" + e(cap) + "</b></figcaption>" if caps else ""}</figure>'
         return h
     lk = "".join(f'<a class="btn" href="{e(L[1])}" target="_blank" rel="noopener">{e(L[2] if lang == "pt" and len(L) > 2 else L[0])} ↗</a>' for L in c.get("links", []))
-    return (f'<div class="cs-h"><a class="bk" href="../">← {e(UI["work"])}</a><div class="k">{e(X["case"])} · {e(cfld(c, "type", lang))}</div>'
+    return (f'<div class="cs-h"><a class="bk" href="{"../#archive" if c.get("archive") else "../"}">← {e(("Archive" if lang == "en" else "Arquivo") if c.get("archive") else UI["work"])}</a><div class="k">{e(X["case"])} · {e(cfld(c, "type", lang))}</div>'
             f'<h1 class="wh">{e(cfld(c, "title", lang))}</h1><p class="wsub">{e(cfld(c, "summary", lang))}</p>'
             f'{"<div class=cta style=margin-top:18px>" + flora_btn(c, X) + "<span class=fs>" + e(X["flora_s"]) + "</span></div>" if c.get("flora") else ""}<div class="cs-f">{fx}</div>'
             f'{"<p class=cs-n>" + e(cfld(c, "note", lang)) + "</p>" if c.get("note") else ""}</div>{vid}'
@@ -561,7 +584,7 @@ def _build(lang, pk="home", case=None):
     MM = json.loads((MMD / "catalog.json").read_text(encoding="utf-8"))
     tilesM = {c: [] for c in ("photo", "web", "video", "design")}
     for it in MM:
-        if it["file"] in HIDE:
+        if it["file"] in HIDE or it["file"] in _GROUPED:
             continue
         u, W, H = pic(MMD / it["file"], 1400); it["_full"] = full(MMD / it["file"])
         vid = ""

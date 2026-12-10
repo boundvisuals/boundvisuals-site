@@ -1,10 +1,11 @@
 # Behance (criativovitorhugo) → Archive project pages. Originals = 'source' CDN variant (fetch-behance.yml).
 # credits = Behance co-owners (MANDATORY on the site, rule Vítor Hugo 10/12). GIFs removed: they are the Maionese Design logo animation, not project content.
+# loop = web tour video from docs/cv-source/media/mm (shown first on the project page; its separate archive tile is hidden).
 projects:
 - id: '129849219'
   title: Ritual Norte
   cat: design
-  url: https://www.behance.net/gallery/129849219
+  url: https://www.behance.net/gallery/129849219/Ritual-Norte
   files:
   - 0d67e5129849219.61735a8ac0e4f.png
   - b87c3b129849219.61735a8abfb36.png
@@ -19,7 +20,7 @@ projects:
 - id: '129849287'
   title: Menos Pausa Mais Movimento
   cat: design
-  url: https://www.behance.net/gallery/129849287
+  url: https://www.behance.net/gallery/129849287/MENOS-PAUSA-MAIS-MOVIMENTO
   files:
   - 3d8c1c129849287.61735b420ff5a.jpg
   - c88127129849287.61735b420fa04.jpg
@@ -35,7 +36,7 @@ projects:
 - id: '129849441'
   title: Edifício São Martinho — 2.º aniversário
   cat: design
-  url: https://www.behance.net/gallery/129849441
+  url: https://www.behance.net/gallery/129849441/EDIFICIO-SAO-MARTINHO-2-ANIVERSARIO
   files:
   - d13013129849441.61735cd8a6631.png
   - 741f30129849441.61735cd8a5d03.png
@@ -48,7 +49,7 @@ projects:
 - id: '149540107'
   title: Edifício São Martinho — 3.º aniversário
   cat: design
-  url: https://www.behance.net/gallery/149540107
+  url: https://www.behance.net/gallery/149540107/3-Aniversario-Edificio-Sao-Martinho-Identidade
   files:
   - b2c6af149540107.62e95cc5dac0a.jpg
   - e66a4d149540107.62e95cc5db4e4.jpg
@@ -63,7 +64,7 @@ projects:
 - id: '150663341'
   title: AC — Identidade gráfica
   cat: design
-  url: https://www.behance.net/gallery/150663341
+  url: https://www.behance.net/gallery/150663341/AC-Identidade-Grafica
   files:
   - 77255d150663341.62fe6a7e7f319.png
   - 38dfeb150663341.62fe6a7e82df2.png
@@ -83,7 +84,7 @@ projects:
 - id: '150760737'
   title: SUKI — Design de produto
   cat: design
-  url: https://www.behance.net/gallery/150760737
+  url: https://www.behance.net/gallery/150760737/SUKI-Design-de-Produto
   files:
   - efc77a150760737.62ffb727cffef.jpg
   - 4f3b51150760737.62ffb727d0ad4.jpg
@@ -104,7 +105,7 @@ projects:
 - id: '153622643'
   title: Expositor Taça Joaquim Santos
   cat: design
-  url: https://www.behance.net/gallery/153622643
+  url: https://www.behance.net/gallery/153622643/Expositor-Taca-Joaquim-Santos
   files:
   - c100ca153622643.633321c48c1c0.jpg
   - 55552b153622643.633321c48d105.jpg
@@ -118,7 +119,7 @@ projects:
 - id: '157069261'
   title: 28.º Troféu Aplauso — Jornal Imediato
   cat: design
-  url: https://www.behance.net/gallery/157069261
+  url: https://www.behance.net/gallery/157069261/28-TROFEU-APLAUSO-JORNAL-IMEDIATO
   files:
   - ac743c157069261.6372897814b14.jpg
   - d9450b157069261.63728978174a0.jpg
@@ -132,7 +133,7 @@ projects:
 - id: '157569335'
   title: Little Daisy — Identidade gráfica
   cat: design
-  url: https://www.behance.net/gallery/157569335
+  url: https://www.behance.net/gallery/157569335/Little-Daisy-Identidade-Grafica
   files:
   - d78738157569335.637b9ed63c068.jpg
   - dd4148157569335.637b9ed64b317.jpg
@@ -163,7 +164,7 @@ projects:
 - id: '157572687'
   title: Espaço Tempo — Identidade gráfica
   cat: design
-  url: https://www.behance.net/gallery/157572687
+  url: https://www.behance.net/gallery/157572687/Espaco-Tempo-Identidade-Grafica
   files:
   - 10c444157572687.637ba9a6bf9b5.png
   - 6c3b85157572687.637ba9a6c0981.png
@@ -192,7 +193,7 @@ projects:
 - id: '157574709'
   title: Marionet's — Identidade gráfica
   cat: design
-  url: https://www.behance.net/gallery/157574709
+  url: https://www.behance.net/gallery/157574709/Marionets-Identidade-Grafica
   files:
   - 5801c9157574709.637bb045488e8.png
   - d1333f157574709.63a5cfb37b808.png
@@ -222,7 +223,7 @@ projects:
 - id: '159664839'
   title: Penafiel Racing Fest
   cat: design
-  url: https://www.behance.net/gallery/159664839
+  url: https://www.behance.net/gallery/159664839/Penafiel-Racing-Fest-Design
   files:
   - b8532a159664839.63a31b036c212.jpg
   - 2136da159664839.63a31b0370854.jpg
@@ -250,7 +251,7 @@ projects:
 - id: '160652963'
   title: Loja dos Tamancos
   cat: design
-  url: https://www.behance.net/gallery/160652963
+  url: https://www.behance.net/gallery/160652963/Loja-dos-Tamancos-Design
   files:
   - 1076c6160652963.63b8006290191.jpg
   - 2b7045160652963.63b800629cb95.jpg
@@ -274,7 +275,7 @@ projects:
 - id: '163874941'
   title: APAR — Instituto de Línguas
   cat: design
-  url: https://www.behance.net/gallery/163874941
+  url: https://www.behance.net/gallery/163874941/APAR-Instituto-de-Linguas
   files:
   - 28515e163874941.63ed23ceb1d45.jpg
   - 4c5fd5163874941.63ed23cebb821.jpg
@@ -293,10 +294,11 @@ projects:
   - Daniel Oliveira
   year: 2023
   summary: The Language Institute APAR is a language school with over 40 years of training for students from 8 to 80.
+  loop: loop-02
 - id: '163878643'
   title: Agência Funerária Santa Marta (2)
   cat: design
-  url: https://www.behance.net/gallery/163878643
+  url: https://www.behance.net/gallery/163878643/Agencia-Funeraria-Santa-Marta
   files:
   - 371ca2163878643.63ed2ec1c759a.jpg
   - 15ae77163878643.63ed2ec1cc301.jpg
@@ -313,10 +315,11 @@ projects:
   - Daniel Oliveira
   year: 2023
   summary: 'The Santa Marta Funeral Home has 30 years dedicated to more than funeral services. The brand communication was restructured around its slogan: paying homage, in memory of those we love.'
+  loop: loop-01
 - id: '172686433'
   title: Agência Funerária Santa Marta (3)
   cat: design
-  url: https://www.behance.net/gallery/172686433
+  url: https://www.behance.net/gallery/172686433/Agencia-Funeraria-Santa-Marta
   files:
   - 7c3965172686433.6483375a0dc9d.png
   - 0031d8172686433.6483375a0ed93.png
@@ -326,7 +329,7 @@ projects:
 - id: '172689359'
   title: Agência Funerária de Santa Marta (1)
   cat: design
-  url: https://www.behance.net/gallery/172689359
+  url: https://www.behance.net/gallery/172689359/Agencia-Funeraria-de-Santa-Marta
   files:
   - 98f906172689359.648340e89e24d.png
   - 81085a172689359.648340e89b902.png
@@ -337,7 +340,7 @@ projects:
 - id: '165040339'
   title: GJR — Pirotecnia e Explosivos
   cat: design
-  url: https://www.behance.net/gallery/165040339
+  url: https://www.behance.net/gallery/165040339/GJR-Pirotecnia-e-Explosivos
   files:
   - bba3b9165040339.64009b7ae33ad.jpg
   - 846d74165040339.64009b7ae7496.jpg
@@ -351,10 +354,11 @@ projects:
   - Daniel Oliveira
   year: 2023
   summary: The website was designed in a modern minimalist style highlighting its services and products, inspired by the pyrotechnic universe.
+  loop: loop-03
 - id: '171588661'
   title: Stu.dere Website
   cat: web
-  url: https://www.behance.net/gallery/171588661
+  url: https://www.behance.net/gallery/171588661/Studere-Website
   files:
   - 2d6bc6171588661.6470e49dc8c8b.jpg
   - e16a0f171588661.6470e49dc9d43.jpg
@@ -368,10 +372,11 @@ projects:
   year: 2023
   summary: Reformulação do studere.pt para melhorar a experiência do utilizador, com nova Área de Cliente, interface mais moderna e interativa e navegação mais fluida.
   site: https://studere.pt/
+  loop: loop-04
 - id: '171783089'
   title: Stu.ff Webdesign
   cat: web
-  url: https://www.behance.net/gallery/171783089
+  url: https://www.behance.net/gallery/171783089/Stuff-Webdesign
   files:
   - dfab30171783089.6474c7f07fcea.jpg
   - da69d0171783089.6474c7f07d0bb.jpg
@@ -384,10 +389,11 @@ projects:
   - Daniel Oliveira
   year: 2023
   summary: Website minimalista e moderno, à procura do equilíbrio entre ordem e complexidade.
+  loop: loop-05
 - id: '171588951'
   title: Dany Webdesign (2023)
   cat: web
-  url: https://www.behance.net/gallery/171588951
+  url: https://www.behance.net/gallery/171588951/Dany-Webdesign
   files:
   - 4cec4c171588951.6470e5bba5a32.png
   - 68a99b171588951.6470e5bba8bbe.png
@@ -405,7 +411,7 @@ projects:
 - id: '140158573'
   title: Dany WebDesign (2022)
   cat: web
-  url: https://www.behance.net/gallery/140158573
+  url: https://www.behance.net/gallery/140158573/Dany-WebDesign
   files:
   - c43a1b140158573.623c65b7358ab.jpg
   credits: []
@@ -413,7 +419,7 @@ projects:
 - id: '140167729'
   title: Izi Boutique Gym
   cat: web
-  url: https://www.behance.net/gallery/140167729
+  url: https://www.behance.net/gallery/140167729/Izi-Boutique-Gym-WebDesign
   files:
   - dc4cec140167729.623c82bea3eba.jpg
   credits: []
@@ -421,7 +427,7 @@ projects:
 - id: '140159885'
   title: FashionLab
   cat: web
-  url: https://www.behance.net/gallery/140159885
+  url: https://www.behance.net/gallery/140159885/FashionLab-WebDesign
   files:
   - eae25c140159885.623c6a1c4d8a4.jpg
   credits: []
@@ -429,7 +435,7 @@ projects:
 - id: '172688955'
   title: Audi RS6 Avant 2020
   cat: 3d
-  url: https://www.behance.net/gallery/172688955
+  url: https://www.behance.net/gallery/172688955/Audi-RS6-Avant-2020
   files:
   - c853ea172688955.64833f6ac865d.png
   - 0b3052172688955.64833f6ace4fc.png
@@ -444,7 +450,7 @@ projects:
 - id: '140028233'
   title: The path — 3D
   cat: 3d
-  url: https://www.behance.net/gallery/140028233
+  url: https://www.behance.net/gallery/140028233/The-path-3D
   files:
   - 126f1e140028233.623a3a3e9e512.jpg
   credits: []
