@@ -1,6 +1,3 @@
--rw-r--r-- 1026     1029         6777 Dec 10 12:12 /public_html/wp-content/mu-plugins/bv-seo.php
--rw-r--r-- 1026     1029        16800 Dec 10 12:12 /public_html/wp-content/mu-plugins/bv-tweaks.php
-/public_html/wp-content/themes/index.php
-/public_html/wp-content/themes/ipsum/
-/public_html/wp-content/themes/stockholm/
-/public_html/wp-content/themes/stockholm-child/
+Fatal error: max-retries exceeded (Connection timed out)
+Fatal error: max-retries exceeded (Connection timed out)
+Fatal error: max-retries exceeded (Connection timed out)
