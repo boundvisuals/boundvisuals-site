@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Bound Visuals Tweaks
- * Description: Small invisible fixes. (1) Google reCAPTCHA (Contact Form 7) loads only on pages that have a form. (2) Project pages show the ORIGINAL images; only the home grid uses sized copies (WebP, 2x the size shown on screen). (3) On phones the header slides back in when you scroll up. Delete this file to undo.
- * Version: 1.4.0
+ * Description: Small invisible fixes. (1) Google reCAPTCHA (Contact Form 7) loads only on pages that have a form. (2) ORIGINAL images everywhere (home grid included), first screen loads first. (3) On phones the header slides back in when you scroll up. (4) Grid video loops autoplay (muted). Delete this file to undo.
+ * Version: 1.5.0
  * Author: Vítor Hugo · Bound Visuals
  */
 defined('ABSPATH') || exit;
@@ -31,7 +31,7 @@ add_action('wp_enqueue_scripts', function () {
 add_action('template_redirect', function () {
 	if (is_admin() || wp_doing_ajax() || is_feed() || (defined('REST_REQUEST') && REST_REQUEST)) return;
 	if (isset($_GET['elementor-preview']) || isset($_GET['trp-edit-translation'])) return;
-	ob_start(function ($h) { if (is_front_page()) $h = bvtw_grid_thumbs($h); return bvtw_is_pt() ? bvtw_pt_fix($h) : $h; });
+	ob_start(function ($h) { if (is_front_page()) $h = bvtw_grid_prio($h); $h = bvtw_fix_videos($h); return bvtw_is_pt() ? bvtw_pt_fix($h) : $h; });
 }, 1);
 
 /* (3) Phones: header comes back (fixed) when scrolling up, hides when scrolling down. CSS lives in Appearance > Custom CSS ("MENU NO TELEMÓVEL"). */
@@ -140,136 +140,36 @@ add_filter('wp_calculate_image_srcset', '__return_false');
 add_filter('wp_lazy_loading_enabled', '__return_false'); // Vítor Hugo 09/12: everything loads at once, as before
 
 
-/* (7) HOME GRID ONLY (Vítor Hugo 10/12): the grid shows tiles ~300-600 px wide, but the originals are 5000-6600 px
-   (139 MB on the home page, 8 s per tile). The grid gets sized copies made ONCE on this server from the originals:
-   WebP quality 92 at 800 / 1400 / 2000 px wide (2x the tile size, so sharp on retina/4K). The browser picks one.
-   Project pages, lightboxes and every other page keep the ORIGINAL files, untouched.
-   Copies live in wp-content/uploads/bv-thumbs/ (safe to delete: they are re-made automatically). */
-const BVTW_TW = [800, 1400, 2000];
-function bvtw_rel(string $url): ?string {
-	$p = strpos($url, '/wp-content/uploads/');
-	if ($p === false) return null;
-	$rel = strtok(substr($url, $p + 20), '?#');
-	return (strpos($rel, 'bv-thumbs/') === 0) ? null : rawurldecode($rel);
-}
-function bvtw_thumb(string $rel, int $w): array {
-	$up = wp_get_upload_dir();
-	$t = 'bv-thumbs/' . preg_replace('/\.[a-z0-9]+$/i', '', $rel) . "-w$w.webp";
-	return [$up['basedir'] . '/' . $t, $up['baseurl'] . '/' . str_replace('%2F', '/', rawurlencode($t))];
-}
-function bvtw_grid_map(): array {
-	static $m = null;
-	if ($m === null) { $f = wp_get_upload_dir()['basedir'] . '/bv-thumbs/map.json'; $m = is_file($f) ? (array) json_decode((string) file_get_contents($f), true) : []; }
-	return $m;
-}
-function bvtw_grid_thumbs(string $h): string {
-	$missing = []; $n = 0;
-	$h = preg_replace_callback('/<img\b[^>]*\bwp-post-image\b[^>]*>/i', function ($m) use (&$missing, &$n) {
-		$tag = $m[0]; $n++;
-		$prio = $n <= 9 ? 'high' : 'low';   // first screen first, the rest right after (no lazy loading)
-		$tag = preg_replace('/<img\b/i', '<img fetchpriority="' . $prio . '"', $tag, 1);
-		if (!preg_match('/\ssrc="([^"]+)"/', $tag, $s)) return $tag;
-		$rel = bvtw_rel($s[1]);
-		if (!$rel) return $tag;
-		/* (a) FULL RESOLUTION, light WebP made by the robot (bv-grid.yml, cwebp): one file, original pixel size. */
-		$map = bvtw_grid_map();
-		if (isset($map[$rel])) {
-			if ($map[$rel] === 'orig') return $tag;               // the original is already the lightest version
-			$url = wp_get_upload_dir()['baseurl'] . '/bv-thumbs/' . str_replace('%2F', '/', rawurlencode($map[$rel]));
-			return str_replace($s[0], ' src="' . esc_url($url) . '"', $tag);
-		}
-		/* (b) fallback until the robot has run for a new image: sized copies */
-		$ow = preg_match('/\swidth="(\d+)"/', $tag, $w) ? (int) $w[1] : 99999;
-		$set = []; $need = false;
-		foreach (BVTW_TW as $tw) {
-			if ($tw >= $ow) continue;
-			[$path, $url] = bvtw_thumb($rel, $tw);
-			if (is_file($path)) $set[$tw] = $url; else $need = true;
-		}
-		if ($need) $missing[] = $rel;
-		if (!$set) return $tag;
-		$src = end($set);
-		$ss = implode(', ', array_map(fn($w, $u) => "$u {$w}w", array_keys($set), $set));
-		$tag = str_replace($s[0], ' src="' . esc_url($src) . '"', $tag);
-		return preg_replace('/<img\b/i', '<img srcset="' . esc_attr($ss) . '" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 34vw"', $tag, 1);
+/* (7) HOME GRID (Vítor Hugo 10/12): ORIGINAL files, nothing resized, nothing recompressed.
+   The first 9 tiles download first (fetchpriority), the rest right after (no lazy loading).
+   Grid video loops: the Post Featured Video plugin prints <video> without "muted", so browsers refuse to autoplay
+   it (the tile stayed frozen on its first frame). We add muted + autoplay + loop + playsinline, on every page. */
+function bvtw_grid_prio(string $h): string {
+	$n = 0;
+	return preg_replace_callback('/<img\b(?=[^>]*\bwp-post-image\b)/i', function () use (&$n) {
+		$n++;
+		return '<img fetchpriority="' . ($n <= 9 ? 'high' : 'low') . '"';
 	}, $h);
-	if ($missing) {
-		$q = array_values(array_unique(array_merge((array) get_option('bvtw_thumb_queue', []), $missing)));
-		update_option('bvtw_thumb_queue', $q, false);
-		if (!wp_next_scheduled('bvtw_make_thumbs')) wp_schedule_single_event(time() + 30, 'bvtw_make_thumbs');
-	}
-	return $h;
 }
-function bvtw_make_thumbs(int $limit = 3): int {
-	$q = (array) get_option('bvtw_thumb_queue', []);
-	$up = wp_get_upload_dir();
-	$mime = wp_image_editor_supports(['mime_type' => 'image/webp']) ? 'image/webp' : null;
-	if (!$mime) return -1;
-	@set_time_limit(280);
-	$done = 0;
-	while ($q && $done < $limit) {
-		$rel = array_shift($q);
-		$src = $up['basedir'] . '/' . $rel;
-		if (is_file($src)) {
-			foreach (array_reverse(BVTW_TW) as $tw) {
-				[$path] = bvtw_thumb($rel, $tw);
-				if (is_file($path)) continue;
-				$ed = wp_get_image_editor($src);
-				if (is_wp_error($ed)) break;
-				$sz = $ed->get_size();
-				if ($tw >= $sz['width']) continue;
-				$ed->set_quality(92);
-				$ed->resize($tw, null, false);
-				wp_mkdir_p(dirname($path));
-				$ed->save($path, $mime);
-			}
-		}
-		$done++;
-		update_option('bvtw_thumb_queue', $q, false);
-	}
-	if ($q && !wp_next_scheduled('bvtw_make_thumbs')) wp_schedule_single_event(time() + 60, 'bvtw_make_thumbs');
-	return count($q);
+function bvtw_fix_videos(string $h): string {
+	return preg_replace_callback('/<video\b([^>]*\bpfv_htmlvideo\b[^>]*)>/i', function ($m) {
+		$a = $m[1];
+		foreach (['muted', 'autoplay', 'loop', 'playsinline'] as $k) if (!preg_match('/\s' . $k . '\b/i', $a)) $a .= ' ' . $k;
+		return '<video' . $a . '>';
+	}, $h);
 }
-add_action('bvtw_make_thumbs', function () { bvtw_make_thumbs(3); });
-/* Admin-only batch runner: /wp-admin/admin-ajax.php?action=bvtw_thumbs[&scan=1] (scan = queue every portfolio featured image). */
-add_action('wp_ajax_bvtw_thumbs', function () {
-	if (!current_user_can('manage_options')) wp_die('no', 403);
-	if (!empty($_GET['scan'])) {
-		$ids = get_posts(['post_type' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_thumbnail_id', 'post_status' => 'publish']);
-		$q = (array) get_option('bvtw_thumb_queue', []);
-		foreach ($ids as $id) { $u = wp_get_attachment_url((int) get_post_thumbnail_id($id)); if ($u && ($r = bvtw_rel($u))) $q[] = $r; }
-		update_option('bvtw_thumb_queue', array_values(array_unique($q)), false);
-	}
-	wp_send_json(['left' => bvtw_make_thumbs((int) ($_GET['n'] ?? 2)), 'webp' => wp_image_editor_supports(['mime_type' => 'image/webp'])]);
-});
-
-/* Same batch runner for the robot (REST, Editor+): POST /wp-json/bv/v1/thumbs {scan:1, n:2} */
-add_action('rest_api_init', function () {
-	register_rest_route('bv/v1', '/thumbs', ['methods' => 'POST', 'permission_callback' => fn() => current_user_can('edit_others_posts'),
-		'callback' => function ($r) {
-			if ($r->get_param('scan')) {
-				$ids = get_posts(['post_type' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_thumbnail_id', 'post_status' => 'publish']);
-				$q = (array) get_option('bvtw_thumb_queue', []);
-				foreach ($ids as $id) { $u = wp_get_attachment_url((int) get_post_thumbnail_id($id)); if ($u && ($x = bvtw_rel($u))) $q[] = $x; }
-				update_option('bvtw_thumb_queue', array_values(array_unique($q)), false);
-			}
-			if ($r->get_param('list')) {
-				$ids = get_posts(['post_type' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_thumbnail_id', 'post_status' => 'publish']);
-				$out = [];
-				foreach ($ids as $id) { $u = wp_get_attachment_url((int) get_post_thumbnail_id($id)); if ($u && ($x = bvtw_rel($u))) $out[] = $x; }
-				return ['rels' => array_values(array_unique($out))];
-			}
-			$t = microtime(true);
-			$left = bvtw_make_thumbs((int) ($r->get_param('n') ?: 2));
-			$e = wp_get_image_editor(ABSPATH . 'wp-admin/images/wordpress-logo.png');
-			return ['left' => $left, 'secs' => round(microtime(true) - $t, 1), 'webp' => wp_image_editor_supports(['mime_type' => 'image/webp']),
-				'editor' => is_wp_error($e) ? $e->get_error_message() : get_class($e), 'cron_next' => wp_next_scheduled('bvtw_make_thumbs')];
-		}]);
+add_action('wp_footer', function () {
+	echo "<script>(function(){function go(){document.querySelectorAll('video.pfv_htmlvideo,video[autoplay]').forEach(function(v){v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}go();window.addEventListener('load',go);setTimeout(go,1500);setTimeout(go,4000)})();</script>\n";
+}, 99);
+/* one-time cleanup of the old sized-copies queue (10/12) */
+add_action('init', function () {
+	if (get_option('bvtw_thumb_queue') !== false) delete_option('bvtw_thumb_queue');
+	if (wp_next_scheduled('bvtw_make_thumbs')) wp_clear_scheduled_hook('bvtw_make_thumbs');
 });
 
 /* (8) Maintenance helpers for the robot (Editor+). Nothing here is public or changes the site.
    backup-options: copies the theme/Elementor settings to /home/<user>/bv-backups (outside the website) before a theme update.
-   sizetest: measures how heavy full-resolution WebP copies would be (writes to temp, deletes, reports bytes). */
+*/
 add_action('rest_api_init', function () {
 	$perm = fn() => current_user_can('edit_others_posts');
 	register_rest_route('bv/v1', '/backup-options', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function () {
@@ -281,21 +181,5 @@ add_action('rest_api_init', function () {
 		$ok = file_put_contents($f, wp_json_encode($rows));
 		return ['file' => basename($f), 'rows' => count($rows), 'bytes' => $ok, 'theme' => wp_get_theme()->get('Version'), 'parent' => wp_get_theme(get_template())->get('Version'),
 			'core' => (function () { if (!function_exists('get_plugins')) require_once ABSPATH . 'wp-admin/includes/plugin.php'; foreach (get_plugins() as $k => $p) if (strpos($k, 'stockholm-core') === 0) return $p['Version']; return null; })()];
-	}]);
-	register_rest_route('bv/v1', '/sizetest', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function ($r) {
-		$up = wp_get_upload_dir(); $out = [];
-		foreach ((array) $r->get_param('rel') as $rel) {
-			$src = $up['basedir'] . '/' . $rel;
-			if (!is_file($src)) { $out[$rel] = 'missing'; continue; }
-			$row = ['orig' => filesize($src)];
-			foreach ([92, 85] as $q) {
-				$ed = wp_get_image_editor($src); if (is_wp_error($ed)) break;
-				$ed->set_quality($q); $t = get_temp_dir() . 'bvst-' . wp_generate_password(6, false) . '.webp';
-				$sv = $ed->save($t, 'image/webp'); $row["q$q"] = is_file($t) ? filesize($t) : 'err'; @unlink($t);
-			}
-			$sz = getimagesize($src); $row['px'] = $sz[0] . 'x' . $sz[1];
-			$out[$rel] = $row;
-		}
-		return $out;
 	}]);
 });
