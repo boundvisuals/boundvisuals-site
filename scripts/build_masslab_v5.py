@@ -2,7 +2,7 @@
 portfolio (School Building first), process, contact. Images never cropped. Visby CF only.
 Usage: python scripts/build_masslab_v5.py out   (HIRES_DIR=hires uses the MEGA originals, else the 1400 px previews)
 DPI (default 200) and JPEG quality (default 84) are tuned automatically by the workflow to stay under 20 MB."""
-import sys, os, pathlib, hashlib, html, yaml, asyncio
+import sys, os, re, pathlib, hashlib, html, yaml, asyncio
 from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = None
@@ -68,7 +68,7 @@ FOOT_SITE = '<a href="https://www.boundvisuals.com/">boundvisuals.com</a>'
 CSS = "".join(f"@font-face{{font-family:V;font-weight:{w};src:url({u}) format('woff2')}}" for w, u in FONTS.items()) + f"""
 @page{{size:297mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}html{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 :root{{--ink:#0b0c0c;--mid:#7b786f;--rule:#d3d0c7;--lt:#e5e5e3;--warm:#c5c1b7}}
-body{{font-family:V,sans-serif;font-weight:400;color:var(--ink);font-size:6.8pt;line-height:1.5;background:#fff;letter-spacing:-.003em}}a{{color:inherit;text-decoration:none}}
+body{{font-family:V,sans-serif;font-weight:400;color:var(--ink);font-size:6.8pt;line-height:1.5;background:#fff;letter-spacing:-.003em}}a{{color:inherit;text-decoration:none;border-bottom:.4pt solid rgba(128,128,128,.55)}}.pn{{position:absolute;right:{M}mm;bottom:3.2mm;font-size:5.2pt;letter-spacing:.08em;color:var(--mid)}}.dk .pn{{color:#8f8c84}}
 .pg{{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;background:#fff;padding:{M}mm {M}mm 0}}
 .pg.dk{{background:var(--ink);color:var(--lt)}}.pg.dk .bd{{border-color:#2c2d2c}}.pg.dk .k,.pg.dk .lb,.pg.dk .bd .s{{color:#8f8c84}}
 .md{{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm}}.row{{display:flex;justify-content:center}}.row img{{display:block;object-fit:fill}}
@@ -84,7 +84,7 @@ ul{{list-style:none}}li{{position:relative;padding-left:2.6mm;margin-bottom:.6mm
 
 # ---- text -----------------------------------------------------------------------------------------
 NAME = "Vítor Hugo"
-CONTACT = ('vitorhugobs@hotmail.com<br>+351 913 215 170<br>Póvoa de Varzim, Porto, Portugal<br>'
+CONTACT = ('<a href="mailto:vitorhugobs@hotmail.com">vitorhugobs@hotmail.com</a><br><a href="tel:+351913215170">+351 913 215 170</a><br>Póvoa de Varzim, Porto, Portugal<br>'
            '<a href="https://www.boundvisuals.com/">boundvisuals.com</a><br><a href="https://www.boundvisuals.com/vitorhugo/">boundvisuals.com/vitorhugo</a><br>'
            '<a href="https://www.linkedin.com/in/criativovitorhugo">linkedin.com/in/criativovitorhugo</a>')
 LETTER = [
@@ -142,9 +142,13 @@ def cover():
             f'<div style="position:absolute;left:{M+3}mm;right:{M+3}mm;bottom:{M+2}mm;display:flex;justify-content:space-between;align-items:flex-end">'
             f'<div><div class="k">ArchViz Artist · application to MASSLAB, Porto</div><h1 style="font-size:54pt">{NAME}</h1></div>'
             f'<div style="text-align:right;font-size:7.2pt;line-height:1.6;color:#bdbab2">{CONTACT}</div></div></section>')
+def linkify(t):
+    t = re.sub(r"(?<![/\w.])boundvisuals\.com/vitorhugo", '<a href="https://www.boundvisuals.com/vitorhugo/">boundvisuals.com/vitorhugo</a>', t)
+    t = re.sub(r"(?<![/\w.\">])boundvisuals\.com(?![/\w])", '<a href="https://www.boundvisuals.com/">boundvisuals.com</a>', t)
+    return t.replace("LinkedIn", '<a href="https://www.linkedin.com/in/criativovitorhugo">LinkedIn</a>')
 def letter():
     w = 118.0; ih = PH - 2 * M; iw = min(w, ih * ratio("B4"))
-    body = "".join(f"<p>{e(x)}</p>" for x in LETTER)
+    body = "".join(f"<p>{linkify(e(x))}</p>" for x in LETTER)
     return (f'<section class="pg" style="display:grid;grid-template-columns:{iw:.1f}mm 1fr;gap:12mm;padding:{M}mm">'
             f'<img src="{img("B4", iw)}" style="width:{iw:.1f}mm;height:{iw / ratio("B4"):.1f}mm;align-self:center">'
             f'<div style="padding:3mm 4mm 0 0"><div class="lb" style="margin-bottom:5mm"><span>01</span>Letter</div>'
@@ -161,7 +165,7 @@ ROLE = [
 ]
 def role():
     ih = PH - 2 * M; iw = min(128.0, ih * ratio("B14")); ih = iw / ratio("B14")
-    rws = "".join(f'<div style="display:grid;grid-template-columns:52mm 1fr;gap:6mm;border-top:.4pt solid var(--rule);padding:2.4mm 0"><div style="font-weight:600">{a}</div><div>{b}</div></div>' for a, b in ROLE)
+    rws = "".join(f'<div style="display:grid;grid-template-columns:52mm 1fr;gap:6mm;border-top:.4pt solid var(--rule);padding:2.4mm 0"><div style="font-weight:600">{a}</div><div>{linkify(b)}</div></div>' for a, b in ROLE)
     return (f'<section class="pg" style="display:grid;grid-template-columns:{iw:.1f}mm 1fr;gap:12mm;padding:{M}mm">'
             f'<img src="{img("B14", iw)}" style="width:{iw:.1f}mm;height:{ih:.1f}mm;align-self:center">'
             f'<div style="display:flex;flex-direction:column;justify-content:center;padding-right:6mm">{label("02", "The role, point by point")}'
@@ -172,9 +176,9 @@ def cvp(code, band, band_h=62.0, n="03", t="CV"):
     w, h = media_area(band_h); r, _ = row([code], w, h)
     return page(r, f'<div class="bd-in" style="display:grid;grid-template-columns:44mm 1fr;gap:8mm"><div>{label(n, t)}<div class="s" style="margin-top:2mm;font-size:5.6pt">Image: {CAPS[code[0]]}</div></div>{band}</div>', band_h=band_h)
 def cv_pages():
-    p1 = cvp("A4", f'<div style="display:grid;grid-template-columns:1fr 1.25fr 0.8fr;gap:8mm"><div><h1 style="font-size:30pt">{NAME}</h1><div style="margin-top:2mm;font-size:9pt">ArchViz Artist</div><div class="s" style="margin-top:1mm">3ds Max · Corona · Photoshop · own AI workflows</div></div>'
+    p1 = cvp("A4", f'<div style="display:grid;grid-template-columns:1fr 2fr;gap:10mm"><div><h1 style="font-size:30pt">{NAME}</h1><div style="margin-top:2mm;font-size:9pt">ArchViz Artist</div><div class="s" style="margin-top:1mm">3ds Max · Corona · Photoshop · own AI workflows</div></div>'
              f'<div class="big">I have been working on architecture in 3D since 2015. Before that I spent years inside real buildings as an HVAC technician, which taught me how things are built and how people use them. I check every image at full size, I document every project, and I fix the detail nobody will notice, because I will.</div>'
-             f'<div class="s" style="line-height:1.7">{CONTACT}</div></div>', band_h=58.0, t="CV · Profile")
+             f'</div>', band_h=58.0, t="CV · Profile")
     p2 = cvp("C5", f'<div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7mm">{"".join("<div>" + jobs([j]) + "</div>" for j in EXP1)}</div>', band_h=74.0, t="CV · Experience")
     p3 = cvp("E6", f'<div style="display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:7mm"><div>{jobs(EXP2[:1])}</div><div>{jobs(EXP2[1:3])}</div><div>{jobs(EXP2[3:])}</div></div>', band_h=74.0, t="CV · Experience")
     edu = "".join(f'<div class="job"><div class="d">{e(x["dates"])}</div><h3>{e(x["course"])}</h3><div class="s">{e(x["school"])} · {e(x.get("grade", ""))}</div></div>' for x in CV["education"])
@@ -218,7 +222,7 @@ def portfolio():
     # 04 School Building
     o += section_open("05", "School Building", "A whole school campus, from the masterplan to the classroom. The first image comes from my 3ds Max and Corona scene; every other view was generated with AI from the original 3D model, each angle, mood and story chosen by me and finished in Photoshop so the building stays identical in every image.", "B8", [("14", "views"), ("1", "3D model"), ("4", "seasons and weathers")], idea="Shared spaces for all", url="https://www.boundvisuals.com/portfolio_page/schoolbuilding/")
     o += pf([["B3"]], "From above: the campus inside its neighbourhood.", n="05", t="School Building", url="https://www.boundvisuals.com/portfolio_page/schoolbuilding/")
-    o += pf([["B9"]], "Rain on the courtyard, the same façade and columns as every other view.", n="05", t="School Building", url="https://www.boundvisuals.com/portfolio_page/schoolbuilding/")
+    o += pf([["B9"]], "Rain on the courtyard, the same facade and columns as every other view.", n="05", t="School Building", url="https://www.boundvisuals.com/portfolio_page/schoolbuilding/")
     o += pf([["B6", "B7"]], "Library and gym: the timber ceiling carried from room to room.", n="05", t="School Building", url="https://www.boundvisuals.com/portfolio_page/schoolbuilding/")
     o += pf([["B5", "B13"]], "Entrance hall and the playground under snow.", n="05", t="School Building", url="https://www.boundvisuals.com/portfolio_page/schoolbuilding/")
     o += pf([["B11", "B12"]], "The street side: same windows, same rhythm, other light.", n="05", t="School Building", url="https://www.boundvisuals.com/portfolio_page/schoolbuilding/")
@@ -226,11 +230,12 @@ def portfolio():
     o += section_open("06", "Apartamentos Gondomar 2", "A dark-clad residential block softened by planting. Exteriors and interiors in one material palette.", "C1", [("18", "final images"), ("6", "exteriors"), ("12", "interiors")], idea="Unfolding nature", url="https://www.boundvisuals.com/portfolio_page/apartamentosgondomar2/")
     o += pf([["C14"]], "The balcony: planting, furniture and evening light.", n="06", t="Gondomar 2", url="https://www.boundvisuals.com/portfolio_page/apartamentosgondomar2/")
     o += pf([["C4", "C7", "C13"]], "Inside and outside, the same timber and the same light.", n="06", t="Gondomar 2", url="https://www.boundvisuals.com/portfolio_page/apartamentosgondomar2/")
-    o += pf([["C16"]], "The façade at eye level, between planting and shade.", n="06", t="Gondomar 2", url="https://www.boundvisuals.com/portfolio_page/apartamentosgondomar2/")
+    o += pf([["C16"]], "The facade at eye level, between planting and shade.", n="06", t="Gondomar 2", url="https://www.boundvisuals.com/portfolio_page/apartamentosgondomar2/")
+    o += pf([["C15"]], "The block from the street, planting at every level.", n="06", t="Gondomar 2", url="https://www.boundvisuals.com/portfolio_page/apartamentosgondomar2/")
     # 06 Gold Village
     o += section_open("07", "Gold Village", "Timber-clad balconies and dense planting outside, the same material palette inside.", "D9", [("10", "final images"), ("6", "exteriors"), ("4", "interiors")], idea="Calling for a sustainable and affordable living", url="https://www.boundvisuals.com/portfolio_page/goldvillage/")
     o += pf([["D3", "D6", "D8"]], "Balconies, planting and everyday life.", n="07", t="Gold Village", url="https://www.boundvisuals.com/portfolio_page/goldvillage/")
-    o += pf([["D10"]], "Inside, the same palette as the façade.", n="07", t="Gold Village", url="https://www.boundvisuals.com/portfolio_page/goldvillage/")
+    o += pf([["D10"]], "Inside, the same palette as the facade.", n="07", t="Gold Village", url="https://www.boundvisuals.com/portfolio_page/goldvillage/")
     # 07 Duas Igrejas
     o += section_open("08", "Vivendas Duas Igrejas", "Terraced houses: front, garden, street and rooms share the same planting and the same late-afternoon light.", "A2", [("7", "final images"), ("4", "angles, one light")], idea="Made for people, for quality of life", url="https://www.boundvisuals.com/portfolio_page/vivendasduasigrejas/")
     o += pf([["A3", "A7"]], "Living room and the walk upstairs.", n="08", t="Vivendas Duas Igrejas", url="https://www.boundvisuals.com/portfolio_page/vivendasduasigrejas/")
@@ -260,7 +265,7 @@ def contact():
             f'<div style="font-size:10pt;line-height:1.5;max-width:150mm;margin-top:5mm">Every project in full resolution: <a href="https://www.boundvisuals.com/" style="border-bottom:.5pt solid #777">boundvisuals.com</a><br>To know me better: <a href="https://www.boundvisuals.com/vitorhugo/" style="border-bottom:.5pt solid #777">boundvisuals.com/vitorhugo</a></div>'
             f'<div style="margin-top:8mm;font-size:7.6pt;line-height:1.7;color:#a9a69e">{CONTACT}</div></div></section>')
 
-ALLOWED = {"A2", "A3", "A4", "A7", "C1", "C4", "C5", "C7", "C13", "C14", "C16", "D1", "D3", "D6", "D8", "D9", "D10", "E1", "E6"} | {f"B{i}" for i in range(1, 15)}
+ALLOWED = {"A2", "A3", "A4", "A7", "C1", "C15", "C4", "C5", "C7", "C13", "C14", "C16", "D1", "D3", "D6", "D8", "D9", "D10", "E1", "E6"} | {f"B{i}" for i in range(1, 15)}
 _USED = []
 _img0 = img
 def img(code, wmm):
@@ -269,6 +274,8 @@ DOC = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Vítor Hug
 .lt p{{font-size:7.2pt;line-height:1.56;margin-bottom:2.3mm;max-width:150mm}}.qs{{columns:4;column-gap:7mm}}.q{{break-inside:avoid;margin-bottom:4.4mm;font-size:6pt;line-height:1.48}}.q p{{margin-bottom:1mm}}.q .w{{color:var(--mid);margin-top:1mm}}.q .w b{{display:block;color:var(--ink);font-weight:600}}
 </style><body>{cover()}{letter()}{role()}{cv_pages()}{recos()}{portfolio()}{process()}{contact()}</body></html>"""
 
+_n = DOC.count("</section>"); _k = iter(range(1, _n + 1))
+DOC = re.sub("</section>", lambda m: f'<div class="pn">{next(_k):02d} / {_n:02d}</div></section>', DOC)
 bad = sorted(set(c for c in _USED if c not in ALLOWED)); rep = sorted(set(c for c in _USED if _USED.count(c) > 1))
 print("images used:", len(set(_USED)), "| not chosen:", bad, "| repeated:", rep)
 assert not bad and not rep, "image choice broken"

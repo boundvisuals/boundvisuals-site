@@ -22,7 +22,7 @@ jobs:
           du -sh hires/* || true
       - name: Build ONE file, tuned to stay under 20 MB
         run: |
-          for t in "300 93" "270 92" "250 90" "230 88" "210 86" "190 84" "170 82" "150 80"; do
+          for t in "250 90" "240 90" "240 88" "230 88" "210 86" "190 84" "170 82" "150 80"; do
             set -- $t; rm -rf out; PDF_DPI=$1 PDF_JPGQ=$2 python scripts/build_masslab_v5.py out
             s=$(stat -c %s out/Vitor_Hugo_ARCHVIZ_MASSLAB.pdf); echo "dpi=$1 q=$2 size=$s"
             [ "$s" -lt 19500000 ] && break
