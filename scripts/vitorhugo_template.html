@@ -74,6 +74,7 @@ body.ready .lead .wd>span,.in .wd>span,.sp.in .wd>span{transform:none}
 .fl sup{font-size:10px;margin-left:5px;opacity:.7}.fl .note{display:none}
 .grid{columns:3;column-gap:clamp(24px,2.8vw,52px)}@media(max-width:1000px){.grid{columns:2}}@media(max-width:560px){.grid{columns:1}#sel .grid:not(.all) .t:nth-child(n+7){display:none}.pl{font-size:10px!important;padding:4px 8px!important;left:8px!important;bottom:8px!important}}
 .t.cap{display:none!important}
+.grid.mz{columns:auto;display:flex;align-items:flex-start;gap:0 clamp(24px,2.8vw,52px)}.grid.mz>.col{flex:1 1 0;min-width:0}.btn.soonb{cursor:default;opacity:.75}.btn.soonb span{color:var(--mute);font-weight:400}
 .grid.lab{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:4px;grid-auto-flow:row dense;column-gap:clamp(24px,2.8vw,52px)}.grid.lab .t{margin:0}.grid.lab3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.lab .t.w2{grid-column:span 2}@media(max-width:1000px){.grid.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.lab{grid-template-columns:1fr}.grid.lab .t.w2{grid-column:auto}}
 .t{display:block;break-inside:avoid;margin:0 0 clamp(34px,3.6vw,64px);cursor:pointer;opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
 .t .im{clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.15s var(--ease)}.t.in .im{clip-path:inset(0 0 0 0 round var(--r))}
@@ -213,10 +214,21 @@ $$(".cs-v video").forEach(v=>{sndable(v);cio.observe(v)});
 /* LAB masonry: each tile spans the rows its own height needs (keeps every ratio) */
 const labs=$$(".grid.lab"),lay=()=>labs.forEach(g=>{const cs=getComputedStyle(g),rh=parseFloat(cs.gridAutoRows),gap=parseFloat(cs.columnGap)||0;$$(".t",g).forEach(t=>{if(!t.offsetParent)return;t.style.gridRowEnd="auto";const h=t.firstElementChild.getBoundingClientRect().height+(t.querySelector("figcaption")?.getBoundingClientRect().height||0)+10;t.style.gridRowEnd="span "+Math.ceil((h+gap)/(rh))})});
 if(labs.length){lay();addEventListener("resize",lay);addEventListener("load",lay);labs.forEach(g=>$$("img,video",g).forEach(m=>m.addEventListener(m.tagName==="IMG"?"load":"loadedmetadata",lay)))}
-/* show more: 12 at a time */
+/* show more: 12 at a time. Work + Archive = JS masonry: each tile goes into the shortest column in order, so "show more" only adds
+   below what is already on screen (nothing visible moves). Lab keeps its own grid. */
+const ncol=()=>innerWidth<=560?1:innerWidth<=1000?2:3;
 $$(".grid[data-lim]").forEach(g=>{const L=+g.dataset.lim;let lim=L;const w=document.createElement("div"),b=document.createElement("button");w.className="more";b.className="btn";w.append(b);g.after(w);
-g._ap=r=>{if(r)lim=L;const vis=$$(".t",g).filter(t=>!t.classList.contains("hid"));vis.forEach((t,i)=>t.classList.toggle("cap",i>=lim));const left=vis.length-lim;w.hidden=left<=0;b.textContent="__MORE_L__".replace("{n}",left)};
-b.onclick=()=>{lim+=L;g._ap();labs.length&&lay()};g._ap()});
+const lbl=left=>{w.hidden=left<=0;b.textContent="__MORE_L__".replace("{n}",left)};
+if(g.classList.contains("lab")){
+g._ap=r=>{if(r)lim=L;const vis=$$(".t",g).filter(t=>!t.classList.contains("hid"));vis.forEach((t,i)=>t.classList.toggle("cap",i>=lim));lbl(vis.length-lim)};
+b.onclick=()=>{lim+=L;g._ap();labs.length&&lay()};g._ap();return}
+const all=$$(":scope>.t",g),hold=document.createElement("div");hold.hidden=true;g.classList.add("mz");g.after(hold);let cols=[],placed=0,n=0;
+const vis=()=>all.filter(t=>!t.classList.contains("hid"));
+const build=()=>{n=ncol();all.forEach(t=>hold.append(t));g.textContent="";cols=Array.from({length:n},()=>{const c=document.createElement("div");c.className="col";g.append(c);return c});placed=0};
+const place=()=>{const v=vis(),to=Math.min(lim,v.length);for(;placed<to;placed++){let c=cols[0];for(const x of cols)if(x.offsetHeight<c.offsetHeight-2)c=x;c.append(v[placed])}lbl(v.length-placed)};
+g._ap=r=>{if(r)lim=L;build();place()};
+b.onclick=()=>{lim+=L;place()};g._ap();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(ncol()!==n){lim=Math.max(lim,placed);build();place()}},150)})});
 /* filters: tiles glide to their new place */
 const EZ="cubic-bezier(.16,1,.3,1)";
 $$(".fl").forEach(bar=>{const sec=bar.closest("section"),g=$(".grid",sec),ts=$$(".t",sec),bs=$$("button:not([disabled])",bar);
@@ -224,7 +236,8 @@ bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle("on",x===b));const
 ts.forEach(t=>t.classList.toggle("hid",p!=="all"&&!(" "+t.dataset.c+" ").includes(" "+p+" ")));g&&g._ap&&g._ap(1);labs.length&&lay();
 ts.forEach(t=>{if(!t.offsetParent)return;t.style.transitionDelay="0ms";t.classList.add("in");if(rm)return;const a=first.get(t),z=t.getBoundingClientRect();
 if(a){const dx=a.left-z.left,dy=a.top-z.top;if(dx||dy)t.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:700,easing:EZ})}else t.animate([{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:550,easing:EZ})});
-const top=bar.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top-10,behavior:rm?"auto":"smooth"})})});
+/* always bring the first tiles of the filtered list into view, just under the (sticky) header + filter bar */
+const ref=g||bar,top=ref.getBoundingClientRect().top+scrollY-(($("#hd")||{}).offsetHeight||0)-bar.offsetHeight-12;if(scrollY>top+4)scrollTo({top:Math.max(0,top),behavior:rm?"auto":"smooth"})})});
 /* header + mobile menu */
 const hd=$("#hd"),mb=$("#mb");mb.onclick=()=>{const o=hd.classList.toggle("open");mb.setAttribute("aria-expanded",o)};$$("#nv a").forEach(a=>a.addEventListener("click",()=>hd.classList.remove("open")));
 /* a case thumbnail grows into the case page (cross-document view transition) */
