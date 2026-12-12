@@ -301,7 +301,7 @@
 - id: c-content-all-areas
   owner: claude
   title: "PRIORIDADE 2: ferramenta de controlo de conteúdo por área (briefing, ordem de trabalho e estado de cada projeto) para AI films, apps, software, imagens e filmes 3D, produto, VR, animação de produto, automóvel, anúncios, animação, áudio"
-  detail: "12/12: Vítor Hugo quer ajuda em tudo e algo que controle tudo. A discutir a ordem das áreas. Base: Bíblia de projetos rápidos (https://claude.ai/artifact/5gevqn7Ct7etsAav4THApF)."
+  detail: "STAND-BY (12/12, decisão dele: ordem das áreas, material por área e página Produção ficam para depois). Quer ajuda em tudo e algo que controle tudo. Base: Bíblia de projetos rápidos (https://claude.ai/artifact/5gevqn7Ct7etsAav4THApF)."
   status: todo
 - id: c-cv-auto
   owner: claude
