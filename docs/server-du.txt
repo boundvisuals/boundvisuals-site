@@ -1,6 +1,6 @@
-date 2026-12-12T15:21:20Z
+date 2026-12-12T15:32:23Z
 == home
-6197	/home/boundvis/public_html
+6188	/home/boundvis/public_html
 4842	/home/boundvis/bv
 989	/home/boundvis/mail
 28	/home/boundvis/bv-backups
@@ -57,7 +57,7 @@ date 2026-12-12T15:21:20Z
 == public_html
 3189	/home/boundvis/public_html/wp-content
 2113	/home/boundvis/public_html/vitorhugo
-435	/home/boundvis/public_html/painel
+426	/home/boundvis/public_html/painel
 336	/home/boundvis/public_html/bv-fila
 114	/home/boundvis/public_html/wp-includes
 11	/home/boundvis/public_html/wp-admin
@@ -114,7 +114,7 @@ date 2026-12-12T15:21:20Z
 1	/home/boundvis/public_html/bv-fila/vivendas-duas-igrejas
 1	/home/boundvis/public_html/bv-fila/vivendas-cete
 == painel
-409	/home/boundvis/public_html/painel/files
+400	/home/boundvis/public_html/painel/files
 25	/home/boundvis/public_html/painel/thumbs
 2	/home/boundvis/public_html/painel/store
 1	/home/boundvis/public_html/painel/sw.js
@@ -171,7 +171,7 @@ xmlrpc.php
 == zips/tars/sql > 20MB
 26	/home/boundvis/bv-backups/stockholm-8.10.zip
 == painel/files
-total 418808
+total 409572
 -rw-r--r-- 1 boundvis boundvis 169271087 Dec  8 17:51 Portfolio_All.pdf
 -rw-r--r-- 1 boundvis boundvis 123206929 Dec  8 17:51 Portfolio_3D.pdf
 -rw-r--r-- 1 boundvis boundvis  34800634 Dec  8 17:52 Portfolio_All_light.pdf
@@ -180,20 +180,17 @@ total 418808
 -rw-r--r-- 1 boundvis boundvis  14518183 Dec  8 17:52 Portfolio_3D_light.pdf
 -rw-r--r-- 1 boundvis boundvis  11618774 Dec  8 17:51 Portfolio_Design.pdf
 -rw-r--r-- 1 boundvis boundvis  10467345 Dec  8 17:52 Portfolio_Multimedia_light.pdf
--rw-r--r-- 1 boundvis boundvis   9275008 Nov  4 13:40 Vitor-Hugo-Bound-Visuals-Portfolio.pdf
 -rw-r--r-- 1 boundvis boundvis   7730814 Dec  8 17:52 Portfolio_AI_light.pdf
 -rw-r--r-- 1 boundvis boundvis   4954309 Dec  8 17:52 Portfolio_Design_light.pdf
 -rw-r--r-- 1 boundvis boundvis   1407683 Dec  8 17:50 CV_Vitor_Hugo_Long.pdf
 -rw-r--r-- 1 boundvis boundvis   1382609 Dec  8 17:50 CV_Vitor_Hugo_Short.pdf
 -rw-r--r-- 1 boundvis boundvis    792224 Dec  8 17:51 CV_Vitor_Hugo_Long_light.pdf
 -rw-r--r-- 1 boundvis boundvis    767150 Dec  8 17:51 CV_Vitor_Hugo_Short_light.pdf
--rw-r--r-- 1 boundvis boundvis    171190 Nov  4 14:35 Cover_Letter.pdf
 -rw-r--r-- 1 boundvis boundvis     46143 Dec  8 17:51 Carta_Apresentacao_PT_light.pdf
 -rw-r--r-- 1 boundvis boundvis     46143 Dec  8 17:50 Carta_Apresentacao_PT.pdf
 -rw-r--r-- 1 boundvis boundvis     45308 Dec  8 17:51 Cover_Letter_EN_light.pdf
 -rw-r--r-- 1 boundvis boundvis     45308 Dec  8 17:50 Cover_Letter_EN.pdf
 -rw-r--r-- 1 boundvis boundvis        45 Dec 11 10:56 site-status.txt
--rw-r--r-- 1 boundvis boundvis        21 Nov  4 13:40 portfolio-updated.txt
 -rw-r--r-- 1 boundvis boundvis        21 Dec  8 17:54 updated.txt
 == vitorhugo/files
 total 409580
