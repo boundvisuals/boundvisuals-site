@@ -1,4 +1,4 @@
-date 2026-12-12T15:13:22Z
+date 2026-12-12T15:17:22Z
 == home
 7372	/home/boundvis/public_html
 4937	/home/boundvis/bv
@@ -170,3 +170,65 @@ xmlrpc.php
 2	/home/boundvis/public_html/error_log
 == zips/tars/sql > 20MB
 26	/home/boundvis/bv-backups/stockholm-8.10.zip
+== painel/files
+total 418808
+-rw-r--r-- 1 boundvis boundvis 169271087 Dec  8 17:51 Portfolio_All.pdf
+-rw-r--r-- 1 boundvis boundvis 123206929 Dec  8 17:51 Portfolio_3D.pdf
+-rw-r--r-- 1 boundvis boundvis  34800634 Dec  8 17:52 Portfolio_All_light.pdf
+-rw-r--r-- 1 boundvis boundvis  20853732 Dec  8 17:51 Portfolio_Multimedia.pdf
+-rw-r--r-- 1 boundvis boundvis  17353250 Dec  8 17:51 Portfolio_AI.pdf
+-rw-r--r-- 1 boundvis boundvis  14518183 Dec  8 17:52 Portfolio_3D_light.pdf
+-rw-r--r-- 1 boundvis boundvis  11618774 Dec  8 17:51 Portfolio_Design.pdf
+-rw-r--r-- 1 boundvis boundvis  10467345 Dec  8 17:52 Portfolio_Multimedia_light.pdf
+-rw-r--r-- 1 boundvis boundvis   9275008 Nov  4 13:40 Vitor-Hugo-Bound-Visuals-Portfolio.pdf
+-rw-r--r-- 1 boundvis boundvis   7730814 Dec  8 17:52 Portfolio_AI_light.pdf
+-rw-r--r-- 1 boundvis boundvis   4954309 Dec  8 17:52 Portfolio_Design_light.pdf
+-rw-r--r-- 1 boundvis boundvis   1407683 Dec  8 17:50 CV_Vitor_Hugo_Long.pdf
+-rw-r--r-- 1 boundvis boundvis   1382609 Dec  8 17:50 CV_Vitor_Hugo_Short.pdf
+-rw-r--r-- 1 boundvis boundvis    792224 Dec  8 17:51 CV_Vitor_Hugo_Long_light.pdf
+-rw-r--r-- 1 boundvis boundvis    767150 Dec  8 17:51 CV_Vitor_Hugo_Short_light.pdf
+-rw-r--r-- 1 boundvis boundvis    171190 Nov  4 14:35 Cover_Letter.pdf
+-rw-r--r-- 1 boundvis boundvis     46143 Dec  8 17:51 Carta_Apresentacao_PT_light.pdf
+-rw-r--r-- 1 boundvis boundvis     46143 Dec  8 17:50 Carta_Apresentacao_PT.pdf
+-rw-r--r-- 1 boundvis boundvis     45308 Dec  8 17:51 Cover_Letter_EN_light.pdf
+-rw-r--r-- 1 boundvis boundvis     45308 Dec  8 17:50 Cover_Letter_EN.pdf
+-rw-r--r-- 1 boundvis boundvis        45 Dec 11 10:56 site-status.txt
+-rw-r--r-- 1 boundvis boundvis        21 Nov  4 13:40 portfolio-updated.txt
+-rw-r--r-- 1 boundvis boundvis        21 Dec  8 17:54 updated.txt
+== vitorhugo/files
+total 409580
+-rw-r--r-- 1 boundvis boundvis 169271087 Dec  8 17:54 Portfolio_All.pdf
+-rw-r--r-- 1 boundvis boundvis 123206929 Dec  8 17:54 Portfolio_3D.pdf
+-rw-r--r-- 1 boundvis boundvis  34800634 Dec  8 17:54 Portfolio_All_light.pdf
+-rw-r--r-- 1 boundvis boundvis  20853732 Dec  8 17:54 Portfolio_Multimedia.pdf
+-rw-r--r-- 1 boundvis boundvis  17353250 Dec  8 17:54 Portfolio_AI.pdf
+-rw-r--r-- 1 boundvis boundvis  14518183 Dec  8 17:54 Portfolio_3D_light.pdf
+-rw-r--r-- 1 boundvis boundvis  11618774 Dec  8 17:54 Portfolio_Design.pdf
+-rw-r--r-- 1 boundvis boundvis  10467345 Dec  8 17:54 Portfolio_Multimedia_light.pdf
+-rw-r--r-- 1 boundvis boundvis   7730814 Dec  8 17:54 Portfolio_AI_light.pdf
+-rw-r--r-- 1 boundvis boundvis   4954309 Dec  8 17:54 Portfolio_Design_light.pdf
+-rw-r--r-- 1 boundvis boundvis   1407683 Dec  8 17:54 CV_Vitor_Hugo_Long.pdf
+-rw-r--r-- 1 boundvis boundvis   1382609 Dec  8 17:54 CV_Vitor_Hugo_Short.pdf
+-rw-r--r-- 1 boundvis boundvis    792224 Dec  8 17:54 CV_Vitor_Hugo_Long_light.pdf
+-rw-r--r-- 1 boundvis boundvis    767150 Dec  8 17:54 CV_Vitor_Hugo_Short_light.pdf
+-rw-r--r-- 1 boundvis boundvis     46143 Dec  8 17:54 Carta_Apresentacao_PT_light.pdf
+-rw-r--r-- 1 boundvis boundvis     46143 Dec  8 17:54 Carta_Apresentacao_PT.pdf
+-rw-r--r-- 1 boundvis boundvis     45308 Dec  8 17:54 Cover_Letter_EN_light.pdf
+-rw-r--r-- 1 boundvis boundvis     45308 Dec  8 17:54 Cover_Letter_EN.pdf
+drwxr-xr-x 2 boundvis boundvis      4096 Dec 11 10:51 cases
+== vitorhugo/files subdirs
+162	/home/boundvis/public_html/vitorhugo/files/Portfolio_All.pdf
+118	/home/boundvis/public_html/vitorhugo/files/Portfolio_3D.pdf
+34	/home/boundvis/public_html/vitorhugo/files/Portfolio_All_light.pdf
+20	/home/boundvis/public_html/vitorhugo/files/Portfolio_Multimedia.pdf
+17	/home/boundvis/public_html/vitorhugo/files/Portfolio_AI.pdf
+14	/home/boundvis/public_html/vitorhugo/files/Portfolio_3D_light.pdf
+12	/home/boundvis/public_html/vitorhugo/files/Portfolio_Design.pdf
+10	/home/boundvis/public_html/vitorhugo/files/Portfolio_Multimedia_light.pdf
+8	/home/boundvis/public_html/vitorhugo/files/Portfolio_AI_light.pdf
+5	/home/boundvis/public_html/vitorhugo/files/Portfolio_Design_light.pdf
+2	/home/boundvis/public_html/vitorhugo/files/CV_Vitor_Hugo_Short.pdf
+2	/home/boundvis/public_html/vitorhugo/files/CV_Vitor_Hugo_Long.pdf
+1	/home/boundvis/public_html/vitorhugo/files/CV_Vitor_Hugo_Short_light.pdf
+1	/home/boundvis/public_html/vitorhugo/files/CV_Vitor_Hugo_Long_light.pdf
+1	/home/boundvis/public_html/vitorhugo/files/Cover_Letter_EN.pdf
