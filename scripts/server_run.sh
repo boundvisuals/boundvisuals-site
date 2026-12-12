@@ -188,10 +188,11 @@ if [ -f config/site_request.txt ] && [ "$(cat config/site_request.txt)" != "$(ca
   (nohup bash "$R/scripts/server_site.sh" >> "$B/site.log" 2>&1 &)
 fi
 
+[ -s "$B/du.report" ] && { cp "$B/du.report" "$R/docs/server-du.txt"; rm -f "$B/du.report"; }
 # disk report (read-only, on request): Claude bumps config/du_request.txt → docs/server-du.txt (folder sizes only)
 if [ -f config/du_request.txt ] && [ "$(cat config/du_request.txt)" != "$(cat "$B/du.last" 2>/dev/null)" ]; then
   cat config/du_request.txt > "$B/du.last"
-  (nohup nice -n 15 bash "$R/scripts/server_du.sh" > "$R/docs/server-du.txt" 2>&1 &)
+  (nohup nice -n 15 bash "$R/scripts/server_du.sh" > "$B/du.part" 2>&1 && mv "$B/du.part" "$B/du.report" && touch "$B/force" &)
 fi
 
 # back to GitHub (code vault)
