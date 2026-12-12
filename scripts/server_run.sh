@@ -188,9 +188,15 @@ if [ -f config/site_request.txt ] && [ "$(cat config/site_request.txt)" != "$(ca
   (nohup bash "$R/scripts/server_site.sh" >> "$B/site.log" 2>&1 &)
 fi
 
+# disk report (read-only, on request): Claude bumps config/du_request.txt → docs/server-du.txt (folder sizes only)
+if [ -f config/du_request.txt ] && [ "$(cat config/du_request.txt)" != "$(cat "$B/du.last" 2>/dev/null)" ]; then
+  cat config/du_request.txt > "$B/du.last"
+  (nohup nice -n 15 bash "$R/scripts/server_du.sh" > "$R/docs/server-du.txt" 2>&1 &)
+fi
+
 # back to GitHub (code vault)
 # add only paths that exist: ONE missing pathspec made "git add" add nothing at all → server results were never pushed and then wiped by the next reset
-for p in queue docs/inbox.json docs/opps.json docs/deleted.json docs/opps-auto.yml docs/kits docs/watchdog.json config reports; do [ -e "$p" ] && git add -A "$p"; done
+for p in queue docs/inbox.json docs/opps.json docs/deleted.json docs/opps-auto.yml docs/kits docs/watchdog.json docs/server-du.txt config reports; do [ -e "$p" ] && git add -A "$p"; done
 if ! git diff --cached --quiet; then
   git -c user.name=bv-server -c user.email=robot@boundvisuals.com commit -qm "Server robot: Painel changes" && git push -q origin HEAD:main 2>>"$B/push.err" || { git pull -q --rebase origin main && git push -q origin HEAD:main; }
 fi
