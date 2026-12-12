@@ -1,2 +1,172 @@
-date 2026-12-12T15:05:23Z
+date 2026-12-12T15:13:22Z
 == home
+7372	/home/boundvis/public_html
+4937	/home/boundvis/bv
+989	/home/boundvis/mail
+28	/home/boundvis/bv-backups
+7	/home/boundvis/etc
+4	/home/boundvis/tmp
+4	/home/boundvis/logs
+4	/home/boundvis/.cphorde
+3	/home/boundvis/.cpanel
+2	/home/boundvis/.cagefs
+1	/home/boundvis/.trash
+1	/home/boundvis/.subaccounts
+1	/home/boundvis/ssl
+1	/home/boundvis/.ssh
+1	/home/boundvis/.spamassassin
+== bv
+3171	/home/boundvis/bv/repo
+1362	/home/boundvis/bv/env
+361	/home/boundvis/bv/src
+25	/home/boundvis/bv/out
+19	/home/boundvis/bv/bin
+1	/home/boundvis/bv/stamp
+1	/home/boundvis/bv/site.log
+1	/home/boundvis/bv/site.last
+1	/home/boundvis/bv/.run.sh
+1	/home/boundvis/bv/run.log
+1	/home/boundvis/bv/push.err
+1	/home/boundvis/bv/pubstamp
+1	/home/boundvis/bv/portfolio.log
+1	/home/boundvis/bv/portfolio.last
+1	/home/boundvis/bv/outbox
+1	/home/boundvis/bv/motion.log
+1	/home/boundvis/bv/mamba
+1	/home/boundvis/bv/ingest-vivendas-duas-igrejas.log
+1	/home/boundvis/bv/ingest-vivendas-cete.log
+1	/home/boundvis/bv/ingest-school-building.log
+== bv/src (top)
+125	/home/boundvis/bv/src/school-building
+101	/home/boundvis/bv/src/apartamentos-gondomar-2
+58	/home/boundvis/bv/src/gold-village
+44	/home/boundvis/bv/src/vivendas-duas-igrejas
+34	/home/boundvis/bv/src/vivendas-cete
+== bv/outbox (top)
+== bv/repo (top)
+1642	/home/boundvis/bv/repo/reports
+1302	/home/boundvis/bv/repo/.git
+209	/home/boundvis/bv/repo/docs
+18	/home/boundvis/bv/repo/audit
+2	/home/boundvis/bv/repo/scripts
+1	/home/boundvis/bv/repo/theme
+1	/home/boundvis/bv/repo/site-root
+1	/home/boundvis/bv/repo/site-css
+1	/home/boundvis/bv/repo/queue
+1	/home/boundvis/bv/repo/projects
+== public_html
+3189	/home/boundvis/public_html/wp-content
+2113	/home/boundvis/public_html/vitorhugo
+1511	/home/boundvis/public_html/bv-fila
+435	/home/boundvis/public_html/painel
+114	/home/boundvis/public_html/wp-includes
+11	/home/boundvis/public_html/wp-admin
+2	/home/boundvis/public_html/error_log
+1	/home/boundvis/public_html/xmlrpc.php
+1	/home/boundvis/public_html/wp-trackback.php
+1	/home/boundvis/public_html/wp-signup.php
+1	/home/boundvis/public_html/wp-settings.php
+1	/home/boundvis/public_html/wp-mail.php
+1	/home/boundvis/public_html/wp-login.php
+1	/home/boundvis/public_html/wp-load.php
+1	/home/boundvis/public_html/wp-links-opml.php
+1	/home/boundvis/public_html/wp-cron.php
+1	/home/boundvis/public_html/wp-config-sample.php
+1	/home/boundvis/public_html/wp-config.php
+1	/home/boundvis/public_html/wp-comments-post.php
+1	/home/boundvis/public_html/wp-blog-header.php
+1	/home/boundvis/public_html/wp-activate.php
+1	/home/boundvis/public_html/.well-known
+1	/home/boundvis/public_html/robots.txt
+1	/home/boundvis/public_html/readme.html
+1	/home/boundvis/public_html/license.txt
+== uploads
+1460	/home/boundvis/public_html/wp-content/uploads/2025
+774	/home/boundvis/public_html/wp-content/uploads/elementor
+316	/home/boundvis/public_html/wp-content/uploads/2023
+94	/home/boundvis/public_html/wp-content/uploads/2026
+61	/home/boundvis/public_html/wp-content/uploads/2024
+33	/home/boundvis/public_html/wp-content/uploads/2022
+17	/home/boundvis/public_html/wp-content/uploads/2021
+13	/home/boundvis/public_html/wp-content/uploads/bv-thumbs
+6	/home/boundvis/public_html/wp-content/uploads/2020
+1	/home/boundvis/public_html/wp-content/uploads/wpvr
+1	/home/boundvis/public_html/wp-content/uploads/wpforms
+1	/home/boundvis/public_html/wp-content/uploads/wpcf7_uploads
+1	/home/boundvis/public_html/wp-content/uploads/stockholm
+1	/home/boundvis/public_html/wp-content/uploads/so-css
+1	/home/boundvis/public_html/wp-content/uploads/really-simple-ssl
+== wp-content
+2772	/home/boundvis/public_html/wp-content/uploads
+359	/home/boundvis/public_html/wp-content/plugins
+46	/home/boundvis/public_html/wp-content/themes
+7	/home/boundvis/public_html/wp-content/languages
+6	/home/boundvis/public_html/wp-content/wflogs
+1	/home/boundvis/public_html/wp-content/upgrade-temp-backup
+1	/home/boundvis/public_html/wp-content/upgrade
+1	/home/boundvis/public_html/wp-content/mu-plugins
+1	/home/boundvis/public_html/wp-content/jetpack-waf
+1	/home/boundvis/public_html/wp-content/index.php
+== bv-fila (top)
+479	/home/boundvis/public_html/bv-fila/apartamentos-gondomar-2
+444	/home/boundvis/public_html/bv-fila/school-building
+238	/home/boundvis/public_html/bv-fila/gold-village
+217	/home/boundvis/public_html/bv-fila/vivendas-duas-igrejas
+135	/home/boundvis/public_html/bv-fila/vivendas-cete
+== painel
+409	/home/boundvis/public_html/painel/files
+25	/home/boundvis/public_html/painel/thumbs
+2	/home/boundvis/public_html/painel/store
+1	/home/boundvis/public_html/painel/sw.js
+1	/home/boundvis/public_html/painel/robots.txt
+1	/home/boundvis/public_html/painel/push.php
+1	/home/boundvis/public_html/painel/manifest.webmanifest
+1	/home/boundvis/public_html/painel/ligar.php
+1	/home/boundvis/public_html/painel/index.php
+1	/home/boundvis/public_html/painel/icon.svg
+== vitorhugo
+1707	/home/boundvis/public_html/vitorhugo/i
+401	/home/boundvis/public_html/vitorhugo/files
+4	/home/boundvis/public_html/vitorhugo/pt
+3	/home/boundvis/public_html/vitorhugo/work
+1	/home/boundvis/public_html/vitorhugo/v
+1	/home/boundvis/public_html/vitorhugo/sitemap.xml
+1	/home/boundvis/public_html/vitorhugo/legal
+1	/home/boundvis/public_html/vitorhugo/lab
+1	/home/boundvis/public_html/vitorhugo/index.html
+1	/home/boundvis/public_html/vitorhugo/favicon-32.png
+== old files in public_html root (names only)
+bv-fila
+cgi-bin
+error_log
+index.php
+license.txt
+painel
+readme.html
+robots.txt
+vitorhugo
+wp-activate.php
+wp-admin
+wp-blog-header.php
+wp-comments-post.php
+wp-config.php
+wp-config-sample.php
+wp-content
+wp-cron.php
+wp-includes
+wp-links-opml.php
+wp-load.php
+wp-login.php
+wp-mail.php
+wp-settings.php
+wp-signup.php
+wp-trackback.php
+xmlrpc.php
+== bv-backups
+26	/home/boundvis/bv-backups/stockholm-8.10.zip
+1	/home/boundvis/bv-backups/stockholm-core-old.zip
+1	/home/boundvis/bv-backups/options-20261210-112837.json
+== wp debug/error logs
+2	/home/boundvis/public_html/error_log
+== zips/tars/sql > 20MB
+26	/home/boundvis/bv-backups/stockholm-8.10.zip
