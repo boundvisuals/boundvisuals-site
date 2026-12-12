@@ -82,6 +82,7 @@
 - id: v-connect-networks
   owner: vitor
   title: "Ligar o Pinterest no Painel (Links → 'Ligar redes'; ~10 min, passos na página). LinkedIn e YouTube já estão ligados e a publicar."
+  done: true
 - id: c-reminders
   owner: claude
   title: "Lembretes no telemóvel: domingo (semana a aprovar), seg/qua/sex (briefing do Daily Study), fila < 7 dias"
@@ -213,7 +214,8 @@
   done: true
 - id: v-cv-review
   owner: vitor
-  title: "CV e portfólios: STAND-BY (04/12, Vítor Hugo: 'estão uma merda'). Refazer quando ele disser."
+  title: "CV e portfólios: STAND-BY (11/12, decisão do Vítor Hugo: prioridade a outras coisas)"
+  detail: "Plano guardado: 8 tipos (CV curto, CV longo, CV+Portfólio 3D, AI, ALL, Performance Ads Design, Design, Multimedia) × 6 línguas (PT, EN, FR, DE, IT, ES) = 48 ficheiros, a partir do layout da MassLab (scripts/build_masslab_v5.py). Perguntas em aberto quando voltar: portfólio Ads (contradiz 04/12), versões leve/alta, revisão nativa FR/DE/IT/ES, um CV ou dois, projetos novos."
 - id: c-site-notes-0412
   owner: claude
   title: "Site pessoal: notas de 04/12 (compactar, letra pequena, descrição única, About numa vista, recomendações com scroll, Arquivo, Flora em destaque, método privado, DOarq, mobile)"
@@ -222,6 +224,7 @@
   owner: vitor
   title: "Atualizar o texto sobre ti em TODO o lado (descrição nova de 08/12, docs/bio.yml): WordPress Bound Visuals (About me), LinkedIn (Acerca), Behance x2, Chaos CG Connect, Indústria Criativa, Facebook, Pinterest, YouTube"
   detail: "Texto EN e PT em https://github.com/boundvisuals/boundvisuals-site/blob/main/docs/bio.yml (LinkedIn completo no Painel → Perfil). Instagram já feito por ti (08/12). Lembrar-te até estar tudo."
+  done: true
 - id: v-repo-history
   owner: vitor
   title: "PDFs privados no histórico do repositório: decidido 05/12 deixar como está (ramo cases apagado)"
@@ -275,4 +278,42 @@
   owner: claude
   title: "Lembrar o Vítor Hugo: prompts para animar 2–3 planos 3D por projeto (miniaturas animadas da Bound Visuals)"
   note: "Ele disse 10/12: 'lembra-me disso mas para já não'. Lembrar depois da MassLab e do CV/portfólios."
+  status: todo
+- id: d-new-projects-1112
+  owner: vitor
+  title: "Projetos novos (1–2) e links MEGA em falta (10 Moradias SFM, Corim, Aveleda, Cete 2026, Mouriz)"
+  detail: "A fila de feed acaba a 27/12; sem projetos novos o calendário esgota-se."
+- id: c-queue-after-2712
+  owner: claude
+  title: "Calendário de conteúdo depois de 27/12 com os projetos novos"
+  status: todo
+- id: d-delete-novo
+  owner: vitor
+  title: "Dizer sim/não: apagar o /novo (~3 GB) e os plugins desativados do WordPress"
+  done: true
+- id: d-before-after
+  owner: vitor
+  title: "Antes/depois render → final na página 'How I work' (ficou para depois, 11/12)"
+- id: v-priority-rework
+  owner: vitor
+  title: "PRIORIDADE 1 (12/12): acabar o mais depressa possível todos os reworks dos projetos 3D e entregar os links MEGA"
+  detail: "Ele está a trabalhar nos reworks; quando houver finais, manda o link e o Claude ingere, corta à mão e reconstrói o calendário (regra 09/11)."
+- id: c-content-all-areas
+  owner: claude
+  title: "PRIORIDADE 2: ferramenta de controlo de conteúdo por área (briefing, ordem de trabalho e estado de cada projeto) para AI films, apps, software, imagens e filmes 3D, produto, VR, animação de produto, automóvel, anúncios, animação, áudio"
+  detail: "12/12: Vítor Hugo quer ajuda em tudo e algo que controle tudo. A discutir a ordem das áreas. Base: Bíblia de projetos rápidos (https://claude.ai/artifact/5gevqn7Ct7etsAav4THApF)."
+  status: todo
+- id: c-cv-auto
+  owner: claude
+  title: "PRIORIDADE 3: CV e portfólios automáticos (layout do pack de candidatura de 11/12), atualizados sempre que um projeto fica publicado"
+  detail: "Quando todos os reworks estiverem publicados. Fonte única (cv.yml + registry); robô GitHub reconstrói 8 tipos × 6 línguas; traduções FR/DE/IT/ES feitas uma vez; o Vítor Hugo só diz 'projeto X publicado'. Performance Ads Design: ele escolhe trabalhos da GrowthHit para mostrar o que fez (não para procurar emprego)."
+  status: todo
+- id: v-growthhit-pick
+  owner: vitor
+  title: "Escolher trabalhos de Performance Ads Design da GrowthHit para publicar no site (portfólio do que fez e sabe fazer)"
+  detail: "12/12: publicar o que fez; não é foco de procura de emprego."
+- id: c-cleanup-always
+  owner: claude
+  title: "Limpeza permanente: nunca ficar lixo (temporários, caches, versões velhas). Apagar /novo e plugins desativados (OK dado 12/12)"
+  detail: "Sandbox limpo 12/12 (1,9 GB → 37 MB). /novo só se apaga via Softaculous; plugins no wp-admin com ele autenticado. server_clean.sh corre ao domingo."
   status: todo

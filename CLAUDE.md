@@ -407,3 +407,8 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - CV + portfolios: "Coming soon" on the site until config/vitorhugo.yml docs_live: true (being redone with Vítor Hugo).
 - Work/Archive grids = JS masonry (template): "Show more" only appends below; filters always scroll back to the grid start.
 - BV: Vítor Hugo pill + EN/PT + theme switch stronger (bv-tweaks section 5b, `html body` selectors to beat SiteOrigin). Audi + Funerária + filter line on BV done by Vítor Hugo himself.
+
+## 12/12 (Vítor Hugo) — PRIORIDADES
+- 1) Acabar reworks dos projetos 3D (ele trabalha; manda links MEGA). 2) Conteúdo/portfólio para todas as áreas do site (AI films, apps, software, imagens e films 3D, produto, VR interativa, animações de produto, automóvel, anúncios, animação, áudio): Claude propõe sistema de controlo (briefings + ordem de trabalho por projeto). 3) Com os reworks publicados: CV + portfólios em PT/EN/FR/DE/IT/ES a partir do layout do pack de candidatura de 11/12, atualizados automaticamente (robô GitHub, grátis). Performance Ads Design: ele escolhe trabalhos da GrowthHit para mostrar o que fez.
+- Automatizar sempre que possível, de preferência com ferramentas grátis. Nunca ficar lixo: limpar sempre. OK dado para apagar /novo e plugins desativados.
+- Relatórios: só o que falta. Valores de dinheiro e candidaturas pessoais NÃO entram neste repositório público.
