@@ -13,6 +13,8 @@ find "$B/outbox" -maxdepth 1 -name "*.part" -mtime +2 -exec rm -rf {} + 2>/dev/n
 find "$B/in" -maxdepth 1 -name "*.txt" -mtime +7 -delete 2>/dev/null
 # 4. logs: keep the last 2000 lines of each
 for f in "$B"/*.log "$B"/push.err; do [ -f "$f" ] && [ "$(wc -l < "$f")" -gt 2000 ] && { tail -n 2000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }; done
+# 4b. superseded files that nothing links to (old November PDFs; the current ones are rebuilt on request)
+rm -f "$W/painel/files/Vitor-Hugo-Bound-Visuals-Portfolio.pdf" "$W/painel/files/Cover_Letter.pdf" "$W/painel/files/portfolio-updated.txt" "$W/public_html.bak" 2>/dev/null
 # 5. git garbage in the repo clone
 ( cd "$B/repo" && git reflog expire --expire=now --all 2>/dev/null; git gc -q --prune=now 2>/dev/null; git repack -a -d -q 2>/dev/null )
 after=$(du -sm "$B" 2>/dev/null | cut -f1)
