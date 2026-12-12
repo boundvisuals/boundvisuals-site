@@ -259,11 +259,12 @@ def build(out):
             st, link = status(it.get("approved"), pkey)
             sl = [thumb(f"reports/{it['project']}/ig/{s}", out, f"{it['project']}/ig/{s}", (240, 300)) for s in it["slides"]]
             sl = [s for s in sl if s]
+            old = it["date"] < (datetime.date.today() - datetime.timedelta(days=5)).isoformat()
             days.setdefault(it["date"], []).append({
                 "key": feed_key(it), "pkey": pkey, "pub": pub_text(it, feed_n), "type": "feed", "time": it["time"], "project": it["project"],
                 "project_title": TITLES.get(it["project"], it["project"]), "caption": it.get("caption_en", ""), "caption_li": it.get("caption_li", ""),
                 "thumb": sl[0] if sl else None, "slides": sl, "slide_files": list(it["slides"]), "status": st, "link": link,
-                "full": [f"{FILA}/{it['project']}/{quote(x)}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/ig/{x}')}" for x in it["slides"]], "caption_pt": it.get("caption_pt", ""),
+                "full": sl if (old and sl) else [f"{FILA}/{it['project']}/{quote(x)}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/ig/{x}')}" for x in it["slides"]], "caption_pt": it.get("caption_pt", ""),
                 **crop_info(it, out), **copy_texts(it, feed_n),
                 "note": errs.get(pkey, "")})
     for f in sorted(glob.glob("queue/social-week-*.yml")):
@@ -273,13 +274,14 @@ def build(out):
             st, link = status(it.get("approved"), pkey)
             src = f"reports/{it['project']}/{it['type']}/{it['cover'] if it.get('cover') else it['file']}"
             th = thumb(src, out, f"{it['project']}/{it['type']}/{os.path.basename(src)}", (180, 320))
+            old = it["date"] < (datetime.date.today() - datetime.timedelta(days=5)).isoformat()
             days.setdefault(it["date"], []).append({
                 "key": social_key(it), "pkey": pkey, "type": it["type"], "time": it["time"], "project": it["project"],
                 "pub": pub_text(it, 0) if it["type"] == "reel" else None,
                 "cover_url": f"{FILA}/{it['project']}/{it['type']}/{quote(it['cover'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(99)+chr(111)+chr(118)+chr(101)+chr(114)]}')}" if it.get("cover") else None,
                 "project_title": TITLES.get(it["project"], it["project"]), "caption": it.get("caption_en", ""),
                 "thumb": th, "status": st, "link": link, "note": errs.get(pkey, ""), "caption_pt": it.get("caption_pt", ""),
-                "full": [f"{FILA}/{it['project']}/{it['type']}/{quote(it['file'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(102)+chr(105)+chr(108)+chr(101)]}')}"], **story_info(it, out)})
+                "full": [th] if (old and th) else [f"{FILA}/{it['project']}/{it['type']}/{quote(it['file'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(102)+chr(105)+chr(108)+chr(101)]}')}"], **story_info(it, out)})
     cal = [{"date": d, "items": sorted(v, key=lambda x: x["time"])} for d, v in sorted(days.items())]
 
     now = datetime.datetime.now(TZ)

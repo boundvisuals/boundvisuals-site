@@ -17,7 +17,7 @@ PATH="$B/env/bin:$PATH" php -q "$W/painel/cron.php" >/dev/null 2>&1
 exec 9>"$B/run.lock"; flock -n 9 || exit 0
 cd "$R" || exit 1
 # weekly housekeeping (Sundays, once): cache/logs/temp + disk numbers (scripts/server_clean.sh)
-if [ "$(date +%u)" = "7" ] && [ "$(cat "$B/clean" 2>/dev/null)" != "$(date +%F)" ]; then date +%F > "$B/clean"; ( nohup nice -n 15 bash "$R/scripts/server_clean.sh" >> "$B/clean.out" 2>&1 & ); fi
+if { [ "$(date +%u)" = "7" ] && [ "$(cat "$B/clean" 2>/dev/null)" != "$(date +%F)" ]; } || { [ -f config/clean_request.txt ] && [ "$(cat config/clean_request.txt)" != "$(cat "$B/clean.req" 2>/dev/null)" ]; }; then date +%F > "$B/clean"; cat config/clean_request.txt > "$B/clean.req" 2>/dev/null; ( nohup nice -n 15 bash "$R/scripts/server_clean.sh" >> "$B/clean.out" 2>&1 & ); fi
 # self-heal: the host antivirus (Imunify360) once "cleaned" painel/api.php down to 27 lines (19/11). Restore it from git at once and leave a flag for notify.py.
 if [ "$(wc -l < "$W/painel/api.php" 2>/dev/null || echo 0)" -lt 200 ]; then
   git checkout -q -- painel/api.php 2>/dev/null; [ "$(wc -l < painel/api.php)" -ge 200 ] || git fetch -q origin && git checkout -q origin/main -- painel/api.php
@@ -136,22 +136,43 @@ $PY scripts/build_painel.py build "$B/out" > "$B/build.log" 2>&1 && {
   $PY scripts/notify.py "$B/out/store/notify.json.php" >/dev/null 2>&1 && cp "$B/out/store/notify.json.php" "$S/"
   cp "$B/out/store/data.json.php" "$S/data.json.php.new" && mv "$S/data.json.php.new" "$S/data.json.php"
 }
-# media for the publisher (Instagram fetches from these URLs)
+# media for the publisher (Instagram/LinkedIn fetch from these URLs). Only what is still needed is kept: future items + the last 5 days.
+# Already published items older than 5 days (or ANY item older than 14 days) are removed again: they can be rebuilt from reports/ (Vítor 12/12: never keep what is not needed).
 $PY - "$W/bv-fila" <<'PY'
-import yaml, glob, os, shutil, sys
+import yaml, glob, os, shutil, sys, json, datetime
 D = sys.argv[1]
 os.makedirs(D, exist_ok=True)
 open(f"{D}/.htaccess", "w").write("Options -Indexes\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n")
+today = datetime.date.today()
+CUT, HARD = (today - datetime.timedelta(days=5)).isoformat(), (today - datetime.timedelta(days=14)).isoformat()
+try: PUB = json.load(open("queue/published.json"))
+except Exception: PUB = {}
 def cp(src, dst):
     if os.path.exists(src) and (not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst) or os.path.getsize(src) != os.path.getsize(dst)):
         os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(src, dst)
+keep, projects = set(), set()
+def expendable(date, key): return date < CUT and (key in PUB or date < HARD)
 for f in glob.glob("queue/week-*.yml"):
     for it in yaml.safe_load(open(f)) or []:
-        for x in it["slides"]: cp(f"reports/{it['project']}/ig/{x}", f"{D}/{it['project']}/{x}")
+        d = str(it["date"]); projects.add(it["project"])
+        if expendable(d, f"{d}_{it['project']}"): continue
+        for x in it["slides"]: cp(f"reports/{it['project']}/ig/{x}", f"{D}/{it['project']}/{x}"); keep.add(f"{it['project']}/{x}")
 for f in glob.glob("queue/social-week-*.yml"):
     for it in yaml.safe_load(open(f)) or []:
+        d = str(it["date"]); projects.add(it["project"])
+        if expendable(d, f"{d}_{it['time']}_{it['type']}_{it['file']}"): continue
         for x in [it["file"], it.get("cover")]:
-            if x: cp(f"reports/{it['project']}/{it['type']}/{x}", f"{D}/{it['project']}/{it['type']}/{x}")
+            if x: cp(f"reports/{it['project']}/{it['type']}/{x}", f"{D}/{it['project']}/{it['type']}/{x}"); keep.add(f"{it['project']}/{it['type']}/{x}")
+# prune: files of known projects that no remaining item needs (and are older than 2 days, so nothing in flight is touched)
+freed = 0
+for pr in projects:
+    for root, dirs, files in os.walk(f"{D}/{pr}", topdown=False):
+        for fn in files:
+            fp = os.path.join(root, fn); rel = os.path.relpath(fp, D)
+            if rel not in keep and os.path.getmtime(fp) < __import__("time").time() - 2 * 86400:
+                freed += os.path.getsize(fp); os.remove(fp)
+        if root != f"{D}/{pr}" and not os.listdir(root): os.rmdir(root)
+if freed: print(f"bv-fila pruned {freed // 1048576} MB")
 PY
 
 php -q "$W/painel/cron.php"

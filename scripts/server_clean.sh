@@ -14,7 +14,7 @@ find "$B/in" -maxdepth 1 -name "*.txt" -mtime +7 -delete 2>/dev/null
 # 4. logs: keep the last 2000 lines of each
 for f in "$B"/*.log "$B"/push.err; do [ -f "$f" ] && [ "$(wc -l < "$f")" -gt 2000 ] && { tail -n 2000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }; done
 # 5. git garbage in the repo clone
-( cd "$B/repo" && git gc -q --prune=now 2>/dev/null )
+( cd "$B/repo" && git reflog expire --expire=now --all 2>/dev/null; git gc -q --prune=now 2>/dev/null; git repack -a -d -q 2>/dev/null )
 after=$(du -sm "$B" 2>/dev/null | cut -f1)
 home=$(du -sm "$HOME" 2>/dev/null | cut -f1)
 pub=$(du -sm "$W" 2>/dev/null | cut -f1)

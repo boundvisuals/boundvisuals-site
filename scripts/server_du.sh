@@ -17,3 +17,6 @@ echo "== old files in public_html root (names only)"; ls -1 "$W" 2>/dev/null | h
 echo "== bv-backups"; du -smx "$HOME"/bv-backups/* 2>/dev/null | sort -rn | head
 echo "== wp debug/error logs"; find "$W" -maxdepth 4 \( -name "error_log" -o -name "debug.log" -o -name "*.log" \) -size +1M -exec du -sm {} + 2>/dev/null | sort -rn | head
 echo "== zips/tars/sql > 20MB"; find "$HOME" -xdev -type f \( -name "*.zip" -o -name "*.tar" -o -name "*.tar.gz" -o -name "*.sql" -o -name "*.wpress" -o -name "*.bak" \) -size +20M -exec du -sm {} + 2>/dev/null | sort -rn | head -20
+echo "== painel/files"; ls -lS "$W"/painel/files 2>/dev/null | head -40
+echo "== vitorhugo/files"; ls -lS "$W"/vitorhugo/files 2>/dev/null | head -40
+echo "== vitorhugo/files subdirs"; du -smx "$W"/vitorhugo/files/* 2>/dev/null | sort -rn | head -15
