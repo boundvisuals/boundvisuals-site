@@ -314,6 +314,6 @@
   detail: "12/12: publicar o que fez; não é foco de procura de emprego."
 - id: c-cleanup-always
   owner: claude
-  title: "Limpeza permanente: nunca ficar lixo (temporários, caches, versões velhas). Apagar /novo e plugins desativados (OK dado 12/12)"
-  detail: "Sandbox limpo 12/12 (1,9 GB → 37 MB). /novo só se apaga via Softaculous; plugins no wp-admin com ele autenticado. server_clean.sh corre ao domingo."
-  status: todo
+  title: "Limpeza permanente: nunca ficar lixo (temporários, caches, versões velhas)"
+  detail: "12/12 FEITO: /novo e plugins apagados por ele; o servidor passou a apagar sozinho, a cada ronda, as cópias de bv-fila já publicadas há mais de 5 dias (libertou 1,2 GB: public_html 7,4 → 6,2 GB), limpa o lixo do git ao domingo e apagou os PDFs antigos de novembro. Pedidos manuais: config/clean_request.txt (limpeza) e config/du_request.txt (relatório de tamanhos → docs/server-du.txt). Em aberto: os PDFs de 8/12 duplicados em vitorhugo/files (410 MB) — ele decide."
+  done: true
