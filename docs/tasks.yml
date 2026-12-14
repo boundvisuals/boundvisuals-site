@@ -315,5 +315,5 @@
 - id: c-cleanup-always
   owner: claude
   title: "Limpeza permanente: nunca ficar lixo (temporários, caches, versões velhas)"
-  detail: "12/12 FEITO: /novo e plugins apagados por ele; o servidor passou a apagar sozinho, a cada ronda, as cópias de bv-fila já publicadas há mais de 5 dias (libertou 1,2 GB: public_html 7,4 → 6,2 GB), limpa o lixo do git ao domingo e apagou os PDFs antigos de novembro. Pedidos manuais: config/clean_request.txt (limpeza) e config/du_request.txt (relatório de tamanhos → docs/server-du.txt). Em aberto: os PDFs de 8/12 duplicados em vitorhugo/files (410 MB) — ele decide."
+  detail: "12/12 FEITO: /novo e plugins apagados por ele; o servidor passou a apagar sozinho, a cada ronda, as cópias de bv-fila já publicadas há mais de 5 dias (libertou 1,2 GB: public_html 7,4 → 6,2 GB), limpa o lixo do git ao domingo e apagou os PDFs antigos de novembro. Pedidos manuais: config/clean_request.txt (limpeza) e config/du_request.txt (relatório de tamanhos → docs/server-du.txt). 14/12: apagadas as cópias de 8/12 em vitorhugo/files (410 MB; os originais ficam em painel/files)."
   done: true
