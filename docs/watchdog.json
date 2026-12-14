@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13 10:00 UTC",
+ "checked": "2026-12-14 10:00 UTC",
  "all_ok": true,
  "checks": [
   {
@@ -25,42 +25,42 @@
   {
    "name": "PDF Portfolio_All.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 4 dias"
+   "detail": "HTTP 200 · 5 dias"
   },
   {
    "name": "PDF Portfolio_AI.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 4 dias"
+   "detail": "HTTP 200 · 5 dias"
   },
   {
    "name": "PDF Portfolio_3D.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 4 dias"
+   "detail": "HTTP 200 · 5 dias"
   },
   {
    "name": "PDF Portfolio_Multimedia.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 4 dias"
+   "detail": "HTTP 200 · 5 dias"
   },
   {
    "name": "PDF Portfolio_Design.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 4 dias"
+   "detail": "HTTP 200 · 5 dias"
   },
   {
    "name": "PDF CV_Vitor_Hugo_Long.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 4 dias"
+   "detail": "HTTP 200 · 5 dias"
   },
   {
    "name": "PDF CV_Vitor_Hugo_Short.pdf",
    "ok": true,
-   "detail": "HTTP 200 · 4 dias"
+   "detail": "HTTP 200 · 5 dias"
   },
   {
    "name": "Certificado SSL",
    "ok": true,
-   "detail": "expira em 55 dias"
+   "detail": "expira em 54 dias"
   },
   {
    "name": "Ligação Instagram/Facebook (token)",
@@ -70,7 +70,7 @@
   {
    "name": "Fila de posts",
    "ok": true,
-   "detail": "posts preparados até 2026-12-27 (14 dias)"
+   "detail": "posts preparados até 2026-12-27 (13 dias)"
   },
   {
    "name": "Calendário: sem repetidas e todas as imagens agendadas",
