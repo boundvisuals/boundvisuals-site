@@ -41,7 +41,12 @@ for path, name in [("/", "Site Bound Visuals"), ("/vitorhugo/", "Site Vítor Hug
                 bad.append(f"{u.split('/')[-1] or u} ({s2})")
         ok("Links do site pessoal", not bad, ", ".join(bad) or f"{len(links)} links OK")
 
-for pdf in ["Portfolio_All.pdf", "Portfolio_AI.pdf", "Portfolio_3D.pdf", "Portfolio_Multimedia.pdf", "Portfolio_Design.pdf", "CV_Vitor_Hugo_Long.pdf", "CV_Vitor_Hugo_Short.pdf"]:
+# PDFs are only public when the site says so (config/vitorhugo.yml docs_live)
+try:
+    DOCS_LIVE = "docs_live: true" in open("config/vitorhugo.yml", encoding="utf-8").read()
+except OSError:
+    DOCS_LIVE = False
+for pdf in [] if not DOCS_LIVE else ["Portfolio_All.pdf", "Portfolio_AI.pdf", "Portfolio_3D.pdf", "Portfolio_Multimedia.pdf", "Portfolio_Design.pdf", "CV_Vitor_Hugo_Long.pdf", "CV_Vitor_Hugo_Short.pdf"]:
     st, _, _, h = fetch(f"{SITE}/vitorhugo/files/{pdf}", "HEAD")
     lm = h.get("Last-Modified") if h else None
     age = ""

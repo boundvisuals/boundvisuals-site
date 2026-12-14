@@ -120,3 +120,13 @@
   area: Negócio
   next: "Ideia 02/12: ex. detetive de crimes onde a AI gera sempre novos casos, locais e cenas. Resolves um e há sempre outro."
 
+- id: intros-genericos
+  title: "Intros, genéricos e aberturas de filmes, séries, etc."
+  stage: ideia
+  area: Motion
+  next: "Ideia 14/12: apontada para mais tarde."
+- id: 3d-produto-skincare
+  title: "3D de produto: skin care e afins"
+  stage: ideia
+  area: Produto
+  next: "Ideia 14/12: adora este tipo de conteúdo. Apontada para mais tarde."
