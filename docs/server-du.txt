@@ -1,12 +1,12 @@
-date 2026-12-12T15:32:23Z
+date 2026-12-14T10:23:20Z
 == home
-6188	/home/boundvis/public_html
+6094	/home/boundvis/public_html
 4842	/home/boundvis/bv
-989	/home/boundvis/mail
+1006	/home/boundvis/mail
 28	/home/boundvis/bv-backups
 7	/home/boundvis/etc
+5	/home/boundvis/logs
 4	/home/boundvis/tmp
-4	/home/boundvis/logs
 4	/home/boundvis/.cphorde
 3	/home/boundvis/.cpanel
 2	/home/boundvis/.cagefs
@@ -16,7 +16,7 @@ date 2026-12-12T15:32:23Z
 1	/home/boundvis/.ssh
 1	/home/boundvis/.spamassassin
 == bv
-3076	/home/boundvis/bv/repo
+3077	/home/boundvis/bv/repo
 1362	/home/boundvis/bv/env
 361	/home/boundvis/bv/src
 25	/home/boundvis/bv/out
@@ -58,7 +58,7 @@ date 2026-12-12T15:32:23Z
 3189	/home/boundvis/public_html/wp-content
 2113	/home/boundvis/public_html/vitorhugo
 426	/home/boundvis/public_html/painel
-336	/home/boundvis/public_html/bv-fila
+241	/home/boundvis/public_html/bv-fila
 114	/home/boundvis/public_html/wp-includes
 11	/home/boundvis/public_html/wp-admin
 2	/home/boundvis/public_html/error_log
@@ -108,9 +108,9 @@ date 2026-12-12T15:32:23Z
 1	/home/boundvis/public_html/wp-content/jetpack-waf
 1	/home/boundvis/public_html/wp-content/index.php
 == bv-fila (top)
-168	/home/boundvis/public_html/bv-fila/school-building
 133	/home/boundvis/public_html/bv-fila/apartamentos-gondomar-2
-36	/home/boundvis/public_html/bv-fila/gold-village
+77	/home/boundvis/public_html/bv-fila/school-building
+32	/home/boundvis/public_html/bv-fila/gold-village
 1	/home/boundvis/public_html/bv-fila/vivendas-duas-igrejas
 1	/home/boundvis/public_html/bv-fila/vivendas-cete
 == painel
