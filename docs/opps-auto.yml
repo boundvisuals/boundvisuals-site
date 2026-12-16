@@ -1,6 +1,28 @@
-updated: 2026-12-15 10:00 UTC
-new_today: 3
+updated: 2026-12-16 10:00 UTC
+new_today: 2
 leads:
+- id: auto-327e6352be
+  title: Creative Strategist (m/w/d)
+  org: Alphapet Ventures GmbH
+  kind: vaga
+  url: https://www.arbeitnow.com/jobs/companies/alphapet-ventures-gmbh/creative-strategist-munich-121024
+  axis: ads
+  score: 4
+  where: Remote · Munich
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-16'
+  notes: '🤖 Encontrada pelo robô (Arbeitnow (EU), 16/12) · Remote · Munich · eixo ADS · Werde Teil unseres Teams Festanstellung, unbefristet, Vollzeit, Remote in Deutschland oder vor Ort in München Vom Skript zum Napf: Dein Impact für gesunde Tiernahrung . Gute Ernährung für Hunde beginnt nicht im Regal.…'
+- id: auto-8de4b7d185
+  title: Senior Creative Strategist – Paid Social / Online Video (m/f/d)
+  org: autoscout24
+  kind: vaga
+  url: https://www.arbeitnow.com/jobs/companies/autoscout24/senior-creative-strategist-paid-social-online-video-70713
+  axis: ads
+  score: 3
+  where: ''
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-16'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 16/12) ·  · eixo ADS · A career driven by you. &nbsp;Join AutoScout24 Group&nbsp;and experience life in the fast lane.&nbsp;We’re&nbsp;not just leading the market;&nbsp;we’re&nbsp;creating it.&nbsp;We’re&nbsp;constantly…
 - id: auto-a6fd0a7e5f
   title: Senior Creative Strategist (DTC / eCommerce)
   org: 115 Ventures
@@ -419,25 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-18'
   notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Croatia · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-b4d5620c10
-  title: Mid/Senior AI Cinematic Video Editor (Freelance - Remote - Germany)
-  org: EverAI
-  kind: vaga
-  url: https://jobicy.com/jobs/162827-mid-senior-ai-cinematic-video-editor-freelance-remote-germany
-  axis: ai
-  score: 6
-  where: Germany
-  src: Jobicy
-  first_seen: '2026-11-18'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Germany · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
-- id: auto-bf508c1550
-  title: Mid/Senior AI Cinematic Video Editor (Freelance - Remote - Spain)
-  org: EverAI
-  kind: vaga
-  url: https://jobicy.com/jobs/162825-mid-senior-ai-cinematic-video-editor-freelance-remote-spain
-  axis: ai
-  score: 6
-  where: Spain
-  src: Jobicy
-  first_seen: '2026-11-18'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 18/11) · Spain · eixo AI · Our Vision & Products EverAI — Building the Future of AI Companionship One of the Top Largest & Fastest-Growing AI Companies in the World 60 Million Users in 3 years — Help Us Reach 100M first, 500M next At EverAI,…
