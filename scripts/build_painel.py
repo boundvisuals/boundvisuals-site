@@ -116,7 +116,13 @@ def apply(path):
     appr = read_store(path)
     reset = open("queue/approvals_reset.txt").read().strip() if os.path.exists("queue/approvals_reset.txt") else ""
     if reset:   # approvals made before a reset (e.g. "desaprova tudo") are ignored
-        appr = {k: v for k, v in appr.items() if (v.get("at", "") if isinstance(v, dict) else v) >= reset}
+        fresh = {k: v for k, v in appr.items() if (v.get("at", "") if isinstance(v, dict) else v) >= reset}
+        if len(fresh) != len(appr):   # prune the store too: painel/cron.php reads it directly and would still publish stale keys
+            cur = read_store(path)
+            cur = {k: v for k, v in cur.items() if (v.get("at", "") if isinstance(v, dict) else v) >= reset}
+            open(path + ".tmp", "w", encoding="utf-8").write("<" + "?php exit; ?" + ">\n" + json.dumps(cur, ensure_ascii=False))
+            os.replace(path + ".tmp", path)
+        appr = fresh
     n = 0
     for f in sorted(glob.glob("queue/week-*.yml")) + sorted(glob.glob("queue/social-week-*.yml")):
         txt = open(f, encoding="utf-8").read()
