@@ -1,5 +1,28 @@
 # Hand-composed 4:5 crops: [cx, cy, h] as fractions of the original. Edited by Claude and in the Painel crop editor.
 crops:
+  root_cam120000_v1_edit_0001:
+  - [0.5, 0.5, 1.0]
+  - [0.22, 0.5, 1.0]
+  - [0.82, 0.42, 0.55]
+  root_cam150000_v1_edit_0001:
+  - [0.73, 0.5, 1.0]
+  - [0.25, 0.5, 1.0]
+  root_cam160000_v1_edit_0001:
+  - [0.68, 0.5, 1.0]
+  - [0.25, 0.5, 1.0]
+  root_cam17-quarto_v1_edit_0001:
+  - [0.36, 0.5, 1.0]
+  - [0.72, 0.5, 1.0]
+  root_cam18sala2_v1_edit_0001:
+  - [0.75, 0.5, 1.0]
+  - [0.2, 0.5, 1.0]
+  root_cam_4_SALA_1_v1_edit_0001:
+  - [0.73, 0.5, 1.0]
+  - [0.22, 0.5, 1.0]
+  root_cam20_v1_edit_0001:
+  - [0.5, 0.5, 1.0]
+  root_cam27_v1_edit_0001:
+  - [0.5, 0.5, 1.0]
   Renders_finais_5-exterior11_edit_0001:
   - [0.501, 0.5, 1.0]
   root_1_-_Front___webp_+_Seedvr2_bravo:
