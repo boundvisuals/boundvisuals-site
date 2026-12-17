@@ -18,17 +18,15 @@
   time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
-  - root_cam150000_v1_edit_0001-01.jpg
-  - root_cam150000_v1_edit_0001-02.jpg
-  - root_cam150000_v1_edit_0001-03-full.jpg
-  caption_en: Coffee at the table on one side, a book on the sofa on the other. 10 Moradias, São Félix da Marinha.
-  caption_pt: Café à mesa de um lado, um livro no sofá do outro. 10 Moradias, São Félix da Marinha.
+  - root_cam14frente2_v2_edit_0001-01.jpg
+  caption_en: 'Driving past: the street seen from inside a car. 10 Moradias, São Félix da Marinha.'
+  caption_pt: 'A passar de carro: a rua vista de dentro do carro. 10 Moradias, São Félix da Marinha.'
   approved: false
-  caption_li: 'One open space, two people, two different moments.
+  caption_li: 'This is an extra angle, not a classic sales view.
 
-    The dining area and the living room share the same light and the same calm.
+    It is how many people first see a house: through a car window, driving down the street.
 
-    That is how an open plan should feel.
+    I want to make more images like this, points of view that tell a story.
 
     10 Moradias, São Félix da Marinha.'
 - date: '2026-12-31'
@@ -50,15 +48,17 @@
   time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
-  - root_cam23_v1_edit_0001-01.jpg
-  caption_en: White roses, a lounger on the deck and stone on the facade. 10 Moradias, São Félix da Marinha.
-  caption_pt: Rosas brancas, uma espreguiçadeira no deck e pedra na fachada. 10 Moradias, São Félix da Marinha.
+  - root_cam150000_v1_edit_0001-01.jpg
+  - root_cam150000_v1_edit_0001-02.jpg
+  - root_cam150000_v1_edit_0001-03-full.jpg
+  caption_en: Coffee at the table on one side, a book on the sofa on the other. 10 Moradias, São Félix da Marinha.
+  caption_pt: Café à mesa de um lado, um livro no sofá do outro. 10 Moradias, São Félix da Marinha.
   approved: false
-  caption_li: 'The garden had to look planted years ago, not yesterday.
+  caption_li: 'One open space, two people, two different moments.
 
-    Roses climbing the wall, lavender, and grass with small imperfections.
+    The dining area and the living room share the same light and the same calm.
 
-    That is the difference between a garden and a render of a garden.
+    That is how an open plan should feel.
 
     10 Moradias, São Félix da Marinha.'
 - date: '2027-01-02'
@@ -80,15 +80,15 @@
   time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
-  - root_ComfyUI_temp_disgd_00001__0001-01.jpg
-  caption_en: Opening the curtains in a white bedroom. 10 Moradias, São Félix da Marinha.
-  caption_pt: Abrir as cortinas num quarto branco. 10 Moradias, São Félix da Marinha.
+  - root_cam23_v1_edit_0001-01.jpg
+  caption_en: White roses, a lounger on the deck and stone on the facade. 10 Moradias, São Félix da Marinha.
+  caption_pt: Rosas brancas, uma espreguiçadeira no deck e pedra na fachada. 10 Moradias, São Félix da Marinha.
   approved: false
-  caption_li: 'A long white bedroom and the first light of the day.
+  caption_li: 'The garden had to look planted years ago, not yesterday.
 
-    I kept the composition symmetrical and very simple.
+    Roses climbing the wall, lavender, and grass with small imperfections.
 
-    When a space is this calm, one gesture is enough to bring it to life.
+    That is the difference between a garden and a render of a garden.
 
     10 Moradias, São Félix da Marinha.'
 - date: '2027-01-04'

@@ -78,17 +78,18 @@
   time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
-  - root_cam17-quarto_v1_edit_0001-01.jpg
-  - root_cam17-quarto_v1_edit_0001-02.jpg
-  - root_cam17-quarto_v1_edit_0001-03-full.jpg
-  caption_en: Morning coffee on the bed, with the sea behind the curtains. 10 Moradias, São Félix da Marinha.
-  caption_pt: Café da manhã na cama, com o mar por trás das cortinas. 10 Moradias, São Félix da Marinha.
+  - root_ComfyUI_temp_cdunf_00001_-01.jpg
+  - root_ComfyUI_temp_cdunf_00001_-02.jpg
+  - root_ComfyUI_temp_cdunf_00001_-03.jpg
+  - root_ComfyUI_temp_cdunf_00001_-04-full.jpg
+  caption_en: Wooden slats, stone volumes and a slow walk with the dog down the street. 10 Moradias, São Félix da Marinha.
+  caption_pt: Ripado de madeira, volumes em pedra e um passeio lento com o cão pela rua. 10 Moradias, São Félix da Marinha.
   approved: false
-  caption_li: 'With the sea in the window, the window had to be the protagonist.
+  caption_li: 'The street view: how the houses meet the neighbourhood.
 
-    Sheer curtains, soft light and a quiet morning coffee.
+    Warm stone, vertical wood slats and the planters spilling over the wall.
 
-    Everything else in the room stays white and calm, so the view does the work.
+    Someone walking the dog gives the facade its scale and a bit of everyday life.
 
     10 Moradias, São Félix da Marinha.'
 - date: '2026-12-21'

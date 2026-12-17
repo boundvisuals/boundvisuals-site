@@ -3,6 +3,23 @@
   time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
+  - root_cam160000_v1_edit_0001-01.jpg
+  - root_cam160000_v1_edit_0001-02.jpg
+  - root_cam160000_v1_edit_0001-03-full.jpg
+  caption_en: Going up the stairs, with the living room behind. 10 Moradias, São Félix da Marinha.
+  caption_pt: A subir as escadas, com a sala ao fundo. 10 Moradias, São Félix da Marinha.
+  approved: false
+  caption_li: 'Stairs are usually the forgotten part of a house.
+
+    Here they are the image: light timber, white walls and someone on the way up.
+
+    Movement is what makes an interior feel lived in.
+
+    10 Moradias, São Félix da Marinha.'
+- date: '2027-01-13'
+  time: '19:00'
+  project: 10-moradias-sao-felix-da-marinha
+  slides:
   - root_cam18sala2_v1_edit_0001-01.jpg
   - root_cam18sala2_v1_edit_0001-02.jpg
   - root_cam18sala2_v1_edit_0001-03-full.jpg
@@ -16,7 +33,7 @@
     That link between inside and outside is what these houses are about.
 
     10 Moradias, São Félix da Marinha.'
-- date: '2027-01-13'
+- date: '2027-01-14'
   time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
