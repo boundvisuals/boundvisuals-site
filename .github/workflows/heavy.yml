@@ -56,10 +56,10 @@ jobs:
             R=0; [ "$mode" = full ] && R=1; [ "$REELS_ALL" = 1 ] && R=1
             REELS=$R bash scripts/server_ingest.sh "$pid" || echo "FAILED $pid"
             o="$B/outbox/$pid"; D="reports/$pid"; [ -d "$o" ] || continue; mkdir -p "$D"
-            [ -d "$o/ig" ] && { rm -rf "$D/ig" "$D/preview"; cp -r "$o/ig" "$o/preview" "$D/"; cp "$o"/*.log "$o"/manifest.json "$D/" 2>/dev/null; }
-            [ -d "$o/story" ] && { find "$D/story" -name "*.jpg" ! -name "teaser-*" ! -name "palette-*" ! -name "motion-*" -delete 2>/dev/null; mkdir -p "$D/story"; cp "$o"/story/* "$D/story/" 2>/dev/null; }
-            [ -d "$o/reel" ] && ls "$o"/reel/*.mp4 >/dev/null 2>&1 && { rm -rf "$D/reel"; cp -r "$o/reel" "$D/"; }
-            rm -rf "$o"
+            [ -d "$o/ig" ] && { rm -rf "$D/ig" "$D/preview"; cp -r "$o/ig" "$o/preview" "$D/"; cp "$o"/*.log "$o"/manifest.json "$D/" 2>/dev/null; } || true
+            [ -d "$o/story" ] && { find "$D/story" -name "*.jpg" ! -name "teaser-*" ! -name "palette-*" ! -name "motion-*" -delete 2>/dev/null; mkdir -p "$D/story"; cp "$o"/story/* "$D/story/" 2>/dev/null; } || true
+            [ -d "$o/reel" ] && ls "$o"/reel/*.mp4 >/dev/null 2>&1 && { rm -rf "$D/reel"; cp -r "$o/reel" "$D/"; } || true
+            rm -rf "$o"; true
           done < /tmp/plan.txt
       - name: Save
         run: |
