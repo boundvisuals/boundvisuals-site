@@ -58,6 +58,7 @@ projects:
     publish: true
     note: "Rework 2026, sent 17/12. Starts in the calendar on 18/12."
     status: pending
+    bv_url: https://www.boundvisuals.com/portfolio_page/10moradiassaofelix/
 # In progress (Vítor will send links): school-building, 10-moradias-sao-felix-da-marinha,
 # corim-residence, vivendas-aveleda, apartamentos-cete-2026, casas-mouriz-respirar-arte
   - id: daily-study-2026
