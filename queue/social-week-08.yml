@@ -10,19 +10,19 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam01_v1_edit_0001-s01.jpg
+  file: palette-root_cam02-WC_v1_edit_0001.jpg
   approved: false
 - date: '2026-12-22'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam02-WC_v1_edit_0001-s01.jpg
+  file: root_cam01_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-22'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam02-WC_v1_edit_0001.jpg
+  file: root_cam02-WC_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-22'
   time: '20:30'
@@ -74,19 +74,19 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam07_v1_edit_0001-s00.jpg
+  file: palette-root_cam07_v1_edit_0001.jpg
   approved: false
 - date: '2026-12-24'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam14frente2_v2_edit_0001-s00.jpg
+  file: root_cam07_v1_edit_0001-s00.jpg
   approved: false
 - date: '2026-12-24'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam07_v1_edit_0001.jpg
+  file: root_cam14frente2_v2_edit_0001-s00.jpg
   approved: false
 - date: '2026-12-24'
   time: '20:30'
@@ -138,19 +138,19 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam07_v1_edit_0001-s01.jpg
+  file: palette-root_cam120000_v1_edit_0001.jpg
   approved: false
 - date: '2026-12-26'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam120000_v1_edit_0001-s00.jpg
+  file: root_cam07_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-26'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam120000_v1_edit_0001.jpg
+  file: root_cam120000_v1_edit_0001-s00.jpg
   approved: false
 - date: '2026-12-26'
   time: '20:30'
@@ -202,19 +202,19 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam120000_v1_edit_0001-s01.jpg
+  file: palette-root_cam14frente2_v2_edit_0001.jpg
   approved: false
 - date: '2026-12-28'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam150000_v1_edit_0001-s00.jpg
+  file: root_cam120000_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-28'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam14frente2_v2_edit_0001.jpg
+  file: root_cam150000_v1_edit_0001-s00.jpg
   approved: false
 - date: '2026-12-28'
   time: '20:30'

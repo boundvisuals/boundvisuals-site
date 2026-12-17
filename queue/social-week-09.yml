@@ -10,22 +10,23 @@
   time: '12:00'
   type: story
   project: school-building
-  file: palette-Renders_finais_3-exterior5.jpg
-  approved: false
-- date: '2026-12-29'
-  time: '15:00'
-  type: story
-  project: school-building
   file: motion-Renders_finais_11-exterior9_edit_0001.mp4
   approved: false
   cover: motion-Renders_finais_11-exterior9_edit_0001.jpg
 - date: '2026-12-29'
-  time: '17:30'
+  time: '15:00'
   type: story
   project: school-building
   file: motion-Renders_finais_12-interior1_edit_0001.mp4
   approved: false
   cover: motion-Renders_finais_12-interior1_edit_0001.jpg
+- date: '2026-12-29'
+  time: '17:30'
+  type: story
+  project: school-building
+  file: motion-Renders_finais_12-interior2_edit_0001.mp4
+  approved: false
+  cover: motion-Renders_finais_12-interior2_edit_0001.jpg
 - date: '2026-12-29'
   time: '20:30'
   type: story
@@ -44,19 +45,19 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam120000_v1_edit_0001-s02.jpg
+  file: palette-root_cam150000_v1_edit_0001.jpg
   approved: false
 - date: '2026-12-30'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam14frente2_v2_edit_0001-s01.jpg
+  file: root_cam120000_v1_edit_0001-s02.jpg
   approved: false
 - date: '2026-12-30'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam150000_v1_edit_0001.jpg
+  file: root_cam14frente2_v2_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-30'
   time: '20:30'
@@ -108,19 +109,19 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam150000_v1_edit_0001-s01.jpg
+  file: palette-root_cam160000_v1_edit_0001.jpg
   approved: false
 - date: '2027-01-01'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam160000_v1_edit_0001-s00.jpg
+  file: root_cam150000_v1_edit_0001-s01.jpg
   approved: false
 - date: '2027-01-01'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam160000_v1_edit_0001.jpg
+  file: root_cam160000_v1_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-01'
   time: '20:30'
@@ -140,22 +141,23 @@
   time: '12:00'
   type: story
   project: school-building
-  file: palette-Renders_finais_5-exterior11_edit_0001.jpg
-  approved: false
-- date: '2027-01-02'
-  time: '15:00'
-  type: story
-  project: school-building
   file: motion-Renders_finais_12-interior2_edit_0001.mp4
   approved: false
   cover: motion-Renders_finais_12-interior2_edit_0001.jpg
 - date: '2027-01-02'
-  time: '17:30'
+  time: '15:00'
   type: story
   project: school-building
   file: motion-Renders_finais_14-interior3_edit_0001.mp4
   approved: false
   cover: motion-Renders_finais_14-interior3_edit_0001.jpg
+- date: '2027-01-02'
+  time: '17:30'
+  type: story
+  project: school-building
+  file: motion-Renders_finais_2-exterior2_edit_0001.mp4
+  approved: false
+  cover: motion-Renders_finais_2-exterior2_edit_0001.jpg
 - date: '2027-01-02'
   time: '20:30'
   type: story
@@ -174,19 +176,19 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam150000_v1_edit_0001-s02.jpg
+  file: palette-root_cam17-quarto_v1_edit_0001.jpg
   approved: false
 - date: '2027-01-03'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam160000_v1_edit_0001-s01.jpg
+  file: root_cam150000_v1_edit_0001-s02.jpg
   approved: false
 - date: '2027-01-03'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam17-quarto_v1_edit_0001.jpg
+  file: root_cam160000_v1_edit_0001-s01.jpg
   approved: false
 - date: '2027-01-03'
   time: '20:30'
