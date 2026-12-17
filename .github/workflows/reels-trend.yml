@@ -1,0 +1,34 @@
+name: reels-trend (silent beat-cut reels from config/reels_plan.yml)
+on:
+  workflow_dispatch:
+    inputs:
+      projects: { description: "project ids separated by spaces", required: true }
+      dates: { description: "only these dates (empty = all plan entries of the projects without a file yet)", required: false, default: "" }
+permissions: { contents: write }
+concurrency: { group: reels-trend, cancel-in-progress: false }
+jobs:
+  reels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow pyyaml numpy pycryptodome opencv-python-headless
+      - name: Render
+        env: { PROJECTS: "${{ inputs.projects }}", DATES: "${{ inputs.dates }}" }
+        run: |
+          B="$HOME/bv"; mkdir -p "$B"; ln -sfn "$GITHUB_WORKSPACE" "$B/repo"
+          for pid in $PROJECTS; do
+            ONLY_CACHE=1 bash scripts/server_ingest.sh "$pid" || { echo "FAILED download $pid"; continue; }
+            if [ -n "$DATES" ]; then d="$DATES"; else
+              d=$(python3 -c "import yaml,os,sys;print(' '.join(str(r['date']) for r in yaml.safe_load(open('config/reels_plan.yml'))['reels'] if r['project']==sys.argv[1] and not os.path.exists(f'reports/{sys.argv[1]}/reel/trend-{r[\"date\"]}.mp4')))" "$pid"); fi
+            [ -n "$d" ] && python3 scripts/reel_trend.py "$B/src/$pid" "$pid" $d
+          done
+      - name: Save
+        run: |
+          git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
+          git add reports/*/reel/trend-* && git commit -qm "Trend reels: ${{ inputs.projects }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 15 + 5)); done
+          exit 1

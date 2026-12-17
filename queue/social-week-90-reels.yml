@@ -131,8 +131,8 @@
   project: 10-moradias-sao-felix-da-marinha
   file: trend-2026-12-19.mp4
   cover: trend-2026-12-19-cover.jpg
-  caption_en: Ten houses in São Félix da Marinha, cut to the beat. 10 Moradias, São Félix da Marinha.
-  caption_pt: Dez moradias em São Félix da Marinha, ao ritmo da música. 10 Moradias, São Félix da Marinha.
+  caption_en: Ten houses in São Félix da Marinha, cut to the beat. 10 Moradias São Félix da Marinha.
+  caption_pt: Dez moradias em São Félix da Marinha, ao ritmo da música. 10 Moradias São Félix da Marinha.
   approved: false
   manual: true
   song: Human Nature
@@ -146,14 +146,14 @@
   project: 10-moradias-sao-felix-da-marinha
   file: trend-2026-12-21.mp4
   cover: trend-2026-12-21-cover.jpg
-  caption_en: Living room, bedroom or the second lounge? Tell me which one. 10 Moradias, São Félix da Marinha.
-  caption_pt: Sala, quarto ou a segunda sala? Diz-me qual escolhias. 10 Moradias, São Félix da Marinha.
+  caption_en: Living room, bedroom or the second lounge? Tell me which one. 10 Moradias São Félix da Marinha.
+  caption_pt: Sala, quarto ou a segunda sala? Diz-me qual escolhias. 10 Moradias São Félix da Marinha.
   approved: false
   manual: true
-  song: Summer Love
-  artist: Justin Timberlake
-  bpm: 96
-  start: refrão ("Summer love…")
+  song: oh yeah?
+  artist: Steve Lacy
+  bpm: 72
+  start: início da faixa
   style: split
 - date: '2026-12-23'
   time: '12:30'
@@ -161,8 +161,8 @@
   project: 10-moradias-sao-felix-da-marinha
   file: trend-2026-12-23.mp4
   cover: trend-2026-12-23-cover.jpg
-  caption_en: From the street to the living room, the way you arrive home. 10 Moradias, São Félix da Marinha.
-  caption_pt: Da rua até à sala, como quem chega a casa. 10 Moradias, São Félix da Marinha.
+  caption_en: From the street to the living room, the way you arrive home. 10 Moradias São Félix da Marinha.
+  caption_pt: Da rua até à sala, como quem chega a casa. 10 Moradias São Félix da Marinha.
   approved: false
   manual: true
   song: Driving Home for Christmas
@@ -176,8 +176,8 @@
   project: 10-moradias-sao-felix-da-marinha
   file: trend-2026-12-25.mp4
   cover: trend-2026-12-25-cover.jpg
-  caption_en: Start close, then step back and see the whole house. 10 Moradias, São Félix da Marinha.
-  caption_pt: Começa no pormenor e afasta-te até veres a casa inteira. 10 Moradias, São Félix da Marinha.
+  caption_en: Start close, then step back and see the whole house. 10 Moradias São Félix da Marinha.
+  caption_pt: Começa no pormenor e afasta-te até veres a casa inteira. 10 Moradias São Félix da Marinha.
   approved: false
   manual: true
   song: Snowman (Slowed Down)
@@ -191,12 +191,147 @@
   project: 10-moradias-sao-felix-da-marinha
   file: trend-2026-12-27.mp4
   cover: trend-2026-12-27-cover.jpg
-  caption_en: 'Garden, pool, bedroom, bathroom: one project, every corner. 10 Moradias, São Félix da Marinha.'
-  caption_pt: 'Jardim, piscina, quarto, casa de banho: um projeto, cada canto. 10 Moradias, São Félix da Marinha.'
+  caption_en: 'Garden, pool, bedroom, bathroom: one project, every corner. 10 Moradias São Félix da Marinha.'
+  caption_pt: 'Jardim, piscina, quarto, casa de banho: um projeto, cada canto. 10 Moradias São Félix da Marinha.'
   approved: false
   manual: true
-  song: December Magic
-  artist: Peaceful Reveries
-  bpm: 100
-  start: início
+  song: Kiss of Life
+  artist: Sade
+  bpm: 97
+  start: refrão ("There must have been an angel…")
+  style: grid
+- date: '2026-12-29'
+  time: '12:30'
+  type: reel
+  project: apartamentos-gondomar-2
+  file: trend-2026-12-29.mp4
+  cover: trend-2026-12-29-cover.jpg
+  caption_en: Five details first, then the whole image. Apartamentos Gondomar 2.
+  caption_pt: Primeiro cinco pormenores, depois a imagem inteira. Apartamentos Gondomar 2.
+  approved: false
+  manual: true
+  song: The Less I Know the Better
+  artist: Tame Impala
+  bpm: 117
+  start: refrão
+  style: details
+- date: '2026-12-31'
+  time: '12:30'
+  type: reel
+  project: school-building
+  file: trend-2026-12-31.mp4
+  cover: trend-2026-12-31-cover.jpg
+  caption_en: Swipe through the school, outside and in. School Building.
+  caption_pt: Desliza pela escola, por fora e por dentro. School Building.
+  approved: false
+  manual: true
+  song: Young and Beautiful
+  artist: Lana Del Rey
+  bpm: 116
+  start: refrão ("Will you still love me…")
+  style: swipe
+- date: '2027-01-02'
+  time: '12:30'
+  type: reel
+  project: vivendas-duas-igrejas
+  file: trend-2027-01-02.mp4
+  cover: trend-2027-01-02-cover.jpg
+  caption_en: Three steps closer into each image. Vivendas Duas Igrejas.
+  caption_pt: Três passos mais perto em cada imagem. Vivendas Duas Igrejas.
+  approved: false
+  manual: true
+  song: Ring My Bell
+  artist: Anita Ward
+  bpm: 126
+  start: refrão ("You can ring my bell…")
+  style: zoomcut
+- date: '2027-01-04'
+  time: '12:30'
+  type: reel
+  project: gold-village
+  file: trend-2027-01-04.mp4
+  cover: trend-2027-01-04-cover.jpg
+  caption_en: Slow pans across the whole project. Gold Village.
+  caption_pt: Panorâmicas lentas por todo o projeto. Gold Village.
+  approved: false
+  manual: true
+  song: oh yeah?
+  artist: Steve Lacy
+  bpm: 72
+  start: início da faixa
+  style: series
+- date: '2027-01-06'
+  time: '12:30'
+  type: reel
+  project: vivendas-cete
+  file: trend-2027-01-06.mp4
+  cover: trend-2027-01-06-cover.jpg
+  caption_en: Each image opens from the centre line. Vivendas Cête.
+  caption_pt: Cada imagem abre a partir do centro. Vivendas Cête.
+  approved: false
+  manual: true
+  song: Human Nature
+  artist: Michael Jackson
+  bpm: 93
+  start: refrão ("If they say why, why…")
+  style: mirror
+- date: '2027-01-08'
+  time: '12:30'
+  type: reel
+  project: school-building
+  file: trend-2027-01-08.mp4
+  cover: trend-2027-01-08-cover.jpg
+  caption_en: Exteriors and classrooms, cut to the beat. School Building.
+  caption_pt: Exteriores e salas de aula, ao ritmo da música. School Building.
+  approved: false
+  manual: true
+  song: Kiss of Life
+  artist: Sade
+  bpm: 97
+  start: refrão ("There must have been an angel…")
+  style: beatcut
+- date: '2027-01-10'
+  time: '12:30'
+  type: reel
+  project: apartamentos-gondomar-2
+  file: trend-2027-01-10.mp4
+  cover: trend-2027-01-10-cover.jpg
+  caption_en: Six views side by side. Which one would you live in? Apartamentos Gondomar 2.
+  caption_pt: Seis vistas lado a lado. Em qual vivias? Apartamentos Gondomar 2.
+  approved: false
+  manual: true
+  song: The Less I Know the Better
+  artist: Tame Impala
+  bpm: 117
+  start: refrão
+  style: split
+- date: '2027-01-12'
+  time: '12:30'
+  type: reel
+  project: vivendas-duas-igrejas
+  file: trend-2027-01-12.mp4
+  cover: trend-2027-01-12-cover.jpg
+  caption_en: From the gate to the sofa, in one move. Vivendas Duas Igrejas.
+  caption_pt: Do portão ao sofá, num só movimento. Vivendas Duas Igrejas.
+  approved: false
+  manual: true
+  song: Young and Beautiful
+  artist: Lana Del Rey
+  bpm: 116
+  start: refrão ("Will you still love me…")
+  style: whip
+- date: '2027-01-14'
+  time: '12:30'
+  type: reel
+  project: gold-village
+  file: trend-2027-01-14.mp4
+  cover: trend-2027-01-14-cover.jpg
+  caption_en: Six views of one project, then one fills the screen. Gold Village.
+  caption_pt: Seis vistas de um projeto, e depois uma enche o ecrã. Gold Village.
+  approved: false
+  manual: true
+  song: Ring My Bell
+  artist: Anita Ward
+  bpm: 126
+  start: refrão ("You can ring my bell…")
   style: grid
