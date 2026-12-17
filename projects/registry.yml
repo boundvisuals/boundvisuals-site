@@ -50,6 +50,14 @@ projects:
     publish: true
     note: "Portfolio project, Swiss German part. Use PNG, not WebP."
     status: pending
+  - id: 10-moradias-sao-felix-da-marinha
+    title: 10 Moradias São Félix da Marinha
+    location: São Félix da Marinha, Vila Nova de Gaia, PT
+    year: 2026
+    mega: https://mega.nz/folder/KzhSCIrD#ogW6PfJP50VJwYHofuHMOA
+    publish: true
+    note: "Rework 2026, sent 17/12. Starts in the calendar on 18/12."
+    status: pending
 # In progress (Vítor will send links): school-building, 10-moradias-sao-felix-da-marinha,
 # corim-residence, vivendas-aveleda, apartamentos-cete-2026, casas-mouriz-respirar-arte
   - id: daily-study-2026
