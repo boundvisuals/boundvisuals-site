@@ -419,3 +419,6 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Calendar rebuilt from 18/12 with scripts/remix_add_project.py (new project alternates with the leftovers of SB/G2; from 07/01 only SFM is left, so it runs daily until 13/01). Everything from 18/12 unapproved; queue/approvals_reset.txt bumped.
 - FIX: build_painel.py apply now PRUNES store approvals older than queue/approvals_reset.txt (cron.php reads the store directly, so stale "feed|date|project" keys could have published re-planned days without Vítor's OK).
 - heavy.yml copy step no longer fails on empty story/reel folders.
+
+## RULE 17/12 (Vítor Hugo): NEW PROJECT = INSTANT, FROM HIS PC
+- Each new project: Vítor Hugo pastes the local path of the finals folder (e.g. C:\MEGA\...\finais). Claude asks READ-ONLY access to that one folder via the device bridge (device_request_folder_access), reads the images directly (no MEGA download, no GitHub queue), hand-crops from one contact sheet, rebuilds the calendar and the personal site in one go, then asks for approval in the Painel. Only new/changed files are processed. MEGA link stays only as the public reference.
