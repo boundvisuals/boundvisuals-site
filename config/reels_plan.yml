@@ -1,0 +1,48 @@
+# Trend reels (silent edits cut to the BPM of a trending Instagram song; Vítor Hugo adds the song in the app and schedules it).
+# Rendered by scripts/reel_trend.py → reports/<p>/reel/trend-<date>.mp4. Never the same style or song twice in a row.
+reels:
+- date: '2026-12-19'
+  project: 10-moradias-sao-felix-da-marinha
+  style: beatcut
+  song: Human Nature
+  artist: Michael Jackson
+  bpm: 93
+  start: refrão ("If they say why, why…")
+  hook: 10 houses. One street by the sea.
+  images: [root_ComfyUI_temp_cdunf_00001_, root_cam01_v1_edit_0001, root_cam24_v1_edit_0001, root_cam17-quarto_v1_edit_0001]
+- date: '2026-12-21'
+  project: 10-moradias-sao-felix-da-marinha
+  style: split
+  song: Summer Love
+  artist: Justin Timberlake
+  bpm: 96
+  start: refrão ("Summer love…")
+  hook: Which room would you pick?
+  images: [root_cam_4_SALA_1_v1_edit_0001, root_cam18sala2_v1_edit_0001, root_cam17-quarto_v1_edit_0001, root_cam120000_v1_edit_0001, root_cam150000_v1_edit_0001, root_cam160000_v1_edit_0001]
+- date: '2026-12-23'
+  project: 10-moradias-sao-felix-da-marinha
+  style: whip
+  song: Driving Home for Christmas
+  artist: Chris Rea
+  bpm: 90
+  start: início do refrão ("I'm driving home for Christmas…")
+  hook: Coming home for Christmas.
+  images: [root_ComfyUI_temp_cdunf_00001_, root_cam14frente2_v2_edit_0001, root_camview01_v1_edit_0001, root_cam_4_SALA_1_v1_edit_0001, root_cam18sala2_v1_edit_0001, root_cam17-quarto_v1_edit_0001]
+- date: '2026-12-25'
+  project: 10-moradias-sao-felix-da-marinha
+  style: reveal
+  song: Snowman (Slowed Down)
+  artist: Sia
+  bpm: 60
+  start: início ("Don't cry, snowman…")
+  hook: Wait for the whole house.
+  images: [root_camview02_v1_Edit_0001, root_cam23_v1_edit_0001, root_cam27_v1_edit_0001]
+- date: '2026-12-27'
+  project: 10-moradias-sao-felix-da-marinha
+  style: grid
+  song: December Magic
+  artist: Peaceful Reveries
+  bpm: 100
+  start: início
+  hook: One project. Every corner.
+  images: [root_cam01_v1_edit_0001, root_cam20_v1_edit_0001, root_cam07_v1_edit_0001, root_cam02-WC_v1_edit_0001, root_ComfyUI_temp_disgd_00001__0001, root_cam24_v1_edit_0001]

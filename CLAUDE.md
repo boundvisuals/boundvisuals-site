@@ -422,3 +422,9 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 
 ## RULE 17/12 (Vítor Hugo): NEW PROJECT = INSTANT, FROM HIS PC
 - Each new project: Vítor Hugo pastes the local path of the finals folder (e.g. C:\MEGA\...\finais). Claude asks READ-ONLY access to that one folder via the device bridge (device_request_folder_access), reads the images directly (no MEGA download, no GitHub queue), hand-crops from one contact sheet, rebuilds the calendar and the personal site in one go, then asks for approval in the Painel. Only new/changed files are processed. MEGA link stays only as the public reference.
+
+## TREND REELS (17/12, Vítor Hugo chose option B: all reels with trending Instagram songs, all styles)
+- scripts/reel_trend.py <src> <project> [dates] renders SILENT 1080x1920 edits cut to the song BPM from config/reels_plan.yml (style, song, artist, bpm, start, hook, images) → reports/<p>/reel/trend-<date>.mp4 + -cover.jpg. Styles: beatcut, reveal, details, split, whip, grid, swipe, series, zoomcut, mirror (+ hook text, end tag). Never same style or song twice in a row. Before/after needs "0 - render base"; parallax needs depth maps (not built yet).
+- Queue items in queue/social-week-90-reels.yml carry manual: true + song/artist/bpm/start/style. cron.php SKIPS manual items; the Painel modal shows download + copy caption + song + click-by-click scheduling in the Instagram app. notify.py pushes Sunday 18h / 2 days before.
+- Songs: pick from weekly trending lists (socialpilot/metricool/later), BPM from public sources; verify availability in app (business accounts lose some label songs → he picks a ↗ trending one). Old auto reels (*-reel*.mp4) of a project are deleted when trend reels replace them (build_painel sync_reels would re-schedule them otherwise).
+- New project: render its trend reels locally from the PC folder right after ingest (~20 s per reel).

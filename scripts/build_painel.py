@@ -287,7 +287,7 @@ def build(out):
                 "cover_url": f"{FILA}/{it['project']}/{it['type']}/{quote(it['cover'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(99)+chr(111)+chr(118)+chr(101)+chr(114)]}')}" if it.get("cover") else None,
                 "project_title": TITLES.get(it["project"], it["project"]), "caption": it.get("caption_en", ""),
                 "thumb": th, "status": st, "link": link, "note": errs.get(pkey, ""), "caption_pt": it.get("caption_pt", ""),
-                "full": [th] if (old and th) else [f"{FILA}/{it['project']}/{it['type']}/{quote(it['file'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(102)+chr(105)+chr(108)+chr(101)]}')}"], **story_info(it, out)})
+                "full": [th] if (old and th) else [f"{FILA}/{it['project']}/{it['type']}/{quote(it['file'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(102)+chr(105)+chr(108)+chr(101)]}')}"], **story_info(it, out), **({"manual": True, "song": it.get("song", ""), "artist": it.get("artist", ""), "bpm": it.get("bpm"), "start": it.get("start", ""), "style": it.get("style", "")} if it.get("manual") else {})})
     cal = [{"date": d, "items": sorted(v, key=lambda x: x["time"])} for d, v in sorted(days.items())]
 
     now = datetime.datetime.now(TZ)

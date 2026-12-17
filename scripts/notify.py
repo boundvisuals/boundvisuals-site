@@ -197,6 +197,20 @@ def publish_events(now):
                         "url": "/painel/"})
     except Exception:
         pass
+    # trend reels (published by Vítor Hugo with the song): Sunday 18h reminder + 2 days before any single one
+    try:
+        man = []
+        for f in glob.glob("queue/social-week-*.yml"):
+            for it in (y(f, []) or []):
+                if isinstance(it, dict) and it.get("manual") and it.get("type") == "reel":
+                    man.append((datetime.date.fromisoformat(str(it["date"])), it))
+        wk = sorted(d for d, _ in man if 0 <= (d - today).days <= 7)
+        if wk and (today.weekday() == 6 and now.hour >= 18 or (wk[0] - today).days <= 2):
+            out.append({"id": f"trend-reels-{wk[0]}", "title": f"{len(wk)} reel(s) com música para agendar",
+                        "body": "Painel → Calendário → abre o reel 🎵: descarregar vídeo, escolher a música indicada e agendar no Instagram (~1 min cada).",
+                        "url": "/painel/"})
+    except Exception:
+        pass
     # the host antivirus cleaned api.php and the robot restored it (flag written by server_run.sh)
     try:
         fl = os.path.expanduser("~/bv/api_healed.flag")

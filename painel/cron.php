@@ -101,6 +101,7 @@ $feedDone = false; $published = [];
 foreach ($items as $it) {
   $pk = $it['pkey'] ?? null; if (!$pk || isset($state[$pk]) || isset($delKeys[$it['key']])) continue;
   if (!in_array($it['status'] ?? '', ['approved', 'pending'], true) || !approved($it)) continue;
+  if (!empty($it['manual'])) continue;                                    // trend reels: Vítor Hugo adds the song and schedules them in the app
   $when = strtotime($it['date'] . ' ' . $it['time']);
   if ($when > $now) continue;
   try {

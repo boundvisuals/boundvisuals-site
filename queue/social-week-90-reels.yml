@@ -129,44 +129,74 @@
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
-  file: 10-moradias-sao-felix-da-marinha-reel.mp4
-  cover: 10-moradias-sao-felix-da-marinha-reel-cover.jpg
-  caption_en: A walk through 10 Moradias São Félix da Marinha.
-  caption_pt: Um passeio por 10 Moradias São Félix da Marinha.
+  file: trend-2026-12-19.mp4
+  cover: trend-2026-12-19-cover.jpg
+  caption_en: Ten houses in São Félix da Marinha, cut to the beat. 10 Moradias, São Félix da Marinha.
+  caption_pt: Dez moradias em São Félix da Marinha, ao ritmo da música. 10 Moradias, São Félix da Marinha.
   approved: false
+  manual: true
+  song: Human Nature
+  artist: Michael Jackson
+  bpm: 93
+  start: refrão ("If they say why, why…")
+  style: beatcut
 - date: '2026-12-21'
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
-  file: 10-moradias-sao-felix-da-marinha-reel-02.mp4
-  cover: 10-moradias-sao-felix-da-marinha-reel-02-cover.jpg
-  caption_en: 10 Moradias São Félix da Marinha (part 2)
-  caption_pt: 10 Moradias São Félix da Marinha (parte 2)
+  file: trend-2026-12-21.mp4
+  cover: trend-2026-12-21-cover.jpg
+  caption_en: Living room, bedroom or the second lounge? Tell me which one. 10 Moradias, São Félix da Marinha.
+  caption_pt: Sala, quarto ou a segunda sala? Diz-me qual escolhias. 10 Moradias, São Félix da Marinha.
   approved: false
+  manual: true
+  song: Summer Love
+  artist: Justin Timberlake
+  bpm: 96
+  start: refrão ("Summer love…")
+  style: split
 - date: '2026-12-23'
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
-  file: 10-moradias-sao-felix-da-marinha-reel-03.mp4
-  cover: 10-moradias-sao-felix-da-marinha-reel-03-cover.jpg
-  caption_en: 10 Moradias São Félix da Marinha (part 3)
-  caption_pt: 10 Moradias São Félix da Marinha (parte 3)
+  file: trend-2026-12-23.mp4
+  cover: trend-2026-12-23-cover.jpg
+  caption_en: From the street to the living room, the way you arrive home. 10 Moradias, São Félix da Marinha.
+  caption_pt: Da rua até à sala, como quem chega a casa. 10 Moradias, São Félix da Marinha.
   approved: false
+  manual: true
+  song: Driving Home for Christmas
+  artist: Chris Rea
+  bpm: 90
+  start: início do refrão ("I'm driving home for Christmas…")
+  style: whip
 - date: '2026-12-25'
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
-  file: 10-moradias-sao-felix-da-marinha-reel-04.mp4
-  cover: 10-moradias-sao-felix-da-marinha-reel-04-cover.jpg
-  caption_en: 10 Moradias São Félix da Marinha (part 4)
-  caption_pt: 10 Moradias São Félix da Marinha (parte 4)
+  file: trend-2026-12-25.mp4
+  cover: trend-2026-12-25-cover.jpg
+  caption_en: Start close, then step back and see the whole house. 10 Moradias, São Félix da Marinha.
+  caption_pt: Começa no pormenor e afasta-te até veres a casa inteira. 10 Moradias, São Félix da Marinha.
   approved: false
+  manual: true
+  song: Snowman (Slowed Down)
+  artist: Sia
+  bpm: 60
+  start: início ("Don't cry, snowman…")
+  style: reveal
 - date: '2026-12-27'
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
-  file: 10-moradias-sao-felix-da-marinha-reel-05.mp4
-  cover: 10-moradias-sao-felix-da-marinha-reel-05-cover.jpg
-  caption_en: 10 Moradias São Félix da Marinha (part 5)
-  caption_pt: 10 Moradias São Félix da Marinha (parte 5)
+  file: trend-2026-12-27.mp4
+  cover: trend-2026-12-27-cover.jpg
+  caption_en: 'Garden, pool, bedroom, bathroom: one project, every corner. 10 Moradias, São Félix da Marinha.'
+  caption_pt: 'Jardim, piscina, quarto, casa de banho: um projeto, cada canto. 10 Moradias, São Félix da Marinha.'
   approved: false
+  manual: true
+  song: December Magic
+  artist: Peaceful Reveries
+  bpm: 100
+  start: início
+  style: grid
