@@ -2,6 +2,28 @@
   "project": "10-moradias-sao-felix-da-marinha",
   "items": [
     {
+      "source": "root/ComfyUI_temp_cdunf_00001_.png",
+      "sha1": "a7622655219a0eaf200cf074499fafa3f7655957",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/ComfyUI_temp_cdunf_00001_.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 7665512,
+      "full_bytes": 7665512
+    },
+    {
       "source": "root/ComfyUI_temp_disgd_00001__0001.webp",
       "sha1": "f3693154ab89972d3bf1b443469ab5ca254b4f3b",
       "size": [
