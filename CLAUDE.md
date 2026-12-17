@@ -413,3 +413,9 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Automatizar sempre que possível, de preferência com ferramentas grátis. Nunca ficar lixo: limpar sempre. OK dado para apagar /novo e plugins desativados.
 - Relatórios: só o que falta. Valores de dinheiro e candidaturas pessoais NÃO entram neste repositório público.
 - 12/12 LIMPEZA AUTOMÁTICA (Vítor Hugo: "tem de apagar sempre o que não for necessário"): server_run.sh sincroniza bv-fila só com itens futuros + últimos 5 dias e apaga o resto (publicados há >5 dias, ou qualquer item >14 dias), ficheiros com >2 dias; o Painel mostra miniaturas nesses itens antigos. server_clean.sh (domingo ou config/clean_request.txt): cache, logs, git reflog+gc, PDFs antigos sem link. Relatório de tamanhos só de leitura: config/du_request.txt → scripts/server_du.sh → docs/server-du.txt. Resultado 12/12: public_html 7,4 → 6,2 GB. NOTA: o servidor usa a cópia anterior de server_run.sh na ronda seguinte ao push (.run.sh) — um pedido novo precisa de 2 rondas.
+
+## 17/12 — 10 Moradias São Félix da Marinha ingested
+- MEGA link received; 17 WebP finals (lossy, 1.4–4.3 bpp, 111 MB) → hand crops (config/crops.yml + story_crops.yml), 4 reels.
+- Calendar rebuilt from 18/12 with scripts/remix_add_project.py (new project alternates with the leftovers of SB/G2; from 07/01 only SFM is left, so it runs daily until 13/01). Everything from 18/12 unapproved; queue/approvals_reset.txt bumped.
+- FIX: build_painel.py apply now PRUNES store approvals older than queue/approvals_reset.txt (cron.php reads the store directly, so stale "feed|date|project" keys could have published re-planned days without Vítor's OK).
+- heavy.yml copy step no longer fails on empty story/reel folders.
