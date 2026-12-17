@@ -315,7 +315,10 @@ if (!empty($yt['refresh_token']) || !empty($yt['access_token'])) {
   $yst = rs("$store/youtube.json.php") ?? [];
   $cand = null;
   foreach ($items as $it) {
-    if ($it['type'] !== 'reel' || empty($state[$it['pkey']]['ig']) || isset($yst['done'][$it['pkey']])) continue;
+    if ($it['type'] !== 'reel' || isset($yst['done'][$it['pkey']]) || isset($delKeys[$it['key']])) continue;
+    if (!empty($it['manual'])) {                                            // trend reel: Vítor Hugo posts it on IG; YouTube gets the generated-music copy once approved + due
+      if (!approved($it) || strtotime($it['date'] . ' ' . $it['time']) > time()) continue;
+    } elseif (empty($state[$it['pkey']]['ig'])) continue;
     if (isset($yst['fail'][$it['pkey']]) && $yst['fail'][$it['pkey']] >= 3) continue;
     $cand = $it; break;
   }
@@ -332,6 +335,7 @@ if (!empty($yt['refresh_token']) || !empty($yt['access_token'])) {
       }
       $file = basename(parse_url($cand['full'][0], PHP_URL_PATH));
       $path = dirname(__DIR__) . "/bv-fila/{$cand['project']}/reel/" . rawurldecode($file);
+      if (!empty($cand['manual'])) $path = preg_replace('/\.mp4$/', '-yt.mp4', $path);
       if (!is_file($path)) throw new Exception("video file missing $path");
       $cap = trim(explode("\n", (string)($cand['caption'] ?? ''))[0]);
       $title = mb_substr($cap !== '' ? $cap : ($cand['project_title'] ?? 'Bound Visuals'), 0, 90) . ' #Shorts';

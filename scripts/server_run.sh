@@ -163,6 +163,14 @@ for f in glob.glob("queue/social-week-*.yml"):
         if expendable(d, f"{d}_{it['time']}_{it['type']}_{it['file']}"): continue
         for x in [it["file"], it.get("cover")]:
             if x: cp(f"reports/{it['project']}/{it['type']}/{x}", f"{D}/{it['project']}/{it['type']}/{x}"); keep.add(f"{it['project']}/{it['type']}/{x}")
+        if it.get("manual") and it["type"] == "reel":       # trend reel: YouTube copy with its own generated music (video stream-copied)
+            a = f"reports/{it['project']}/reel/{it['file'][:-4]}.m4a"; v = f"{D}/{it['project']}/reel/{it['file']}"
+            y = f"{D}/{it['project']}/reel/{it['file'][:-4]}-yt.mp4"
+            if os.path.exists(a) and os.path.exists(v):
+                if not os.path.exists(y) or os.path.getmtime(y) < max(os.path.getmtime(a), os.path.getmtime(v)):
+                    ff = shutil.which("ffmpeg") or os.path.expanduser("~/bv/env/bin/ffmpeg")
+                    os.system(f'"{ff}" -y -loglevel error -threads 2 -i "{v}" -i "{a}" -map 0:v -map 1:a -c copy -shortest -movflags +faststart "{y}.tmp.mp4" && mv "{y}.tmp.mp4" "{y}"')
+                if os.path.exists(y): keep.add(os.path.relpath(y, D))
 # prune: files of known projects that no remaining item needs (and are older than 2 days, so nothing in flight is touched)
 freed = 0
 for pr in projects:

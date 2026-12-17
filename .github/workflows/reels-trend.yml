@@ -24,7 +24,7 @@ jobs:
             ONLY_CACHE=1 bash scripts/server_ingest.sh "$pid" || { echo "FAILED download $pid"; continue; }
             if [ -n "$DATES" ]; then d="$DATES"; else
               d=$(python3 -c "import yaml,os,sys;print(' '.join(str(r['date']) for r in yaml.safe_load(open('config/reels_plan.yml'))['reels'] if r['project']==sys.argv[1] and not os.path.exists(f'reports/{sys.argv[1]}/reel/trend-{r[\"date\"]}.mp4')))" "$pid"); fi
-            [ -n "$d" ] && python3 scripts/reel_trend.py "$B/src/$pid" "$pid" $d
+            [ -n "$d" ] && python3 scripts/reel_trend.py "$B/src/$pid" "$pid" $d && python3 scripts/reel_music.py "$pid" $d
           done
       - name: Save
         run: |
