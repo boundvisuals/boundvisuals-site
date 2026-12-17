@@ -46,12 +46,27 @@
     School Building, Switzerland.'
 - date: '2026-12-18'
   time: '19:00'
+  project: 10-moradias-sao-felix-da-marinha
+  slides:
+  - root_cam01_v1_edit_0001-01.jpg
+  caption_en: A deck, a small pool and a summer afternoon in the garden. 10 Moradias, São Félix da Marinha.
+  caption_pt: Um deck, uma piscina pequena e uma tarde de verão no jardim. 10 Moradias, São Félix da Marinha.
+  approved: false
+  caption_li: 'Ten houses in São Félix da Marinha, and this is the view I chose to open the project.
+
+    Hard summer sun, a full garden and someone resting on the deck.
+
+    I wanted the first image to show how the house is lived, not just how it looks.
+
+    10 Moradias, São Félix da Marinha.'
+- date: '2026-12-19'
+  time: '19:00'
   project: apartamentos-gondomar-2
   slides:
   - 13_-_Interior_6_13-interior6_edit_0001-01.jpg
   caption_en: Timber slats frame the view from the hall to the kitchen and the window. Apartamentos Gondomar 2.
   caption_pt: Ripas de madeira enquadram a vista do hall para a cozinha e a janela. Apartamentos Gondomar 2.
-  approved: true
+  approved: false
   caption_li: 'I used the timber slats as a frame inside the frame.
 
     From the hall you see the kitchen, then the window, in layers.
@@ -59,48 +74,35 @@
     Depth like this makes an apartment feel larger without changing a single wall.
 
     Apartamentos Gondomar 2.'
-- date: '2026-12-19'
+- date: '2026-12-20'
+  time: '19:00'
+  project: 10-moradias-sao-felix-da-marinha
+  slides:
+  - root_cam17-quarto_v1_edit_0001-01.jpg
+  - root_cam17-quarto_v1_edit_0001-02.jpg
+  - root_cam17-quarto_v1_edit_0001-03-full.jpg
+  caption_en: Morning coffee on the bed, with the sea behind the curtains. 10 Moradias, São Félix da Marinha.
+  caption_pt: Café da manhã na cama, com o mar por trás das cortinas. 10 Moradias, São Félix da Marinha.
+  approved: false
+  caption_li: 'With the sea in the window, the window had to be the protagonist.
+
+    Sheer curtains, soft light and a quiet morning coffee.
+
+    Everything else in the room stays white and calm, so the view does the work.
+
+    10 Moradias, São Félix da Marinha.'
+- date: '2026-12-21'
   time: '19:00'
   project: school-building
   slides:
   - Renders_finais_11-exterior9_edit_0001-01.jpg
   caption_en: 'The view from a neighbour''s balcony: the school, the crossing and the town waking up. School Building, Switzerland.'
   caption_pt: 'A vista da varanda de um vizinho: a escola, a passadeira e a cidade a acordar. School Building, Suíça.'
-  approved: true
+  approved: false
   caption_li: 'I wanted one image from the neighbours'' point of view.
 
     From a balcony across the street you see the school, the crossing and the town waking up.
 
     A public building should be shown the way the public will see it.
-
-    School Building, Switzerland.'
-- date: '2026-12-20'
-  time: '19:00'
-  project: apartamentos-gondomar-2
-  slides:
-  - 12_-_Interior_5_12-interior5_0001-01.jpg
-  caption_en: Dining table, shelves and the living room beyond. Apartamentos Gondomar 2.
-  caption_pt: Mesa de jantar, estantes e a sala logo a seguir. Apartamentos Gondomar 2.
-  approved: true
-  caption_li: 'Dining table in front, shelves to the side, living room beyond.
-
-    I lined the three up so one image explains how the whole social area works.
-
-    Clear spatial reading first, mood second.
-
-    Apartamentos Gondomar 2.'
-- date: '2026-12-21'
-  time: '19:00'
-  project: school-building
-  slides:
-  - Renders_finais_7-exterior4_edit_0001-01.jpg
-  caption_en: Timber eaves, a long ramp and pupils on the steps between classes. School Building, Switzerland.
-  caption_pt: Beirados em madeira, uma rampa comprida e alunos nos degraus entre aulas. School Building, Suíça.
-  approved: true
-  caption_li: 'Timber eaves, a long ramp and pupils on the steps between classes.
-
-    I picked the break because that is when circulation spaces show their value.
-
-    A ramp is only a ramp until people use it as a place to meet.
 
     School Building, Switzerland.'

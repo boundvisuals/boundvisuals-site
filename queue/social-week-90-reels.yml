@@ -125,7 +125,16 @@
   caption_en: 'A walk through Apartamentos Gondomar 2: facade, living room and bedroom.'
   caption_pt: 'Um passeio por Apartamentos Gondomar 2: fachada, sala e quarto.'
   approved: true
-- date: '2026-12-11'
+- date: '2026-12-19'
+  time: '12:30'
+  type: reel
+  project: 10-moradias-sao-felix-da-marinha
+  file: 10-moradias-sao-felix-da-marinha-reel.mp4
+  cover: 10-moradias-sao-felix-da-marinha-reel-cover.jpg
+  caption_en: A walk through 10 Moradias São Félix da Marinha.
+  caption_pt: Um passeio por 10 Moradias São Félix da Marinha.
+  approved: false
+- date: '2026-12-21'
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
@@ -134,7 +143,7 @@
   caption_en: 10 Moradias São Félix da Marinha (part 2)
   caption_pt: 10 Moradias São Félix da Marinha (parte 2)
   approved: false
-- date: '2026-12-13'
+- date: '2026-12-23'
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
@@ -143,7 +152,7 @@
   caption_en: 10 Moradias São Félix da Marinha (part 3)
   caption_pt: 10 Moradias São Félix da Marinha (parte 3)
   approved: false
-- date: '2026-12-15'
+- date: '2026-12-25'
   time: '12:30'
   type: reel
   project: 10-moradias-sao-felix-da-marinha
@@ -151,13 +160,4 @@
   cover: 10-moradias-sao-felix-da-marinha-reel-04-cover.jpg
   caption_en: 10 Moradias São Félix da Marinha (part 4)
   caption_pt: 10 Moradias São Félix da Marinha (parte 4)
-  approved: false
-- date: '2026-12-17'
-  time: '12:30'
-  type: reel
-  project: 10-moradias-sao-felix-da-marinha
-  file: 10-moradias-sao-felix-da-marinha-reel.mp4
-  cover: 10-moradias-sao-felix-da-marinha-reel-cover.jpg
-  caption_en: 10 Moradias São Félix da Marinha
-  caption_pt: 10 Moradias São Félix da Marinha
   approved: false
