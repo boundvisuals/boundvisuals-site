@@ -225,10 +225,11 @@ function bvgt_box($post) {
 			<button type="button" class="button" id="bvgt-clear">Limpar tudo</button>
 			<span id="bvgt-count" style="margin-left:10px;color:#555"></span>
 		</p>
-		<p style="margin:12px 0 4px"><b>Vídeos como miniatura</b> (em loop, sem som e sem controlos)
+		<p style="margin:0 0 4px"><b>Imagens</b></p>
+		<div id="bvgt-grid" style="display:flex;flex-wrap:wrap;gap:6px;max-height:420px;overflow:auto"></div>
+		<p style="margin:16px 0 4px"><b>Vídeos como miniatura</b> (em loop, sem som e sem controlos)
 			<button type="button" class="button" id="bvgt-pickv" style="margin-left:8px">Escolher vídeos…</button></p>
 		<div id="bvgt-vgrid" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
-		<div id="bvgt-grid" style="display:flex;flex-wrap:wrap;gap:6px;max-height:420px;overflow:auto"></div>
 		<input type="hidden" name="bvgt_imgs" id="bvgt-imgs" value="<?php echo esc_attr(implode(',', $manual)); ?>">
 		<input type="hidden" name="bvgt_vids" id="bvgt-vids" value="<?php echo esc_attr(implode(',', $vids)); ?>">
 		<input type="hidden" name="bvgt_excl" id="bvgt-excl" value="<?php echo esc_attr(implode(',', $excl)); ?>">
