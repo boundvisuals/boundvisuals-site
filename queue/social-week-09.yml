@@ -138,23 +138,23 @@
   time: '12:00'
   type: story
   project: school-building
+  file: motion-Renders_finais_11-exterior9_edit_0001.mp4
+  approved: false
+  cover: motion-Renders_finais_11-exterior9_edit_0001.jpg
+- date: '2027-01-02'
+  time: '15:00'
+  type: story
+  project: school-building
   file: motion-Renders_finais_12-interior1_edit_0001.mp4
   approved: false
   cover: motion-Renders_finais_12-interior1_edit_0001.jpg
 - date: '2027-01-02'
-  time: '15:00'
+  time: '17:30'
   type: story
   project: school-building
   file: motion-Renders_finais_12-interior2_edit_0001.mp4
   approved: false
   cover: motion-Renders_finais_12-interior2_edit_0001.jpg
-- date: '2027-01-02'
-  time: '17:30'
-  type: story
-  project: school-building
-  file: motion-Renders_finais_11-exterior9_edit_0001.mp4
-  approved: false
-  cover: motion-Renders_finais_11-exterior9_edit_0001.jpg
 - date: '2027-01-02'
   time: '20:30'
   type: story
