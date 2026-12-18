@@ -77,7 +77,9 @@ function bvgt_sync(int $pid): array {
 	$busy = true;
 	$want  = bvgt_effective($pid);
 	$have  = bvgt_twins($pid);
-	$status = $p->post_status === 'publish' ? 'publish' : 'draft';
+	$status = ($p->post_status === 'publish' && get_post_meta($pid, '_bv_twin_draft', true) !== '1') ? 'publish' : 'draft';
+	$qode = [];   // same Stockholm portfolio options as the project page (not the SEO ones), so tiles behave like the hand-made ones
+	foreach (get_post_meta($pid) as $k => $v) if (strpos($k, 'qode_') === 0 && strpos($k, 'qode_seo_') !== 0 && isset($v[0])) $qode[$k] = maybe_unserialize($v[0]);
 	$link  = get_permalink($pid);
 	$terms = wp_get_object_terms($pid, BVGT_TAX, ['fields' => 'ids']);
 	if (is_wp_error($terms)) $terms = [];
@@ -86,7 +88,7 @@ function bvgt_sync(int $pid): array {
 		if (!in_array($img, $want, true)) { wp_delete_post($tid, true); $res['removed']++; unset($have[$img]); }
 	}
 	foreach ($want as $img) {
-		$meta = ['_thumbnail_id' => $img, '_links_to' => $link, '_links_to_type' => '302', '_links_to_target' => 'none',
+		$meta = $qode + ['_thumbnail_id' => $img, '_links_to' => $link, '_wp_page_template' => 'default',
 			'_bv_twin_of' => $pid, '_bv_twin_img' => $img, '_seopress_robots_index' => 'yes'];
 		if (isset($have[$img])) {
 			$tid = $have[$img];
@@ -272,6 +274,7 @@ add_action('rest_api_init', function () {
 		if ($r->get_param('auto') !== null) update_post_meta($id, '_bv_twin_auto', $r['auto'] ? '1' : '0');
 		if ($r->get_param('imgs') !== null) update_post_meta($id, '_bv_twin_imgs', implode(',', bvgt_ids(implode(',', (array) $r['imgs']))));
 		if ($r->get_param('excl') !== null) update_post_meta($id, '_bv_twin_excl', implode(',', bvgt_ids(implode(',', (array) $r['excl']))));
+		if ($r->get_param('draft') !== null) update_post_meta($id, '_bv_twin_draft', $r['draft'] ? '1' : '0');
 		if ($r->get_param('dry')) return ['would_make' => count(bvgt_effective($id)), 'have' => count(bvgt_twins($id))];
 		return bvgt_sync($id);
 	}]);
