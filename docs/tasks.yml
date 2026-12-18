@@ -317,3 +317,7 @@
   title: "Limpeza permanente: nunca ficar lixo (temporários, caches, versões velhas)"
   detail: "12/12 FEITO: /novo e plugins apagados por ele; o servidor passou a apagar sozinho, a cada ronda, as cópias de bv-fila já publicadas há mais de 5 dias (libertou 1,2 GB: public_html 7,4 → 6,2 GB), limpa o lixo do git ao domingo e apagou os PDFs antigos de novembro. Pedidos manuais: config/clean_request.txt (limpeza) e config/du_request.txt (relatório de tamanhos → docs/server-du.txt). 14/12: apagadas as cópias de 8/12 em vitorhugo/files (410 MB; os originais ficam em painel/files)."
   done: true
+- id: c-ratiorec-site
+  owner: claude
+  title: "RatioRec Studio (app de gravação de ecrã do Vítor Hugo): case study no site do Vítor Hugo, com toda a explicação"
+  detail: "18/12: app Windows (Go, sem bibliotecas, usa o FFmpeg do utilizador): grava o ecrã em qualquer ratio (9:16, 16:9, 1:1, 4:5, 4:3, 21:9), resolução até 4K, anotações ao vivo, áudio do microfone + sistema. Pasta no PC: C:\\MEGA\\MATERIAL TECNICO\\AI\\SCRIPTS (BY VITOR HUGO)\\RatioRec-Studio-v0.6-Windows-x64 (LEIA-ME, TESTES, código-fonte lidos). Falta: ecrãs/vídeo da app em uso, decisões sobre download e créditos (perguntadas 18/12)."
