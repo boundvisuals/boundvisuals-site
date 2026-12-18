@@ -102,64 +102,64 @@
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2026-12-18-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-18'
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: palette-root_ComfyUI_temp_cdunf_00001_.jpg
-  approved: false
+  approved: true
 - date: '2026-12-18'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: root_ComfyUI_temp_cdunf_00001_-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-18'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: root_ComfyUI_temp_disgd_00001__0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-18'
   time: '20:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2026-12-18-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-19'
   time: '10:00'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-19-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-19'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: 15_-_Interior_8_15-interior8_edit_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-19'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 16_-_Interior_9_16-interior9_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-19'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: palette-17_-_Interior_10_17-interior10_0001.jpg
-  approved: false
+  approved: true
 - date: '2026-12-19'
   time: '20:30'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-19-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-20'
   time: '10:00'
   type: story

@@ -86,7 +86,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam02-WC_v1_edit_0001-s00.jpg
+  file: root_cam02-WC_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-24'
   time: '20:30'
@@ -150,7 +150,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam02-WC_v1_edit_0001-s01.jpg
+  file: root_cam07_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-26'
   time: '20:30'
@@ -170,19 +170,19 @@
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
-  file: 18_-_Interior_11_18-interior11_edit_0001-s00.jpg
+  file: palette-19_-_Interior_12_19-interior12_0001.jpg
   approved: false
 - date: '2026-12-27'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
-  file: 1_-_Exterior1_1-exterior1_edit_0001-s00.jpg
+  file: 1_-_Exterior1_1-exterior1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-27'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
-  file: palette-19_-_Interior_12_19-interior12_0001.jpg
+  file: 2_-_Exterior2_2-exterior2_4SeedVR2Upscale-s02.jpg
   approved: false
 - date: '2026-12-27'
   time: '20:30'
@@ -208,13 +208,13 @@
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam07_v1_edit_0001-s00.jpg
+  file: root_cam120000_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-28'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam120000_v1_edit_0001-s00.jpg
+  file: root_cam14frente2_v2_edit_0001-s00.jpg
   approved: false
 - date: '2026-12-28'
   time: '20:30'
