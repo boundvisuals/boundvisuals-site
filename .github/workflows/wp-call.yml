@@ -1,0 +1,32 @@
+name: wp-call
+# Generic authenticated call to the site's REST API as claude-robot (Editor). Output -> reports/wp/call.txt (no secrets printed).
+on:
+  workflow_dispatch:
+    inputs:
+      method: { description: "GET or POST", default: GET }
+      path: { description: "path after /wp-json/, e.g. bv/v1/twins-list", default: "bv/v1/twins-list" }
+      body: { description: "JSON body for POST", default: "{}" }
+permissions:
+  contents: write
+jobs:
+  call:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+          M: ${{ inputs.method }}
+          PATH_: ${{ inputs.path }}
+          BODY: ${{ inputs.body }}
+        run: |
+          mkdir -p reports/wp
+          U="https://www.boundvisuals.com/wp-json/$PATH_"
+          if [ "$M" = POST ]; then
+            curl -s -m 280 -w "\nHTTP %{http_code}\n" -X POST -u "$WP_USER:$WP_APP_PASS" -H 'Content-Type: application/json' --data "$BODY" "$U" > reports/wp/call.txt 2>&1
+          else
+            curl -s -m 120 -w "\nHTTP %{http_code}\n" -u "$WP_USER:$WP_APP_PASS" "$U" > reports/wp/call.txt 2>&1
+          fi
+          head -c 60000 reports/wp/call.txt
+          git config user.name "bv-robot"; git config user.email "robot@boundvisuals.com"
+          git add reports && git commit -qm "Report: wp-call [skip ci]" && (git pull --rebase -q && git push) || true
