@@ -263,7 +263,7 @@ add_action('rest_api_init', function () {
 		foreach (get_posts(['post_type' => BVGT_PT, 'post_status' => 'any', 'numberposts' => -1, 'suppress_filters' => true]) as $p) {
 			$out[] = ['id' => $p->ID, 'status' => $p->post_status, 'title' => $p->post_title, 'slug' => $p->post_name,
 				'links_to' => get_post_meta($p->ID, '_links_to', true), 'thumb' => (int) get_post_meta($p->ID, '_thumbnail_id', true),
-				'gen' => (int) get_post_meta($p->ID, '_bv_twin_of', true), 'elementor' => (bool) get_post_meta($p->ID, '_elementor_data', true)];
+				'gen' => (int) get_post_meta($p->ID, '_bv_twin_of', true), 'vid' => (string) get_post_meta($p->ID, 'pfv_featured_video_uploading', true), 'elementor' => (bool) get_post_meta($p->ID, '_elementor_data', true)];
 		}
 		return $out;
 	}]);
