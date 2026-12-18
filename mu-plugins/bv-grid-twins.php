@@ -58,6 +58,11 @@ function bvgt_effective(int $pid): array {
 	return array_values(array_filter($list, 'bvgt_is_image'));
 }
 
+/** Videos picked for tiles (looping, muted, no controls). */
+function bvgt_effective_vids(int $pid): array {
+	return array_values(array_filter(bvgt_ids((string) get_post_meta($pid, '_bv_twin_vids', true)), fn($i) => $i > 0 && get_post_type($i) === 'attachment' && wp_attachment_is('video', $i)));
+}
+
 function bvgt_twins(int $pid): array { // img id => twin post id
 	$ids = get_posts(['post_type' => BVGT_PT, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids',
 		'meta_key' => '_bv_twin_of', 'meta_value' => $pid, 'suppress_filters' => true]);
@@ -75,8 +80,12 @@ function bvgt_sync(int $pid): array {
 	$p = get_post($pid);
 	if (!$p || $p->post_type !== BVGT_PT || bvgt_is_twin($pid)) return $res;
 	$busy = true;
-	$want  = bvgt_effective($pid);
+	$imgs  = bvgt_effective($pid);
+	$vids  = bvgt_effective_vids($pid);
+	$want  = array_merge($imgs, $vids);
 	$have  = bvgt_twins($pid);
+	$poster = (int) get_post_thumbnail_id($pid);
+	if (!$poster && $imgs) $poster = $imgs[0];
 	$status = ($p->post_status === 'publish' && get_post_meta($pid, '_bv_twin_draft', true) !== '1') ? 'publish' : 'draft';
 	$qode = [];   // same Stockholm portfolio options as the project page (not the SEO ones), so tiles behave like the hand-made ones
 	foreach (get_post_meta($pid) as $k => $v) if (strpos($k, 'qode_') === 0 && strpos($k, 'qode_seo_') !== 0 && isset($v[0])) $qode[$k] = maybe_unserialize($v[0]);
@@ -88,7 +97,8 @@ function bvgt_sync(int $pid): array {
 		if (!in_array($img, $want, true)) { wp_delete_post($tid, true); $res['removed']++; unset($have[$img]); }
 	}
 	foreach ($want as $img) {
-		$meta = $qode + ['_thumbnail_id' => $img, '_links_to' => $link, '_wp_page_template' => 'default',
+		$isv = in_array($img, $vids, true);
+		$meta = $qode + ['_thumbnail_id' => $isv ? $poster : $img, '_bv_twin_video' => $isv ? $img : '', '_links_to' => $link, '_wp_page_template' => 'default',
 			'_bv_twin_of' => $pid, '_bv_twin_img' => $img, '_seopress_robots_index' => 'yes'];
 		if (isset($have[$img])) {
 			$tid = $have[$img];
@@ -119,9 +129,10 @@ add_action('save_post_' . BVGT_PT, function ($pid, $post) {
 		update_post_meta($pid, '_bv_twin_auto', !empty($_POST['bvgt_auto']) ? '1' : '0');
 		update_post_meta($pid, '_bv_twin_imgs', implode(',', bvgt_ids((string) ($_POST['bvgt_imgs'] ?? ''))));
 		update_post_meta($pid, '_bv_twin_excl', implode(',', bvgt_ids((string) ($_POST['bvgt_excl'] ?? ''))));
+		update_post_meta($pid, '_bv_twin_vids', implode(',', bvgt_ids((string) ($_POST['bvgt_vids'] ?? ''))));
 	}
 	if ($post->post_status === 'auto-draft') return;
-	if (get_post_meta($pid, '_bv_twin_auto', true) === '1' || get_post_meta($pid, '_bv_twin_imgs', true) || bvgt_twins($pid)) bvgt_sync($pid);
+	if (get_post_meta($pid, '_bv_twin_auto', true) === '1' || get_post_meta($pid, '_bv_twin_imgs', true) || get_post_meta($pid, '_bv_twin_vids', true) || bvgt_twins($pid)) bvgt_sync($pid);
 }, 30, 2);
 
 add_action('elementor/editor/after_save', function ($pid) { // images changed in Elementor
@@ -136,6 +147,24 @@ add_action('before_delete_post', function ($pid) {
 	if (get_post_type($pid) !== BVGT_PT || bvgt_is_twin($pid)) return;
 	foreach (bvgt_twins($pid) as $t) wp_delete_post($t, true);
 });
+
+/* ---------- front end: a video tile shows a looping, muted, controls-free video instead of the image ---------- */
+
+add_filter('post_thumbnail_html', function ($html, $post_id) {
+	if (get_post_type($post_id) !== BVGT_PT) return $html;
+	$vid = (int) get_post_meta($post_id, '_bv_twin_video', true);
+	if (!$vid) return $html;
+	$src = wp_get_attachment_url($vid);
+	if (!$src) return $html;
+	$m = wp_get_attachment_metadata($vid);
+	$w = !empty($m['width']) ? (int) $m['width'] : 0;
+	$h = !empty($m['height']) ? (int) $m['height'] : 0;
+	$poster = get_the_post_thumbnail_url($post_id, 'full');
+	return '<video class="bvgt-video wp-post-video" src="' . esc_url($src) . '"' . ($poster ? ' poster="' . esc_url($poster) . '"' : '')
+		. ($w && $h ? ' width="' . $w . '" height="' . $h . '"' : '')
+		. ' autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"'
+		. ' style="display:block;width:100%;height:auto;pointer-events:none"></video>';
+}, 20, 2);
 
 /* ---------- admin: keep generated tiles out of the normal list ---------- */
 
@@ -176,6 +205,9 @@ function bvgt_box($post) {
 	$manual = bvgt_ids((string) get_post_meta($pid, '_bv_twin_imgs', true));
 	$excl = bvgt_ids((string) get_post_meta($pid, '_bv_twin_excl', true));
 	$page = bvgt_page_images($pid);
+	$vids = bvgt_ids((string) get_post_meta($pid, '_bv_twin_vids', true));
+	$vnames = [];
+	foreach ($vids as $v) $vnames[$v] = wp_basename((string) get_attached_file($v));
 	$thumbs = [];
 	foreach (array_unique(array_merge($page, $manual, $excl)) as $i) $thumbs[$i] = bvgt_thumb($i);
 	$made = count(bvgt_twins($pid));
@@ -193,14 +225,37 @@ function bvgt_box($post) {
 			<button type="button" class="button" id="bvgt-clear">Limpar tudo</button>
 			<span id="bvgt-count" style="margin-left:10px;color:#555"></span>
 		</p>
+		<p style="margin:12px 0 4px"><b>Vídeos como miniatura</b> (em loop, sem som e sem controlos)
+			<button type="button" class="button" id="bvgt-pickv" style="margin-left:8px">Escolher vídeos…</button></p>
+		<div id="bvgt-vgrid" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
 		<div id="bvgt-grid" style="display:flex;flex-wrap:wrap;gap:6px;max-height:420px;overflow:auto"></div>
 		<input type="hidden" name="bvgt_imgs" id="bvgt-imgs" value="<?php echo esc_attr(implode(',', $manual)); ?>">
+		<input type="hidden" name="bvgt_vids" id="bvgt-vids" value="<?php echo esc_attr(implode(',', $vids)); ?>">
 		<input type="hidden" name="bvgt_excl" id="bvgt-excl" value="<?php echo esc_attr(implode(',', $excl)); ?>">
 		<p class="description">Para tirar uma miniatura, clica no ×. Para desfazer tudo, "Limpar tudo" (desliga o automático e remove as miniaturas ao Atualizar).</p>
 	</div>
 	<script>
 	jQuery(function ($) {
 		var T = <?php echo wp_json_encode($thumbs); ?>, P = <?php echo wp_json_encode(array_map('intval', $page)); ?>;
+		var V = <?php echo wp_json_encode((object) $vnames); ?>, vid = $('#bvgt-vids').val() ? $('#bvgt-vids').val().split(',').map(Number) : [];
+		function renderV() {
+			var g = $('#bvgt-vgrid').empty();
+			vid.forEach(function (i) {
+				var d = $('<div style="position:relative;padding:8px 26px 8px 10px;background:#eee;font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>').text('▶ ' + (V[i] || ('#' + i)));
+				$('<a href="#" title="Tirar" style="position:absolute;top:0;right:0;background:#000c;color:#fff;width:20px;height:100%;text-align:center;text-decoration:none">×</a>')
+					.on('click', function (e) { e.preventDefault(); vid = vid.filter(function (x) { return x !== i; }); $('#bvgt-vids').val(vid.join(',')); renderV(); render(); }).appendTo(d);
+				g.append(d);
+			});
+		}
+		$('#bvgt-pickv').on('click', function (e) {
+			e.preventDefault();
+			var f = wp.media({ title: 'Escolher vídeos para a grelha', multiple: 'add', library: { type: 'video' }, button: { text: 'Usar estes' } });
+			f.on('select', function () {
+				f.state().get('selection').each(function (a) { V[a.id] = a.attributes.filename || a.attributes.title; if (vid.indexOf(a.id) < 0) vid.push(a.id); });
+				$('#bvgt-vids').val(vid.join(',')); renderV(); render();
+			});
+			f.open();
+		});
 		var man = $('#bvgt-imgs').val() ? $('#bvgt-imgs').val().split(',').map(Number) : [];
 		var exc = $('#bvgt-excl').val() ? $('#bvgt-excl').val().split(',').map(Number) : [];
 		function eff() {
@@ -217,11 +272,11 @@ function bvgt_box($post) {
 					.on('click', function (e) { e.preventDefault(); man = man.filter(function (x) { return x !== i; }); if (exc.indexOf(i) < 0) exc.push(i); sync(); }).appendTo(d);
 				g.append(d);
 			});
-			$('#bvgt-count').text(list.length + ' miniatura(s) a criar');
+			$('#bvgt-count').text((list.length + vid.length) + ' miniatura(s) a criar (' + vid.length + ' vídeo(s))');
 		}
 		function sync() { $('#bvgt-imgs').val(man.join(',')); $('#bvgt-excl').val(exc.join(',')); render(); }
 		$('#bvgt-auto').on('change', sync);
-		$('#bvgt-clear').on('click', function () { man = []; exc = []; $('#bvgt-auto').prop('checked', false); sync(); });
+		$('#bvgt-clear').on('click', function () { man = []; exc = []; vid = []; $('#bvgt-vids').val(''); renderV(); $('#bvgt-auto').prop('checked', false); sync(); });
 		$('#bvgt-pick').on('click', function (e) {
 			e.preventDefault();
 			var f = wp.media({ title: 'Escolher imagens para a grelha', multiple: 'add', library: { type: 'image' }, button: { text: 'Usar estas' } });
@@ -235,7 +290,7 @@ function bvgt_box($post) {
 			});
 			f.open();
 		});
-		sync();
+		renderV(); sync();
 	});
 	</script>
 	<?php
@@ -267,12 +322,16 @@ add_action('rest_api_init', function () {
 		}
 		return $out;
 	}]);
+	register_rest_route('bv/v1', '/twin-render', ['methods' => 'GET', 'permission_callback' => $perm, 'callback' => function ($r) {
+		return ['html' => get_the_post_thumbnail((int) $r['id'], 'full')];
+	}]);
 	register_rest_route('bv/v1', '/twins-set', ['methods' => 'POST', 'permission_callback' => $perm, 'callback' => function ($r) {
 		$id = (int) $r['id'];
 		$p = get_post($id);
 		if (!$p || $p->post_type !== BVGT_PT || bvgt_is_twin($id)) return new WP_Error('bad', 'not a project page', ['status' => 400]);
 		if ($r->get_param('auto') !== null) update_post_meta($id, '_bv_twin_auto', $r['auto'] ? '1' : '0');
 		if ($r->get_param('imgs') !== null) update_post_meta($id, '_bv_twin_imgs', implode(',', bvgt_ids(implode(',', (array) $r['imgs']))));
+		if ($r->get_param('vids') !== null) update_post_meta($id, '_bv_twin_vids', implode(',', bvgt_ids(implode(',', (array) $r['vids']))));
 		if ($r->get_param('excl') !== null) update_post_meta($id, '_bv_twin_excl', implode(',', bvgt_ids(implode(',', (array) $r['excl']))));
 		if ($r->get_param('draft') !== null) update_post_meta($id, '_bv_twin_draft', $r['draft'] ? '1' : '0');
 		if ($r->get_param('dry')) return ['would_make' => count(bvgt_effective($id)), 'have' => count(bvgt_twins($id))];
