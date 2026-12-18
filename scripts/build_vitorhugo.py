@@ -292,9 +292,16 @@ def web_reel(pid):
 
 import re as _re
 STUDIES = _re.findall(r"^## (#\d{3}) · ([^(\n]+)", open("docs/daily-study-briefings.md", encoding="utf-8").read(), _re.M)[:8] if os.path.exists("docs/daily-study-briefings.md") else []
+try:
+    BV_TILES = (yaml.safe_load(open("config/bv_tiles.yml")) or {}).get("projects") or {}
+except Exception:
+    BV_TILES = {}
 PROJ = []
 for p in reg:
     prev = [x for x in sorted(glob.glob(f"reports/{p['id']}/preview/*.jpg")) if not os.path.basename(x).startswith("2026_-_FINAIS")]
+    _bvt = (BV_TILES.get(p["id"]) or None)   # tiles chosen on boundvisuals.com (config/bv_tiles.yml, read from the BV grid 18/12)
+    if _bvt:
+        prev = [x for x in prev if pathlib.Path(x).stem in _bvt] or prev
     if not prev:
         continue
     prev.sort(key=lambda x: (CROPORDER.index(pathlib.Path(x).stem) if pathlib.Path(x).stem in CROPORDER else 999, x))
