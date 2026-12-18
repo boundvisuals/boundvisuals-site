@@ -42,19 +42,19 @@
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
-  file: palette-3_-_Exterior3_3-exterior3_edit_0001.jpg
+  file: 3_-_Exterior3_3-exterior3_edit_0001-s02.jpg
   approved: false
 - date: '2027-01-06'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
-  file: 3_-_Exterior3_3-exterior3_edit_0001-s02.jpg
+  file: 5_-_Exterior5_5-exterior5_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-06'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
-  file: 5_-_Exterior5_5-exterior5_edit_0001-s00.jpg
+  file: palette-3_-_Exterior3_3-exterior3_edit_0001.jpg
   approved: false
 - date: '2027-01-06'
   time: '20:30'
