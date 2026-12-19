@@ -1,19 +1,19 @@
-# Kit — Senior AI Content Producer - Foto, Video, Motion (m/w/d) · Rosental Organics GmbH
+# Kit — Freelance Brand Designer – AI Training · Humansignal
 _Gerado automaticamente pelo robô (modelo). Lê o anúncio e ajusta 2–3 frases antes de enviar._
 
-**Anúncio:** https://www.arbeitnow.com/jobs/companies/rosental-organics-gmbh/senior-ai-content-producer-foto-video-motion-berlin-331792
-**Onde:** Berlin, Berlin, Deutschland · **Fonte:** Arbeitnow (EU)
+**Anúncio:** https://www.arbeitnow.com/jobs/companies/humansignal/freelance-brand-designer-ai-training-468142
+**Onde:**  · **Fonte:** Arbeitnow (EU)
 
 ## O que enviar
 - Portfólio: **AI for Image & Video** → https://www.boundvisuals.com/vitorhugo/files/Portfolio_AI_light.pdf (versão leve para email; HQ: …/files/Portfolio_AI.pdf)
 - CV curto: https://www.boundvisuals.com/vitorhugo/files/CV_Vitor_Hugo_Short.pdf
 - Site: https://www.boundvisuals.com/vitorhugo/
-- Follow-up: **28/11** (7 dias depois de enviar)
+- Follow-up: **26/12** (7 dias depois de enviar)
 
 ## Carta (EN)
-Hi Rosental Organics GmbH team,
+Hi Humansignal team,
 
-I'm Vítor Hugo, a 3D artist and AI image & video specialist based in Portugal. I saw your opening for **Senior AI Content Producer - Foto, Video, Motion (m/w/d)** and it matches what I do every day: AI image and video production (ComfyUI, Seedance, Kling, Veo, Nano Banana) on top of a solid 3D base.
+I'm Vítor Hugo, a 3D artist and AI image & video specialist based in Portugal. I saw your opening for **Freelance Brand Designer – AI Training** and it matches what I do every day: AI image and video production (ComfyUI, Seedance, Kling, Veo, Nano Banana) on top of a solid 3D base.
 
 A few things I'd bring from day one:
 - Photoreal, client-ready images and films, delivered fast and organised.
@@ -26,9 +26,9 @@ Best regards,
 Vítor Hugo · +351 913 215 170 · vitorhugobs@hotmail.com
 
 ## Carta (PT)
-Olá, equipa Rosental Organics GmbH,
+Olá, equipa Humansignal,
 
-Sou o Vítor Hugo, artista 3D e especialista em imagem e vídeo com AI, em Portugal. Vi a vossa vaga de **Senior AI Content Producer - Foto, Video, Motion (m/w/d)** e encaixa no que faço todos os dias: AI image and video production (ComfyUI, Seedance, Kling, Veo, Nano Banana) on top of a solid 3D base.
+Sou o Vítor Hugo, artista 3D e especialista em imagem e vídeo com AI, em Portugal. Vi a vossa vaga de **Freelance Brand Designer – AI Training** e encaixa no que faço todos os dias: AI image and video production (ComfyUI, Seedance, Kling, Veo, Nano Banana) on top of a solid 3D base.
 
 Envio o portfólio (AI for Image & Video) e o CV; está tudo também em boundvisuals.com/vitorhugo. Terei todo o gosto em fazer um pequeno teste, se fizer sentido.
 

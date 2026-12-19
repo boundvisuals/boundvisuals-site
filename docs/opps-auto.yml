@@ -1,6 +1,39 @@
-updated: 2026-12-18 08:46 UTC
-new_today: 0
+updated: 2026-12-19 07:00 UTC
+new_today: 3
 leads:
+- id: auto-a8e3e69222
+  title: Freelance Creative Designer
+  org: Adikteev
+  kind: vaga
+  url: https://www.arbeitnow.fr/jobs/companies/adikteev/freelance-creative-designer-paris-118585
+  axis: ai
+  score: 4
+  where: Paris, Île-de-France, France
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-19'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 19/12) · Paris, Île-de-France, France · eixo AI · ★ WHO WE ARE Adikteev is an AdTech company that helps mobile app publishers grow their revenue through targeted advertising. We deliver personalized ads that drive users to install an app or re-engage with one they've…
+- id: auto-a016feaf6e
+  title: Freelance Brand Designer – AI Training
+  org: Humansignal
+  kind: vaga
+  url: https://www.arbeitnow.com/jobs/companies/humansignal/freelance-brand-designer-ai-training-468142
+  axis: ai
+  score: 2
+  where: ''
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-19'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 19/12) ·  · eixo AI · About HumanSignal Real-world data is the competitive edge in AI. HumanSignal is a human data partner for companies building AI models and products. Our customers ship better AI, faster, because we partner with their…
+- id: auto-253ca2f04f
+  title: (Senior) Motion & Graphic Designer (f/m/x)
+  org: Patronus
+  kind: vaga
+  url: https://www.arbeitnow.com/jobs/companies/patronus/senior-motion-graphic-designer-berlin-456177
+  axis: ai
+  score: 2
+  where: Berlin
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-19'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 19/12) · Berlin · eixo AI · About Patronus Patronus develops smart emergency call technology that gives seniors greater safety and independence in their daily lives. More than 30,000 people already rely on us. As a Berlin-based healthcare startup…
 - id: auto-1ea0981ceb
   title: Senior AI Creative Innovator (Paid Ads)
   org: OKX
@@ -408,36 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-23'
   notes: 🤖 Encontrada pelo robô (Jobicy, 23/11) · LATAM · eixo ADS · Superside is looking for a Lead Creative with a passion for AI to shape creative excellence across branding, landing pages, ads, social, print, and presentations. You’ll guide a global team of top-tier creatives,…
-- id: auto-9b14d7a97a
-  title: Grafikdesigner:in (m/w/d) mit KI-Affinität (Studentische Hilfskraft Remote)
-  org: UNCODED I Gorilla Ventures GmbH
-  kind: vaga
-  url: https://www.arbeitnow.com/jobs/companies/uncoded-i-gorilla-ventures-gmbh/grafikdesignerin-mit-ki-affinitat-studentische-hilfskraft-remote-munich-314376
-  axis: ai
-  score: 2
-  where: Munich
-  src: Arbeitnow (EU)
-  first_seen: '2026-11-23'
-  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 23/11) · Munich · eixo AI · Uncoded arbeitet in München an der Schnittstelle von Media und Digital Marketing. Wir beraten Unternehmen bei ihrem Geschäftsmodell, bauen Plattformen wie den NXTGEN Club und kuratieren das Agentursegment der DMEXCO.…
-- id: auto-893dd6712b
-  title: Marketing Artist- Cortex
-  org: Voodoo
-  kind: vaga
-  url: https://www.arbeitnow.fr/jobs/companies/voodoo/marketing-artist-cortex-paris-39875
-  axis: ai
-  score: 4
-  where: Paris
-  src: Arbeitnow (EU)
-  first_seen: '2026-11-22'
-  notes: '🤖 Encontrada pelo robô (Arbeitnow (EU), 22/11) · Paris · eixo AI · About Voodoo Voodoo is a consumer tech company founded in Paris in 2013, with one mission: entertain the world. Today we are 1,000 people, generating $1b+ in annual revenue, profitably. Our games and apps have passed 7…'
-- id: auto-357592c5d5
-  title: Senior AI Content Producer - Foto, Video, Motion (m/w/d)
-  org: Rosental Organics GmbH
-  kind: vaga
-  url: https://www.arbeitnow.com/jobs/companies/rosental-organics-gmbh/senior-ai-content-producer-foto-video-motion-berlin-331792
-  axis: ai
-  score: 2
-  where: Berlin, Berlin, Deutschland
-  src: Arbeitnow (EU)
-  first_seen: '2026-11-21'
-  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 21/11) · Berlin, Berlin, Deutschland · eixo AI · Bei Rosental Organics bist du kein klassischer Fotograf oder Videograf – du bist der Content Multiplier. Ein Shoot wird bei dir zu 50+ Assets, ein UGC-Clip zu 30 Hook-Variants, ein Produktfoto zu 20 Format-Adaptionen.…
