@@ -2,363 +2,732 @@
   "project": "10-moradias-sao-felix-da-marinha",
   "items": [
     {
-      "source": "root/ComfyUI_temp_cdunf_00001_.webp",
-      "sha1": "e94be744fdde27d7aac2b36f7e1d58583c415147",
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/ComfyUI_temp_cdunf_00001_.jpg",
+      "sha1": "541f3ff440f09836334f1314e37b59b8642f1cb9",
       "size": [
-        6880,
-        3840
+        5000,
+        2791
       ],
       "orientation": "landscape",
-      "web_full": "/tmp/sfm/src/root/ComfyUI_temp_cdunf_00001_.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/ComfyUI_temp_cdunf_00001_.jpg",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_ComfyUI_temp_cdunf_00001_-01.jpg",
-        "/tmp/sfm/o/ig/root_ComfyUI_temp_cdunf_00001_-02.jpg",
-        "/tmp/sfm/o/ig/root_ComfyUI_temp_cdunf_00001_-03.jpg",
-        "/tmp/sfm/o/ig/root_ComfyUI_temp_cdunf_00001_-04-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_ComfyUI_temp_cdunf_00001_-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_ComfyUI_temp_cdunf_00001_-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_ComfyUI_temp_cdunf_00001_-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_ComfyUI_temp_cdunf_00001_-04-full.jpg"
       ],
       "ig_mode": "carousel",
-      "crops": "manual",
-      "source_bytes": 6263214,
-      "full_bytes": 6263214
+      "crops": "auto-unreviewed",
+      "source_bytes": 7087778,
+      "full_bytes": 7087778
     },
     {
-      "source": "root/ComfyUI_temp_disgd_00001__0001.webp",
-      "sha1": "814931b2684dc36bb6f06ce13666ce332d86c143",
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/ComfyUI_temp_disgd_00001__0001.jpg",
+      "sha1": "8a8d88f88bafe3de1d89aaf50ff963acf05841d1",
       "size": [
         3712,
         4608
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/ComfyUI_temp_disgd_00001__0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/ComfyUI_temp_disgd_00001__0001.jpg",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_ComfyUI_temp_disgd_00001__0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_ComfyUI_temp_disgd_00001__0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 1172412,
-      "full_bytes": 1172412
+      "source_bytes": 3305665,
+      "full_bytes": 3305665
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam01_v1_edit_0001.jpg",
+      "sha1": "3aa7380a7983559e429ea4a213a2a86d91d63ec6",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam01_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam01_v1_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 9428299,
+      "full_bytes": 9428299
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam02-WC_v1_edit_0001.jpg",
+      "sha1": "4813ea935585fa09024fc4af12169b771efa57b3",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam02-WC_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam02-WC_v1_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 4382055,
+      "full_bytes": 4382055
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam07_v1_edit_0001.jpg",
+      "sha1": "b903a1997de7667f5bad4ed9f55aa3b2d05892cc",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam07_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam07_v1_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 2438680,
+      "full_bytes": 2438680
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam120000_v1_edit_0001.jpg",
+      "sha1": "491cead3163dc40fcdf07f5a6c9c3d5051b893c6",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam120000_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam120000_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam120000_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam120000_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam120000_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 3730209,
+      "full_bytes": 3730209
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam14frente2_v2_edit_0001.jpg",
+      "sha1": "67c7012333ff10cd8000c49b07d91f58a43cc327",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam14frente2_v2_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam14frente2_v2_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6218815,
+      "full_bytes": 6218815
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam150000_v1_edit_0001.jpg",
+      "sha1": "b8fbef57e87cac1a68a4b2bd08a7978d360a9330",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam150000_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam150000_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam150000_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam150000_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam150000_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 2774888,
+      "full_bytes": 2774888
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam160000_v1_edit_0001.jpg",
+      "sha1": "c4b18deac02f5d7e6b5120ab517836bfa839d3df",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam160000_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam160000_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam160000_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam160000_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam160000_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 2438600,
+      "full_bytes": 2438600
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam17-quarto_v1_edit_0001.jpg",
+      "sha1": "c95926b4320f06cb2e98878d6a90cb6ade6b9b07",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam17-quarto_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam17-quarto_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam17-quarto_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam17-quarto_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam17-quarto_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 4912463,
+      "full_bytes": 4912463
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam18sala2_v1_edit_0001.jpg",
+      "sha1": "d194e8f4bcac190771e07a895c42c25dd9ab0b82",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam18sala2_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam18sala2_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam18sala2_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam18sala2_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam18sala2_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 3980064,
+      "full_bytes": 3980064
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam20_v1_edit_0001.jpg",
+      "sha1": "08796dc71530e46edc9c18bf89ea89becaed1087",
+      "size": [
+        3733,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam20_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam20_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam20_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam20_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam20_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8161072,
+      "full_bytes": 8161072
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam23_v1_edit_0001.jpg",
+      "sha1": "aaaa77fa60dce90c13c085e2e79abaaad8d2694d",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam23_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam23_v1_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8801685,
+      "full_bytes": 8801685
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam24_v1_edit_0001.jpg",
+      "sha1": "1128edd73d7bea8be09170a3449c3f39b82e710b",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam24_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam24_v1_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8561022,
+      "full_bytes": 8561022
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam27_v1_edit_0001.jpg",
+      "sha1": "23c2a3144b78b70e8a94166b739163a984c6df0f",
+      "size": [
+        3733,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam27_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam27_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam27_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam27_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam27_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 9218740,
+      "full_bytes": 9218740
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/cam_4_SALA_1_v1_edit_0001.jpg",
+      "sha1": "7ec7956fd3dc792ef256d311c992f6aa1a06fbed",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/cam_4_SALA_1_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam_4_SALA_1_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam_4_SALA_1_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam_4_SALA_1_v1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_cam_4_SALA_1_v1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "auto-unreviewed",
+      "source_bytes": 3322982,
+      "full_bytes": 3322982
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/camview01_v1_edit_0001.jpg",
+      "sha1": "1dddc094f834f4f4641281f53f7c8e052c97f7d2",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/camview01_v1_edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_camview01_v1_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6453707,
+      "full_bytes": 6453707
+    },
+    {
+      "source": "TODAS_FINAIS_(SEM_SHARPENESS)/camview02_v1_Edit_0001.jpg",
+      "sha1": "55518eba287ae16deac8a79c37dd1ade56625189",
+      "size": [
+        3997,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/TODAS_FINAIS_(SEM_SHARPENESS)/camview02_v1_Edit_0001.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/TODAS_FINAIS_(SEM_SHARPENESS)_camview02_v1_Edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8571465,
+      "full_bytes": 8571465
+    },
+    {
+      "source": "root/ComfyUI_temp_cdunf_00001_.webp",
+      "sha1": "3a611a178e05724c6f4edfb2e810fdfe321735bd",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/ComfyUI_temp_cdunf_00001_.webp",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-03.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_cdunf_00001_-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 7017953,
+      "full_bytes": 7017953
+    },
+    {
+      "source": "root/ComfyUI_temp_disgd_00001__0001.webp",
+      "sha1": "2a33ea2652c21daedd98e388edc50f58de9adda1",
+      "size": [
+        3712,
+        4608
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/ComfyUI_temp_disgd_00001__0001.webp",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_ComfyUI_temp_disgd_00001__0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 3363429,
+      "full_bytes": 3363429
     },
     {
       "source": "root/cam01_v1_edit_0001.webp",
-      "sha1": "5e9c70b2583cc0b07a611abbdce2031f2896028c",
+      "sha1": "5820569fcf2ab5d3c15c9fbdb7abf6cb0bbdf96e",
       "size": [
-        4640,
-        5760
+        4028,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam01_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam01_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam01_v1_edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam01_v1_edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 5070918,
-      "full_bytes": 5070918
+      "source_bytes": 9349865,
+      "full_bytes": 9349865
     },
     {
       "source": "root/cam02-WC_v1_edit_0001.webp",
-      "sha1": "0c67337512c5995ad2d8a8f4152128e0a90902d7",
+      "sha1": "8892a147f02a5f3c43abc54c27d498c8eaae45b0",
       "size": [
-        4640,
-        5760
+        4028,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam02-WC_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam02-WC_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam02-WC_v1_edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam02-WC_v1_edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 1441562,
-      "full_bytes": 1441562
+      "source_bytes": 4303537,
+      "full_bytes": 4303537
     },
     {
       "source": "root/cam07_v1_edit_0001.webp",
-      "sha1": "c3ef177a97274740bbc565c039c72e3a62b7f5d9",
+      "sha1": "a8f423d5267f379342e80493014824f0e922a64e",
       "size": [
-        5568,
-        6912
+        4028,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam07_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam07_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam07_v1_edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam07_v1_edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 603650,
-      "full_bytes": 603650
+      "source_bytes": 2407235,
+      "full_bytes": 2407235
     },
     {
       "source": "root/cam120000_v1_edit_0001.webp",
-      "sha1": "54cb2fc8fede56b4217303aff18927e37dd0e445",
+      "sha1": "37724e33403bc08e7d3d72b5f5b4b9c139334cb7",
       "size": [
-        6880,
-        3840
+        5000,
+        2791
       ],
       "orientation": "landscape",
-      "web_full": "/tmp/sfm/src/root/cam120000_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam120000_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam120000_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam120000_v1_edit_0001-02.jpg",
-        "/tmp/sfm/o/ig/root_cam120000_v1_edit_0001-03-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam120000_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam120000_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam120000_v1_edit_0001-03-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 2058214,
-      "full_bytes": 2058214
+      "source_bytes": 3652783,
+      "full_bytes": 3652783
     },
     {
       "source": "root/cam14frente2_v2_edit_0001.webp",
-      "sha1": "8cacd2bd9c83b72f525319e74e838ea272836df5",
+      "sha1": "4ca02bf34233452fdd3069146454537325ef1e40",
       "size": [
-        4640,
-        5760
+        4028,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam14frente2_v2_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam14frente2_v2_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam14frente2_v2_edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam14frente2_v2_edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 2777854,
-      "full_bytes": 2777854
+      "source_bytes": 6156650,
+      "full_bytes": 6156650
     },
     {
       "source": "root/cam150000_v1_edit_0001.webp",
-      "sha1": "8920b1f34ac721f7b39f3246bfcca3f24ec642d5",
+      "sha1": "012efbd5951cd308c55f397c8f2075ce722668fa",
       "size": [
-        6880,
-        3840
+        5000,
+        2791
       ],
       "orientation": "landscape",
-      "web_full": "/tmp/sfm/src/root/cam150000_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam150000_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam150000_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam150000_v1_edit_0001-02.jpg",
-        "/tmp/sfm/o/ig/root_cam150000_v1_edit_0001-03-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam150000_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam150000_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam150000_v1_edit_0001-03-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 1359696,
-      "full_bytes": 1359696
+      "source_bytes": 2734620,
+      "full_bytes": 2734620
     },
     {
       "source": "root/cam160000_v1_edit_0001.webp",
-      "sha1": "7dcaec8070ba83d9e60799efcd84d8a5894cfdff",
+      "sha1": "ddafd9c656f340db5a235d463c02335f38df38df",
       "size": [
-        8256,
-        4608
+        5000,
+        2791
       ],
       "orientation": "landscape",
-      "web_full": "/tmp/sfm/src/root/cam160000_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam160000_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam160000_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam160000_v1_edit_0001-02.jpg",
-        "/tmp/sfm/o/ig/root_cam160000_v1_edit_0001-03-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam160000_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam160000_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam160000_v1_edit_0001-03-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 1487254,
-      "full_bytes": 1487254
+      "source_bytes": 2403083,
+      "full_bytes": 2403083
     },
     {
       "source": "root/cam17-quarto_v1_edit_0001.webp",
-      "sha1": "783cfea92dee13d34e09d70e2ece90c33dcde96a",
+      "sha1": "d50789c30dfbf707f6e0e6c2432b52db15eec213",
       "size": [
-        6880,
-        3840
+        5000,
+        2791
       ],
       "orientation": "landscape",
-      "web_full": "/tmp/sfm/src/root/cam17-quarto_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam17-quarto_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam17-quarto_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam17-quarto_v1_edit_0001-02.jpg",
-        "/tmp/sfm/o/ig/root_cam17-quarto_v1_edit_0001-03-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam17-quarto_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam17-quarto_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam17-quarto_v1_edit_0001-03-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 3840196,
-      "full_bytes": 3840196
+      "source_bytes": 4844607,
+      "full_bytes": 4844607
     },
     {
       "source": "root/cam18sala2_v1_edit_0001.webp",
-      "sha1": "7f5935e28c5caa352bfc29c7d932de4236aa6aa9",
+      "sha1": "482a8a3412ec2974c698a7565e023fd519e74835",
       "size": [
-        6880,
-        3840
+        5000,
+        2791
       ],
       "orientation": "landscape",
-      "web_full": "/tmp/sfm/src/root/cam18sala2_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam18sala2_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam18sala2_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam18sala2_v1_edit_0001-02.jpg",
-        "/tmp/sfm/o/ig/root_cam18sala2_v1_edit_0001-03-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam18sala2_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam18sala2_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam18sala2_v1_edit_0001-03-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 2619084,
-      "full_bytes": 2619084
+      "source_bytes": 3924855,
+      "full_bytes": 3924855
     },
     {
       "source": "root/cam20_v1_edit_0001.webp",
-      "sha1": "d3b58df606643850409efce399802e4d0f9053ed",
+      "sha1": "0797ed819b238d83a6e3deaf58696a2c055e6a68",
       "size": [
-        4480,
-        6000
+        3733,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam20_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam20_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam20_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam20_v1_edit_0001-02-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam20_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam20_v1_edit_0001-02-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 4585288,
-      "full_bytes": 4585288
+      "source_bytes": 8082287,
+      "full_bytes": 8082287
     },
     {
       "source": "root/cam23_v1_edit_0001.webp",
-      "sha1": "f05c5554a4b5598a8dd77882f7cff2b034294ff1",
+      "sha1": "dd8b8af05281792a202968542a51c2e520cf1a06",
       "size": [
-        4640,
-        5760
+        4028,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam23_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam23_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam23_v1_edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam23_v1_edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 4963450,
-      "full_bytes": 4963450
+      "source_bytes": 8723660,
+      "full_bytes": 8723660
     },
     {
       "source": "root/cam24_v1_edit_0001.webp",
-      "sha1": "00943ab3fa94d508fe68fef8e28139be858be897",
+      "sha1": "ecec4f6f95f928b3f3511463f1ed5e46ef7e494e",
       "size": [
-        4640,
-        5760
+        4028,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam24_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam24_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam24_v1_edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam24_v1_edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 4549590,
-      "full_bytes": 4549590
+      "source_bytes": 8488854,
+      "full_bytes": 8488854
     },
     {
       "source": "root/cam27_v1_edit_0001.webp",
-      "sha1": "022b4d8c5fe7e577f74c8e47cd367699f6645ced",
+      "sha1": "2fd82f12f7118e6d6127e7f1d65972a8fe2450cb",
       "size": [
-        4480,
-        6000
+        3733,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/cam27_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam27_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam27_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam27_v1_edit_0001-02-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam27_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam27_v1_edit_0001-02-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 5681808,
-      "full_bytes": 5681808
+      "source_bytes": 9147907,
+      "full_bytes": 9147907
     },
     {
       "source": "root/cam_4_SALA_1_v1_edit_0001.webp",
-      "sha1": "3c6049238f9ea1a1522fb499524ecd25ccd7d398",
+      "sha1": "d3919553760aadfc9d9701265b21d26c01e871e1",
       "size": [
-        6880,
-        3840
+        5000,
+        2791
       ],
       "orientation": "landscape",
-      "web_full": "/tmp/sfm/src/root/cam_4_SALA_1_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/cam_4_SALA_1_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_cam_4_SALA_1_v1_edit_0001-01.jpg",
-        "/tmp/sfm/o/ig/root_cam_4_SALA_1_v1_edit_0001-02.jpg",
-        "/tmp/sfm/o/ig/root_cam_4_SALA_1_v1_edit_0001-03-full.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam_4_SALA_1_v1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam_4_SALA_1_v1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_cam_4_SALA_1_v1_edit_0001-03-full.jpg"
       ],
       "ig_mode": "carousel",
       "crops": "manual",
-      "source_bytes": 1909312,
-      "full_bytes": 1909312
+      "source_bytes": 3273645,
+      "full_bytes": 3273645
     },
     {
       "source": "root/camview01_v1_edit_0001.webp",
-      "sha1": "fbf7d3da0c53bb47f8c17689b2d88c4ef17ad2d9",
+      "sha1": "c65e1c27d201738625f71c745b671485432c0296",
       "size": [
-        4640,
-        5760
+        4028,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/camview01_v1_edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/camview01_v1_edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_camview01_v1_edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_camview01_v1_edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 2693388,
-      "full_bytes": 2693388
+      "source_bytes": 6370530,
+      "full_bytes": 6370530
     },
     {
       "source": "root/camview02_v1_Edit_0001.webp",
-      "sha1": "a55dd9752ff4c6f0b8b2bbe9b98565ba677b1bda",
+      "sha1": "b3416e68455c906e297528eb63b437d0e60bfb55",
       "size": [
-        4605,
-        5760
+        3997,
+        5000
       ],
       "orientation": "portrait",
-      "web_full": "/tmp/sfm/src/root/camview02_v1_Edit_0001.webp",
+      "web_full": "/home/runner/bv/src/10-moradias-sao-felix-da-marinha/root/camview02_v1_Edit_0001.webp",
       "lossless_verified": false,
       "web_grid": [],
       "ig_slides": [
-        "/tmp/sfm/o/ig/root_camview02_v1_Edit_0001-01.jpg"
+        "/home/runner/bv/tmp/10-moradias-sao-felix-da-marinha/ig/root_camview02_v1_Edit_0001-01.jpg"
       ],
       "ig_mode": "single",
       "crops": "auto-unreviewed",
-      "source_bytes": 4628908,
-      "full_bytes": 4628908
+      "source_bytes": 8504770,
+      "full_bytes": 8504770
     }
   ]
 }
