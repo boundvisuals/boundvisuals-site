@@ -16,15 +16,16 @@
   time: '15:00'
   type: story
   project: school-building
-  file: palette-Renders_finais_3-exterior5.jpg
+  file: motion-Renders_finais_11-exterior9_edit_0001.mp4
   approved: false
+  cover: motion-Renders_finais_11-exterior9_edit_0001.jpg
 - date: '2026-12-29'
   time: '17:30'
   type: story
   project: school-building
-  file: motion-Renders_finais_11-exterior9_edit_0001.mp4
+  file: motion-Renders_finais_12-interior2_edit_0001.mp4
   approved: false
-  cover: motion-Renders_finais_11-exterior9_edit_0001.jpg
+  cover: motion-Renders_finais_12-interior2_edit_0001.jpg
 - date: '2026-12-29'
   time: '20:30'
   type: story
@@ -153,9 +154,9 @@
   time: '17:30'
   type: story
   project: school-building
-  file: motion-Renders_finais_12-interior2_edit_0001.mp4
+  file: motion-Renders_finais_14-interior3_edit_0001.mp4
   approved: false
-  cover: motion-Renders_finais_12-interior2_edit_0001.jpg
+  cover: motion-Renders_finais_14-interior3_edit_0001.jpg
 - date: '2027-01-02'
   time: '20:30'
   type: story
