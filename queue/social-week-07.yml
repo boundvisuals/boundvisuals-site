@@ -166,32 +166,32 @@
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2026-12-20-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-20'
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: palette-root_ComfyUI_temp_disgd_00001__0001.jpg
-  approved: false
+  approved: true
 - date: '2026-12-20'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: root_ComfyUI_temp_disgd_00001__0001-s01.jpg
-  approved: false
+  approved: true
 - date: '2026-12-20'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: root_cam01_v1_edit_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-20'
   time: '20:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2026-12-20-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-21'
   time: '10:00'
   type: story

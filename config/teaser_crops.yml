@@ -24,3 +24,6 @@ teaser_crops:
   teaser-2026-11-27-a:
     stem: root_7-interior4_webp
     crop: [0.52, 0.55, 0.9]
+  teaser-2026-12-20-b:
+    stem: root_ComfyUI_temp_cdunf_00001_
+    crop: [0.62, 0.5, 1.0]
