@@ -704,7 +704,7 @@ function renderMarca(){const st=D.stats||{},ac=st.account||{},M=st.media||[];con
   ${st.error?`<div class="alert warn"><i></i><div>Números do Instagram indisponíveis: ${esc(st.error)}</div></div>`:""}
   <div class="grid g2"><div class="card"><h2>O teu feed: o que vem + o que já saiu</h2><div class="feedg">
     ${fut.map(i=>`<div class="f clickable" data-open="${esc(i.key)}"><img loading="lazy" src="${esc(LOCAL[i.key]||i.thumb)}" alt=""><span class="tag">${fmtDay(i.date)}</span></div>`).join("")}
-    ${M.map(m=>`<a href="${esc(m.permalink)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(m.img)}" alt=""></a>`).join("")}</div>
+    ${M.filter(m=>m.media_type!=="VIDEO"&&!/\/reels?\//.test(m.permalink||"")).map(m=>`<a href="${esc(m.permalink)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(m.img)}" alt=""></a>`).join("")}</div>
     <div class="sub" style="margin-top:8px">${st.at?`Instagram lido ${ago(st.at)}`:"Números chegam com o próximo robô de estatísticas."}</div></div>
    <div class="grid" style="align-content:start"><div class="card"><h2>Seguidores</h2>${spark(D.followers)||`<div class="empty">A curva aparece a partir do 2.º dia.</div>`}</div>
     <div class="card"><h2>Melhores posts recentes</h2>${M.slice().sort((a,b)=>((b.like_count||0)+(b.comments_count||0)*3)-((a.like_count||0)+(a.comments_count||0)*3)).slice(0,5).map(m=>`<div class="mini"><a href="${esc(m.permalink)}" target="_blank" rel="noopener" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.caption||"(sem legenda)")}</a><span>♥ ${m.like_count??0} · 💬 ${m.comments_count??0}</span></div>`).join("")||`<div class="empty">—</div>`}</div>
