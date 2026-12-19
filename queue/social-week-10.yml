@@ -22,7 +22,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam17-quarto_v1_edit_0001-s00.jpg
+  file: root_cam160000_v1_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-05'
   time: '20:30'
@@ -86,7 +86,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam18sala2_v1_edit_0001-s00.jpg
+  file: root_cam150000_v1_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-07'
   time: '20:30'
@@ -118,7 +118,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam18sala2_v1_edit_0001-s01.jpg
+  file: root_cam160000_v1_edit_0001-s01.jpg
   approved: false
 - date: '2027-01-08'
   time: '20:30'
@@ -150,7 +150,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam20_v1_edit_0001-s00.jpg
+  file: root_cam17-quarto_v1_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-09'
   time: '20:30'
@@ -182,7 +182,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam23_v1_edit_0001-s00.jpg
+  file: root_cam18sala2_v1_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-10'
   time: '20:30'
@@ -214,7 +214,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam24_v1_edit_0001-s00.jpg
+  file: root_cam18sala2_v1_edit_0001-s01.jpg
   approved: false
 - date: '2027-01-11'
   time: '20:30'
