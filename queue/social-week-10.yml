@@ -108,21 +108,21 @@
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam20_v1_edit_0001.jpg
+  file: motion-root_ComfyUI_temp_cdunf_00001_.mp4
   approved: false
+  cover: motion-root_ComfyUI_temp_cdunf_00001_.jpg
 - date: '2027-01-08'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_camview02_v1_Edit_0001-s00.jpg
+  file: palette-root_cam20_v1_edit_0001.jpg
   approved: false
 - date: '2027-01-08'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: motion-root_ComfyUI_temp_cdunf_00001_.mp4
+  file: root_camview02_v1_Edit_0001-s00.jpg
   approved: false
-  cover: motion-root_ComfyUI_temp_cdunf_00001_.jpg
 - date: '2027-01-08'
   time: '20:30'
   type: story
@@ -148,15 +148,16 @@
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: palette-root_cam23_v1_edit_0001.jpg
+  file: motion-root_ComfyUI_temp_disgd_00001__0001.mp4
   approved: false
+  cover: motion-root_ComfyUI_temp_disgd_00001__0001.jpg
 - date: '2027-01-09'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: motion-root_ComfyUI_temp_disgd_00001__0001.mp4
+  file: motion-root_cam01_v1_edit_0001.mp4
   approved: false
-  cover: motion-root_ComfyUI_temp_disgd_00001__0001.jpg
+  cover: motion-root_cam01_v1_edit_0001.jpg
 - date: '2027-01-09'
   time: '20:30'
   type: story
