@@ -5,27 +5,27 @@
   project: school-building
   file: teaser-2026-12-29-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-29'
   time: '12:00'
   type: story
   project: school-building
   file: motion-Renders_finais_11-exterior9_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-Renders_finais_11-exterior9_edit_0001.jpg
 - date: '2026-12-29'
   time: '15:00'
   type: story
   project: school-building
   file: motion-Renders_finais_12-interior2_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-Renders_finais_12-interior2_edit_0001.jpg
 - date: '2026-12-29'
   time: '17:30'
   type: story
   project: school-building
   file: motion-Renders_finais_12-interior1_edit_0001.mp4
-  approved: false
+  approved: true
   cover: motion-Renders_finais_12-interior1_edit_0001.jpg
 - date: '2026-12-29'
   time: '20:30'
@@ -33,31 +33,31 @@
   project: school-building
   file: teaser-2026-12-29-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-30'
   time: '10:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2026-12-30-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-30'
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: palette-root_cam14frente2_v2_edit_0001.jpg
-  approved: false
+  approved: true
 - date: '2026-12-30'
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam17-quarto_v1_edit_0001-s01.jpg
+  file: root_cam17-quarto_v1_edit_0001-s02.jpg
   approved: false
 - date: '2026-12-30'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam18sala2_v1_edit_0001-s00.jpg
+  file: root_cam18sala2_v1_edit_0001-s01.jpg
   approved: false
 - date: '2026-12-30'
   time: '20:30'
@@ -65,39 +65,39 @@
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2026-12-30-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-31'
   time: '10:00'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-31-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-31'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: palette-1_-_Exterior1_1-exterior1_edit_0001.jpg
-  approved: false
+  approved: true
 - date: '2026-12-31'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 3_-_Exterior3_3-exterior3_edit_0001-s02.jpg
-  approved: false
+  approved: true
 - date: '2026-12-31'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: 4_-_Exterior4_4-exterior4_0001-s02.jpg
-  approved: false
+  approved: true
 - date: '2026-12-31'
   time: '20:30'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2026-12-31-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2027-01-01'
   time: '10:00'
   type: story
@@ -115,13 +115,13 @@
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam17-quarto_v1_edit_0001-s02.jpg
+  file: root_cam18sala2_v1_edit_0001-s02.jpg
   approved: false
 - date: '2027-01-01'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam18sala2_v1_edit_0001-s01.jpg
+  file: root_cam20_v1_edit_0001-s01.jpg
   approved: false
 - date: '2027-01-01'
   time: '20:30'
@@ -155,9 +155,9 @@
   time: '17:30'
   type: story
   project: school-building
-  file: motion-Renders_finais_5-exterior11_edit_0001.mp4
+  file: motion-Renders_finais_8-exterior6_edit_0001.mp4
   approved: false
-  cover: motion-Renders_finais_5-exterior11_edit_0001.jpg
+  cover: motion-Renders_finais_8-exterior6_edit_0001.jpg
 - date: '2027-01-02'
   time: '20:30'
   type: story
@@ -182,13 +182,13 @@
   time: '15:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam18sala2_v1_edit_0001-s02.jpg
+  file: root_cam24_v1_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-03'
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_cam20_v1_edit_0001-s00.jpg
+  file: root_cam27_v1_edit_0001-s00.jpg
   approved: false
 - date: '2027-01-03'
   time: '20:30'
@@ -214,13 +214,13 @@
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
-  file: 5_-_Exterior5_5-exterior5_edit_0001-s00.jpg
+  file: 5_-_Exterior5_5-exterior5_edit_0001-s03.jpg
   approved: false
 - date: '2027-01-04'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
-  file: 7_-_Exterior_7_7-exterior7_edit_0001-s00.jpg
+  file: 7_-_Exterior_7_7-exterior7_edit_0001-s01.jpg
   approved: false
 - date: '2027-01-04'
   time: '20:30'
