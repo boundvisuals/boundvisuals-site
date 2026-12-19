@@ -171,13 +171,13 @@
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2027-01-03-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2027-01-03'
   time: '12:00'
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: palette-root_cam160000_v1_edit_0001.jpg
-  approved: false
+  approved: true
 - date: '2027-01-03'
   time: '15:00'
   type: story
@@ -196,14 +196,14 @@
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2027-01-03-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2027-01-04'
   time: '10:00'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2027-01-04-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2027-01-04'
   time: '12:00'
   type: story
@@ -228,4 +228,4 @@
   project: apartamentos-gondomar-2
   file: teaser-2027-01-04-b.jpg
   teaser: b
-  approved: false
+  approved: true
