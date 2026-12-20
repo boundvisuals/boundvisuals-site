@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-19 07:00 UTC",
- "all_ok": true,
+ "checked": "2026-12-20 07:00 UTC",
+ "all_ok": false,
  "checks": [
   {
    "name": "Site Bound Visuals",
@@ -25,7 +25,7 @@
   {
    "name": "Certificado SSL",
    "ok": true,
-   "detail": "expira em 49 dias"
+   "detail": "expira em 48 dias"
   },
   {
    "name": "Ligação Instagram/Facebook (token)",
@@ -35,12 +35,12 @@
   {
    "name": "Fila de posts",
    "ok": true,
-   "detail": "posts preparados até 2027-01-14 (26 dias)"
+   "detail": "posts preparados até 2027-01-14 (25 dias)"
   },
   {
    "name": "Calendário: sem repetidas e todas as imagens agendadas",
-   "ok": true,
-   "detail": "tudo certo"
+   "ok": false,
+   "detail": "10-moradias-sao-felix-da-marinha: repetidas 0, por agendar 18"
   }
  ]
 }
