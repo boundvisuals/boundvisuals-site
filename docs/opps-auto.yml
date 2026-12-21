@@ -1,6 +1,17 @@
-updated: 2026-12-20 07:00 UTC
-new_today: 0
+updated: 2026-12-21 07:00 UTC
+new_today: 1
 leads:
+- id: auto-0bbda23b76
+  title: Motion Designer
+  org: garden3d
+  kind: vaga
+  url: https://weworkremotely.com/remote-jobs/garden3d-motion-designer?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs
+  axis: 3d
+  score: 2
+  where: Anywhere in the World
+  src: We Work Remotely
+  first_seen: '2026-12-21'
+  notes: '🤖 Encontrada pelo robô (We Work Remotely, 21/12) · Anywhere in the World · eixo 3D · Headquarters: New York City URL: https://garden3d.net/ We are hiring a contract Motion Designer for the garden3d creative collective, to animate everything we ship, from product UIs to case study films. Original job…'
 - id: auto-a8e3e69222
   title: Freelance Creative Designer
   org: Adikteev
@@ -430,14 +441,3 @@ leads:
   src: Jobicy
   first_seen: '2026-11-24'
   notes: '🤖 Encontrada pelo robô (Jobicy, 24/11) · LATAM · eixo AI · Superside is looking for a talented Graphic Designer to join our global creative team. You''ll create standout visual work for some of the world''s most ambitious brands: from brand identity and campaign design to…'
-- id: auto-b60a51596e
-  title: Lead Creative
-  org: Superside
-  kind: vaga
-  url: https://jobicy.com/jobs/163833-lead-creative
-  axis: ads
-  score: 3
-  where: LATAM
-  src: Jobicy
-  first_seen: '2026-11-23'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 23/11) · LATAM · eixo ADS · Superside is looking for a Lead Creative with a passion for AI to shape creative excellence across branding, landing pages, ads, social, print, and presentations. You’ll guide a global team of top-tier creatives,…
