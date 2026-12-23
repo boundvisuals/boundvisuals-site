@@ -24,7 +24,7 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: root_camview02_v1_Edit_0001-s01.jpg
+  file: root_camview01_v1_edit_0001-s01.jpg
   approved: false
 - date: '2027-01-12'
   time: '20:30'
@@ -58,9 +58,8 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: motion-root_cam02-WC_v1_edit_0001.mp4
+  file: root_camview02_v1_Edit_0001-s00.jpg
   approved: false
-  cover: motion-root_cam02-WC_v1_edit_0001.jpg
 - date: '2027-01-13'
   time: '20:30'
   type: story
@@ -93,9 +92,8 @@
   time: '17:30'
   type: story
   project: 10-moradias-sao-felix-da-marinha
-  file: motion-root_cam120000_v1_edit_0001.mp4
+  file: root_camview02_v1_Edit_0001-s01.jpg
   approved: false
-  cover: motion-root_cam120000_v1_edit_0001.jpg
 - date: '2027-01-14'
   time: '20:30'
   type: story
