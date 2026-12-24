@@ -1,6 +1,17 @@
-updated: 2026-12-23 07:00 UTC
-new_today: 2
+updated: 2026-12-24 07:00 UTC
+new_today: 1
 leads:
+- id: auto-03f30083f5
+  title: Video Editor
+  org: Awe Inspired
+  kind: vaga
+  url: https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436
+  axis: ads
+  score: 2
+  where: Remote
+  src: RemoteOK
+  first_seen: '2026-12-24'
+  notes: 🤖 Encontrada pelo robô (RemoteOK, 24/12) · Remote · eixo ADS · About the Role Awe Inspired is looking for a full-time, remote video editor based outside the US to help scale our video program as we create more content than ever across the brand. You'll edit everything from organic…
 - id: auto-cb1fa1ba59
   title: Lead Creative Strategist
   org: The Growth Foundation
@@ -430,14 +441,3 @@ leads:
   src: Himalayas
   first_seen: '2026-11-25'
   notes: 🤖 Encontrada pelo robô (Himalayas, 25/11) · Remote · eixo ADS · Senior Creative Strategist About Zabota Zabota is a top-ranked global recruitment firm, recognized as a Top HR Staffing Company by Clutch in 2025. Senior Creative Strategist About Zabota Zabota is a top-ranked global…
-- id: auto-abc88401a9
-  title: AI Video Editor für Social Ads (m/w/d)
-  org: ADMKRS GmbH
-  kind: vaga
-  url: https://www.arbeitnow.com/jobs/companies/admkrs-gmbh/ai-video-editor-fur-social-ads-munich-196635
-  axis: ai
-  score: 2
-  where: Munich
-  src: Arbeitnow (EU)
-  first_seen: '2026-11-25'
-  notes: '🤖 Encontrada pelo robô (Arbeitnow (EU), 25/11) · Munich · eixo AI · Deine Mission Kurz vorab: Wir suchen jemanden, der richtig Lust hat. Auf Tempo, auf Qualität und auf neue Werkzeuge. Wenn du Verantwortung magst, schnell lernst und AI als Chance für deine Kreativität siehst, bist du…'
