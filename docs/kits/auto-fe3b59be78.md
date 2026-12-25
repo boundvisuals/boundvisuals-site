@@ -1,19 +1,19 @@
-# Kit — Senior Creative Strategist · Zabota LLC
+# Kit — Lead Creative · Superside
 _Gerado automaticamente pelo robô (modelo). Lê o anúncio e ajusta 2–3 frases antes de enviar._
 
-**Anúncio:** https://himalayas.app/companies/zabota-llc/jobs/senior-creative-strategist?utm_source=api
-**Onde:** Remote · **Fonte:** Himalayas
+**Anúncio:** https://jobicy.com/jobs/171268-lead-creative-2
+**Onde:** LATAM · **Fonte:** Jobicy
 
 ## O que enviar
 - Portfólio: **Performance Ads + AI + 3D** → https://www.boundvisuals.com/vitorhugo/files/Portfolio_All_light.pdf (versão leve para email; HQ: …/files/Portfolio_All.pdf)
 - CV curto: https://www.boundvisuals.com/vitorhugo/files/CV_Vitor_Hugo_Short.pdf
 - Site: https://www.boundvisuals.com/vitorhugo/
-- Follow-up: **02/12** (7 dias depois de enviar)
+- Follow-up: **01/01** (7 dias depois de enviar)
 
 ## Carta (EN)
-Hi Zabota LLC team,
+Hi Superside team,
 
-I'm Vítor Hugo, a 3D artist and AI image & video specialist based in Portugal. I saw your opening for **Senior Creative Strategist** and it matches what I do every day: performance ad creative in every format, with AI to test more ideas faster.
+I'm Vítor Hugo, a 3D artist and AI image & video specialist based in Portugal. I saw your opening for **Lead Creative** and it matches what I do every day: performance ad creative in every format, with AI to test more ideas faster.
 
 A few things I'd bring from day one:
 - Photoreal, client-ready images and films, delivered fast and organised.
@@ -26,9 +26,9 @@ Best regards,
 Vítor Hugo · +351 913 215 170 · vitorhugobs@hotmail.com
 
 ## Carta (PT)
-Olá, equipa Zabota LLC,
+Olá, equipa Superside,
 
-Sou o Vítor Hugo, artista 3D e especialista em imagem e vídeo com AI, em Portugal. Vi a vossa vaga de **Senior Creative Strategist** e encaixa no que faço todos os dias: performance ad creative in every format, with AI to test more ideas faster.
+Sou o Vítor Hugo, artista 3D e especialista em imagem e vídeo com AI, em Portugal. Vi a vossa vaga de **Lead Creative** e encaixa no que faço todos os dias: performance ad creative in every format, with AI to test more ideas faster.
 
 Envio o portfólio (Performance Ads + AI + 3D) e o CV; está tudo também em boundvisuals.com/vitorhugo. Terei todo o gosto em fazer um pequeno teste, se fizer sentido.
 

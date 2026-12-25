@@ -1,6 +1,28 @@
-updated: 2026-12-24 07:00 UTC
-new_today: 1
+updated: 2026-12-25 07:00 UTC
+new_today: 2
 leads:
+- id: auto-fdfd2fad90
+  title: Graphic Designer
+  org: Five9
+  kind: vaga
+  url: https://jobicy.com/jobs/171313-graphic-designer-2
+  axis: ai
+  score: 4
+  where: USA
+  src: Jobicy
+  first_seen: '2026-12-25'
+  notes: 🤖 Encontrada pelo robô (Jobicy, 25/12) · USA · eixo AI · Five9 is a leader in AI-powered cloud contact center software, serving thousands of customers around the world and powering billions of customer interactions every year. We help enterprises deliver smarter customer…
+- id: auto-fe3b59be78
+  title: Lead Creative
+  org: Superside
+  kind: vaga
+  url: https://jobicy.com/jobs/171268-lead-creative-2
+  axis: ads
+  score: 3
+  where: LATAM
+  src: Jobicy
+  first_seen: '2026-12-25'
+  notes: 🤖 Encontrada pelo robô (Jobicy, 25/12) · LATAM · eixo ADS · Superside is looking for a Lead Creative with a passion for AI to shape creative excellence across branding, landing pages, ads, social, print, and presentations. You’ll guide a global team of top-tier creatives,…
 - id: auto-03f30083f5
   title: Video Editor
   org: Awe Inspired
@@ -419,25 +441,3 @@ leads:
   src: Arbeitnow (EU)
   first_seen: '2026-11-26'
   notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 26/11) · Leeds; London · eixo AI · About Us Fanatics is a leading global sports platform redefining how fans connect with the teams, players and moments they love. Our businesses — Fanatics Commerce, Fanatics Collectibles, Fanatics Betting &amp; Gaming,…
-- id: auto-38cb912a8a
-  title: Generative Motion Artist
-  org: Moon Active
-  kind: vaga
-  url: https://jobicy.com/jobs/164045-generative-motion-artist
-  axis: ai
-  score: 5
-  where: Spain
-  src: Jobicy
-  first_seen: '2026-11-25'
-  notes: 🤖 Encontrada pelo robô (Jobicy, 25/11) · Spain · eixo AI · Moon Active, a leading global mobile game developer entertaining millions worldwide, is seeking a highly skilled and creative Generative Motion Artist to join the in-house video creative team of our Marketing Art…
-- id: auto-132c21321c
-  title: Senior Creative Strategist
-  org: Zabota LLC
-  kind: vaga
-  url: https://himalayas.app/companies/zabota-llc/jobs/senior-creative-strategist?utm_source=api
-  axis: ads
-  score: 3
-  where: Remote
-  src: Himalayas
-  first_seen: '2026-11-25'
-  notes: 🤖 Encontrada pelo robô (Himalayas, 25/11) · Remote · eixo ADS · Senior Creative Strategist About Zabota Zabota is a top-ranked global recruitment firm, recognized as a Top HR Staffing Company by Clutch in 2025. Senior Creative Strategist About Zabota Zabota is a top-ranked global…
