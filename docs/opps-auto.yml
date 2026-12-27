@@ -1,6 +1,17 @@
-updated: 2026-12-26 07:00 UTC
-new_today: 0
+updated: 2026-12-27 10:01 UTC
+new_today: 1
 leads:
+- id: auto-a444166f35
+  title: Creative Strategist & Producer (m/f/d)
+  org: praxipal
+  kind: vaga
+  url: https://www.arbeitnow.com/jobs/companies/praxipal/creative-strategist-producer-berlin-475364
+  axis: ads
+  score: 3
+  where: Berlin
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-27'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 27/12) · Berlin · eixo ADS · TL;DR - We’re building the healthcare workforce for tomorrow. Our AI receptionist Luna is already automating patient communication in medical practices today. As the market leader in German and Austrian dentistry, and…
 - id: auto-fdfd2fad90
   title: Graphic Designer
   org: Five9
@@ -430,14 +441,3 @@ leads:
   src: Arbeitnow (EU)
   first_seen: '2026-11-26'
   notes: '🤖 Encontrada pelo robô (Arbeitnow (EU), 26/11) · Freiburg (Germany) · eixo AI · About Black Forest Labs We’re the team building the foundational layer for visual intelligence: multimodal models trained jointly on images, video, audio, and action to see, generate, and understand the world. Our…'
-- id: auto-54d69f280e
-  title: Senior Creative Technologist, AI
-  org: Fanaticsfbg
-  kind: vaga
-  url: https://www.arbeitnow.co.uk/jobs/companies/fanaticsfbg/senior-creative-technologist-ai-leeds-london-165983
-  axis: ai
-  score: 2
-  where: Leeds; London
-  src: Arbeitnow (EU)
-  first_seen: '2026-11-26'
-  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 26/11) · Leeds; London · eixo AI · About Us Fanatics is a leading global sports platform redefining how fans connect with the teams, players and moments they love. Our businesses — Fanatics Commerce, Fanatics Collectibles, Fanatics Betting &amp; Gaming,…
