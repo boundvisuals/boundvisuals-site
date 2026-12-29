@@ -16,13 +16,7 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: corim_7-1-s01.jpg
-  approved: false
-- date: '2027-02-02'
-  time: '17:30'
-  type: story
-  project: corim-residence
-  file: corim_8-1-s00.jpg
+  file: corim_9-1-s00.jpg
   approved: false
 - date: '2027-02-02'
   time: '20:30'
@@ -42,13 +36,7 @@
   time: '12:00'
   type: story
   project: corim-residence
-  file: corim_9-1-s00.jpg
-  approved: false
-- date: '2027-02-03'
-  time: '15:00'
-  type: story
-  project: corim-residence
-  file: corim_8-1-s01.jpg
+  file: corim_9-1-s01.jpg
   approved: false
 - date: '2027-02-03'
   time: '20:30'
