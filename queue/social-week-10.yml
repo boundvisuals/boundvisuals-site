@@ -77,6 +77,18 @@
   file: corim_11-1-s01.jpg
   approved: false
 - date: '2027-01-07'
+  time: '15:00'
+  type: story
+  project: corim-residence
+  file: corim_12-1-s00.jpg
+  approved: false
+- date: '2027-01-07'
+  time: '17:30'
+  type: story
+  project: corim-residence
+  file: palette-corim_12-1.jpg
+  approved: false
+- date: '2027-01-07'
   time: '20:30'
   type: story
   project: corim-residence
@@ -113,5 +125,101 @@
   type: story
   project: 10-moradias-sao-felix-da-marinha
   file: teaser-2027-01-08-b.jpg
+  teaser: b
+  approved: false
+- date: '2027-01-09'
+  time: '10:00'
+  type: story
+  project: corim-residence
+  file: teaser-2027-01-09-a.jpg
+  teaser: a
+  approved: false
+- date: '2027-01-09'
+  time: '12:00'
+  type: story
+  project: corim-residence
+  file: corim_1-s03.jpg
+  approved: false
+- date: '2027-01-09'
+  time: '15:00'
+  type: story
+  project: corim-residence
+  file: corim_12-1-s01.jpg
+  approved: false
+- date: '2027-01-09'
+  time: '17:30'
+  type: story
+  project: corim-residence
+  file: palette-corim_14-1.jpg
+  approved: false
+- date: '2027-01-09'
+  time: '20:30'
+  type: story
+  project: corim-residence
+  file: teaser-2027-01-09-b.jpg
+  teaser: b
+  approved: false
+- date: '2027-01-10'
+  time: '10:00'
+  type: story
+  project: 10-moradias-sao-felix-da-marinha
+  file: teaser-2027-01-10-a.jpg
+  teaser: a
+  approved: false
+- date: '2027-01-10'
+  time: '12:00'
+  type: story
+  project: 10-moradias-sao-felix-da-marinha
+  file: root_cam120000_v1_edit_0001-s01.jpg
+  approved: false
+- date: '2027-01-10'
+  time: '15:00'
+  type: story
+  project: 10-moradias-sao-felix-da-marinha
+  file: root_cam150000_v1_edit_0001-s00.jpg
+  approved: false
+- date: '2027-01-10'
+  time: '17:30'
+  type: story
+  project: 10-moradias-sao-felix-da-marinha
+  file: palette-TODAS_FINAIS_(SEM_SHARPENESS)_cam160000_v1_edit_0001.jpg
+  approved: false
+- date: '2027-01-10'
+  time: '20:30'
+  type: story
+  project: 10-moradias-sao-felix-da-marinha
+  file: teaser-2027-01-10-b.jpg
+  teaser: b
+  approved: false
+- date: '2027-01-11'
+  time: '10:00'
+  type: story
+  project: corim-residence
+  file: teaser-2027-01-11-a.jpg
+  teaser: a
+  approved: false
+- date: '2027-01-11'
+  time: '12:00'
+  type: story
+  project: corim-residence
+  file: corim_14-1-s00.jpg
+  approved: false
+- date: '2027-01-11'
+  time: '15:00'
+  type: story
+  project: corim-residence
+  file: corim_2-1-s00.jpg
+  approved: false
+- date: '2027-01-11'
+  time: '17:30'
+  type: story
+  project: corim-residence
+  file: palette-corim_2-1.jpg
+  approved: false
+- date: '2027-01-11'
+  time: '20:30'
+  type: story
+  project: corim-residence
+  file: teaser-2027-01-11-b.jpg
   teaser: b
   approved: false
