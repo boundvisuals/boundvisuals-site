@@ -32,6 +32,25 @@ projects:
   - 5_-_Exterior5_5-exterior5_edit_0001
   - 7_-_Exterior_7_7-exterior7_edit_0001
   - 8_-_Interior_1_8-interior1_edit_0001
+  corim-residence:
+  - corim_1
+  - corim_1-1
+  - corim_1-2
+  - corim_11
+  - corim_12
+  - corim_14-1
+  - corim_2
+  - corim_2-1
+  - corim_2-2
+  - corim_3
+  - corim_3-1
+  - corim_3-2
+  - corim_4
+  - corim_4-1
+  - corim_4-2
+  - corim_5
+  - corim_7-1
+  - corim_9
   gold-village:
   - 10_-_interior3_10-interior3
   - 1_-_exterior1_1-exterior1
