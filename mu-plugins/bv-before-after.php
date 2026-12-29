@@ -8,11 +8,11 @@ function bvba_data() {
 	$u = '/wp-content/uploads/';
 	return [
 		'corimresidence' => [
-			// [viewport, final, width, height]
+			// [viewport, final, width, height (, crop top px, crop height px: when the viewport covers only part of the final)]
 			[$u . 'bv-before/corim/12.webp', $u . '2026/12/12_0001_edit-copy_0001.webp', 2400, 1348],
 			[$u . 'bv-before/corim/11.webp', $u . '2026/12/11_0001_edit-copy_0001.webp', 2400, 1348],
 			[$u . 'bv-before/corim/9.webp', $u . '2026/12/9_0001_edit-copy_0001.webp', 2400, 1349],
-			[$u . 'bv-before/corim/14-1.webp', $u . '2026/12/14.1_0001_edit-copy_0001.webp', 2000, 2501],
+			[$u . 'bv-before/corim/14-1.webp', $u . '2026/12/14.1_0001_edit-copy_0001.webp', 2000, 2501, 540, 1675],
 		],
 	];
 }
@@ -25,9 +25,11 @@ function bvba_html($pairs) {
 	$b = $pt ? 'Imagem final' : 'Final image';
 	$o = '<div class="bvba" data-no-translation><p class="bvba-h">' . esc_html($h) . '</p><p class="bvba-s">' . esc_html($s) . '</p>';
 	foreach ($pairs as $p) {
-		$o .= '<div class="bvba-c' . ($p[3] > $p[2] ? ' bvba-v' : '') . '" style="aspect-ratio:' . $p[2] . '/' . $p[3] . '">'
-			. '<img src="' . esc_url($p[1]) . '" alt="' . esc_attr($b) . '" decoding="async" draggable="false">'
-			. '<img class="bvba-b" src="' . esc_url($p[0]) . '" alt="' . esc_attr($a) . '" decoding="async" draggable="false">'
+		$cut = isset($p[5]); $H = $cut ? $p[5] : $p[3];
+		$is = $cut ? ' style="top:' . round(-100 * $p[4] / $H, 3) . '%!important;height:' . round(100 * $p[3] / $H, 3) . '%!important"' : '';
+		$o .= '<div class="bvba-c' . ($p[3] > $p[2] ? ' bvba-v' : '') . '" style="aspect-ratio:' . $p[2] . '/' . $H . ($cut ? ';--m:0%;--s:1' : '') . '">'
+			. '<img' . $is . ' src="' . esc_url($p[1]) . '" alt="' . esc_attr($b) . '" decoding="async" draggable="false">'
+			. '<img class="bvba-b"' . $is . ' src="' . esc_url($p[0]) . '" alt="' . esc_attr($a) . '" decoding="async" draggable="false">'
 			. '<i class="bvba-l"></i><span class="bvba-t bvba-ta">' . esc_html($a) . '</span><span class="bvba-t bvba-tb">' . esc_html($b) . '</span>'
 			. '<input type="range" min="0" max="100" step="0.1" value="50" aria-label="' . esc_attr($a . ' / ' . $b) . '"></div>';
 	}
@@ -53,10 +55,10 @@ add_action('wp_footer', function () {
 .bvba p.bvba-s{font-size:15px!important;line-height:1.5;margin:0 0 28px;color:#c5c1b7}
 html.bv-light .bvba p.bvba-h,body.bv-light .bvba p.bvba-h{color:#0b0c0c}
 html.bv-light .bvba p.bvba-s,body.bv-light .bvba p.bvba-s{color:#55524b}
-.bvba-c{--p:50%;position:relative;width:100%;margin:0 auto 20px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.bvba-c{--p:50%;--m:1.5%;--s:1.03;position:relative;width:100%;margin:0 auto 20px;overflow:hidden;user-select:none;-webkit-user-select:none}
 .bvba-c.bvba-v{max-width:680px}
-.bvba-c img{position:absolute!important;inset:-1.5%;width:103%!important;height:103%!important;max-width:none!important;object-fit:cover;display:block;pointer-events:none}
-.bvba-c .bvba-b{clip-path:inset(0 calc(100% - (var(--p) + 1.5%) / 1.03) 0 0)}
+.bvba-c img{position:absolute!important;top:calc(var(--m)*-1);left:calc(var(--m)*-1);width:calc(100%*var(--s))!important;height:calc(100%*var(--s))!important;max-width:none!important;object-fit:cover;display:block;pointer-events:none}
+.bvba-c .bvba-b{clip-path:inset(0 calc(100% - (var(--p) + var(--m)) / var(--s)) 0 0)}
 .bvba-l{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
 .bvba-l:after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%230b0c0c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 16l-6 6 6 6M27 16l6 6-6 6'/%3E%3C/svg%3E") center/44px;box-shadow:0 2px 14px rgba(0,0,0,.35)}
 .bvba-t{position:absolute;bottom:14px;padding:6px 13px;border-radius:99px;background:rgba(11,12,12,.78);color:#fff!important;font-size:13px;line-height:1.3;pointer-events:none;transition:opacity .2s}
