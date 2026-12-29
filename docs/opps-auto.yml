@@ -1,6 +1,17 @@
-updated: 2026-12-28 10:01 UTC
+updated: 2026-12-29 10:00 UTC
 new_today: 1
 leads:
+- id: auto-53de4a12f1
+  title: AI Creative Production Lead – Media & Social
+  org: Jellyfish
+  kind: vaga
+  url: https://www.arbeitnow.fr/jobs/companies/jellyfish/ai-creative-production-lead-media-social-paris-495294
+  axis: ai
+  score: 2
+  where: Paris
+  src: Arbeitnow (EU)
+  first_seen: '2026-12-29'
+  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 29/12) · Paris · eixo AI · About Jellyfish Jellyfish is a global, full-service digital agency bringing strategy, creative, data, media planning and buying, and technology together under one roof. With 1,600 Jellies across 38 offices, we are…
 - id: auto-13e8b2e80b
   title: Freelance Motion Designer
   org: HUSH
@@ -430,14 +441,3 @@ leads:
   src: Arbeitnow (EU)
   first_seen: '2026-11-27'
   notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 27/11) · Remote (UK hours) · eixo ADS · About AIOS AIOS is building the world’s first full-stack AI doctor. We’re at $450M ARR, growing from $7M/yr in April 2025. We’re faithfully serving 200k/mo patients via Bolt Pharmacy, our main UK brand. We’ve just…
-- id: auto-3730fdb8fe
-  title: Motion & Animation Designer (Freelance)
-  org: Red Door Collaborative
-  kind: vaga
-  url: https://himalayas.app/companies/red-door-collaborative/jobs/motion-animation-designer-freelance?utm_source=api
-  axis: ads
-  score: 2
-  where: United States
-  src: Himalayas
-  first_seen: '2026-11-27'
-  notes: 🤖 Encontrada pelo robô (Himalayas, 27/11) · United States · eixo ADS · Remote (US-based) · Freelance, project-based · Paid by project, DOE Applications are reviewed on a rolling basis. Remote (US-based) · Freelance, project-based · Paid by project, DOE Applications are reviewed on a…
