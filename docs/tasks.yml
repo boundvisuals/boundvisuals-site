@@ -22,8 +22,8 @@
   done: true
 - id: v-mega-links
   owner: vitor
-  title: Enviar o caminho da pasta das finais dos projetos em falta (Vivendas Aveleda, Apartamentos Cete 2026, Casas Mouriz Respirar Arte)
-  detail: "Já entraram: School Building (09/11), 10 Moradias SFM (17/12), Corim Residence (29/12)."
+  title: "PRIORIDADE 1: enviar o caminho da pasta das finais do próximo projeto (Vivendas Aveleda, Apartamentos Cete 2026, Casas Mouriz Respirar Arte)"
+  detail: "Antes de 31/01: a partir daí só há posts do Corim. Mandar também os WebP leves e os prints do viewport nas mesmas câmaras das finais (para o antes e depois). Já entraram: School Building (09/11), 10 Moradias SFM (17/12), Corim Residence (29/12)."
 - id: v-site-texts
   owner: vitor
   title: Colar no site (Elementor) os textos em 1.ª pessoa
@@ -280,25 +280,20 @@
   title: "Lembrar o Vítor Hugo: prompts para animar 2–3 planos 3D por projeto (miniaturas animadas da Bound Visuals)"
   note: "Ele disse 10/12: 'lembra-me disso mas para já não'. Lembrar depois da MassLab e do CV/portfólios."
   status: todo
-- id: d-new-projects-1112
-  owner: vitor
-  title: "Projetos novos (1–2) e links MEGA em falta (10 Moradias SFM, Corim, Aveleda, Cete 2026, Mouriz)"
-  detail: "A fila de feed acaba a 27/12; sem projetos novos o calendário esgota-se."
 - id: c-queue-after-2712
   owner: claude
   title: "Calendário de conteúdo depois de 27/12 com os projetos novos"
-  status: todo
+  detail: "Feito 29/12: calendário montado até 03/02 (São Félix, Corim, Gondomar 2, School Building)."
+  done: true
 - id: d-delete-novo
   owner: vitor
   title: "Dizer sim/não: apagar o /novo (~3 GB) e os plugins desativados do WordPress"
   done: true
 - id: d-before-after
-  owner: vitor
-  title: "Antes/depois render → final na página 'How I work' (ficou para depois, 11/12)"
-- id: v-priority-rework
-  owner: vitor
-  title: "PRIORIDADE 1 (12/12): acabar o mais depressa possível todos os reworks dos projetos 3D e entregar os links MEGA"
-  detail: "Ele está a trabalhar nos reworks; quando houver finais, manda o link e o Claude ingere, corta à mão e reconstrói o calendário (regra 09/11)."
+  owner: claude
+  title: "Antes e depois do Corim: reel (02/01), carrossel (15/01), comparação de arrastar na página da Bound Visuals e vídeo no Lab"
+  detail: "Feito 29/12. Repetir em cada projeto que traga prints do viewport."
+  done: true
 - id: c-content-all-areas
   owner: claude
   title: "PRIORIDADE 2: ferramenta de controlo de conteúdo por área (briefing, ordem de trabalho e estado de cada projeto) para AI films, apps, software, imagens e filmes 3D, produto, VR, animação de produto, automóvel, anúncios, animação, áudio"
@@ -321,4 +316,19 @@
 - id: c-ratiorec-site
   owner: claude
   title: "RatioRec Studio (app de gravação de ecrã do Vítor Hugo): case study no site do Vítor Hugo, com toda a explicação"
-  detail: "18/12: app Windows (Go, sem bibliotecas, usa o FFmpeg do utilizador): grava o ecrã em qualquer ratio (9:16, 16:9, 1:1, 4:5, 4:3, 21:9), resolução até 4K, anotações ao vivo, áudio do microfone + sistema. Pasta no PC: C:\\MEGA\\MATERIAL TECNICO\\AI\\SCRIPTS (BY VITOR HUGO)\\RatioRec-Studio-v0.6-Windows-x64 (LEIA-ME, TESTES, código-fonte lidos). Falta: ecrãs/vídeo da app em uso, decisões sobre download e créditos (perguntadas 18/12)."
+  detail: "18/12: app Windows (Go, sem bibliotecas, usa o FFmpeg do utilizador): grava o ecrã em qualquer ratio (9:16, 16:9, 1:1, 4:5, 4:3, 21:9), resolução até 4K, anotações ao vivo, áudio do microfone + sistema. Pasta no PC: C:\\MEGA\\MATERIAL TECNICO\\AI\\SCRIPTS (BY VITOR HUGO)\\RatioRec-Studio-v0.6-Windows-x64 (LEIA-ME, TESTES, código-fonte lidos). Decidido: mostrar só o projeto (sem download), EN + PT, em Work (Web e apps). Falta: gravação da app em uso."
+- id: v-reels-app
+  owner: vitor
+  title: "Agendar os reels na app do Instagram: 31/12, 02, 04, 05, 06 e 08/01 às 12:30"
+  detail: "Painel → Calendário → abre o reel: lá dentro estão o vídeo, a legenda, a música e os passos. Os cinco que ficaram por sair em dezembro passaram para 05, 11, 17, 23 e 28/01."
+- id: v-linkedin-renew
+  owner: vitor
+  title: "Renovar a ligação do LinkedIn até 03/01 (expira por volta de 04/01)"
+  detail: "Painel → Ligar redes → LinkedIn. Sem isto os posts diários param."
+- id: v-video-tiles
+  owner: vitor
+  title: "Testar as miniaturas de vídeo da Bound Visuals com um vídeo pequeno"
+  detail: "Na página do projeto, caixa 'Miniaturas na grelha' → vídeos. Se correr bem, o plugin antigo de vídeo pode ser desligado."
+- id: v-corim-process
+  owner: vitor
+  title: "Clay, wireframe ou material override das câmaras do Corim (carrossel de processo)"
