@@ -40,13 +40,13 @@
   project: corim-residence
   file: teaser-2026-12-30-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2026-12-30'
   time: '12:00'
   type: story
   project: corim-residence
   file: corim_1-1-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-30'
   time: '15:00'
   type: story
