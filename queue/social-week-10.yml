@@ -197,29 +197,29 @@
   project: corim-residence
   file: teaser-2027-01-11-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2027-01-11'
   time: '12:00'
   type: story
   project: corim-residence
   file: corim_2-s03.jpg
-  approved: false
+  approved: true
 - date: '2027-01-11'
   time: '15:00'
   type: story
   project: corim-residence
   file: corim_3-s02.jpg
-  approved: false
+  approved: true
 - date: '2027-01-11'
   time: '17:30'
   type: story
   project: corim-residence
   file: palette-corim_2-1.jpg
-  approved: false
+  approved: true
 - date: '2027-01-11'
   time: '20:30'
   type: story
   project: corim-residence
   file: teaser-2027-01-11-b.jpg
   teaser: b
-  approved: false
+  approved: true
