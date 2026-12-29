@@ -236,6 +236,10 @@ def build(style, imgs, crops, bpm, rng):
             for h in (1.0, 0.62, 0.40):
                 e.add(shot_push(im, im.box(cx, cy, h), 0.03), 1)
             e.add(shot_fit(im), 3)
+    elif style == "beforeafter":
+        for i, im in enumerate(imgs):
+            e.add(beforeafter_shot(im.before, im, crops[i], e.beat, flip=i % 2 == 1), 8)
+        e.add(stack_shot(imgs[0].before, imgs[0]), 6)
     elif style == "mirror":
         for im in imgs[:3]:
             e.add(mirror_shot(im), 6)
@@ -349,6 +353,42 @@ def mirror_shot(im):
     return f
 
 
+def beforeafter_shot(before, final, pan, beat, flip=False):
+    """Viewport → final, same camera (reports/<p>/before/<stem>.jpg, see align_before.py): 2 beats viewport, the line crosses in 2, then the final."""
+    k = before.w / final.w
+    a, b = [final.box(*c) for c in pan]
+    lab_b, lab_a = pill_layer("3ds Max viewport", 44, 250), pill_layer("Final image", 44, 250)
+    def f(t, d):
+        bx = lerp(a, b, ease(t / d))
+        u = ease((t - 2 * beat) / (2 * beat))
+        x = int(round(u * W))
+        if x <= 0:
+            return over(before.view(tuple(v * k for v in bx)), lab_b, 1.0)
+        fr = over(final.view(bx), lab_a, ease((u - 0.6) / 0.4))
+        if x >= W:
+            return fr
+        old = over(before.view(tuple(v * k for v in bx)), lab_b, 1 - ease(u / 0.4))
+        if flip:
+            fr[:, :W - x] = old[:, :W - x]; c = W - x
+        else:
+            fr[:, x:] = old[:, x:]; c = x
+        fr[:, max(c - 3, 0):c + 3] = (240, 245, 245)
+        return fr
+    return f
+
+
+def stack_shot(before, final):
+    """Both whole images, never cropped, one above the other."""
+    def f(t, d):
+        out = np.full((H, W, 3), BG, np.uint8); g = 16
+        h = int(W * final.h / final.w); y = (H - 2 * h - g) // 2
+        out[y:y + h] = before.view((0, 0, before.w, before.h), W, h)
+        fin = final.view((0, 0, final.w, final.h), W, h); u = ease(t / 0.4)
+        out[y + h + g:y + 2 * h + g] = (fin * u + np.array(BG) * (1 - u)).astype(np.uint8)
+        return out
+    return f
+
+
 # ---------------- text ----------------
 def text_layer(lines, size, y, font=FONT):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
@@ -365,6 +405,16 @@ def text_layer(lines, size, y, font=FONT):
         d.text(((W - w) / 2 + 2, yy + 2), ln, font=ft, fill=(0, 0, 0, 140))
         d.text(((W - w) / 2, yy), ln, font=ft, fill=(240, 240, 236, 255))
         yy += int(size * 1.18)
+    a = np.array(img)
+    return cv2.cvtColor(a[:, :, :3], cv2.COLOR_RGB2BGR), a[:, :, 3:4].astype(np.float32) / 255.0
+
+
+def pill_layer(text, size, y):
+    """Small label on a dark pill, readable on any image."""
+    img = Image.new("RGBA", (W, H), (11, 12, 12, 0)); d = ImageDraw.Draw(img)
+    ft = ImageFont.truetype(str(FONT_L), size); w = d.textlength(text, font=ft)
+    d.rounded_rectangle([(W - w) / 2 - 34, y - 16, (W + w) / 2 + 34, y + size + 24], radius=(size + 40) // 2, fill=(11, 12, 12, 205))
+    d.text(((W - w) / 2, y), text, font=ft, fill=(240, 240, 236, 255))
     a = np.array(img)
     return cv2.cvtColor(a[:, :, :3], cv2.COLOR_RGB2BGR), a[:, :, 3:4].astype(np.float32) / 255.0
 
@@ -441,6 +491,10 @@ def main():
                 cache[stem] = Img(files[stem])
             imgs.append(cache[stem])
             crops.append([tuple(c) for c in (sc.get(stem) or [])] or [(c[0], c[1], c[2]) for c in (pc.get(stem) or [])] or [(0.5, 0.5, 1.0)])
+        if r["style"] == "beforeafter":
+            crops = r["pan"]          # per image: [start box, end box]
+            for im, stem in zip(imgs, r["images"]):
+                im.before = Img(f"reports/{pid}/before/{stem}.jpg")
         e = build(r["style"], imgs, crops, float(r["bpm"]), None)
         d = render(e, out, r.get("hook"))
         print(f"{out}  {r['style']}  {d:.1f}s  {r['song']}")

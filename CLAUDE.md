@@ -436,3 +436,4 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - 5 trend reels (02, 08, 12, 20, 24/01); three existing ones moved later (SB 08→16/01, DI 12→18/01, DI 02→22/01). remix_add_project.py now keeps planned trend reels.
 - story_crops.yml: for WIDE images the list is positional (s00–s03, replaces the post crops): always give 4 distinct specs.
 - bv_url for Corim still missing (Vítor Hugo publishes the BV page and sends the link).
+- BEFORE/AFTER (29/12): style `beforeafter` in reel_trend.py. scripts/align_before.py <project> <final> <viewport screenshot> aligns a 3ds Max viewport to its final (same camera) → reports/<p>/before/<stem>.jpg; plan entry needs `pan` (start/end box per image). Corim: 02/01 (finals 12, 11, 14.1, 9); the beatcut reel moved to 26/01. Viewports 04 and 08 have no matching final. Ask for viewport screenshots (same camera as the finals) with every new project.

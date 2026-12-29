@@ -99,17 +99,42 @@ reels:
   - Renders_finais_16-interior5_Edit_0001
 - date: '2027-01-02'
   project: corim-residence
-  style: beatcut
+  style: beforeafter
   song: Every Breath You Take
   artist: The Police
   bpm: 117
-  start: início (guitarra) ou refrão
-  hook: Five floors. Every balcony a garden.
+  start: início (guitarra)
+  hook: From viewport to final image.
   images:
-  - corim_1-2
-  - corim_5-1
-  - corim_3-2
-  - corim_7-1
+  - corim_12
+  - corim_11
+  - corim_14-1
+  - corim_9
+  pan:
+  - - - 0.32
+      - 0.5
+      - 0.95
+    - - 0.62
+      - 0.5
+      - 0.95
+  - - - 0.72
+      - 0.5
+      - 0.95
+    - - 0.4
+      - 0.5
+      - 0.95
+  - - - 0.4
+      - 0.55
+      - 0.64
+    - - 0.6
+      - 0.55
+      - 0.64
+  - - - 0.72
+      - 0.5
+      - 0.95
+    - - 0.3
+      - 0.5
+      - 0.95
 - date: '2027-01-04'
   project: gold-village
   style: series
@@ -259,3 +284,16 @@ reels:
   - corim_2
   - corim_5
   - corim_3
+- date: '2027-01-26'
+  project: corim-residence
+  style: beatcut
+  song: Every Breath You Take
+  artist: The Police
+  bpm: 117
+  start: início (guitarra) ou refrão
+  hook: Five floors. Every balcony a garden.
+  images:
+  - corim_1-2
+  - corim_5-1
+  - corim_3-2
+  - corim_7-1
