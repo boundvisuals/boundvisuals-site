@@ -28,6 +28,7 @@
   owner: vitor
   title: Colar no site (Elementor) os textos em 1.ª pessoa
   detail: "Prontos, com o texto ATUAL e o NOVO lado a lado: https://github.com/boundvisuals/boundvisuals-site/blob/main/docs/textos-1a-pessoa.md"
+  done: true
 - id: v-plugins
   owner: vitor
   title: Apagar 11 plugins desativados no wp-admin (site verificado OK desde 2 nov)
@@ -125,11 +126,11 @@
   done: true
   detail: "Escritos 04/11: título EN/PT, Sobre EN/PT, experiência Bound Visuals + GrowthHit, competências e Em destaque. Painel → Vítor Hugo → Perfil (botões Copiar + passos)."
 - id: v-orcamento
-  owner: vitor
+  owner: parked
   title: "(Quando quiseres) passar o orçamento para a 1.ª pessoa no InDesign e corrigir 7 erros"
   detail: "Painel → Links → 'Orçamento na 1.ª pessoa (PT + EN)'. Cada bloco tem ATUAL → NOVO com a página. Erros: validade 'propostas 1, 2 e 3' na pág. 3 (é 4, 5 e 6), data '55 de janeiro de 2022' na pág. 9, 'devem', etc. A versão EN serve para clientes internacionais."
 - id: v-linkedin
-  owner: vitor
+  owner: parked
   title: "(Quando quiseres) colar os textos finais no LinkedIn: Painel → Vítor Hugo → Perfil → cartão LinkedIn"
 - id: p-ai-lab
   owner: parked
@@ -163,7 +164,7 @@
   title: "Montar reels a partir dos vídeos do Vítor (subpasta video/anim no MEGA): ordem, música, título, assinatura"
   detail: "Ferramenta pronta (04/11): robô 'Reel from Vítor's videos' (video-reel.yml + scripts/video_reel.py). Ordem = nome dos ficheiros; horizontais aparecem inteiros sobre fundo desfocado (nunca cortados); título no 1.º clip; cartão final com assinatura; música gerada ou som dos clips. Falta: os primeiros clips do Vítor para montar o 1.º reel a sério."
 - id: v-video-clips
-  owner: vitor
+  owner: parked
   title: "Quando tiveres animações (LTX/Seedance/Kling): põe-nas numa subpasta 'video' do projeto no MEGA, numeradas 01, 02, 03… e manda-me o link"
   detail: "Eu monto o reel (ordem pelos números, título, assinatura, música). Se quiseres o som dos próprios vídeos, diz 'com som'."
 - id: v-site-vh-review
@@ -214,7 +215,7 @@
   detail: "04/12: desenho novo (Inter, branco, A4 horizontal nos portfólios, imagens nunca cortadas, links clicáveis, 15 recomendações completas). Gerados no GitHub com as imagens originais do MEGA."
   done: true
 - id: v-cv-review
-  owner: vitor
+  owner: parked
   title: "CV e portfólios: STAND-BY (11/12, decisão do Vítor Hugo: prioridade a outras coisas)"
   detail: "Plano guardado: 8 tipos (CV curto, CV longo, CV+Portfólio 3D, AI, ALL, Performance Ads Design, Design, Multimedia) × 6 línguas (PT, EN, FR, DE, IT, ES) = 48 ficheiros, a partir do layout da MassLab (scripts/build_masslab_v5.py). Perguntas em aberto quando voltar: portfólio Ads (contradiz 04/12), versões leve/alta, revisão nativa FR/DE/IT/ES, um CV ou dois, projetos novos."
 - id: c-site-notes-0412
@@ -241,15 +242,17 @@
 - id: v-bv-legal
   owner: vitor
   title: "Site da Bound Visuals: colar a identificação legal e a nota RAL no rodapé/página de privacidade (textos prontos em docs/bv-legal-textos.md)"
+  done: true
 - id: v-crank-wireframes
-  owner: vitor
+  owner: parked
   title: "(Opcional) Wireframes do CrankBrothers no Blender para a Lab"
 - id: v-instagram-bio
   owner: vitor
   title: "Instagram: nome 'Vítor Hugo · 3D | AI | Multimedia', biografia nova e 1.º link = boundvisuals.com/vitorhugo"
   detail: "Telemóvel → tua foto → Editar perfil. Bio: 3D · AI · Film · Design / ArchViz & product CGI · AI image, video & film / Based in Portugal · Know me better ↓. Ligações: 1) boundvisuals.com/vitorhugo (Vítor Hugo · Portfolio) 2) boundvisuals.com (Bound Visuals · 3D) 3) LinkedIn pessoal 4) Behance criativovitorhugo."
+  done: true
 - id: v-growthhit-ai
-  owner: vitor
+  owner: parked
   title: "Filtrar da pasta GrowthHit (~1000 GB) só o conteúdo AI forte (vídeos, imagens, antes/depois) e mandar-me o link MEGA"
   detail: "Sem anúncios estáticos (já não são foco). Pode aparecer o nome das marcas."
 - id: c-bible
@@ -265,6 +268,7 @@
   owner: vitor
   title: "Behance → Arquivo do site: escolher que trabalhos antigos entram (identidade gráfica, design, sites)"
   detail: "Revisão de 10/12 (68 projetos na conta criativovitorhugo): em falta no Arquivo do site — sites Studere, Dany, Stuff, Izi Boutique Gym, FashionLab; ~15 identidades/design (Agência Funerária Santa Marta ×3, Ritual Norte, Menos Pausa Mais Movimento, Edifício São Martinho ×3, GJR Pirotecnia, APAR, Loja dos Tamancos, Penafiel Racing Fest, Troféu Aplauso, Expositor Taça, Little Daisy, Espaço Tempo, Marionets, AC, SUKI). Precisamos das imagens originais (pasta MEGA)."
+  done: true
 - id: d-seo-sites
   owner: claude
   title: "SEO completo dos dois sites (Bound Visuals + Vítor Hugo) quando estiverem alinhados e afinados"
@@ -319,8 +323,9 @@
   detail: "18/12: app Windows (Go, sem bibliotecas, usa o FFmpeg do utilizador): grava o ecrã em qualquer ratio (9:16, 16:9, 1:1, 4:5, 4:3, 21:9), resolução até 4K, anotações ao vivo, áudio do microfone + sistema. Pasta no PC: C:\\MEGA\\MATERIAL TECNICO\\AI\\SCRIPTS (BY VITOR HUGO)\\RatioRec-Studio-v0.6-Windows-x64 (LEIA-ME, TESTES, código-fonte lidos). Decidido: mostrar só o projeto (sem download), EN + PT, em Work (Web e apps). Falta: gravação da app em uso."
 - id: v-reels-app
   owner: vitor
-  title: "Agendar os reels na app do Instagram: 31/12, 02, 04, 05, 06 e 08/01 às 12:30"
+  title: "Agendar os reels na app do Instagram a partir de 12/01"
   detail: "Painel → Calendário → abre o reel: lá dentro estão o vídeo, a legenda, a música e os passos. Os cinco que ficaram por sair em dezembro passaram para 05, 11, 17, 23 e 28/01."
+  note: "29/12: agendados por ti até 11/01."
 - id: v-linkedin-renew
   owner: vitor
   title: "Renovar a ligação do LinkedIn até 03/01 (expira por volta de 04/01)"

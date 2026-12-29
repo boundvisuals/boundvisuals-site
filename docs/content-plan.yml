@@ -3,13 +3,13 @@
 pillars:
   - { n: 1, name: "Projetos finais", what: "Carrossel com recortes à mão + imagem inteira em branco", who: "Auto", format: "Post", status: ativo }
   - { n: 2, name: "Pormenores", what: "Recortes de materiais, luz e texturas", who: "Auto", format: "Story, post", status: ativo }
-  - { n: 3, name: "Render → final", what: "Slider do render cru / clay / mask ID até à final", who: "Auto (precisa render base)", format: "Reel", status: precisa-material, needs: "Pasta '0 - render base' / '0 - clay' em cada câmara" }
-  - { n: 4, name: "Daily Study #NNN", what: "Mini-projeto 3D + AI, 3×/semana (ter, qui, sáb)", who: "Tu (briefing meu)", format: "Post + reel", status: ativo }
+  - { n: 3, name: "Render → final", what: "Slider do render cru / clay / mask ID até à final", who: "Prints teus do viewport, eu monto", format: "Reel, carrossel, site", status: ativo }
+  - { n: 4, name: "Daily Study #NNN", what: "Mini-projeto 3D + AI, 3×/semana. Em espera até acabares os projetos", who: "Tu (briefing meu)", format: "Post + reel", status: por-fazer }
   - { n: 5, name: "Imagem animada", what: "Stories em vídeo (pan / zoom de 10 s) geradas pelo servidor; animações Seedance/LTX tuas quando as tiveres", who: "Auto + tu", format: "Story, reel", status: ativo }
   - { n: 6, name: "Variações de ambiente", what: "Amanhecer / pôr do sol / noite / chuva da mesma imagem", who: "Quase auto", format: "Carrossel, reel", status: por-fazer }
   - { n: 7, name: "Processo / bastidores", what: "Screenshots do canvas, ComfyUI, 3ds Max", who: "Tu manda, eu monto", format: "Story, reel", status: precisa-material }
   - { n: 8, name: "Stories diárias", what: "3–5 por dia, pormenores", who: "Auto", format: "Story", status: ativo }
-  - { n: 9, name: "Zoom lento", what: "Reels lentos (12 s por imagem) de cada projeto", who: "Auto", format: "Reel", status: ativo }
+  - { n: 9, name: "Reels com música em alta", what: "Montagens ao ritmo de músicas em tendência, em 11 estilos", who: "Eu monto, tu agendas no Instagram", format: "Reel", status: ativo }
   - { n: 10, name: "Render ou foto?", what: "Story-jogo (sondagem manual)", who: "Tu (sticker manual)", format: "Story", status: por-fazer }
   - { n: 11, name: "Do arquivo", what: "Trabalhos antigos teus — CANCELADO (09/11: sem imagens antigas, o portfólio está a ser renovado)", who: "—", format: "—", status: por-fazer }
   - { n: 12, name: "Paleta de cores", what: "Story com a paleta extraída da imagem (entra quando acabam os recortes reais)", who: "Auto", format: "Story", status: ativo }

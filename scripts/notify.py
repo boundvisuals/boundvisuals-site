@@ -198,11 +198,17 @@ def publish_events(now):
     except Exception:
         pass
     # trend reels (published by Vítor Hugo with the song): Sunday 18h reminder + 2 days before any single one
+    ticked = set()                                  # reels marked "Já agendei" in the Painel
+    try:
+        raw = open(os.path.expanduser("~/public_html/painel/store/ticks.json.php"), encoding="utf-8").read().split("\n", 1)[1]
+        ticked = {k for k, v in json.loads(raw).items() if k.startswith("reel|") and v.get("done")}
+    except Exception:
+        pass
     try:
         man = []
         for f in glob.glob("queue/social-week-*.yml"):
             for it in (y(f, []) or []):
-                if isinstance(it, dict) and it.get("manual") and it.get("type") == "reel":
+                if isinstance(it, dict) and it.get("manual") and it.get("type") == "reel" and not it.get("scheduled") and f"reel|{it['file']}|{it['date']}" not in ticked:
                     man.append((datetime.date.fromisoformat(str(it["date"])), it))
         wk = sorted(d for d, _ in man if 0 <= (d - today).days <= 7)
         if wk and (today.weekday() == 6 and now.hour >= 18 or (wk[0] - today).days <= 2):

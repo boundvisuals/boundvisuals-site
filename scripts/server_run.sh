@@ -68,6 +68,7 @@ put "$S/inbox.json.php" docs/inbox.json
 put "$S/opps.json.php" docs/opps.json
 put "$S/deleted.json.php" docs/deleted.json
 [ -f "$S/approvals.json.php" ] && $PY scripts/build_painel.py apply "$S/approvals.json.php" >/dev/null
+[ -f "$S/reelmove.json.php" ] && $PY scripts/build_painel.py apply-reelmoves "$S/reelmove.json.php" >/dev/null
 [ -f "$S/captions.json.php" ] && $PY scripts/build_painel.py apply-captions "$S/captions.json.php" >/dev/null
 rm -f "$B/in/changed.txt"
 if [ -f "$S/crops.json.php" ]; then

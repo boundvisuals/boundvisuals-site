@@ -27,13 +27,16 @@ if [ -z "$(ls -A "$SRC" 2>/dev/null)" ]; then
   fi
   # keep a compact cache: JPEG q95, max 5000 px (plenty for Instagram 1080 and the 3600 px portfolio); originals stay in MEGA
   python3 - "$DL" "$SRC" <<'PY'
-import pathlib, sys, shutil
+import pathlib, re, sys, shutil
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 dl, src = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 for p in dl.rglob("*"):
     if not p.is_file(): continue
-    out = src / p.relative_to(dl)
+    rel = p.relative_to(dl)
+    # "TODAS FINAIS…" / "ALL" as the only folder = the finals themselves: keep the stems as "root_*" (same names as crops.yml and the queue)
+    if len(rel.parts) > 1 and re.match(r"(todas|todos|all)\b", rel.parts[0], re.I): rel = pathlib.Path("root", *rel.parts[1:])
+    out = src / rel
     out.parent.mkdir(parents=True, exist_ok=True)
     if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp"}:
         im = Image.open(p); im.load(); im = im.convert("RGB")

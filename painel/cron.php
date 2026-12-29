@@ -219,6 +219,47 @@ if (empty($st['ts']) || time() - (int)$st['ts'] > 3300) {
   } catch (Exception $e) { logline('stats ERR ' . substr($e->getMessage(), 0, 120)); $st['ts'] = time() - 2400; $st['error'] = substr($e->getMessage(), 0, 200); ws("$store/ig_stats.json.php", $st); }
 }
 
+// ---------------------------------------------------------------- Trend reels posted by hand
+// Vítor Hugo schedules them in the Instagram app: recognise them in the media list (same caption start, or a video within 3 h of the slot),
+// mark them as published, and warn once when one has not shown up 3 h after its time.
+$known = []; foreach ($state as $v) if (is_array($v) && !empty($v['ig'])) $known[(string)$v['ig']] = 1;
+$vids = array_values(array_filter($st['media'] ?? [], fn($m) => ($m['media_type'] ?? '') === 'VIDEO' && empty($known[(string)$m['id']])));
+$norm = fn($s) => mb_substr(preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower((string)$s)), 0, 30);
+$stFresh = (int)($st['ts'] ?? 0); $changed = false; $missed = [];
+foreach ([1, 2] as $pass) foreach ($items as $it) {                        // pass 1 = caption, pass 2 = time (caption edited in the app)
+  if (empty($it['manual']) || $it['type'] !== 'reel' || !empty($state[$it['pkey']]['ig'])) continue;
+  $when = strtotime($it['date'] . ' ' . $it['time']); if ($when > $now + 6 * 3600 || $when < $now - 12 * 86400) continue;
+  foreach ($vids as $n => $m) {
+    $ts = strtotime($m['timestamp']); if (abs($ts - $when) > 3 * 86400) continue;
+    $c = $norm($it['caption'] ?? '');
+    if ($pass === 1 ? ($c === '' || $norm($m['caption'] ?? '') !== $c) : abs($ts - $when) > 3 * 3600) continue;
+    $state[$it['pkey']] = ['at' => date('c', $ts), 'ig' => $m['id'], 'ig_link' => $m['permalink'], 'by_hand' => true];
+    unset($vids[$n]); $changed = true; logline("REEL seen on Instagram {$it['pkey']}"); break;
+  }
+}
+if ($changed) ws("$store/published.json.php", $state);
+foreach ($items as $it) {
+  if (empty($it['manual']) || $it['type'] !== 'reel' || !empty($state[$it['pkey']]['ig']) || isset($delKeys[$it['key']])) continue;
+  $when = strtotime($it['date'] . ' ' . $it['time']);
+  if ($now > $when + 3 * 3600 && $now < $when + 30 * 3600 && $stFresh > $when + 2 * 3600) $missed[] = $it;
+}
+$warned = rs("$store/warned.json.php") ?? []; $new = [];
+foreach ($missed as $it) if (empty($warned['reel-' . $it['pkey']])) { $warned['reel-' . $it['pkey']] = date('c');
+  $new[] = ['id' => 'reel-miss-' . md5($it['pkey']), 'title' => 'Este reel não apareceu no Instagram', 'body' => ($it['project_title'] ?? $it['project']) . ' · ' . substr($it['date'], 8, 2) . '/' . substr($it['date'], 5, 2) . '. Publica-o agora ou passa-o para o próximo dia livre no Painel.', 'url' => '/painel/']; }
+// LinkedIn: warn before the 60-day connection ends (5 days, 2 days, last day)
+$lx = (rs("$store/oauth.json.php") ?? [])['linkedin'] ?? [];
+if (!empty($lx['expires_at']) && empty($lx['refresh_token']) && (int)date('G') >= 9 && (int)date('G') < 22) {
+  $dl = (int)floor(($lx['expires_at'] - time()) / 86400);
+  foreach ([1, 2, 5] as $lim) if ($dl >= 0 && $dl <= $lim) { $k = "li-exp-{$lx['expires_at']}-$lim";
+    if (empty($warned[$k])) { $warned[$k] = date('c'); $new[] = ['id' => $k, 'title' => $dl < 1 ? 'A ligação do LinkedIn acaba hoje' : "LinkedIn: faltam $dl dia" . ($dl > 1 ? 's' : '') . ' para a ligação acabar', 'body' => 'Abre Ligar redes → LinkedIn e volta a ligar (1 minuto). Sem isso os posts param.', 'url' => '/painel/ligar.php']; }
+    break; }
+}
+if ($new) {
+  ws("$store/warned.json.php", array_slice($warned, -200, null, true));
+  $n = rs("$store/notify.json.php") ?? []; ws("$store/notify.json.php", array_merge($n, $new));
+  @file_get_contents('https://www.boundvisuals.com/painel/push.php?a=run');
+}
+
 // ---------------------------------------------------------------- LinkedIn (personal profile)
 // EVERY day (Vítor 10/11): weekdays from 08:45, weekends from 10:30: the latest feed post that already went out on Instagram, up to 4 images, English caption + site link.
 $oa = rs("$store/oauth.json.php") ?? [];

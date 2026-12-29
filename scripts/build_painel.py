@@ -287,7 +287,7 @@ def build(out):
                 "cover_url": f"{FILA}/{it['project']}/{it['type']}/{quote(it['cover'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(99)+chr(111)+chr(118)+chr(101)+chr(114)]}')}" if it.get("cover") else None,
                 "project_title": TITLES.get(it["project"], it["project"]), "caption": it.get("caption_en", ""),
                 "thumb": th, "status": st, "link": link, "note": errs.get(pkey, ""), "caption_pt": it.get("caption_pt", ""),
-                "full": [th] if (old and th) else [f"{FILA}/{it['project']}/{it['type']}/{quote(it['file'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(102)+chr(105)+chr(108)+chr(101)]}')}"], **story_info(it, out), **({"manual": True, "song": it.get("song", ""), "artist": it.get("artist", ""), "bpm": it.get("bpm"), "start": it.get("start", ""), "style": it.get("style", "")} if it.get("manual") else {})})
+                "full": [th] if (old and th) else [f"{FILA}/{it['project']}/{it['type']}/{quote(it['file'])}?v={fhash(f'reports/{it[chr(112)+chr(114)+chr(111)+chr(106)+chr(101)+chr(99)+chr(116)]}/{it[chr(116)+chr(121)+chr(112)+chr(101)]}/{it[chr(102)+chr(105)+chr(108)+chr(101)]}')}"], **story_info(it, out), **({"manual": True, "song": it.get("song", ""), "artist": it.get("artist", ""), "bpm": it.get("bpm"), "start": it.get("start", ""), "style": it.get("style", ""), "file": it["file"], "scheduled": bool(it.get("scheduled"))} if it.get("manual") else {})})
     cal = [{"date": d, "items": sorted(v, key=lambda x: x["time"])} for d, v in sorted(days.items())]
 
     now = datetime.datetime.now(TZ)
@@ -314,7 +314,7 @@ def build(out):
     if feed_days:
         end = datetime.date.fromisoformat(max(feed_days))
         if (end - now.date()).days < 21:
-            alerts.append({"level": "warn", "text": f"A fila de posts acaba a {end:%d/%m}. Preciso de projetos novos: envia links MEGA (Tarefas) ou faz Daily Studies."})
+            alerts.append({"level": "warn", "text": f"A fila de posts acaba a {end:%d/%m}. Manda-me o caminho da pasta do próximo projeto antes disso."})
     # Rotation check (A, B, C…): warn when the same project fills 3+ feed days in a row.
     feed_seq = sorted((d["date"], i["project"], i["project_title"]) for d in cal for i in d["items"]
                       if i["type"] == "feed" and i["status"] != "published" and d["date"] >= today)
@@ -333,7 +333,7 @@ def build(out):
         longest = max(runs, key=len)
         alerts.append({"level": "warn", "text": f"A partir de {first:%d/%m} a fila repete o mesmo projeto em dias seguidos "
                        f"(ex.: {longest[0][2]}, {len(longest)} dias de {datetime.date.fromisoformat(longest[0][0]):%d/%m} a {datetime.date.fromisoformat(longest[-1][0]):%d/%m}). "
-                       "Com mais projetos (links MEGA em Tarefas) ou Daily Studies volto a alternar A, B, C."})
+                       "Com um projeto novo volto a alternar."})
     pend = sum(1 for d in cal for i in d["items"] if i["status"] == "pending")
     if pend:
         alerts.append({"level": "info", "text": f"{pend} publicações à espera do teu ✅ no Calendário."})
@@ -362,16 +362,16 @@ def build(out):
         if posts and posts[0]["slides"]:
             cover = posts[0]["slides"][-1]
         projects.append({
-            "id": pid, "title": p.get("title", pid), "mega": p.get("mega") or "",
-            "status": "a publicar" if posts else ("série" if p.get("status") == "series" else ("à espera do link" if not p.get("mega") else "por processar")),
+            "id": pid, "title": p.get("title", pid), "mega": p.get("mega") or "", "bv_url": p.get("bv_url") or "",
+            "status": "a publicar" if posts else ("série" if p.get("status") == "series" else ("à espera da pasta" if not (p.get("mega") or p.get("originals")) else "por processar")),
             "level": "approved" if posts else "pending",
             "images": len(stems) or None, "stories": len(glob.glob(f"reports/{pid}/story/*.jpg")),
             "reels": len(glob.glob(f"reports/{pid}/reel/*.mp4")),
             "posts_total": len(posts), "posts_published": sum(1 for i in posts if i["status"] == "published"),
             "cover": cover})
-    for t in ["School Building", "10 Moradias SFM", "Corim", "Vivendas Aveleda", "Apartamentos Cete 2026", "Casas Mouriz Respirar Arte"]:
+    for t in ["Vivendas Aveleda", "Apartamentos Cete 2026", "Casas Mouriz Respirar Arte"]:
         if not any(t.lower() in x["title"].lower() for x in projects):
-            projects.append({"id": t, "title": t, "mega": "", "status": "à espera do link", "level": "pending"})
+            projects.append({"id": t, "title": t, "mega": "", "status": "à espera da pasta", "level": "pending"})
 
     links = [
         {"group": "Os meus sites", "title": "boundvisuals.com", "url": "https://www.boundvisuals.com"},
@@ -537,6 +537,29 @@ REEL_CAP = {
 }
 
 
+def apply_reelmoves(path):
+    """Trend reels that did not go out (button in the Painel): each {file, from} moves to the next day without a reel."""
+    raw = open(path, encoding="utf-8").read()
+    moves = json.loads(raw.split("\n", 1)[1] if raw.startswith("<?") else raw) or []
+    f = "queue/social-week-90-reels.yml"
+    txt = open(f, encoding="utf-8").read(); items = yaml.safe_load(txt) or []
+    n = 0
+    for m in moves:
+        it = next((i for i in items if i.get("manual") and i["file"] == m.get("file") and str(i["date"]) == m.get("from")), None)
+        if not it:
+            continue                                  # already moved
+        taken = {str(i["date"]) for i in items if i.get("type") == "reel"}
+        d = datetime.date.today() + datetime.timedelta(days=1)
+        while d.isoformat() in taken:
+            d += datetime.timedelta(days=1)
+        it["date"] = d.isoformat(); it.pop("scheduled", None); n += 1
+    if n:
+        items.sort(key=lambda i: (str(i["date"]), str(i["time"])))
+        head = "".join(l for l in txt.splitlines(True) if l.startswith("#"))
+        open(f, "w", encoding="utf-8").write(head + yaml.safe_dump(items, allow_unicode=True, sort_keys=False, width=240))
+    print(n)
+
+
 def sync_reels():
     """Every generated reel gets a slot: unscheduled reels are appended at 12:30 every 2 days after the last reel (unapproved)."""
     import datetime as dt
@@ -601,6 +624,8 @@ def sync_slides():
 if __name__ == "__main__":
     if sys.argv[1] == "apply-captions":
         apply_captions(sys.argv[2]); sys.exit()
+    if sys.argv[1] == "apply-reelmoves":
+        apply_reelmoves(sys.argv[2]); sys.exit()
     if sys.argv[1] == "sync-reels":
         sync_reels(); sys.exit()
     if sys.argv[1] == "sync-slides":

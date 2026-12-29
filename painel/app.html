@@ -262,6 +262,8 @@ h1{font-weight:650;font-size:30px;letter-spacing:-.03em}
 .pill{font-weight:500}
 .seg button{font-weight:500}
 .alert{border-radius:14px}
+.now{margin-bottom:12px}.nowr{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}.now h2+.nowr{border-top:0}.nowr>div{flex:1;min-width:0}.nowr>span{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.nowr>i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--info)}.nowr>i.warn{background:var(--warn)}.nowr>i.err{background:#ff8a80}
+.nowr .btn{white-space:nowrap;text-decoration:none}@media (max-width:860px){.nowr{flex-wrap:wrap;align-items:flex-start}.nowr>i{margin-top:7px}.nowr>div{flex:1 1 70%}.nowr>span{width:100%;justify-content:flex-start;padding-left:20px}}
 </style>
 </head>
 <body>
@@ -350,11 +352,31 @@ function allItems(){return (D.calendar||[]).flatMap(d=>d.items.filter(i=>!DEL.ke
 function effStatus(i){const a=D.pending_approvals&&D.pending_approvals[i.key];
   if(a&&typeof a==="object"&&a.v===false)return(i.status==="approved"||i.status==="pending")?"pending":i.status;
   if(i.status==="pending"&&a)return"approved";return i.status}
+// Trend reels are posted by hand: "agendado" = he told us; "não saiu" = the slot passed and Instagram does not show it.
+function reelKey(i){return "reel|"+i.file+"|"+i.date}
+function reelSched(i){const k=D.ticks&&D.ticks[reelKey(i)];return k?!!k.done:!!i.scheduled}
+function reelState(i){if(!i.manual||i.link||i.status==="published")return"";const w=new Date(i.date+"T"+(i.time||"12:30")).getTime();
+  if((D.reel_moves||[]).some(m=>m.file===i.file&&m.from===i.date))return"moving";
+  if(Date.now()>w+36e5*3)return"missed";return reelSched(i)?"sched":"todo"}
+const RS={todo:["pending","Por agendar no Instagram"],sched:["published","Agendado por ti ✓"],missed:["error","Não apareceu no Instagram"],moving:["approved","A mudar de dia…"]};
+function stPill(i){if(i.link)return `<a class="pill published" href="${esc(i.link)}" target="_blank" rel="noopener">Ver ↗</a>`;const st=effStatus(i),r=reelState(i);
+  return `<span class="pill ${st}">${ST[st]||st}</span>`+(r&&(st!=="pending"||r==="missed")?`<span class="pill ${RS[r][0]}">${RS[r][1]}</span>`:"")}
+async function markReel(key,done){const i=allItems().find(x=>x.key===key);if(!i)return;const id=reelKey(i);
+  try{const r=await fetch("api.php?a=task",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,done})});if(!r.ok)throw 0;if(!D.ticks||Array.isArray(D.ticks))D.ticks={};D.ticks[id]={done};renderAll();toast(done?"Marcado como agendado ✓":"Voltou a por agendar")}catch(e){toast("Não consegui gravar")}}
+async function moveReel(key){const i=allItems().find(x=>x.key===key);if(!i)return;
+  try{const r=await fetch("api.php?a=reelmove",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({file:i.file,from:i.date})});if(!r.ok)throw 0;D.reel_moves=[...(D.reel_moves||[]),{file:i.file,from:i.date}];renderAll();toast("Vai para o próximo dia livre ✓")}catch(e){toast("Não consegui mudar")}}
+function todoNow(){const t=todayISO(),R=allItems().filter(i=>i.manual&&reelState(i)),out=[];
+  R.filter(i=>reelState(i)==="missed"&&i.date>=addDays(t,-12)).forEach(i=>out.push({l:"err",t:`O reel de ${fmtDay(i.date)} (${i.project_title}) não apareceu no Instagram`,b:`<button class="btn sm" data-open="${esc(i.key)}" data-o="1">Abrir</button><button class="btn sm pri" data-mv="${esc(i.key)}">Passar para outro dia</button>`}));
+  (D.networks||[]).filter(n=>n.renew).forEach(n=>out.push({l:n.days<=2?"err":"warn",t:`${n.name.replace(/ \(.*/,"")}: a ligação acaba em ${n.days} dia${n.days===1?"":"s"}. Sem renovar, os posts param`,b:`<a class="btn sm pri" href="ligar.php">Renovar</a>`}));
+  const rd=R.filter(i=>reelState(i)==="todo"&&i.date<=addDays(t,7));if(rd.length)out.push({l:"warn",t:`${rd.length} reel${rd.length>1?"s":""} por agendar na app do Instagram. O próximo é ${fmtDay(rd[0].date)}, ${rd[0].time}`,b:`<button class="btn sm pri" data-open="${esc(rd[0].key)}" data-o="1">Ver passos</button>`});
+  const pf=allItems().filter(i=>i.type==="feed"&&i.date>=t&&effStatus(i)==="pending").map(i=>i.date).sort()[0];
+  if(pf){const n=Math.round((new Date(pf)-new Date(t))/864e5);out.push({l:n<=2?"err":n<=5?"warn":"info",t:n<=0?"O post de hoje ainda não está aprovado":`Tudo aprovado até ${fmtDay(addDays(pf,-1))}. O calendário continua a partir de ${fmtDay(pf)}`,b:`<button class="btn sm ${n<=5?"pri":""}" data-gocal="1">Aprovar</button>`})}
+  return out}
 function reviewed(i){return i.type!=="feed"||!i.stem||!!(D.reviews&&D.reviews[i.key])}
 function pendingCount(){return D?allItems().filter(i=>effStatus(i)==="pending").length:0}
 function itemRow(i){
   const st=effStatus(i);const th=i.thumb?`<img class="thumb ${i.type!=="feed"?"st":""}" loading="lazy" src="${esc(LOCAL[i.key]||i.thumb)}" alt="">`:`<div class="thumb"></div>`;
-  return `<div class="item clickable" data-open="${esc(i.key)}">${th}<div class="t"><b>${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</b><span>${esc(i.caption||i.note||"")}</span></div>${i.link?`<a class="pill published" href="${esc(i.link)}" target="_blank" rel="noopener">Ver ↗</a>`:`<span class="pill ${st}">${ST[st]||st}</span>`}</div>`
+  return `<div class="item clickable" data-open="${esc(i.key)}">${th}<div class="t"><b>${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</b><span>${esc(i.caption||i.note||"")}</span></div>${i.manual?`<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${stPill(i)}</span>`:i.link?`<a class="pill published" href="${esc(i.link)}" target="_blank" rel="noopener">Ver ↗</a>`:`<span class="pill ${st}">${ST[st]||st}</span>`}</div>`
 }
 function renderHoje(){
   const t=todayISO();const its=allItems().filter(i=>i.date===t);
@@ -362,7 +384,8 @@ function renderHoje(){
   const myOpen=(D.tasks||[]).filter(x=>x.owner==="vitor"&&!isDone(x)).length;
   const queueDays=new Set(allItems().filter(i=>i.type==="feed"&&["approved","published"].includes(effStatus(i))&&i.date>=t).map(i=>i.date)).size;
   $("#v-hoje").innerHTML=`
-  ${(D.alerts||[]).map(a=>`<div class="alert ${a.level}"><i></i><div>${esc(a.text)}</div></div>`).join("")}
+  ${(()=>{const L=todoNow();return `<div class="card now"><h2>O que tens para fazer</h2>${L.length?L.map(x=>`<div class="nowr"><i class="${x.l}"></i><div>${esc(x.t)}</div><span>${x.b}</span></div>`).join(""):`<div class="empty">Nada. Está tudo tratado.</div>`}</div>`})()}
+  ${(D.alerts||[]).filter(a=>!/à espera do teu/.test(a.text)).map(a=>`<div class="alert ${a.level}"><i></i><div>${esc(a.text)}</div></div>`).join("")}
   ${(()=>{const W=D.watchdog||{};if(!W.checks)return "";const bad=W.checks.filter(c=>!c.ok);return `<details class="card" style="padding:14px 18px"><summary style="cursor:pointer;font-weight:600">${bad.length?"⚠️ Robô de vigilância: "+bad.length+" problema(s)":"✅ Robô de vigilância: tudo bem"} <span class="sub" style="font-weight:400">· ${esc(W.checked||"")}</span></summary>${W.checks.map(c=>`<div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid #eee;font-size:14px"><span>${c.ok?"✅":"⚠️"}</span><b style="min-width:0;flex:1">${esc(c.name)}</b><span class="sub">${esc(c.detail)}</span></div>`).join("")}</details>`})()}
   ${PUSH_OK&&Notification.permission==="default"?`<div class="alert info" id="pushAsk"><i></i><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%"><span>Queres os lembretes no telemóvel? (domingo: semana a aprovar; véspera das tuas tarefas)</span><button class="btn pri" id="pushAskB">Ligar notificações</button></div></div>`:""}
   <div class="grid g4" style="margin:14px 0">
@@ -397,17 +420,17 @@ function renderCal(){
   const f=calF;const days=(D.calendar||[]).filter(d=>d.date>=t||d.items.some(i=>i.status!=="published"&&i.status!=="skipped"&&d.date>=addDays(t,-2)));
   const head=`<div class="seg">${[["todos","Tudo"],["feed","Posts"],["story","Stories"],["reel","Reels"],["pending","Por aprovar"]].map(([k,l])=>`<button class="${f===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>`;
   const body=days.map(d=>{
-    let its=d.items;if(f==="pending")its=its.filter(i=>effStatus(i)==="pending");else if(f!=="todos")its=its.filter(i=>i.type===f);
+    let its=d.items.filter(i=>!DEL.keys.includes(i.key)).map(i=>({...i,date:d.date}));if(f==="pending")its=its.filter(i=>effStatus(i)==="pending");else if(f!=="todos")its=its.filter(i=>i.type===f);
     if(!its.length)return"";
     const pend=its.filter(i=>effStatus(i)==="pending");
     const feeds=its.filter(i=>i.type==="feed"),reels=its.filter(i=>i.type==="reel"),stories=its.filter(i=>i.type==="story");
     return `<div class="day"><div class="dayh"><b>${fmtDay(d.date)}</b>${pend.length?`<button class="btn pri" data-ap='${esc(JSON.stringify(pend.map(i=>i.key)))}'>Aprovar dia (${pend.length})</button>`:""}</div>
     ${feeds.length?`<div class="trow"><span class="tlab feed">Post</span><div>${feeds.map(i=>`<div class="post clickable" data-open="${esc(i.key)}"><div class="slides">${((LSL[i.project+"|"+i.stem]||[]).length?LSL[i.project+"|"+i.stem]:(i.slides||[i.thumb])).filter(Boolean).slice(0,4).map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>
       <div><div class="meta">${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</div><p>${esc(i.caption||"")}</p></div>
-      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${i.link?`<a class="pill published" href="${esc(i.link)}" target="_blank" rel="noopener">Ver ↗</a>`:`<span class="pill ${effStatus(i)}">${ST[effStatus(i)]}</span>`}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}</div></div>`).join("")}</div></div>`:""}
+      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${stPill(i)}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}</div></div>`).join("")}</div></div>`:""}
     ${reels.length?`<div class="trow"><span class="tlab reel">Reel</span><div>${reels.map(i=>`<div class="post clickable" data-open="${esc(i.key)}"><div class="slides">${((LSL[i.project+"|"+i.stem]||[]).length?LSL[i.project+"|"+i.stem]:(i.slides||[i.thumb])).filter(Boolean).slice(0,4).map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>
       <div><div class="meta">${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</div><p>${esc(i.caption||"")}</p></div>
-      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${i.link?`<a class="pill published" href="${esc(i.link)}" target="_blank" rel="noopener">Ver ↗</a>`:`<span class="pill ${effStatus(i)}">${ST[effStatus(i)]}</span>`}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}</div></div>`).join("")}</div></div>`:""}
+      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${stPill(i)}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}</div></div>`).join("")}</div></div>`:""}
     ${stories.length?`<div class="trow"><span class="tlab story">Stories</span><div class="sgrid">${stories.map(s=>`<div class="scard"><img class="clickable" data-open="${esc(s.key)}" data-sk="${esc(s.key)}" loading="lazy" src="${esc(LOCAL[s.key]||s.thumb)}" alt="A gerar imagem…" onerror="this.style.background='#222';this.alt='A gerar imagem… (aparece em 1-2 min)'"><div class="sc-b"><span>${esc(s.time)} · Story</span><span class="pill ${effStatus(s)}">${ST[effStatus(s)]}</span>${effStatus(s)!=="published"?`${s.stem?`<button class="btn sm" data-scrop="${esc(s.key)}" title="Editar enquadramento">✎</button>`:""}<button class="btn sm" data-sdel="${esc(s.key)}" title="Apagar este story">🗑</button>`:""}${actBtns(s)}</div></div>`).join("")}</div></div>`:""}
     </div>`}).join("");
   const allPend=allItems().filter(i=>effStatus(i)==="pending").map(i=>i.key);
@@ -476,7 +499,7 @@ function renderProjetos(){
   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b style="font-weight:500">${esc(p.title)}</b><span class="pill ${p.level||""}">${esc(p.status)}</span></div>
   <div class="stats"><span><b>${p.images??"—"}</b> imagens</span><span><b>${p.stories??0}</b> stories</span><span><b>${p.reels??0}</b> reels</span><span><b>${pub}</b> já saíram</span><span><b>${Math.max(0,tot-pub)}</b> por sair</span></div>
   <div class="bar"><i style="width:${tot?Math.round(pub/tot*100):0}%"></i></div>
-  ${p.mega?`<a class="sub" href="${esc(p.mega)}" target="_blank" rel="noopener">Pasta MEGA ↗</a>`:`<span class="sub">À espera do link MEGA</span>`}</div>`}).join("")}</div>`;
+  ${p.bv_url||p.mega?`<div style="display:flex;gap:14px;flex-wrap:wrap">${p.bv_url?`<a class="sub" href="${esc(p.bv_url)}" target="_blank" rel="noopener">Ver na Bound Visuals ↗</a>`:""}${p.mega?`<a class="sub" href="${esc(p.mega)}" target="_blank" rel="noopener">Pasta MEGA ↗</a>`:""}</div>`:`<span class="sub">À espera da pasta das finais (caminho no teu PC)</span>`}</div>`}).join("")}</div>`;
 }
 function renderLinks(){
   const g={};(D.links||[]).forEach(l=>(g[l.group]=g[l.group]||[]).push(l));
@@ -493,7 +516,7 @@ function openItem(key){const i=allItems().find(x=>x.key===key);if(!i)return;cons
    ${st==="approved"?`<button class="btn" id="mUnapprove">↺ Desaprovar</button>`:""}
    ${st!=="published"?`<button class="btn" id="mDel" style="margin-left:auto;color:#ff8a80;border-color:#5a2b2b">🗑 Apagar ${i.type==="story"?"story":i.type==="reel"?"reel":"post"}</button>`:""}</div>
   <div class="gal">${media}</div>
-  ${i.manual?(()=>{const cap=(i.pub&&i.pub.plain)||[i.caption,i.caption_pt].filter(Boolean).join("\n\n—\n\n");const dd=(i.date||"").split("-").reverse().slice(0,2).join("/");return `<div class="card" style="margin-top:14px;border-color:#6a3b7a"><h2>🎵 Reel em tendência · publicas tu no Instagram</h2><p class="sub" style="margin:2px 0 6px">No YouTube Shorts sai sozinho à mesma hora, com música própria (sem direitos), depois de aprovares este reel.</p>
+  ${i.manual?(()=>{const cap=(i.pub&&i.pub.plain)||[i.caption,i.caption_pt].filter(Boolean).join("\n\n—\n\n");const dd=(i.date||"").split("-").reverse().slice(0,2).join("/");return `<div class="card" style="margin-top:14px;border-color:#6a3b7a"><h2>🎵 Reel em tendência · publicas tu no Instagram</h2>${(()=>{const r=reelState(i);if(!r)return"";return `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px"><span class="pill ${RS[r][0]}">${RS[r][1]}</span>${r==="todo"?`<button class="btn pri" id="rDone">✓ Já agendei</button>`:r==="sched"?`<button class="btn" id="rUndo">↺ Afinal não agendei</button>`:""}${r==="missed"?`<button class="btn pri" data-mv="${esc(i.key)}">Passar para o próximo dia livre</button>`:""}</div>`})()}<p class="sub" style="margin:2px 0 6px">No YouTube Shorts sai sozinho à mesma hora, com música própria (sem direitos), depois de aprovares este reel.</p>
    <p style="margin:6px 0 10px"><b>${esc(i.song)}</b> — ${esc(i.artist)}${i.bpm?` · ${esc(String(i.bpm))} BPM`:""}<br><small class="sub">Trecho: ${esc(i.start||"refrão")} · Edição: ${esc(i.style||"")} (cortes feitos ao ritmo desta música)</small></p>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><a class="btn pri" href="${esc((i.full||[""])[0])}" download="${esc(i.project)}-${esc(i.date||"")}.mp4">⬇ Descarregar vídeo</a><button class="btn" data-copy="${esc(cap)}">Copiar legenda</button><button class="btn" data-copy="${esc(i.song+" "+i.artist)}">Copiar nome da música</button></div>
    <ol style="margin:0;padding-left:18px;line-height:1.7"><li>Carrega em <b>⬇ Descarregar vídeo</b> (no telemóvel fica na galeria/Ficheiros).</li><li>No Instagram: <b>+</b> → <b>Reel</b> → escolhe o vídeo.</li><li>Toca em <b>Áudio</b> (♪), pesquisa <b>${esc(i.song)}</b> e escolhe o trecho: ${esc(i.start||"refrão")}. Se não aparecer, escolhe uma música com a seta ↗ (em tendência).</li><li><b>Seguinte</b> → cola a legenda (<b>Copiar legenda</b>).</li><li><b>Mais opções</b> → <b>Agendar</b> → ${esc(dd)} às ${esc(i.time||"12:30")} → <b>Agendar</b>.</li></ol></div>`})():""}
@@ -511,13 +534,15 @@ function openItem(key){const i=allItems().find(x=>x.key===key);if(!i)return;cons
   const cl=$("#cLISave");if(cl)cl.onclick=async()=>{const old=i.caption_li||"",nw=$("#cLI").value.trim();cl.disabled=true;
     const save=async v=>{const r=await fetch("api.php?a=caption",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:i.key,li:v})});if(!r.ok)throw 0;i.caption_li=v};
     try{await save(nw);toast("Legenda LinkedIn guardada ✓");undoBar("Legenda LinkedIn guardada",()=>save(old).then(()=>toast("Legenda reposta ↺")))}catch(e){toast("Não consegui guardar")}cl.disabled=false};
+  {const rd=$("#rDone"),ru=$("#rUndo");if(rd)rd.onclick=()=>markReel(i.key,true).then(()=>openItem(key));if(ru)ru.onclick=()=>markReel(i.key,false).then(()=>openItem(key))}
   $("#mx").onclick=closeModal;const mc=$("#mCrop");if(mc)mc.onclick=()=>cropEditor(i);const mcs=$("#mCropS");if(mcs)mcs.onclick=()=>cropEditor(i,i.teaser?"teaser":"story",i.story_idx||0,true);
   const ma=$("#mAccept");if(ma)ma.onclick=()=>review(i);const mru=$("#mRevUndo");if(mru)mru.onclick=()=>review(i,true);
   const mu=$("#mUnapprove");if(mu)mu.onclick=()=>approve([i.key],mu,true).then(()=>openItem(key));const a=$("#mApprove");if(a)a.onclick=()=>{approve([i.key],a).then(()=>openItem(key))}}
 function closeModal(){$("#modal").classList.remove("on");document.body.style.overflow="";const v=$("#mbox video");if(v)v.pause()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-document.addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t&&!e.target.closest("a,button")){e.preventDefault();openItem(t.dataset.open)}});
+document.addEventListener("click",e=>{const mv=e.target.closest("[data-mv]");if(mv){mv.disabled=true;closeModal();moveReel(mv.dataset.mv);return}if(e.target.closest("[data-gocal]")){calF="pending";setSpace("bv");go("cal");renderCal();return}
+  const t=e.target.closest("[data-open]");if(t&&(t.dataset.o||!e.target.closest("a,button"))){e.preventDefault();openItem(t.dataset.open)}});
 function renderEstudio(){const S=D.studies||[];
   $("#v-estudio").innerHTML=`<p class="sub" style="margin:0 0 14px">Daily Study: base 3D + AI, 3× por semana. Toca num estudo para ver o briefing e copiar os prompts.</p>`+(S.map((st,n)=>{let html="",inList=false;
     st.blocks.forEach(b=>{if(b.k!=="li"&&inList){html+="</ul>";inList=false}
@@ -540,14 +565,14 @@ const TAGS=[["ideia","Ideia"],["debater","Para debater"],["conteudo","Conteúdo"
 function thread(n,R){const cl=R[n.id];const cls=(Array.isArray(cl)?cl:(cl?[{text:cl,at:n.at}]:[])).map(x=>({who:"claude",text:typeof x==="string"?x:x.text,at:(x&&x.at)||n.at}));
   const all=[...cls,...(n.thread||[])].sort((a,b)=>String(a.at).localeCompare(String(b.at)));
   const last=all[all.length-1];
-  return all.map(m=>m.who==="claude"?`<div class="reply"><small>Claude</small>${esc(m.text)}</div>`:`<div class="reply me"><small>Tu · ${ago(m.at)}</small>${esc(m.text)}</div>`).join("")+(last&&last.who==="vitor"?`<div class="sub" style="margin-top:6px">⏳ Respondo na próxima ronda (de hora a hora) ou quando falarmos no chat.</div>`:"")}
+  return all.map(m=>m.who==="claude"?`<div class="reply"><small>Claude</small>${esc(m.text)}</div>`:`<div class="reply me"><small>Tu · ${ago(m.at)}</small>${esc(m.text)}</div>`).join("")+(last&&last.who==="vitor"?`<div class="sub" style="margin-top:6px">⏳ Respondo quando falarmos no chat.</div>`:"")}
 function numOf(n){if(n.num)return n.num;const all=(D.inbox||[]).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));return all.findIndex(x=>x.id===n.id)+1}
 function renderIdeias(){const N=D.inbox||[],R=D.replies||{};
   const NN=N.filter(n=>(ideaF==="todas"||n.tag===ideaF)&&(ideaS==="abertas"?!["feito","arquivado"].includes(n.status||"novo"):(n.status||"novo")===ideaS));const keep=$("#noteText")?$("#noteText").value:"";
   $("#v-ideias").innerHTML=`<div class="card compose"><h2>Escreve aqui o que te passar pela cabeça</h2>
    <textarea id="noteText" placeholder="Uma ideia, um assunto para debatermos, algo a não esquecer…"></textarea>
    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="tags">${TAGS.map(([k,l])=>`<button class="${noteTag===k?"on":""}" data-tag="${k}">${l}</button>`).join("")}</div><button class="btn pri" id="noteSave">Guardar</button></div>
-   <div class="sub">Fica numerado e guardado. Respondo aqui de hora a hora e transformo em tarefa, projeto ou conteúdo.</div></div>
+   <div class="sub">Fica numerado e guardado. Leio tudo quando abres um chat comigo e transformo em tarefa, projeto ou conteúdo.</div></div>
    ${(D.decisions||[]).length?`<div class="card" style="margin-top:14px"><h2>Decidido nas nossas conversas</h2>${D.decisions.slice(0,12).map(d=>`<div class="mini"><div>${esc(d.text)}</div><span>${esc(d.date||"")}</span></div>`).join("")}</div>`:""}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><div class="seg" style="margin:0">${[["todas","Todas"],...TAGS].map(([k,l])=>`<button class="${ideaF===k?"on":""}" data-if="${k}">${l} ${k==="todas"?N.length:N.filter(n=>n.tag===k).length}</button>`).join("")}</div>
    <div class="seg" style="margin:0">${[["abertas","Abertas"],...NST].map(([k,l])=>`<button class="${ideaS===k?"on":""}" data-is="${k}">${l}</button>`).join("")}</div></div>
@@ -764,7 +789,7 @@ async function load(){
     if(D&&D.app_v&&j.app_v&&j.app_v!==D.app_v){APPNEW=true}D=j;if(APPNEW&&!document.querySelector(".modal.on")){location.reload();return}applyLC();lastOk=Date.now();if(changed)renderAll();tick()}catch(e){$("#dot").classList.add("stale");$("#fresh").textContent="sem ligação, a tentar…"}}
 function tick(){if(!D)return;if(LANG==="en"){setTimeout(()=>applyLang(),0)}const s=(Date.now()-lastOk)/1000;$("#dot").classList.toggle("stale",s>60);
   $("#fresh").textContent=`ao vivo · robôs ${ago(D.generated_at)}`;if($("#gen"))$("#gen").textContent="Dados dos robôs: "+ago(D.generated_at)}
-const h=new Date().getHours();$("#hello").textContent=(h<6?"Boa noite":h<13?"Bom dia":h<20?"Boa tarde":"Boa noite")+", Vítor";
+const h=new Date().getHours();$("#hello").textContent=(h<6?"Boa noite":h<13?"Bom dia":h<20?"Boa tarde":"Boa noite")+", Vítor Hugo";
 cur=TABS[0][0];try{const t=localStorage.getItem("bv_tab");if(t&&TABS.some(x=>x[0]===t))cur=t}catch(e){}
 nav();go(cur);load();setInterval(load,5000);setInterval(tick,5000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});window.addEventListener("focus",load);window.addEventListener("pageshow",load);

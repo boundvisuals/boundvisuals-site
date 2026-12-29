@@ -92,11 +92,11 @@ if ($a === 'data') {
   foreach (['linkedin' => 'LinkedIn (pessoal)', 'youtube' => 'YouTube Shorts', 'pinterest' => 'Pinterest', 'threads' => 'Threads'] as $k => $nm) {
     $c = $oa[$k] ?? [];
     if (!empty($c['access_token'])) {
-      $days = $left($c); $extra = '';
+      $days = empty($c['refresh_token']) ? $left($c) : null; $extra = '';   // with a refresh token the robot renews it alone: no countdown
       if ($k === 'linkedin' && !empty($lis['last_day'])) $extra = ' · último post ' . $lis['last_day'];
-      if ($k === 'youtube' && !empty($yts)) $extra = ' · ' . count(array_filter($yts, 'is_array')) . ' Shorts';
+      if ($k === 'youtube' && !empty($yts)) $extra = ' · ' . count($yts['done'] ?? []) . ' Shorts';
       $warn = $days !== null && $days <= 7;
-      $nets[] = ['name' => $nm, 'status' => 'ligado' . (!empty($c['account']) ? ' · ' . $c['account'] : '') . $extra . ($days !== null ? " · token {$days} dias" : ''), 'level' => $warn ? 'err' : ''];
+      $nets[] = ['name' => $nm, 'status' => 'ligado' . (!empty($c['account']) ? ' · ' . $c['account'] : '') . $extra . ($days !== null ? " · token {$days} dias" : ''), 'level' => $warn ? 'err' : '', 'days' => $days, 'renew' => $warn];
     } else if ($k !== 'threads') $nets[] = ['name' => $nm, 'status' => !empty($c['client_id']) ? 'chaves guardadas · falta ligar' : 'por ligar'];
   }
   $nets[] = ['name' => 'Site · Behance · CG', 'status' => 'manual (tratas tu)'];
@@ -115,6 +115,7 @@ if ($a === 'data') {
   $d['inbox'] = read_store("$store/inbox.json.php") ?? [];
   $d['opps'] = read_store("$store/opps.json.php") ?? [];
   $d['reviews'] = read_store("$store/reviews.json.php") ?? new stdClass();
+  $d['reel_moves'] = read_store("$store/reelmove.json.php") ?? [];
   $d['robot_link'] = file_exists("$store/gh.json.php");
   $d['served_at'] = gmdate('c');
   echo json_encode($d, JSON_UNESCAPED_UNICODE);
@@ -158,6 +159,16 @@ if ($a === 'delete' && $_SERVER['REQUEST_METHOD'] === 'POST') {
   }
   $cur['slides'] = $sl ?: new stdClass();
   write_store("$store/deleted.json.php", $cur);
+  echo json_encode(['ok' => true, 'robot' => kick_robot()]);
+  exit;
+}
+if ($a === 'reelmove' && $_SERVER['REQUEST_METHOD'] === 'POST') {   // trend reel that did not go out: {file, from} → the robot moves it to the next free day
+  $f = (string)($in['file'] ?? ''); $from = (string)($in['from'] ?? '');
+  if (!preg_match('/^[A-Za-z0-9_.-]{5,160}\.mp4$/', $f) || !preg_match('/^\d{4}-\d\d-\d\d$/', $from)) { http_response_code(400); echo '{"error":"file"}'; exit; }
+  $cur = read_store("$store/reelmove.json.php") ?? [];
+  $cur = array_values(array_filter($cur, fn($m) => !(($m['file'] ?? '') === $f && ($m['from'] ?? '') === $from)));
+  $cur[] = ['file' => $f, 'from' => $from, 'at' => gmdate('c')];
+  write_store("$store/reelmove.json.php", array_slice($cur, -60));
   echo json_encode(['ok' => true, 'robot' => kick_robot()]);
   exit;
 }
