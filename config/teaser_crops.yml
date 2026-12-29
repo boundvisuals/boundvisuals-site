@@ -27,3 +27,6 @@ teaser_crops:
   teaser-2026-12-20-b:
     stem: root_ComfyUI_temp_cdunf_00001_
     crop: [0.62, 0.5, 1.0]
+  teaser-2027-01-07-a:
+    stem: corim_1
+    crop: [0.712, 0.5, 1.0]
