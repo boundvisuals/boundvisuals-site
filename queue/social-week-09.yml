@@ -136,64 +136,64 @@
   project: apartamentos-gondomar-2
   file: teaser-2027-01-02-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2027-01-02'
   time: '12:00'
   type: story
   project: apartamentos-gondomar-2
   file: 18_-_Interior_11_18-interior11_edit_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2027-01-02'
   time: '15:00'
   type: story
   project: apartamentos-gondomar-2
   file: 1_-_Exterior1_1-exterior1_edit_0001-s00.jpg
-  approved: false
+  approved: true
 - date: '2027-01-02'
   time: '17:30'
   type: story
   project: apartamentos-gondomar-2
   file: palette-1_-_Exterior1_1-exterior1_edit_0001.jpg
-  approved: false
+  approved: true
 - date: '2027-01-02'
   time: '20:30'
   type: story
   project: apartamentos-gondomar-2
   file: teaser-2027-01-02-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2027-01-03'
   time: '10:00'
   type: story
   project: corim-residence
   file: teaser-2027-01-03-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2027-01-03'
   time: '12:00'
   type: story
   project: corim-residence
   file: corim_1-2-s01.jpg
-  approved: false
+  approved: true
 - date: '2027-01-03'
   time: '15:00'
   type: story
   project: corim-residence
   file: corim_1-s02.jpg
-  approved: false
+  approved: true
 - date: '2027-01-03'
   time: '17:30'
   type: story
   project: corim-residence
   file: palette-corim_1.jpg
-  approved: false
+  approved: true
 - date: '2027-01-03'
   time: '20:30'
   type: story
   project: corim-residence
   file: teaser-2027-01-03-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2027-01-04'
   time: '10:00'
   type: story
