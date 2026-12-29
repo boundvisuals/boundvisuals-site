@@ -133,32 +133,32 @@
   project: corim-residence
   file: teaser-2027-01-09-a.jpg
   teaser: a
-  approved: false
+  approved: true
 - date: '2027-01-09'
   time: '12:00'
   type: story
   project: corim-residence
   file: corim_2-s02.jpg
-  approved: false
+  approved: true
 - date: '2027-01-09'
   time: '15:00'
   type: story
   project: corim-residence
   file: corim_3-2-s01.jpg
-  approved: false
+  approved: true
 - date: '2027-01-09'
   time: '17:30'
   type: story
   project: corim-residence
   file: palette-corim_14-1.jpg
-  approved: false
+  approved: true
 - date: '2027-01-09'
   time: '20:30'
   type: story
   project: corim-residence
   file: teaser-2027-01-09-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2027-01-10'
   time: '10:00'
   type: story
@@ -208,13 +208,13 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: corim_3-s01.jpg
+  file: palette-corim_2-1.jpg
   approved: false
 - date: '2027-01-11'
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_2-1.jpg
+  file: corim_3-s02.jpg
   approved: false
 - date: '2027-01-11'
   time: '20:30'
