@@ -30,7 +30,7 @@ export PYTHONPATH="$B/pylib:${PYTHONPATH:-}"
 # PNG -> WebP jobs (config/webp_jobs.txt), background, one at a time
 grep -qv "^#" "$R/config/webp_jobs.txt" 2>/dev/null && grep -v "^#" "$R/config/webp_jobs.txt" | grep -q . && ( flock -n 9 || exit 0; cd "$R" && nice -n 10 $PY scripts/make_webp.py >> "$B/webp.log" 2>&1 ) 9>"$B/webp.lock" &
 
-stamp_now=$(cat "$S"/approvals.json.php "$S"/deleted.json.php "$S"/captions.json.php "$S"/crops.json.php "$S"/inbox.json.php "$S"/opps.json.php 2>/dev/null | md5sum | cut -c1-12)
+stamp_now=$(cat "$S"/approvals.json.php "$S"/deleted.json.php "$S"/captions.json.php "$S"/crops.json.php "$S"/inbox.json.php "$S"/opps.json.php "$S"/reelmove.json.php 2>/dev/null | md5sum | cut -c1-12)
 git fetch -q --depth 1 origin main 2>/dev/null   # shallow: the history of every image is never needed on the server (saved ~3 GB)
 remote=$(git rev-parse origin/main 2>/dev/null); local_=$(git rev-parse HEAD)
 pubstamp=$(md5sum "$S/published.json.php" 2>/dev/null | cut -c1-12)
@@ -231,5 +231,5 @@ for p in queue docs/inbox.json docs/opps.json docs/deleted.json docs/opps-auto.y
 if ! git diff --cached --quiet; then
   git -c user.name=bv-server -c user.email=robot@boundvisuals.com commit -qm "Server robot: Painel changes" && git push -q origin HEAD:main 2>>"$B/push.err" || { git pull -q --rebase origin main && git push -q origin HEAD:main; }
 fi
-echo "$stamp_now" > "$B/stamp"; md5sum "$S/published.json.php" 2>/dev/null | cut -c1-12 > "$B/pubstamp"
+echo "$stamp_now" > "$B/stamp"; echo "$pubstamp" > "$B/pubstamp"   # value from the START of this run: anything published meanwhile triggers one more run that saves it
 date '+%F %T full run'
