@@ -43,7 +43,7 @@ rm -f "$B/force"
 for o in "$B"/outbox/*; do
   [ -d "$o" ] || continue; case "$o" in *.part) continue;; esac
   pid=$(basename "$o"); D="reports/$pid"; mkdir -p "$D"
-  [ -d "$o/ig" ] && { rm -rf "$D/ig" "$D/preview"; cp -r "$o/ig" "$o/preview" "$D/"; cp "$o"/*.log "$o"/manifest.json "$D/" 2>/dev/null; }
+  [ -d "$o/ig" ] && { cp "$D"/ig/*before-after* "$o/ig/" 2>/dev/null || true; rm -rf "$D/ig" "$D/preview"; cp -r "$o/ig" "$o/preview" "$D/"; cp "$o"/*.log "$o"/manifest.json "$D/" 2>/dev/null; }
   [ -d "$o/story" ] && { find "$D/story" -name "*.jpg" ! -name "teaser-*" ! -name "palette-*" ! -name "motion-*" -delete 2>/dev/null; mkdir -p "$D/story"; cp "$o"/story/* "$D/story/" 2>/dev/null; }
   [ -d "$o/reel" ] && { rm -rf "$D/reel"; cp -r "$o/reel" "$D/"; }
   rm -rf "$o"
