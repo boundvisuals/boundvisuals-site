@@ -1,0 +1,463 @@
+{
+  "project": "corim-residence",
+  "items": [
+    {
+      "source": "corim_1-1.jpg",
+      "sha1": "645e1603647acf20755408f04fca6f94f164f461",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_1-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_1-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8233612,
+      "full_bytes": 8233612
+    },
+    {
+      "source": "corim_1-2.jpg",
+      "sha1": "d8095ac123eb0c9e516b48316f0750187c6fedce",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_1-2.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_1-2-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 7485650,
+      "full_bytes": 7485650
+    },
+    {
+      "source": "corim_1.jpg",
+      "sha1": "7b7c3a27d3a8406d87f7f9a4104840543bd0268f",
+      "size": [
+        5000,
+        2812
+      ],
+      "orientation": "landscape",
+      "web_full": "/tmp/cor/src/corim_1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_1-01.jpg",
+        "/tmp/cor/o/ig/corim_1-02.jpg",
+        "/tmp/cor/o/ig/corim_1-03.jpg",
+        "/tmp/cor/o/ig/corim_1-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 6412395,
+      "full_bytes": 6412395
+    },
+    {
+      "source": "corim_11-1.jpg",
+      "sha1": "4d1a5597f9ac4c27b50a8f6a90bb9d008081789c",
+      "size": [
+        3888,
+        4860
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_11-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_11-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6616736,
+      "full_bytes": 6616736
+    },
+    {
+      "source": "corim_11.jpg",
+      "sha1": "98af96345b025ed919c1ab6378dd23a5ebbc0a31",
+      "size": [
+        5000,
+        2808
+      ],
+      "orientation": "landscape",
+      "web_full": "/tmp/cor/src/corim_11.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_11-01.jpg",
+        "/tmp/cor/o/ig/corim_11-02.jpg",
+        "/tmp/cor/o/ig/corim_11-03.jpg",
+        "/tmp/cor/o/ig/corim_11-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 4963709,
+      "full_bytes": 4963709
+    },
+    {
+      "source": "corim_12-1.jpg",
+      "sha1": "316ed28687ce1950c6d7bff16190907caadd580f",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_12-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_12-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6836491,
+      "full_bytes": 6836491
+    },
+    {
+      "source": "corim_12.jpg",
+      "sha1": "19436b6ee07c886861cca2df284d805fa0ae17e1",
+      "size": [
+        5000,
+        2808
+      ],
+      "orientation": "landscape",
+      "web_full": "/tmp/cor/src/corim_12.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_12-01.jpg",
+        "/tmp/cor/o/ig/corim_12-02.jpg",
+        "/tmp/cor/o/ig/corim_12-03.jpg",
+        "/tmp/cor/o/ig/corim_12-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 4630083,
+      "full_bytes": 4630083
+    },
+    {
+      "source": "corim_14-1.jpg",
+      "sha1": "f6f0cfb12506b4358f70223cd44c458ff9135311",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_14-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_14-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6761166,
+      "full_bytes": 6761166
+    },
+    {
+      "source": "corim_2-1.jpg",
+      "sha1": "0d1118684116d96c1e7ec631df4d0c8fecea4924",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_2-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_2-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8224232,
+      "full_bytes": 8224232
+    },
+    {
+      "source": "corim_2-2.jpg",
+      "sha1": "7e374378d57e4a3f47165bd9e48db3444fde72f1",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_2-2.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_2-2-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 7311514,
+      "full_bytes": 7311514
+    },
+    {
+      "source": "corim_2.jpg",
+      "sha1": "53eedce3463625ec0ab3f5dcf393b302e5f489dc",
+      "size": [
+        5000,
+        2812
+      ],
+      "orientation": "landscape",
+      "web_full": "/tmp/cor/src/corim_2.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_2-01.jpg",
+        "/tmp/cor/o/ig/corim_2-02.jpg",
+        "/tmp/cor/o/ig/corim_2-03.jpg",
+        "/tmp/cor/o/ig/corim_2-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 5681359,
+      "full_bytes": 5681359
+    },
+    {
+      "source": "corim_3-1.jpg",
+      "sha1": "da4dd3cbb152540110eda860a25c17185a045b0c",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_3-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_3-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 9257134,
+      "full_bytes": 9257134
+    },
+    {
+      "source": "corim_3-2.jpg",
+      "sha1": "7a5388c681d932daccad4ffca2ac2085ffc716ac",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_3-2.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_3-2-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8924189,
+      "full_bytes": 8924189
+    },
+    {
+      "source": "corim_3.jpg",
+      "sha1": "affcc586c7bce76174154008ea0aff9e2f77d078",
+      "size": [
+        5000,
+        2812
+      ],
+      "orientation": "landscape",
+      "web_full": "/tmp/cor/src/corim_3.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_3-01.jpg",
+        "/tmp/cor/o/ig/corim_3-02.jpg",
+        "/tmp/cor/o/ig/corim_3-03.jpg",
+        "/tmp/cor/o/ig/corim_3-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 6171801,
+      "full_bytes": 6171801
+    },
+    {
+      "source": "corim_4-1.jpg",
+      "sha1": "035e79a99a32a5a70b347e8d733af42f95a84905",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_4-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_4-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 7235022,
+      "full_bytes": 7235022
+    },
+    {
+      "source": "corim_4-2.jpg",
+      "sha1": "ae668728ebb1d3cdde970aaaedd6e61f2fd1ad19",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_4-2.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_4-2-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8536351,
+      "full_bytes": 8536351
+    },
+    {
+      "source": "corim_4.jpg",
+      "sha1": "66faabb76b289a39ed0571c9d31961dc5f70595c",
+      "size": [
+        3996,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_4.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_4-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 7732023,
+      "full_bytes": 7732023
+    },
+    {
+      "source": "corim_5-1.jpg",
+      "sha1": "31727f786c0e43689f4faaa82be631f5aed11581",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_5-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_5-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6880558,
+      "full_bytes": 6880558
+    },
+    {
+      "source": "corim_5.jpg",
+      "sha1": "505cf162740fd734f28915e854f4604843fc7bbb",
+      "size": [
+        5000,
+        2812
+      ],
+      "orientation": "landscape",
+      "web_full": "/tmp/cor/src/corim_5.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_5-01.jpg",
+        "/tmp/cor/o/ig/corim_5-02.jpg",
+        "/tmp/cor/o/ig/corim_5-03.jpg",
+        "/tmp/cor/o/ig/corim_5-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 5441943,
+      "full_bytes": 5441943
+    },
+    {
+      "source": "corim_7-1.jpg",
+      "sha1": "c8797f1bf72efc8bc32f4c2f6394f806909f3342",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_7-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_7-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6556234,
+      "full_bytes": 6556234
+    },
+    {
+      "source": "corim_8-1.jpg",
+      "sha1": "607f0f0dda078f47fa2b12e1f6fb48d294848730",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_8-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_8-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 5447834,
+      "full_bytes": 5447834
+    },
+    {
+      "source": "corim_9-1.jpg",
+      "sha1": "756270bdc27f5cdaa48f2a71797966a53dd74abd",
+      "size": [
+        3999,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/tmp/cor/src/corim_9-1.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_9-1-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6279261,
+      "full_bytes": 6279261
+    },
+    {
+      "source": "corim_9.jpg",
+      "sha1": "5be5309e4dec98e12778eab577820423d136e587",
+      "size": [
+        5000,
+        2811
+      ],
+      "orientation": "landscape",
+      "web_full": "/tmp/cor/src/corim_9.jpg",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/tmp/cor/o/ig/corim_9-01.jpg",
+        "/tmp/cor/o/ig/corim_9-02.jpg",
+        "/tmp/cor/o/ig/corim_9-03.jpg",
+        "/tmp/cor/o/ig/corim_9-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 4388233,
+      "full_bytes": 4388233
+    }
+  ]
+}

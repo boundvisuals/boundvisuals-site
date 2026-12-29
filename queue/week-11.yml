@@ -1,50 +1,118 @@
 # Week 11 (2027-01-12 to 2027-01-18). Rebuilt with 10-moradias-sao-felix-da-marinha; approved only after Vítor's OK.
 - date: '2027-01-12'
   time: '19:00'
-  project: 10-moradias-sao-felix-da-marinha
+  project: apartamentos-gondomar-2
   slides:
-  - root_cam160000_v1_edit_0001-01.jpg
-  - root_cam160000_v1_edit_0001-02.jpg
-  - root_cam160000_v1_edit_0001-03-full.jpg
-  caption_en: Going up the stairs, with the living room behind. 10 Moradias, São Félix da Marinha.
-  caption_pt: A subir as escadas, com a sala ao fundo. 10 Moradias, São Félix da Marinha.
+  - 18_-_Interior_11_18-interior11_edit_0001-01.jpg
+  caption_en: A bathroom in marble and oak, with a round mirror and soft light. Apartamentos Gondomar 2.
+  caption_pt: Uma casa de banho em mármore e carvalho, com espelho redondo e luz suave. Apartamentos Gondomar 2.
   approved: false
-  caption_li: 'Stairs are usually the forgotten part of a house.
+  caption_li: 'Marble and oak, a round mirror, soft light.
 
-    Here they are the image: light timber, white walls and someone on the way up.
+    In a bathroom I look for one warm material to balance the stone, and here it is the oak.
 
-    Movement is what makes an interior feel lived in.
+    The mirror was placed to bounce light, not only to decorate.
 
-    10 Moradias, São Félix da Marinha.'
+    Apartamentos Gondomar 2.'
 - date: '2027-01-13'
   time: '19:00'
-  project: 10-moradias-sao-felix-da-marinha
+  project: corim-residence
   slides:
-  - root_cam18sala2_v1_edit_0001-01.jpg
-  - root_cam18sala2_v1_edit_0001-02.jpg
-  - root_cam18sala2_v1_edit_0001-03-full.jpg
-  caption_en: A child heading to the garden while the house goes about its day. 10 Moradias, São Félix da Marinha.
-  caption_pt: Uma criança a caminho do jardim enquanto a casa segue o seu dia. 10 Moradias, São Félix da Marinha.
+  - corim_12-1-01.jpg
+  caption_en: Late sun across the rug, and the whole room in one frame. Corim Residence.
+  caption_pt: Sol de fim de tarde no tapete, e a sala inteira numa só imagem. Corim Residence.
   approved: false
-  caption_li: 'Three people, three moments, one space.
+  caption_li: 'A vertical frame for a horizontal room.
 
-    The garden is right there behind the glass, and the child is already on the way out.
 
-    That link between inside and outside is what these houses are about.
+    Cropping the wide view would have lost half of it, so I composed a new one: kitchen at the back, armchair in front, balcony to the side.
 
-    10 Moradias, São Félix da Marinha.'
+
+    Same room, a different photograph.
+
+
+    Corim Residence.'
 - date: '2027-01-14'
   time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
-  - root_cam02-WC_v1_edit_0001-01.jpg
-  caption_en: Warm marble, a timber vanity and a walk-in shower. 10 Moradias, São Félix da Marinha.
-  caption_pt: Mármore quente, um móvel de madeira e um duche aberto. 10 Moradias, São Félix da Marinha.
+  - root_ComfyUI_temp_disgd_00001__0001-01.jpg
+  caption_en: Opening the curtains in a white bedroom. 10 Moradias, São Félix da Marinha.
+  caption_pt: Abrir as cortinas num quarto branco. 10 Moradias, São Félix da Marinha.
   approved: false
-  caption_li: 'The bathroom is the only room without people, on purpose.
+  caption_li: 'A long white bedroom and the first light of the day.
 
-    Marble with warm veins, a timber vanity and soft daylight.
+    I kept the composition symmetrical and very simple.
 
-    Sometimes the materials are the story.
+    When a space is this calm, one gesture is enough to bring it to life.
+
+    10 Moradias, São Félix da Marinha.'
+- date: '2027-01-15'
+  time: '19:00'
+  project: corim-residence
+  slides:
+  - corim_2-2-01.jpg
+  caption_en: Seen from the field, early, with the mist still low. Corim Residence.
+  caption_pt: Visto do campo, cedo, com a neblina ainda baixa. Corim Residence.
+  approved: false
+  caption_li: 'Sometimes the best thing to do is step back.
+
+
+    Here the grass takes half of the frame and the building sits quietly behind it.
+
+
+    Space around architecture is also part of the architecture.
+
+
+    Corim Residence.'
+- date: '2027-01-16'
+  time: '19:00'
+  project: 10-moradias-sao-felix-da-marinha
+  slides:
+  - root_cam20_v1_edit_0001-01.jpg
+  - root_cam20_v1_edit_0001-02-full.jpg
+  caption_en: 'The back of the house: deck, pool and climbing roses. 10 Moradias, São Félix da Marinha.'
+  caption_pt: 'As traseiras da casa: deck, piscina e roseiras. 10 Moradias, São Félix da Marinha.'
+  approved: false
+  caption_li: 'The back garden, in the same summer light as the rest of the set.
+
+    The plants here match the other garden angles, bed by bed.
+
+    Consistency between cameras is something I check image by image.
+
+    10 Moradias, São Félix da Marinha.'
+- date: '2027-01-17'
+  time: '19:00'
+  project: corim-residence
+  slides:
+  - corim_8-1-01.jpg
+  caption_en: A round mirror, oak and very little else. Corim Residence.
+  caption_pt: Um espelho redondo, carvalho e pouco mais. Corim Residence.
+  approved: false
+  caption_li: 'Bathrooms are about restraint.
+
+
+    One circle, a few straight lines, wood on the floor and on the cabinet.
+
+
+    The towel over the shower screen is the small imperfection that makes it believable.
+
+
+    Corim Residence.'
+- date: '2027-01-18'
+  time: '19:00'
+  project: 10-moradias-sao-felix-da-marinha
+  slides:
+  - root_cam_4_SALA_1_v1_edit_0001-01.jpg
+  - root_cam_4_SALA_1_v1_edit_0001-02.jpg
+  - root_cam_4_SALA_1_v1_edit_0001-03-full.jpg
+  caption_en: A book on the sofa and wooden blocks on the rug. 10 Moradias, São Félix da Marinha.
+  caption_pt: Um livro no sofá e blocos de madeira no tapete. 10 Moradias, São Félix da Marinha.
+  approved: false
+  caption_li: 'The living room, seen from the other side.
+
+    Same family, same afternoon, same soft white light.
+
+    I think of a project''s images as one story told from several angles.
 
     10 Moradias, São Félix da Marinha.'

@@ -28,7 +28,7 @@ jobs:
           python3 - > /tmp/plan.txt <<'PY'
           import os, subprocess, yaml
           reg = yaml.safe_load(open("projects/registry.yml")); reg = reg.get("projects", reg)
-          ids = [p["id"] for p in reg if p.get("mega") and p["id"] != "daily-study-2026"]
+          ids = [p["id"] for p in reg if (p.get("mega") or p.get("originals")) and p["id"] != "daily-study-2026"]
           out = {}
           if os.environ.get("MANUAL", "").strip():
               for p in os.environ["MANUAL"].split(): out[p] = "full"

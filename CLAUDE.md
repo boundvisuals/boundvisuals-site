@@ -429,3 +429,10 @@ RULE (Vítor, 2026-11-19): end EVERY reply with the useful links, incl. the Pain
 - Songs: pick from weekly trending lists (socialpilot/metricool/later), BPM from public sources; verify availability in app (business accounts lose some label songs → he picks a ↗ trending one). Old auto reels (*-reel*.mp4) of a project are deleted when trend reels replace them (build_painel sync_reels would re-schedule them otherwise).
 - New project: render its trend reels locally from the PC folder right after ingest (~20 s per reel).
 - RULE (Vítor Hugo 17/12): the song must fit the PUBLISH date. Never a Christmas/seasonal/date-bound song outside its moment (e.g. no Christmas song on 17 Jan, no "Summer…" in winter); otherwise pick a trending song with no association. All reels from 18/12 on are trend reels; robot reels-trend.yml (dispatch projects) renders projects whose originals are only on MEGA. Re-check the trend lists before each new block of reels.
+
+## 29/12 — Corim Residence ingested (from the PC folder)
+- 23 PNG finals (7 wide 16:9 + 16 vertical 4:5; stems corim_<n>, "." → "-"). Calendar rebuilt from 30/12 to 06/02 (Corim alternates with SFM / G2 / SB leftovers; from 31/01 only Corim is left → next project needed before then). All unapproved.
+- ORIGINALS WITHOUT MEGA: finals read from the PC are encoded to full-resolution WebP q92 and pushed to the branch `originals`, folder <id>/ (GitHub releases cannot be created from the chat). Registry field `originals: <folder>` is read by server_ingest.sh, heavy.yml, server_run.sh and site.yml.
+- 5 trend reels (02, 08, 12, 20, 24/01); three existing ones moved later (SB 08→16/01, DI 12→18/01, DI 02→22/01). remix_add_project.py now keeps planned trend reels.
+- story_crops.yml: for WIDE images the list is positional (s00–s03, replaces the post crops): always give 4 distinct specs.
+- bv_url for Corim still missing (Vítor Hugo publishes the BV page and sends the link).

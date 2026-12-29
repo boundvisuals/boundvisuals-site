@@ -22,8 +22,8 @@
   done: true
 - id: v-mega-links
   owner: vitor
-  title: Enviar links MEGA dos projetos em falta (Corim, Vivendas Aveleda, Apartamentos Cete 2026, Casas Mouriz Respirar Arte — School Building chegou a 09/11, 10 Moradias SFM a 17/12)
-  detail: "School Building, 10 Moradias SFM, Corim, Vivendas Aveleda, Apartamentos Cete 2026, Casas Mouriz Respirar Arte."
+  title: Enviar o caminho da pasta das finais dos projetos em falta (Vivendas Aveleda, Apartamentos Cete 2026, Casas Mouriz Respirar Arte)
+  detail: "Já entraram: School Building (09/11), 10 Moradias SFM (17/12), Corim Residence (29/12)."
 - id: v-site-texts
   owner: vitor
   title: Colar no site (Elementor) os textos em 1.ª pessoa

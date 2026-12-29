@@ -11,14 +11,20 @@ exec 8>"$B/ingest-$pid.lock"; flock -n 8 || exit 0
 cd "$R" || exit 1
 link="${2:-$(python3 -c "import yaml,sys;r=yaml.safe_load(open('projects/registry.yml'));r=r.get('projects',r) if isinstance(r,dict) else r;print(next((p.get('mega','') for p in r if p['id']==sys.argv[1]),''))" "$pid")}"
 title=$(python3 -c "import yaml,sys;r=yaml.safe_load(open('projects/registry.yml'));r=r.get('projects',r) if isinstance(r,dict) else r;print(next((p.get('title',sys.argv[1]) for p in r if p['id']==sys.argv[1]),sys.argv[1]))" "$pid")
-[ -n "$link" ] || { echo "no MEGA link for $pid"; exit 1; }
+# originals: finals read from Vítor Hugo's PC live in the branch "originals", folder = registry "originals", no MEGA needed
+orig=$(python3 -c "import yaml,sys;r=yaml.safe_load(open('projects/registry.yml'));r=r.get('projects',r) if isinstance(r,dict) else r;print(next((p.get('originals','') for p in r if p['id']==sys.argv[1]),''))" "$pid")
+[ -n "$link$orig" ] || { echo "no MEGA link or originals for $pid"; exit 1; }
 fp=$(python3 -c "import yaml,sys;r=yaml.safe_load(open('projects/registry.yml'));r=r.get('projects',r) if isinstance(r,dict) else r;print(next((p.get('finals_pattern','') for p in r if p['id']==sys.argv[1]),''))" "$pid"); [ -n "$fp" ] && export FINALS_PATTERN="$fp"
 SRC="$B/src/$pid"; O="$B/tmp/$pid"; D="$B/outbox/$pid.part"; rm -rf "$D"; mkdir -p "$SRC" "$D"
 # results go to an outbox (server_run.sh resets the repo every run); server_run.sh moves them into reports/<id>/
 echo "$(date '+%F %T') ingest $pid"
 if [ -z "$(ls -A "$SRC" 2>/dev/null)" ]; then
   DL="$B/dl/$pid"; rm -rf "$DL"
-  python3 scripts/mega_public.py "$link" "$DL" > "$B/ingest-$pid.log" 2>&1 || { echo "download failed, see $B/ingest-$pid.log"; exit 1; }
+  if [ -n "$orig" ]; then
+    mkdir -p "$DL" && curl -sfL "https://codeload.github.com/boundvisuals/boundvisuals-site/tar.gz/refs/heads/originals" | tar -xz --strip-components=2 --wildcards -C "$DL" "*/$orig/*" || { echo "originals download failed for $pid"; rm -rf "$DL"; exit 1; }
+  else
+    python3 scripts/mega_public.py "$link" "$DL" > "$B/ingest-$pid.log" 2>&1 || { echo "download failed, see $B/ingest-$pid.log"; exit 1; }
+  fi
   # keep a compact cache: JPEG q95, max 5000 px (plenty for Instagram 1080 and the 3600 px portfolio); originals stay in MEGA
   python3 - "$DL" "$SRC" <<'PY'
 import pathlib, sys, shutil

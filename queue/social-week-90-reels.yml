@@ -233,18 +233,18 @@
 - date: '2027-01-02'
   time: '12:30'
   type: reel
-  project: vivendas-duas-igrejas
+  project: corim-residence
   file: trend-2027-01-02.mp4
   cover: trend-2027-01-02-cover.jpg
-  caption_en: Three steps closer into each image. Vivendas Duas Igrejas.
-  caption_pt: Três passos mais perto em cada imagem. Vivendas Duas Igrejas.
+  caption_en: Every balcony, one beat at a time. Corim Residence.
+  caption_pt: Cada varanda, uma batida de cada vez. Corim Residence.
   approved: false
   manual: true
-  song: Ring My Bell
-  artist: Anita Ward
-  bpm: 126
-  start: refrão ("You can ring my bell…")
-  style: zoomcut
+  song: Every Breath You Take
+  artist: The Police
+  bpm: 117
+  start: início (guitarra) ou refrão
+  style: beatcut
 - date: '2027-01-04'
   time: '12:30'
   type: reel
@@ -278,18 +278,18 @@
 - date: '2027-01-08'
   time: '12:30'
   type: reel
-  project: school-building
+  project: corim-residence
   file: trend-2027-01-08.mp4
   cover: trend-2027-01-08-cover.jpg
-  caption_en: Exteriors and classrooms, cut to the beat. School Building.
-  caption_pt: Exteriores e salas de aula, ao ritmo da música. School Building.
+  caption_en: Look closer. Someone is always home. Corim Residence.
+  caption_pt: Olha com mais atenção. Há sempre alguém em casa. Corim Residence.
   approved: false
   manual: true
-  song: Kiss of Life
-  artist: Sade
-  bpm: 97
-  start: refrão ("There must have been an angel…")
-  style: beatcut
+  song: Back In Black
+  artist: AC/DC
+  bpm: 94
+  start: início (riff de guitarra)
+  style: zoomcut
 - date: '2027-01-10'
   time: '12:30'
   type: reel
@@ -308,18 +308,18 @@
 - date: '2027-01-12'
   time: '12:30'
   type: reel
-  project: vivendas-duas-igrejas
+  project: corim-residence
   file: trend-2027-01-12.mp4
   cover: trend-2027-01-12-cover.jpg
-  caption_en: From the gate to the sofa, in one move. Vivendas Duas Igrejas.
-  caption_pt: Do portão ao sofá, num só movimento. Vivendas Duas Igrejas.
+  caption_en: Rain, mist and blue hour in one building. Corim Residence.
+  caption_pt: Chuva, neblina e hora azul num só edifício. Corim Residence.
   approved: false
   manual: true
-  song: Young and Beautiful
-  artist: Lana Del Rey
-  bpm: 116
-  start: refrão ("Will you still love me…")
-  style: whip
+  song: Purple Rain
+  artist: Prince
+  bpm: 58
+  start: refrão
+  style: reveal
 - date: '2027-01-14'
   time: '12:30'
   type: reel
@@ -335,3 +335,78 @@
   bpm: 126
   start: refrão ("You can ring my bell…")
   style: grid
+- date: '2027-01-16'
+  time: '12:30'
+  type: reel
+  project: school-building
+  file: trend-2027-01-16.mp4
+  cover: trend-2027-01-16-cover.jpg
+  caption_en: Exteriors and classrooms, cut to the beat. School Building.
+  caption_pt: Exteriores e salas de aula, ao ritmo da música. School Building.
+  approved: false
+  manual: true
+  song: Kiss of Life
+  artist: Sade
+  bpm: 97
+  start: refrão ("There must have been an angel…")
+  style: beatcut
+- date: '2027-01-18'
+  time: '12:30'
+  type: reel
+  project: vivendas-duas-igrejas
+  file: trend-2027-01-18.mp4
+  cover: trend-2027-01-18-cover.jpg
+  caption_en: From the gate to the sofa, in one move. Vivendas Duas Igrejas.
+  caption_pt: Do portão ao sofá, num só movimento. Vivendas Duas Igrejas.
+  approved: false
+  manual: true
+  song: Young and Beautiful
+  artist: Lana Del Rey
+  bpm: 116
+  start: refrão ("Will you still love me…")
+  style: whip
+- date: '2027-01-20'
+  time: '12:30'
+  type: reel
+  project: corim-residence
+  file: trend-2027-01-20.mp4
+  cover: trend-2027-01-20-cover.jpg
+  caption_en: Six views of one apartment, then one fills the screen. Corim Residence.
+  caption_pt: Seis vistas de um apartamento, e depois uma enche o ecrã. Corim Residence.
+  approved: false
+  manual: true
+  song: Every Breath You Take
+  artist: The Police
+  bpm: 117
+  start: refrão
+  style: grid
+- date: '2027-01-22'
+  time: '12:30'
+  type: reel
+  project: vivendas-duas-igrejas
+  file: trend-2027-01-22.mp4
+  cover: trend-2027-01-22-cover.jpg
+  caption_en: Three steps closer into each image. Vivendas Duas Igrejas.
+  caption_pt: Três passos mais perto em cada imagem. Vivendas Duas Igrejas.
+  approved: false
+  manual: true
+  song: Ring My Bell
+  artist: Anita Ward
+  bpm: 126
+  start: refrão ("You can ring my bell…")
+  style: zoomcut
+- date: '2027-01-24'
+  time: '12:30'
+  type: reel
+  project: corim-residence
+  file: trend-2027-01-24.mp4
+  cover: trend-2027-01-24-cover.jpg
+  caption_en: Outside or inside? Tell me which one you prefer. Corim Residence.
+  caption_pt: Fora ou dentro? Diz-me qual preferes. Corim Residence.
+  approved: false
+  manual: true
+  song: Back In Black
+  artist: AC/DC
+  bpm: 94
+  start: refrão
+  style: split

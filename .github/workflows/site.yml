@@ -41,6 +41,11 @@ jobs:
           r=yaml.safe_load(open('projects/registry.yml')); r=r.get('projects',r) if isinstance(r,dict) else r
           print('\n'.join(f\"{p['id']} {p['mega']}\" for p in r if p.get('mega') and p['id']!='daily-study-2026'))" > megas.txt
           while read id link; do mkdir -p "hires/$id"; (cd /tmp && bash "$GITHUB_WORKSPACE/scripts/fetch_finals.sh" "$link" "$GITHUB_WORKSPACE/hires/$id" | tail -2) || echo "fetch failed $id"; find "hires/$id" -iname '*.mp4' -o -iname '*.mov' | xargs -r rm; done < megas.txt
+          python3 -c "
+          import yaml
+          r=yaml.safe_load(open('projects/registry.yml')); r=r.get('projects',r) if isinstance(r,dict) else r
+          print('\n'.join(f\"{p['id']} {p['originals']}\" for p in r if p.get('originals')))" > origs.txt
+          while read id url; do [ -n "$id" ] || continue; mkdir -p "hires/$id"; curl -sfL "https://codeload.github.com/boundvisuals/boundvisuals-site/tar.gz/refs/heads/originals" | tar -xz --strip-components=2 --wildcards -C "hires/$id" "*/$url/*" || { echo "originals failed $id"; exit 1; }; done < origs.txt
           du -sh hires/* || true
       - uses: actions/checkout@v4
         with: { ref: archive-hi, path: archive_hi }

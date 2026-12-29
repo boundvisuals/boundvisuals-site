@@ -89,9 +89,9 @@ for f in sorted(glob.glob("queue/social-week-*.yml")):
 post_day = {(d0 + datetime.timedelta(days=i)).isoformat(): p for i, p in enumerate(order)}
 rf = "queue/social-week-90-reels.yml"
 h, reels = load(rf)
-reels = [x for x in reels if x["project"] != NEW]
+reels = [x for x in reels if x["project"] != NEW or x.get("manual")]   # trend reels (config/reels_plan.yml) stay as planned
 taken = {str(x["date"]) for x in reels}
-files_r = sorted((os.path.basename(f) for f in glob.glob(f"reports/{NEW}/reel/*.mp4")), key=lambda n: (n.count("-reel-") > 0, n))   # part 1 (…-reel.mp4) first
+files_r = sorted((os.path.basename(f) for f in glob.glob(f"reports/{NEW}/reel/*-reel*.mp4")), key=lambda n: (n.count("-reel-") > 0, n))   # part 1 (…-reel.mp4) first
 title = next(p.get("title", NEW) for p in (yaml.safe_load(open("projects/registry.yml"))["projects"]) if p["id"] == NEW)
 d = d0
 for k, fn in enumerate(files_r):

@@ -16,12 +16,30 @@
     School Building, Switzerland.'
 - date: '2026-12-30'
   time: '19:00'
+  project: corim-residence
+  slides:
+  - corim_1-2-01.jpg
+  caption_en: Blue hour. The lights come on and the balconies start telling stories. Corim Residence.
+  caption_pt: Hora azul. As luzes acendem-se e as varandas começam a contar histórias. Corim Residence.
+  approved: false
+  caption_li: 'I open this project at dusk.
+
+
+    A low viewpoint, the corner pointing at the sky and warm light in the balconies.
+
+
+    At this hour you stop reading a façade and start reading the people who live behind it.
+
+
+    Corim Residence.'
+- date: '2026-12-31'
+  time: '19:00'
   project: 10-moradias-sao-felix-da-marinha
   slides:
   - root_cam14frente2_v2_edit_0001-01.jpg
   caption_en: 'Driving past: the street seen from inside a car. 10 Moradias, São Félix da Marinha.'
   caption_pt: 'A passar de carro: a rua vista de dentro do carro. 10 Moradias, São Félix da Marinha.'
-  approved: true
+  approved: false
   caption_li: 'This is an extra angle, not a classic sales view.
 
     It is how many people first see a house: through a car window, driving down the street.
@@ -29,14 +47,32 @@
     I want to make more images like this, points of view that tell a story.
 
     10 Moradias, São Félix da Marinha.'
-- date: '2026-12-31'
+- date: '2027-01-01'
+  time: '19:00'
+  project: corim-residence
+  slides:
+  - corim_5-1-01.jpg
+  caption_en: Someone cooking, the sofa waiting. An ordinary evening at home. Corim Residence.
+  caption_pt: Alguém a cozinhar, o sofá à espera. Um fim de dia normal em casa. Corim Residence.
+  approved: false
+  caption_li: 'The living room and kitchen share one space, so I showed them being used together.
+
+
+    The person at the counter is small in the frame on purpose.
+
+
+    The room is the subject. The person only tells you it is lived in.
+
+
+    Corim Residence.'
+- date: '2027-01-02'
   time: '19:00'
   project: apartamentos-gondomar-2
   slides:
   - 16_-_Interior_9_16-interior9_0001-01.jpg
   caption_en: Marble island, light curtains and a balcony full of plants. Apartamentos Gondomar 2.
   caption_pt: Ilha em mármore, cortinas leves e uma varanda cheia de plantas. Apartamentos Gondomar 2.
-  approved: true
+  approved: false
   caption_li: 'Marble island, light curtains, a balcony full of plants.
 
     I balanced the cool stone with soft fabric and greenery so the kitchen stays warm.
@@ -44,31 +80,32 @@
     Material contrast is something I plan before I touch the lighting.
 
     Apartamentos Gondomar 2.'
-- date: '2027-01-01'
+- date: '2027-01-03'
   time: '19:00'
-  project: 10-moradias-sao-felix-da-marinha
+  project: corim-residence
   slides:
-  - root_cam150000_v1_edit_0001-01.jpg
-  - root_cam150000_v1_edit_0001-02.jpg
-  - root_cam150000_v1_edit_0001-03-full.jpg
-  caption_en: Coffee at the table on one side, a book on the sofa on the other. 10 Moradias, São Félix da Marinha.
-  caption_pt: Café à mesa de um lado, um livro no sofá do outro. 10 Moradias, São Félix da Marinha.
-  approved: true
-  caption_li: 'One open space, two people, two different moments.
+  - corim_3-2-01.jpg
+  caption_en: It rained. The best view of the building is on the ground. Corim Residence.
+  caption_pt: Choveu. A melhor vista do edifício está no chão. Corim Residence.
+  approved: false
+  caption_li: 'Most renders get a perfect sky. This one got rain.
 
-    The dining area and the living room share the same light and the same calm.
 
-    That is how an open plan should feel.
+    The wet asphalt gives me the building twice, and the yellow raincoat is the only strong colour in the frame.
 
-    10 Moradias, São Félix da Marinha.'
-- date: '2027-01-02'
+
+    Bad weather is one of the best tools we have.
+
+
+    Corim Residence.'
+- date: '2027-01-04'
   time: '19:00'
   project: school-building
   slides:
   - Renders_finais_6-exterior3_edit_0001-01.jpg
   caption_en: Late light on the facade and the walk home past the planters. School Building, Switzerland.
   caption_pt: Luz de fim de tarde na fachada e o regresso a casa ao lado das floreiras. School Building, Suíça.
-  approved: true
+  approved: false
   caption_li: 'Late light on the facade and the walk home past the planters.
 
     The school day is over, and the building goes quiet.
@@ -76,33 +113,3 @@
     I like ending a set with a calm image. It leaves the right last impression.
 
     School Building, Switzerland.'
-- date: '2027-01-03'
-  time: '19:00'
-  project: 10-moradias-sao-felix-da-marinha
-  slides:
-  - root_cam23_v1_edit_0001-01.jpg
-  caption_en: White roses, a lounger on the deck and stone on the facade. 10 Moradias, São Félix da Marinha.
-  caption_pt: Rosas brancas, uma espreguiçadeira no deck e pedra na fachada. 10 Moradias, São Félix da Marinha.
-  approved: true
-  caption_li: 'The garden had to look planted years ago, not yesterday.
-
-    Roses climbing the wall, lavender, and grass with small imperfections.
-
-    That is the difference between a garden and a render of a garden.
-
-    10 Moradias, São Félix da Marinha.'
-- date: '2027-01-04'
-  time: '19:00'
-  project: apartamentos-gondomar-2
-  slides:
-  - 15_-_Interior_8_15-interior8_edit_0001-01.jpg
-  caption_en: Open plan, low sofa and the balcony door left open. Apartamentos Gondomar 2.
-  caption_pt: Espaço aberto, sofá baixo e a porta da varanda aberta. Apartamentos Gondomar 2.
-  approved: true
-  caption_li: 'Open plan, a low sofa and the balcony door left open.
-
-    Keeping the furniture low lets the eye travel straight to the outside.
-
-    It is a simple trick, and it makes the room breathe.
-
-    Apartamentos Gondomar 2.'
