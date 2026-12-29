@@ -52,20 +52,20 @@
   type: story
   project: corim-residence
   file: corim_1-s00.jpg
-  approved: false
+  approved: true
 - date: '2026-12-30'
   time: '17:30'
   type: story
   project: corim-residence
   file: palette-corim_1-1.jpg
-  approved: false
+  approved: true
 - date: '2026-12-30'
   time: '20:30'
   type: story
   project: corim-residence
   file: teaser-2026-12-30-b.jpg
   teaser: b
-  approved: false
+  approved: true
 - date: '2026-12-31'
   time: '10:00'
   type: story
