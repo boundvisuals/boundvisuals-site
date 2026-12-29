@@ -20,17 +20,17 @@
   time: '19:00'
   project: corim-residence
   slides:
-  - corim_11-1-01.jpg
-  caption_en: Sofa, balcony, sky. In that order. Corim Residence.
-  caption_pt: Sofá, varanda, céu. Por esta ordem. Corim Residence.
+  - corim_1-1-01.jpg
+  caption_en: Look up. Every floor has its own garden. Corim Residence.
+  caption_pt: Olha para cima. Cada piso tem o seu jardim. Corim Residence.
   approved: false
-  caption_li: 'The back of a sofa is not the obvious choice for a foreground.
+  caption_li: 'The same corner as the opening image, now in daylight.
 
 
-    But it puts you in the room, about to walk around it and sit down facing the view.
+    Dusk was about the people inside. Day is about the materials.
 
 
-    Cameras can invite people in.
+    One building can carry very different moods when the light changes.
 
 
     Corim Residence.'
@@ -55,17 +55,17 @@
   time: '19:00'
   project: corim-residence
   slides:
-  - corim_4-1-01.jpg
-  caption_en: The same terrace a few hours later. Quiet at last. Corim Residence.
-  caption_pt: O mesmo terraço, umas horas depois. Finalmente em silêncio. Corim Residence.
+  - corim_11-1-01.jpg
+  caption_en: Sofa, balcony, sky. In that order. Corim Residence.
+  caption_pt: Sofá, varanda, céu. Por esta ordem. Corim Residence.
   approved: false
-  caption_li: 'Same camera, another hour.
+  caption_li: 'The back of a sofa is not the obvious choice for a foreground.
 
 
-    The children are gone, the sky went deep blue and someone finally sits down.
+    But it puts you in the room, about to walk around it and sit down facing the view.
 
 
-    Two images from one viewpoint can tell a small story.
+    Cameras can invite people in.
 
 
     Corim Residence.'
@@ -88,6 +88,24 @@
   time: '19:00'
   project: corim-residence
   slides:
+  - corim_4-1-01.jpg
+  caption_en: The same terrace a few hours later. Quiet at last. Corim Residence.
+  caption_pt: O mesmo terraço, umas horas depois. Finalmente em silêncio. Corim Residence.
+  approved: false
+  caption_li: 'Same camera, another hour.
+
+
+    The children are gone, the sky went deep blue and someone finally sits down.
+
+
+    Two images from one viewpoint can tell a small story.
+
+
+    Corim Residence.'
+- date: '2027-02-01'
+  time: '19:00'
+  project: corim-residence
+  slides:
   - corim_9-1-01.jpg
   caption_en: A bird on the wall and a lot of room to breathe. Corim Residence.
   caption_pt: Um pássaro na parede e muito espaço para respirar. Corim Residence.
@@ -99,27 +117,6 @@
 
 
     Empty space is a decision, not something missing.
-
-
-    Corim Residence.'
-- date: '2027-02-01'
-  time: '19:00'
-  project: corim-residence
-  slides:
-  - corim_2-01.jpg
-  - corim_2-02.jpg
-  - corim_2-03.jpg
-  - corim_2-04-full.jpg
-  caption_en: A walk around the building, with the dog leading the way. Corim Residence.
-  caption_pt: Uma volta ao edifício, com o cão à frente. Corim Residence.
-  approved: false
-  caption_li: 'The long façade, from the garden side.
-
-
-    The path, the couple and the dog give scale to a very long line of concrete.
-
-
-    Without them, you would never guess how big it is.
 
 
     Corim Residence.'

@@ -112,3 +112,13 @@ items:
     note: "AI scenes built around the real bottle, finished by hand"
     note_pt: "Cenas AI construídas à volta da garrafa real, acabadas à mão"
     files: [working-processes/ps-CcVSYnEc9q.mp4, working-processes/ps-CmtKIaFBz5.mp4, working-processes/ps-Oc93q1CBbP.mp4]
+  - id: corim-viewport-to-final
+    publish: true
+    cat: a3dviz
+    cat_label: "3D architecture"
+    cat_pt: "3D arquitetura"
+    title: "Corim Residence · viewport to final"
+    title_pt: "Corim Residence · do viewport à imagem final"
+    note: "Same camera, from the 3ds Max viewport to the final image"
+    note_pt: "A mesma câmara, do viewport do 3ds Max à imagem final"
+    files: [3d-archviz/corim-viewport-to-final.mp4]

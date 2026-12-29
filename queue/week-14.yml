@@ -3,6 +3,27 @@
   time: '19:00'
   project: corim-residence
   slides:
+  - corim_2-01.jpg
+  - corim_2-02.jpg
+  - corim_2-03.jpg
+  - corim_2-04-full.jpg
+  caption_en: A walk around the building, with the dog leading the way. Corim Residence.
+  caption_pt: Uma volta ao edifício, com o cão à frente. Corim Residence.
+  approved: false
+  caption_li: 'The long façade, from the garden side.
+
+
+    The path, the couple and the dog give scale to a very long line of concrete.
+
+
+    Without them, you would never guess how big it is.
+
+
+    Corim Residence.'
+- date: '2027-02-03'
+  time: '19:00'
+  project: corim-residence
+  slides:
   - corim_3-01.jpg
   - corim_3-02.jpg
   - corim_3-03.jpg

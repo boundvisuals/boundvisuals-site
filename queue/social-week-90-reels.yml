@@ -140,81 +140,6 @@
   bpm: 93
   start: refrão ("If they say why, why…")
   style: beatcut
-- date: '2026-12-21'
-  time: '12:30'
-  type: reel
-  project: 10-moradias-sao-felix-da-marinha
-  file: trend-2026-12-21.mp4
-  cover: trend-2026-12-21-cover.jpg
-  caption_en: Living room, bedroom or the second lounge? Tell me which one. 10 Moradias São Félix da Marinha.
-  caption_pt: Sala, quarto ou a segunda sala? Diz-me qual escolhias. 10 Moradias São Félix da Marinha.
-  approved: false
-  manual: true
-  song: oh yeah?
-  artist: Steve Lacy
-  bpm: 72
-  start: início da faixa
-  style: split
-- date: '2026-12-23'
-  time: '12:30'
-  type: reel
-  project: 10-moradias-sao-felix-da-marinha
-  file: trend-2026-12-23.mp4
-  cover: trend-2026-12-23-cover.jpg
-  caption_en: From the street to the living room, the way you arrive home. 10 Moradias São Félix da Marinha.
-  caption_pt: Da rua até à sala, como quem chega a casa. 10 Moradias São Félix da Marinha.
-  approved: false
-  manual: true
-  song: Driving Home for Christmas
-  artist: Chris Rea
-  bpm: 90
-  start: início do refrão ("I'm driving home for Christmas…")
-  style: whip
-- date: '2026-12-25'
-  time: '12:30'
-  type: reel
-  project: 10-moradias-sao-felix-da-marinha
-  file: trend-2026-12-25.mp4
-  cover: trend-2026-12-25-cover.jpg
-  caption_en: Start close, then step back and see the whole house. 10 Moradias São Félix da Marinha.
-  caption_pt: Começa no pormenor e afasta-te até veres a casa inteira. 10 Moradias São Félix da Marinha.
-  approved: false
-  manual: true
-  song: Snowman (Slowed Down)
-  artist: Sia
-  bpm: 60
-  start: início ("Don't cry, snowman…")
-  style: reveal
-- date: '2026-12-27'
-  time: '12:30'
-  type: reel
-  project: 10-moradias-sao-felix-da-marinha
-  file: trend-2026-12-27.mp4
-  cover: trend-2026-12-27-cover.jpg
-  caption_en: 'Garden, pool, bedroom, bathroom: one project, every corner. 10 Moradias São Félix da Marinha.'
-  caption_pt: 'Jardim, piscina, quarto, casa de banho: um projeto, cada canto. 10 Moradias São Félix da Marinha.'
-  approved: false
-  manual: true
-  song: Kiss of Life
-  artist: Sade
-  bpm: 97
-  start: refrão ("There must have been an angel…")
-  style: grid
-- date: '2026-12-29'
-  time: '12:30'
-  type: reel
-  project: apartamentos-gondomar-2
-  file: trend-2026-12-29.mp4
-  cover: trend-2026-12-29-cover.jpg
-  caption_en: Five details first, then the whole image. Apartamentos Gondomar 2.
-  caption_pt: Primeiro cinco pormenores, depois a imagem inteira. Apartamentos Gondomar 2.
-  approved: false
-  manual: true
-  song: The Less I Know the Better
-  artist: Tame Impala
-  bpm: 117
-  start: refrão
-  style: details
 - date: '2026-12-31'
   time: '12:30'
   type: reel
@@ -260,6 +185,21 @@
   bpm: 72
   start: início da faixa
   style: series
+- date: '2027-01-05'
+  time: '12:30'
+  type: reel
+  project: 10-moradias-sao-felix-da-marinha
+  file: trend-2027-01-05.mp4
+  cover: trend-2027-01-05-cover.jpg
+  caption_en: 'Garden, pool, bedroom, bathroom: one project, every corner. 10 Moradias São Félix da Marinha.'
+  caption_pt: 'Jardim, piscina, quarto, casa de banho: um projeto, cada canto. 10 Moradias São Félix da Marinha.'
+  approved: false
+  manual: true
+  song: Kiss of Life
+  artist: Sade
+  bpm: 97
+  start: refrão ("There must have been an angel…")
+  style: grid
 - date: '2027-01-06'
   time: '12:30'
   type: reel
@@ -305,6 +245,21 @@
   bpm: 117
   start: refrão
   style: split
+- date: '2027-01-11'
+  time: '12:30'
+  type: reel
+  project: 10-moradias-sao-felix-da-marinha
+  file: trend-2027-01-11.mp4
+  cover: trend-2027-01-11-cover.jpg
+  caption_en: From the street to the living room, the way you arrive home. 10 Moradias São Félix da Marinha.
+  caption_pt: Da rua até à sala, como quem chega a casa. 10 Moradias São Félix da Marinha.
+  approved: false
+  manual: true
+  song: Wonderwall
+  artist: Oasis
+  bpm: 87
+  start: refrão ("And after all…")
+  style: whip
 - date: '2027-01-12'
   time: '12:30'
   type: reel
@@ -350,6 +305,21 @@
   bpm: 97
   start: refrão ("There must have been an angel…")
   style: beatcut
+- date: '2027-01-17'
+  time: '12:30'
+  type: reel
+  project: 10-moradias-sao-felix-da-marinha
+  file: trend-2027-01-17.mp4
+  cover: trend-2027-01-17-cover.jpg
+  caption_en: Living room, bedroom or the second lounge? Tell me which one. 10 Moradias São Félix da Marinha.
+  caption_pt: Sala, quarto ou a segunda sala? Diz-me qual escolhias. 10 Moradias São Félix da Marinha.
+  approved: false
+  manual: true
+  song: oh yeah?
+  artist: Steve Lacy
+  bpm: 72
+  start: início da faixa
+  style: split
 - date: '2027-01-18'
   time: '12:30'
   type: reel
@@ -395,6 +365,21 @@
   bpm: 126
   start: refrão ("You can ring my bell…")
   style: zoomcut
+- date: '2027-01-23'
+  time: '12:30'
+  type: reel
+  project: 10-moradias-sao-felix-da-marinha
+  file: trend-2027-01-23.mp4
+  cover: trend-2027-01-23-cover.jpg
+  caption_en: Start close, then step back and see the whole house. 10 Moradias São Félix da Marinha.
+  caption_pt: Começa no pormenor e afasta-te até veres a casa inteira. 10 Moradias São Félix da Marinha.
+  approved: false
+  manual: true
+  song: End of Beginning
+  artist: Djo
+  bpm: 80
+  start: refrão ("And when I'm back in Chicago…")
+  style: reveal
 - date: '2027-01-24'
   time: '12:30'
   type: reel
@@ -425,3 +410,18 @@
   bpm: 117
   start: início (guitarra) ou refrão
   style: beatcut
+- date: '2027-01-28'
+  time: '12:30'
+  type: reel
+  project: apartamentos-gondomar-2
+  file: trend-2027-01-28.mp4
+  cover: trend-2027-01-28-cover.jpg
+  caption_en: Five details first, then the whole image. Apartamentos Gondomar 2.
+  caption_pt: Primeiro cinco pormenores, depois a imagem inteira. Apartamentos Gondomar 2.
+  approved: false
+  manual: true
+  song: The Less I Know the Better
+  artist: Tame Impala
+  bpm: 117
+  start: refrão
+  style: details
