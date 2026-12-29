@@ -1,1 +1,364 @@
-{"project": "apartamentos-gondomar-2", "items": [{"source": "10_-_Interior_3/10-interior3_edit_0001.png", "sha1": "1c67a52793c4e3ab7afdbc0724fc489d741f353b", "size": [5000, 2790], "orientation": "landscape", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/10_-_Interior_3/10-interior3_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-01.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-02.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-03.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-04-full.jpg"], "ig_mode": "carousel", "crops": "manual", "source_bytes": 3698861, "full_bytes": 3698861}, {"source": "11_-_Interior_4/11-interior4_edit_0001.png", "sha1": "5c3d07cc4056a65eab894b4f5bdf788dcea54be5", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/11_-_Interior_4/11-interior4_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/11_-_Interior_4_11-interior4_edit_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 5422485, "full_bytes": 5422485}, {"source": "12_-_Interior_5/12-interior5_0001.png", "sha1": "2ee2b3131fb0e4ef20bca3f3676ac62ddb0320fa", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/12_-_Interior_5/12-interior5_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/12_-_Interior_5_12-interior5_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 5420933, "full_bytes": 5420933}, {"source": "13_-_Interior_6/13-interior6_edit_0001.png", "sha1": "e330c5a6b044a53c8cf99d65e61d6ef69e73a61b", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/13_-_Interior_6/13-interior6_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/13_-_Interior_6_13-interior6_edit_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 5521750, "full_bytes": 5521750}, {"source": "14_-_Interior_7/14-interior7_edit_0001.png", "sha1": "9e9a1764693c1ceb07588a8632b4a78ff1c9ef88", "size": [5000, 2791], "orientation": "landscape", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/14_-_Interior_7/14-interior7_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-01.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-02.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-03.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-04-full.jpg"], "ig_mode": "carousel", "crops": "manual", "source_bytes": 3792628, "full_bytes": 3792628}, {"source": "15_-_Interior_8/15-interior8_edit_0001.png", "sha1": "2f3ab662aff45790b03bf92572bcdf250c567193", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/15_-_Interior_8/15-interior8_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/15_-_Interior_8_15-interior8_edit_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 6062760, "full_bytes": 6062760}, {"source": "16_-_Interior_9/16-interior9_0001.png", "sha1": "a274404c4e2daf6590988a38cfed6a8a19b4731a", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/16_-_Interior_9/16-interior9_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/16_-_Interior_9_16-interior9_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 4771768, "full_bytes": 4771768}, {"source": "17_-_Interior_10/17-interior10_0001.png", "sha1": "7d20c2fac7bc7a632394546610244a2a3d28d0d2", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/17_-_Interior_10/17-interior10_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/17_-_Interior_10_17-interior10_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 6362600, "full_bytes": 6362600}, {"source": "18_-_Interior_11/18-interior11_edit_0001.png", "sha1": "3faaa77139d00064c7cd07d68d9f40726b08770c", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/18_-_Interior_11/18-interior11_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/18_-_Interior_11_18-interior11_edit_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 6618000, "full_bytes": 6618000}, {"source": "19_-_Interior_12/19-interior12_0001.png", "sha1": "7c66ab83f4d2b3506aec1dbcecf1a81233d7f6f0", "size": [5000, 2790], "orientation": "landscape", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/19_-_Interior_12/19-interior12_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-01.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-02.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-03.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-04-full.jpg"], "ig_mode": "carousel", "crops": "manual", "source_bytes": 2813360, "full_bytes": 2813360}, {"source": "1_-_Exterior1/1-exterior1_edit_0001.png", "sha1": "ed11475c6f2e915d2cedd479b33edc58d72ab38d", "size": [3733, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/1_-_Exterior1/1-exterior1_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/1_-_Exterior1_1-exterior1_edit_0001-01.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/1_-_Exterior1_1-exterior1_edit_0001-02.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/1_-_Exterior1_1-exterior1_edit_0001-03-full.jpg"], "ig_mode": "carousel", "crops": "manual", "source_bytes": 8972113, "full_bytes": 8972113}, {"source": "2_-_Exterior2/2-exterior2_4SeedVR2Upscale.png", "sha1": "f625e599ba871a527259d3e4a66259523253b5a6", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/2_-_Exterior2/2-exterior2_4SeedVR2Upscale.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/2_-_Exterior2_2-exterior2_4SeedVR2Upscale-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 7603116, "full_bytes": 7603116}, {"source": "3_-_Exterior3/3-exterior3_edit_0001.png", "sha1": "8d95c1da854c2bcc77f596f9553a7da3f047d5ca", "size": [3986, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/3_-_Exterior3/3-exterior3_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/3_-_Exterior3_3-exterior3_edit_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 8827779, "full_bytes": 8827779}, {"source": "4_-_Exterior4/4-exterior4_0001.png", "sha1": "5027365e0b7d8aa7db5cb340db55f779197732d7", "size": [3997, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/4_-_Exterior4/4-exterior4_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/4_-_Exterior4_4-exterior4_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 7881632, "full_bytes": 7881632}, {"source": "5_-_Exterior5/5-exterior5_edit_0001.png", "sha1": "3c7e53b786106744149274492fa762a922b5ef88", "size": [5000, 2791], "orientation": "landscape", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/5_-_Exterior5/5-exterior5_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-01.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-02.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-03.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-04-full.jpg"], "ig_mode": "carousel", "crops": "manual", "source_bytes": 7617398, "full_bytes": 7617398}, {"source": "7_-_Exterior_7/7-exterior7_edit_0001.png", "sha1": "3433118edce52e86948d0f0c78b22c3463b31f05", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/7_-_Exterior_7/7-exterior7_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/7_-_Exterior_7_7-exterior7_edit_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 6801433, "full_bytes": 6801433}, {"source": "8_-_Interior_1/8-interior1_edit_0001.png", "sha1": "4132515f805230a5649f1fe1f210ff26b68c309d", "size": [5000, 2791], "orientation": "landscape", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/8_-_Interior_1/8-interior1_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-01.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-02.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-03.jpg", "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-04-full.jpg"], "ig_mode": "carousel", "crops": "manual", "source_bytes": 3190343, "full_bytes": 3190343}, {"source": "9_-_Interior_2/9-interior2_edit_0001.png", "sha1": "52fc0be3a464ba683c6e94e3a3065361205db560", "size": [4028, 5000], "orientation": "portrait", "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/9_-_Interior_2/9-interior2_edit_0001.png", "lossless_verified": false, "web_grid": [], "ig_slides": ["/home/runner/bv/tmp/apartamentos-gondomar-2/ig/9_-_Interior_2_9-interior2_edit_0001-01.jpg"], "ig_mode": "single", "crops": "auto-unreviewed", "source_bytes": 4090279, "full_bytes": 4090279}]}
+{
+  "project": "apartamentos-gondomar-2",
+  "items": [
+    {
+      "source": "10_-_Interior_3/10-interior3_edit_0001.png",
+      "sha1": "1c67a52793c4e3ab7afdbc0724fc489d741f353b",
+      "size": [
+        5000,
+        2790
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/10_-_Interior_3/10-interior3_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/10_-_Interior_3_10-interior3_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 3698861,
+      "full_bytes": 3698861
+    },
+    {
+      "source": "11_-_Interior_4/11-interior4_edit_0001.png",
+      "sha1": "5c3d07cc4056a65eab894b4f5bdf788dcea54be5",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/11_-_Interior_4/11-interior4_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/11_-_Interior_4_11-interior4_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 5422485,
+      "full_bytes": 5422485
+    },
+    {
+      "source": "12_-_Interior_5/12-interior5_0001.png",
+      "sha1": "2ee2b3131fb0e4ef20bca3f3676ac62ddb0320fa",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/12_-_Interior_5/12-interior5_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/12_-_Interior_5_12-interior5_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 5420933,
+      "full_bytes": 5420933
+    },
+    {
+      "source": "13_-_Interior_6/13-interior6_edit_0001.png",
+      "sha1": "e330c5a6b044a53c8cf99d65e61d6ef69e73a61b",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/13_-_Interior_6/13-interior6_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/13_-_Interior_6_13-interior6_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 5521750,
+      "full_bytes": 5521750
+    },
+    {
+      "source": "14_-_Interior_7/14-interior7_edit_0001.png",
+      "sha1": "9e9a1764693c1ceb07588a8632b4a78ff1c9ef88",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/14_-_Interior_7/14-interior7_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/14_-_Interior_7_14-interior7_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 3792628,
+      "full_bytes": 3792628
+    },
+    {
+      "source": "15_-_Interior_8/15-interior8_edit_0001.png",
+      "sha1": "2f3ab662aff45790b03bf92572bcdf250c567193",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/15_-_Interior_8/15-interior8_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/15_-_Interior_8_15-interior8_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6062760,
+      "full_bytes": 6062760
+    },
+    {
+      "source": "16_-_Interior_9/16-interior9_0001.png",
+      "sha1": "a274404c4e2daf6590988a38cfed6a8a19b4731a",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/16_-_Interior_9/16-interior9_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/16_-_Interior_9_16-interior9_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 4771768,
+      "full_bytes": 4771768
+    },
+    {
+      "source": "17_-_Interior_10/17-interior10_0001.png",
+      "sha1": "7d20c2fac7bc7a632394546610244a2a3d28d0d2",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/17_-_Interior_10/17-interior10_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/17_-_Interior_10_17-interior10_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6362600,
+      "full_bytes": 6362600
+    },
+    {
+      "source": "18_-_Interior_11/18-interior11_edit_0001.png",
+      "sha1": "3faaa77139d00064c7cd07d68d9f40726b08770c",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/18_-_Interior_11/18-interior11_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/18_-_Interior_11_18-interior11_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6618000,
+      "full_bytes": 6618000
+    },
+    {
+      "source": "19_-_Interior_12/19-interior12_0001.png",
+      "sha1": "7c66ab83f4d2b3506aec1dbcecf1a81233d7f6f0",
+      "size": [
+        5000,
+        2790
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/19_-_Interior_12/19-interior12_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-01.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-02.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-03.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/19_-_Interior_12_19-interior12_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 2813360,
+      "full_bytes": 2813360
+    },
+    {
+      "source": "1_-_Exterior1/1-exterior1_edit_0001.png",
+      "sha1": "ed11475c6f2e915d2cedd479b33edc58d72ab38d",
+      "size": [
+        3733,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/1_-_Exterior1/1-exterior1_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/1_-_Exterior1_1-exterior1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/1_-_Exterior1_1-exterior1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/1_-_Exterior1_1-exterior1_edit_0001-03-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 8972113,
+      "full_bytes": 8972113
+    },
+    {
+      "source": "2_-_Exterior2/2-exterior2_4SeedVR2Upscale.png",
+      "sha1": "f625e599ba871a527259d3e4a66259523253b5a6",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/2_-_Exterior2/2-exterior2_4SeedVR2Upscale.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/2_-_Exterior2_2-exterior2_4SeedVR2Upscale-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 7603116,
+      "full_bytes": 7603116
+    },
+    {
+      "source": "3_-_Exterior3/3-exterior3_edit_0001.png",
+      "sha1": "8d95c1da854c2bcc77f596f9553a7da3f047d5ca",
+      "size": [
+        3986,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/3_-_Exterior3/3-exterior3_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/3_-_Exterior3_3-exterior3_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 8827779,
+      "full_bytes": 8827779
+    },
+    {
+      "source": "4_-_Exterior4/4-exterior4_0001.png",
+      "sha1": "5027365e0b7d8aa7db5cb340db55f779197732d7",
+      "size": [
+        3997,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/4_-_Exterior4/4-exterior4_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/4_-_Exterior4_4-exterior4_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 7881632,
+      "full_bytes": 7881632
+    },
+    {
+      "source": "5_-_Exterior5/5-exterior5_edit_0001.png",
+      "sha1": "3c7e53b786106744149274492fa762a922b5ef88",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/5_-_Exterior5/5-exterior5_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/5_-_Exterior5_5-exterior5_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 7617398,
+      "full_bytes": 7617398
+    },
+    {
+      "source": "7_-_Exterior_7/7-exterior7_edit_0001.png",
+      "sha1": "3433118edce52e86948d0f0c78b22c3463b31f05",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/7_-_Exterior_7/7-exterior7_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/7_-_Exterior_7_7-exterior7_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 6801433,
+      "full_bytes": 6801433
+    },
+    {
+      "source": "8_-_Interior_1/8-interior1_edit_0001.png",
+      "sha1": "4132515f805230a5649f1fe1f210ff26b68c309d",
+      "size": [
+        5000,
+        2791
+      ],
+      "orientation": "landscape",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/8_-_Interior_1/8-interior1_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-01.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-02.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-03.jpg",
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/8_-_Interior_1_8-interior1_edit_0001-04-full.jpg"
+      ],
+      "ig_mode": "carousel",
+      "crops": "manual",
+      "source_bytes": 3190343,
+      "full_bytes": 3190343
+    },
+    {
+      "source": "9_-_Interior_2/9-interior2_edit_0001.png",
+      "sha1": "52fc0be3a464ba683c6e94e3a3065361205db560",
+      "size": [
+        4028,
+        5000
+      ],
+      "orientation": "portrait",
+      "web_full": "/home/runner/bv/src/apartamentos-gondomar-2/9_-_Interior_2/9-interior2_edit_0001.png",
+      "lossless_verified": false,
+      "web_grid": [],
+      "ig_slides": [
+        "/home/runner/bv/tmp/apartamentos-gondomar-2/ig/9_-_Interior_2_9-interior2_edit_0001-01.jpg"
+      ],
+      "ig_mode": "single",
+      "crops": "auto-unreviewed",
+      "source_bytes": 4090279,
+      "full_bytes": 4090279
+    }
+  ]
+}
