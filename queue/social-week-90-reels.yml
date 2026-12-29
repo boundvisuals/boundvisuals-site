@@ -178,7 +178,7 @@
   cover: trend-2027-01-04-cover.jpg
   caption_en: Slow pans across the whole project. Gold Village.
   caption_pt: Panorâmicas lentas por todo o projeto. Gold Village.
-  approved: false
+  approved: true
   manual: true
   song: oh yeah?
   artist: Steve Lacy
@@ -193,7 +193,7 @@
   cover: trend-2027-01-05-cover.jpg
   caption_en: 'Garden, pool, bedroom, bathroom: one project, every corner. 10 Moradias São Félix da Marinha.'
   caption_pt: 'Jardim, piscina, quarto, casa de banho: um projeto, cada canto. 10 Moradias São Félix da Marinha.'
-  approved: false
+  approved: true
   manual: true
   song: Kiss of Life
   artist: Sade
