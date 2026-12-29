@@ -179,13 +179,13 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_1.jpg
+  file: corim_1-s02.jpg
   approved: false
 - date: '2027-01-03'
   time: '17:30'
   type: story
   project: corim-residence
-  file: corim_1-s02.jpg
+  file: palette-corim_1.jpg
   approved: false
 - date: '2027-01-03'
   time: '20:30'
