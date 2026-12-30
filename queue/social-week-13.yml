@@ -122,8 +122,9 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_3-1.jpg
+  file: motion-corim_5-1.part.mp4
   approved: false
+  cover: motion-corim_5-1.part.jpg
 - date: '2027-01-29'
   time: '20:30'
   type: story
@@ -187,7 +188,7 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_4-2.jpg
+  file: palette-corim_3-1.jpg
   approved: false
 - date: '2027-01-31'
   time: '20:30'
@@ -219,7 +220,7 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_5-1.jpg
+  file: palette-corim_4-2.jpg
   approved: false
 - date: '2027-02-01'
   time: '20:30'
