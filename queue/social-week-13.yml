@@ -49,13 +49,13 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_3-1.jpg
+  file: palette-corim_2.jpg
   approved: false
 - date: '2027-01-27'
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_2.jpg
+  file: palette-corim_2-2.jpg
   approved: false
 - date: '2027-01-27'
   time: '20:30'
@@ -108,19 +108,19 @@
   time: '12:00'
   type: story
   project: corim-residence
-  file: palette-corim_3.jpg
+  file: palette-corim_3-2.jpg
   approved: false
 - date: '2027-01-29'
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_4-1.jpg
+  file: palette-corim_3.jpg
   approved: false
 - date: '2027-01-29'
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_3-2.jpg
+  file: palette-corim_3-1.jpg
   approved: false
 - date: '2027-01-29'
   time: '20:30'
@@ -173,19 +173,19 @@
   time: '12:00'
   type: story
   project: corim-residence
-  file: palette-corim_4.jpg
+  file: palette-corim_4-2.jpg
   approved: false
 - date: '2027-01-31'
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_5-1.jpg
+  file: palette-corim_4.jpg
   approved: false
 - date: '2027-01-31'
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_4-2.jpg
+  file: palette-corim_5-1.jpg
   approved: false
 - date: '2027-01-31'
   time: '20:30'
@@ -205,19 +205,19 @@
   time: '12:00'
   type: story
   project: corim-residence
-  file: palette-corim_8-1.jpg
+  file: palette-corim_7-1.jpg
   approved: false
 - date: '2027-02-01'
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_9-1.jpg
+  file: palette-corim_8-1.jpg
   approved: false
 - date: '2027-02-01'
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_7-1.jpg
+  file: palette-corim_4-1.jpg
   approved: false
 - date: '2027-02-01'
   time: '20:30'
