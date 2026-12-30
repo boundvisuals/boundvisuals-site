@@ -337,3 +337,5 @@
 - id: v-corim-process
   owner: vitor
   title: "Clay, wireframe ou material override das câmaras do Corim (carrossel de processo)"
+  done: true
+  note: "30/12: fechado. O material enviado foram os screenshots usados no antes e depois."
