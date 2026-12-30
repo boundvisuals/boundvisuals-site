@@ -98,7 +98,7 @@ def main():
     for _, d, _, f, it, k in allit:
         pubd = k in published_keys
         if k in dkeys and not pubd:               # Vítor's own deletions always win
-            drop.add(id(it)); rep["deleted"] += 1; continue
+            rep["deleted"] += 1; continue   # stays in the queue (undo works); publisher and Painel skip it
         pubd = pubd or bool(it.get("approved"))   # approved = frozen: robots never drop or change it (Vítor 07/11)
         if False:
             drop.add(id(it)); rep["deleted"] += 1; continue

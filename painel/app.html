@@ -376,7 +376,7 @@ function reviewed(i){return i.type!=="feed"||!i.stem||!!(D.reviews&&D.reviews[i.
 function pendingCount(){return D?allItems().filter(i=>effStatus(i)==="pending").length:0}
 function itemRow(i){
   const st=effStatus(i);const th=i.thumb?`<img class="thumb ${i.type!=="feed"?"st":""}" loading="lazy" src="${esc(LOCAL[i.key]||i.thumb)}" alt="">`:`<div class="thumb"></div>`;
-  return `<div class="item clickable" data-open="${esc(i.key)}">${th}<div class="t"><b>${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</b><span>${esc(i.caption||i.note||"")}</span></div>${i.manual?`<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${stPill(i)}</span>`:i.link?`<a class="pill published" href="${esc(i.link)}" target="_blank" rel="noopener">Ver ↗</a>`:`<span class="pill ${st}">${ST[st]||st}</span>`}</div>`
+  return `<div class="item clickable" data-open="${esc(i.key)}">${th}<div class="t"><b>${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</b><span>${esc(i.caption||i.note||"")}</span></div>${i.manual?`<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${stPill(i)}</span>`:i.link?`<a class="pill published" href="${esc(i.link)}" target="_blank" rel="noopener">Ver ↗</a>`:`<span class="pill ${st}">${ST[st]||st}</span>`}${delBtn(i)}</div>`
 }
 function renderHoje(){
   const t=todayISO();const its=allItems().filter(i=>i.date===t);
@@ -427,10 +427,10 @@ function renderCal(){
     return `<div class="day"><div class="dayh"><b>${fmtDay(d.date)}</b>${pend.length?`<button class="btn pri" data-ap='${esc(JSON.stringify(pend.map(i=>i.key)))}'>Aprovar dia (${pend.length})</button>`:""}</div>
     ${feeds.length?`<div class="trow"><span class="tlab feed">Post</span><div>${feeds.map(i=>`<div class="post clickable" data-open="${esc(i.key)}"><div class="slides">${((LSL[i.project+"|"+i.stem]||[]).length?LSL[i.project+"|"+i.stem]:(i.slides||[i.thumb])).filter(Boolean).slice(0,4).map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>
       <div><div class="meta">${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</div><p>${esc(i.caption||"")}</p></div>
-      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${stPill(i)}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}</div></div>`).join("")}</div></div>`:""}
+      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${stPill(i)}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}${delBtn(i)}</div></div>`).join("")}</div></div>`:""}
     ${reels.length?`<div class="trow"><span class="tlab reel">Reel</span><div>${reels.map(i=>`<div class="post clickable" data-open="${esc(i.key)}"><div class="slides">${((LSL[i.project+"|"+i.stem]||[]).length?LSL[i.project+"|"+i.stem]:(i.slides||[i.thumb])).filter(Boolean).slice(0,4).map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>
       <div><div class="meta">${esc(i.time)} · ${TY[i.type]} · ${esc(i.project_title)}</div><p>${esc(i.caption||"")}</p></div>
-      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${stPill(i)}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}</div></div>`).join("")}</div></div>`:""}
+      <div class="act" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${stPill(i)}${i.stem&&!i.link&&i.type==="feed"?(reviewed(i)?`<span class="pill approved">Recortes ✓</span>`:`<span class="pill pending">Ver recortes</span>`):""}${actBtns(i)}${delBtn(i)}</div></div>`).join("")}</div></div>`:""}
     ${stories.length?`<div class="trow"><span class="tlab story">Stories</span><div class="sgrid">${stories.map(s=>`<div class="scard"><img class="clickable" data-open="${esc(s.key)}" data-sk="${esc(s.key)}" loading="lazy" src="${esc(LOCAL[s.key]||s.thumb)}" alt="A gerar imagem…" onerror="this.style.background='#222';this.alt='A gerar imagem… (aparece em 1-2 min)'"><div class="sc-b"><span>${esc(s.time)} · Story</span><span class="pill ${effStatus(s)}">${ST[effStatus(s)]}</span>${effStatus(s)!=="published"?`${s.stem?`<button class="btn sm" data-scrop="${esc(s.key)}" title="Editar enquadramento">✎</button>`:""}<button class="btn sm" data-sdel="${esc(s.key)}" title="Apagar este story">🗑</button>`:""}${actBtns(s)}</div></div>`).join("")}</div></div>`:""}
     </div>`}).join("");
   const allPend=allItems().filter(i=>effStatus(i)==="pending").map(i=>i.key);
@@ -441,9 +441,9 @@ function renderCal(){
   $("#v-cal").querySelectorAll("[data-ap]").forEach(b=>b.onclick=e=>{e.stopPropagation();approve(JSON.parse(b.dataset.ap),b)});
   $("#v-cal").querySelectorAll("[data-un]").forEach(b=>b.onclick=e=>{e.stopPropagation();approve([b.dataset.un],b,true)});
   $("#v-cal").querySelectorAll("[data-one]").forEach(b=>b.onclick=e=>{e.stopPropagation();const it=allItems().find(x=>x.key===b.dataset.one);if(!reviewed(it)){openItem(it.key);toast("Primeiro aceita ou edita os recortes");return}approve([it.key],b)});
-  $("#v-cal").querySelectorAll("[data-sdel]").forEach(b=>b.onclick=e=>{e.stopPropagation();delItem(b.dataset.sdel)});
   $("#v-cal").querySelectorAll("[data-scrop]").forEach(b=>b.onclick=e=>{e.stopPropagation();const it=allItems().find(x=>x.key===b.dataset.scrop);cropEditor(it,it.teaser?"teaser":"story",it.story_idx||0,true)});
 }
+function delBtn(i){return i.link||effStatus(i)==="published"?"":`<button class="btn sm" data-sdel="${esc(i.key)}" title="Apagar: não vai ser publicado">🗑 Apagar</button>`}
 function actBtns(i){const st=effStatus(i);if(i.link||st==="published"||st==="skipped")return"";
   return st==="approved"?`<button class="btn sm" data-un="${esc(i.key)}" title="Desaprovar">↺ Desaprovar</button>`:`<button class="btn sm pri" data-one="${esc(i.key)}">✓ Aprovar</button>`}
 function addDays(iso,n){const x=new Date(iso+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
@@ -455,10 +455,14 @@ let undoT=null;
 const LOCAL={};const LSL={};  // LSL: stem -> rendered post slides (instant) after a crop save
 let DEL={keys:[],slides:{}};try{DEL=JSON.parse(localStorage.getItem("bv_del")||"null")||DEL}catch(e){}
 function saveDEL(){try{localStorage.setItem("bv_del",JSON.stringify(DEL))}catch(e){}}
-async function delItem(key,slide,undo){
-  if(slide){const l=DEL.slides[key]||[];DEL.slides[key]=undo?l.filter(x=>x!==slide):[...new Set([...l,slide])]}else{DEL.keys=undo?DEL.keys.filter(x=>x!==key):[...new Set([...DEL.keys,key])]}
-  saveDEL();try{await fetch("api.php?a=delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,slide,undo:!!undo})})}catch(e){}
-  renderAll();if(!undo)undoBar(slide?"Imagem apagada do post":"Apagado — não vai ser publicado",()=>delItem(key,slide,true))}
+async function delItem(key,slide,undo,keys){
+  let note="";
+  if(!keys){keys=[key];const it=allItems().find(x=>x.key===key);
+    if(it&&!slide){if(it.type==="feed")keys.push(...allItems().filter(x=>x.type==="story"&&x.teaser&&x.date===it.date&&x.project===it.project&&x.status!=="published").map(x=>x.key));
+      if(it.manual&&reelState(it)==="sched")note="Apagado. Já o tinhas agendado: apaga-o também no Instagram"}}
+  if(slide){const l=DEL.slides[key]||[];DEL.slides[key]=undo?l.filter(x=>x!==slide):[...new Set([...l,slide])]}else{DEL.keys=undo?DEL.keys.filter(x=>!keys.includes(x)):[...new Set([...DEL.keys,...keys])]}
+  saveDEL();try{for(const k of keys)await fetch("api.php?a=delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,slide,undo:!!undo})})}catch(e){}
+  renderAll();if(!undo)undoBar(note||(slide?"Imagem apagada do post":"Apagado. Não vai ser publicado"),()=>delItem(key,slide,true,keys))}
 let LC={};try{LC=JSON.parse(localStorage.getItem("bv_lc")||"{}")}catch(e){}
 function saveLC(){try{localStorage.setItem("bv_lc",JSON.stringify(LC))}catch(e){}}
 function applyLC(){if(!D)return;let dirty=false;Object.entries(LC).forEach(([k,v])=>{const [pr,st,mode]=k.split("|");let seen=false,same=true;
@@ -541,7 +545,7 @@ function openItem(key){const i=allItems().find(x=>x.key===key);if(!i)return;cons
 function closeModal(){$("#modal").classList.remove("on");document.body.style.overflow="";const v=$("#mbox video");if(v)v.pause()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-document.addEventListener("click",e=>{const mv=e.target.closest("[data-mv]");if(mv){mv.disabled=true;closeModal();moveReel(mv.dataset.mv);return}if(e.target.closest("[data-gocal]")){calF="pending";setSpace("bv");go("cal");renderCal();return}
+document.addEventListener("click",e=>{const dl=e.target.closest("[data-sdel]");if(dl){delItem(dl.dataset.sdel);return}const mv=e.target.closest("[data-mv]");if(mv){mv.disabled=true;closeModal();moveReel(mv.dataset.mv);return}if(e.target.closest("[data-gocal]")){calF="pending";setSpace("bv");go("cal");renderCal();return}
   const t=e.target.closest("[data-open]");if(t&&(t.dataset.o||!e.target.closest("a,button"))){e.preventDefault();openItem(t.dataset.open)}});
 function renderEstudio(){const S=D.studies||[];
   $("#v-estudio").innerHTML=`<p class="sub" style="margin:0 0 14px">Daily Study: base 3D + AI, 3× por semana. Toca num estudo para ver o briefing e copiar os prompts.</p>`+(S.map((st,n)=>{let html="",inList=false;

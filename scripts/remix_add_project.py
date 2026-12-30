@@ -29,12 +29,18 @@ def dump(f, head, items):
     open(f, "w", encoding="utf-8").write("\n".join(head) + ("\n" if head else "") + body)
 
 
+import json
+try:
+    gone = set(json.load(open("docs/deleted.json")).get("keys", []))   # deleted in the Painel: never comes back
+except (OSError, ValueError):
+    gone = set()
+
 # 1. pool: future feed items of other projects (kept in their own order) + the new project's plan
 files = {f: load(f) for f in sorted(glob.glob("queue/week-*.yml"))}
 pool = collections.defaultdict(list)
 for f, (h, its) in files.items():
     for it in its:
-        if str(it["date"]) >= FROM and it["project"] != NEW:
+        if str(it["date"]) >= FROM and it["project"] != NEW and f"feed|{it['date']}|{it['project']}" not in gone:
             pool[it["project"]].append(it)
 for p in pool:
     pool[p].sort(key=lambda i: (str(i["date"]), i["time"]))
@@ -64,11 +70,15 @@ while sum(cnt.values()):
 d0 = datetime.date.fromisoformat(FROM)
 idx = {p: 0 for p in pool}
 byweek = collections.defaultdict(list)
-for i, p in enumerate(order):
+days_used, d = [], d0
+for p in order:
     it = dict(pool[p][idx[p]]); idx[p] += 1
-    d = d0 + datetime.timedelta(days=i)
+    while f"feed|{d.isoformat()}|{p}" in gone:   # a slot he deleted stays empty
+        d += datetime.timedelta(days=1)
+    days_used.append(d)
     it["date"] = d.isoformat(); it["time"] = "19:00"; it["approved"] = False
     byweek[week_no(d)].append(it)
+    d += datetime.timedelta(days=1)
 for f in sorted(glob.glob("queue/week-*.yml")):
     h, its = files.get(f, load(f))
     keep = [it for it in its if str(it["date"]) < FROM]
@@ -80,13 +90,13 @@ for n, its in byweek.items():
     sf = f"queue/social-week-{n:02d}.yml"
     if not os.path.exists(sf):
         dump(sf, [f"# Week {n} social (stories + reels). approved only after Vítor's OK. Stories by scripts/make_teasers.py"], [])
-print("feed:", " ".join(f"{(d0 + datetime.timedelta(days=i)).isoformat()[5:]}:{p[:4]}" for i, p in enumerate(order)))
+print("feed:", " ".join(f"{x.isoformat()[5:]}:{p[:4]}" for x, p in zip(days_used, order)))
 
 # 4. social: drop future stories (make_teasers rebuilds them), add the new project's reels
 for f in sorted(glob.glob("queue/social-week-*.yml")):
     h, its = load(f)
     dump(f, h, [x for x in its if str(x["date"]) < FROM or x.get("type") == "reel"])
-post_day = {(d0 + datetime.timedelta(days=i)).isoformat(): p for i, p in enumerate(order)}
+post_day = {x.isoformat(): p for x, p in zip(days_used, order)}
 rf = "queue/social-week-90-reels.yml"
 h, reels = load(rf)
 reels = [x for x in reels if x["project"] != NEW or x.get("manual")]   # trend reels (config/reels_plan.yml) stay as planned

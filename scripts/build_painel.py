@@ -245,6 +245,10 @@ def build(out):
         if m:
             errs[m.group(1)] = m.group(2)
     days = {}
+    try:
+        gone = set(json.load(open("docs/deleted.json")).get("keys", []))   # Apagar in the Painel
+    except (OSError, ValueError):
+        gone = set()
 
     def status(approved, pkey):
         rec = state.get(pkey)
@@ -261,6 +265,8 @@ def build(out):
         for it in yaml.safe_load(open(f, encoding="utf-8")) or []:
             feed_n += 1
             it["date"] = str(it["date"])
+            if feed_key(it) in gone:
+                continue
             pkey = f"{it['date']}_{it['project']}"
             st, link = status(it.get("approved"), pkey)
             sl = [thumb(f"reports/{it['project']}/ig/{s}", out, f"{it['project']}/ig/{s}", (240, 300)) for s in it["slides"]]
@@ -276,6 +282,8 @@ def build(out):
     for f in sorted(glob.glob("queue/social-week-*.yml")):
         for it in yaml.safe_load(open(f, encoding="utf-8")) or []:
             it["date"] = str(it["date"])
+            if social_key(it) in gone:
+                continue
             pkey = f"{it['date']}_{it['time']}_{it['type']}_{it['file']}"
             st, link = status(it.get("approved"), pkey)
             src = f"reports/{it['project']}/{it['type']}/{it['cover'] if it.get('cover') else it['file']}"

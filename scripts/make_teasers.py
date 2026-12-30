@@ -132,8 +132,16 @@ def main():
     TW = load_twins()
     hashes = []
 
+    try:
+        gone = set(json.load(open("docs/deleted.json")).get("keys", []))   # Apagar in the Painel
+    except (OSError, ValueError):
+        gone = set()
+    gone_files = {k.split("|")[4] for k in gone if k.startswith("social|") and "|story|" in k}
+
     def fresh(pr, f, add=True):
         """False when dedupe_queue would drop it (horizontal twin or visually identical to an earlier story)."""
+        if f in gone_files:
+            return False
         if src_of_story(f) in (TW.get(pr, {}) or {}):
             return False
         h = img_hash(f"reports/{pr}/story/{f}")
@@ -161,7 +169,7 @@ def main():
         days = {}
         for p in feed:
             d = str(p["date"])
-            if d < since or not p.get("slides"):
+            if d < since or not p.get("slides") or f"feed|{d}|{p['project']}" in gone:
                 continue
             slides = [s for s in p["slides"] if os.path.exists(f"reports/{p['project']}/ig/{s}")]
             if slides:
@@ -171,7 +179,7 @@ def main():
         for d, (p, slides) in sorted(days.items()):
             pr = p["project"]
             # approved stories are frozen (Vítor 07/11): kept exactly as they are, new ones only fill free slots
-            frozen = [o for (dd, _), o in old.items() if dd == d and o.get("approved")]
+            frozen = [o for (dd, _), o in old.items() if dd == d and (o.get("approved") or f"social|{d}|{o['time']}|story|{o['file']}" in gone)]
             keep.extend(frozen)
             fz_teaser = {o.get("teaser") for o in frozen if o.get("teaser")}
             fz_times = {str(o["time"]) for o in frozen}
@@ -269,7 +277,7 @@ def main():
                     if len(mids) >= 3:
                         break
                     f = os.path.basename(mv); stem = f[7:-4]
-                    if (pr, f) in used or stem in post_src or stem in day_src or stem in (TW.get(pr, {}) or {}):
+                    if (pr, f) in used or f in gone_files or stem in post_src or stem in day_src or stem in (TW.get(pr, {}) or {}):
                         continue
                     o = old.get((d, f))
                     mids.append((f, bool(o and o.get("approved")))); day_src.add(stem); used.add((pr, f))

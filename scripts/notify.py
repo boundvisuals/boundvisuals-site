@@ -38,14 +38,29 @@ def parse_due(s, today):
         return None
 
 
+def gone_keys():
+    """Items deleted in the Painel: no reminders about them."""
+    try:
+        return set(json.load(open("docs/deleted.json", encoding="utf-8")).get("keys", []))
+    except (OSError, ValueError):
+        return set()
+
+
+def is_gone(it, gone):
+    if "type" in it:
+        return f"social|{it['date']}|{it.get('time')}|{it['type']}|{it.get('file')}" in gone
+    return f"feed|{it['date']}|{it.get('project')}" in gone
+
+
 def queue_items():
+    gone = gone_keys()
     out = []
     for f in sorted(glob.glob("queue/*.yml")):
         d = y(f, [])
         items = d if isinstance(d, list) else (d.get("items") or d.get("posts") or []) if isinstance(d, dict) else []
         kind = "social" if "social-" in os.path.basename(f) else "feed"
         for it in items:
-            if isinstance(it, dict) and it.get("date"):
+            if isinstance(it, dict) and it.get("date") and not is_gone(it, gone):
                 out.append({"date": str(it["date"]), "approved": bool(it.get("approved")), "kind": kind, "type": it.get("type", "post")})
     return out
 
@@ -181,7 +196,7 @@ def publish_events(now):
         today = now.date(); last = None; pending = 0
         for f in sorted(glob.glob("queue/week-*.yml")):
             for it in y(f, []) or []:
-                if not isinstance(it, dict) or not it.get("date"):
+                if not isinstance(it, dict) or not it.get("date") or is_gone(it, gone_keys()):
                     continue
                 d0 = datetime.date.fromisoformat(str(it["date"]))
                 if d0 < today:
@@ -208,7 +223,7 @@ def publish_events(now):
         man = []
         for f in glob.glob("queue/social-week-*.yml"):
             for it in (y(f, []) or []):
-                if isinstance(it, dict) and it.get("manual") and it.get("type") == "reel" and not it.get("scheduled") and f"reel|{it['file']}|{it['date']}" not in ticked:
+                if isinstance(it, dict) and it.get("manual") and it.get("type") == "reel" and not is_gone(it, gone_keys()) and not it.get("scheduled") and f"reel|{it['file']}|{it['date']}" not in ticked:
                     man.append((datetime.date.fromisoformat(str(it["date"])), it))
         wk = sorted(d for d, _ in man if 0 <= (d - today).days <= 7)
         if wk and (today.weekday() == 6 and now.hour >= 18 or (wk[0] - today).days <= 2):
@@ -237,7 +252,7 @@ def publish_events(now):
         pass
     for f in sorted(glob.glob("queue/week-*.yml")):
         for it in y(f, []) or []:
-            if not isinstance(it, dict) or not it.get("approved") or not it.get("date") or not it.get("project"):
+            if not isinstance(it, dict) or not it.get("approved") or not it.get("date") or not it.get("project") or is_gone(it, gone_keys()):
                 continue
             key = f"{it['date']}_{it['project']}"
             if key in state:
