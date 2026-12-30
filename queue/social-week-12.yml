@@ -22,7 +22,7 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_3-1.jpg
+  file: palette-corim_2.jpg
   approved: false
 - date: '2027-01-19'
   time: '20:30'
@@ -86,7 +86,7 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_3.jpg
+  file: palette-corim_3-1.jpg
   approved: false
 - date: '2027-01-21'
   time: '20:30'
@@ -150,7 +150,7 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_4.jpg
+  file: palette-corim_3.jpg
   approved: false
 - date: '2027-01-23'
   time: '20:30'
@@ -214,7 +214,7 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_8-1.jpg
+  file: palette-corim_4.jpg
   approved: false
 - date: '2027-01-25'
   time: '20:30'
