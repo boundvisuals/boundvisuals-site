@@ -119,9 +119,9 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_1-2.part.mp4
+  file: motion-corim_1-2.mp4
   approved: false
-  cover: motion-corim_1-2.part.jpg
+  cover: motion-corim_1-2.jpg
 - date: '2027-01-15'
   time: '20:30'
   type: story
