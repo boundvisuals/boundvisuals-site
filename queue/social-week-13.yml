@@ -178,21 +178,21 @@
   time: '12:00'
   type: story
   project: corim-residence
-  file: palette-corim_2-2.jpg
+  file: motion-corim_9-1.mp4
   approved: false
+  cover: motion-corim_9-1.jpg
 - date: '2027-01-31'
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_2.jpg
+  file: palette-corim_2-2.jpg
   approved: false
 - date: '2027-01-31'
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_9-1.mp4
+  file: palette-corim_2.jpg
   approved: false
-  cover: motion-corim_9-1.jpg
 - date: '2027-01-31'
   time: '20:30'
   type: story
