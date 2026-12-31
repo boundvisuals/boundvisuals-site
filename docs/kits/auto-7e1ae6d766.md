@@ -1,19 +1,19 @@
-# Kit — Video Editor at AIOS — Remote, $1,500-$2,000/month (contract) · AIOS (YC W20/S21)
+# Kit — Associate Director, Performance Creative · Wpromote
 _Gerado automaticamente pelo robô (modelo). Lê o anúncio e ajusta 2–3 frases antes de enviar._
 
-**Anúncio:** https://www.arbeitnow.co.uk/jobs/companies/aios-yc-w20s21/video-editor-at-aios-remote-1500-2000-month-contract-blackburn-354752
-**Onde:** Remote (UK hours) · **Fonte:** Arbeitnow (EU)
+**Anúncio:** https://jobicy.com/jobs/173617-associate-director-performance-creative
+**Onde:** USA · **Fonte:** Jobicy
 
 ## O que enviar
 - Portfólio: **Performance Ads + AI + 3D** → https://www.boundvisuals.com/vitorhugo/files/Portfolio_All_light.pdf (versão leve para email; HQ: …/files/Portfolio_All.pdf)
 - CV curto: https://www.boundvisuals.com/vitorhugo/files/CV_Vitor_Hugo_Short.pdf
 - Site: https://www.boundvisuals.com/vitorhugo/
-- Follow-up: **04/12** (7 dias depois de enviar)
+- Follow-up: **07/01** (7 dias depois de enviar)
 
 ## Carta (EN)
-Hi AIOS (YC W20/S21) team,
+Hi Wpromote team,
 
-I'm Vítor Hugo, a 3D artist and AI image & video specialist based in Portugal. I saw your opening for **Video Editor at AIOS — Remote, $1,500-$2,000/month (contract)** and it matches what I do every day: performance ad creative in every format, with AI to test more ideas faster.
+I'm Vítor Hugo, a 3D artist and AI image & video specialist based in Portugal. I saw your opening for **Associate Director, Performance Creative** and it matches what I do every day: performance ad creative in every format, with AI to test more ideas faster.
 
 A few things I'd bring from day one:
 - Photoreal, client-ready images and films, delivered fast and organised.
@@ -26,9 +26,9 @@ Best regards,
 Vítor Hugo · +351 913 215 170 · vitorhugobs@hotmail.com
 
 ## Carta (PT)
-Olá, equipa AIOS (YC W20/S21),
+Olá, equipa Wpromote,
 
-Sou o Vítor Hugo, artista 3D e especialista em imagem e vídeo com AI, em Portugal. Vi a vossa vaga de **Video Editor at AIOS — Remote, $1,500-$2,000/month (contract)** e encaixa no que faço todos os dias: performance ad creative in every format, with AI to test more ideas faster.
+Sou o Vítor Hugo, artista 3D e especialista em imagem e vídeo com AI, em Portugal. Vi a vossa vaga de **Associate Director, Performance Creative** e encaixa no que faço todos os dias: performance ad creative in every format, with AI to test more ideas faster.
 
 Envio o portfólio (Performance Ads + AI + 3D) e o CV; está tudo também em boundvisuals.com/vitorhugo. Terei todo o gosto em fazer um pequeno teste, se fizer sentido.
 

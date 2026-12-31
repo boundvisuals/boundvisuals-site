@@ -1,6 +1,17 @@
-updated: 2026-12-30 10:01 UTC
-new_today: 0
+updated: 2026-12-31 07:00 UTC
+new_today: 1
 leads:
+- id: auto-7e1ae6d766
+  title: Associate Director, Performance Creative
+  org: Wpromote
+  kind: vaga
+  url: https://jobicy.com/jobs/173617-associate-director-performance-creative
+  axis: ads
+  score: 3
+  where: USA
+  src: Jobicy
+  first_seen: '2026-12-31'
+  notes: 🤖 Encontrada pelo robô (Jobicy, 31/12) · USA · eixo ADS · The Role We are looking for a media-savvy creative leader who thrives at the intersection of storytelling, performance marketing, and emerging technology. As an individual contributor reporting to a seasoned Director,…
 - id: auto-53de4a12f1
   title: AI Creative Production Lead – Media & Social
   org: Jellyfish
@@ -430,14 +441,3 @@ leads:
   src: Arbeitnow (EU)
   first_seen: '2026-11-29'
   notes: '🤖 Encontrada pelo robô (Arbeitnow (EU), 29/11) · Nous HQ · eixo ADS · About Nous Nous is a household AI agent. It takes over the bills and admin people don''t have time for and acts for them: switching energy, buying insurance, cancelling forgotten subscriptions, managing the family…'
-- id: auto-509125b6ed
-  title: Video Editor at AIOS — Remote, $1,500-$2,000/month (contract)
-  org: AIOS (YC W20/S21)
-  kind: vaga
-  url: https://www.arbeitnow.co.uk/jobs/companies/aios-yc-w20s21/video-editor-at-aios-remote-1500-2000-month-contract-blackburn-354752
-  axis: ads
-  score: 3
-  where: Remote (UK hours)
-  src: Arbeitnow (EU)
-  first_seen: '2026-11-27'
-  notes: 🤖 Encontrada pelo robô (Arbeitnow (EU), 27/11) · Remote (UK hours) · eixo ADS · About AIOS AIOS is building the world’s first full-stack AI doctor. We’re at $450M ARR, growing from $7M/yr in April 2025. We’re faithfully serving 200k/mo patients via Bolt Pharmacy, our main UK brand. We’ve just…
