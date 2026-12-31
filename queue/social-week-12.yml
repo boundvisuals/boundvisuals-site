@@ -88,9 +88,8 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_14-1.mp4
+  file: corim_3-s01.jpg
   approved: false
-  cover: motion-corim_14-1.jpg
 - date: '2027-01-21'
   time: '20:30'
   type: story
@@ -155,9 +154,8 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_2.mp4
+  file: corim_4-s01.jpg
   approved: false
-  cover: motion-corim_2.jpg
 - date: '2027-01-23'
   time: '20:30'
   type: story
@@ -222,9 +220,8 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_4-1.mp4
+  file: corim_5-1-s00.jpg
   approved: false
-  cover: motion-corim_4-1.jpg
 - date: '2027-01-25'
   time: '20:30'
   type: story
