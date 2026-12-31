@@ -56,9 +56,9 @@
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_2.mp4
+  file: motion-corim_3-1.mp4
   approved: false
-  cover: motion-corim_2.jpg
+  cover: motion-corim_3-1.jpg
 - date: '2027-01-27'
   time: '20:30'
   type: story
@@ -117,16 +117,16 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: motion-corim_4-1.mp4
+  file: motion-corim_3-1.mp4
   approved: false
-  cover: motion-corim_4-1.jpg
+  cover: motion-corim_3-1.jpg
 - date: '2027-01-29'
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_3-1.mp4
+  file: motion-corim_3-2.mp4
   approved: false
-  cover: motion-corim_3-1.jpg
+  cover: motion-corim_3-2.jpg
 - date: '2027-01-29'
   time: '20:30'
   type: story
@@ -178,23 +178,23 @@
   time: '12:00'
   type: story
   project: corim-residence
+  file: motion-corim_3.mp4
+  approved: false
+  cover: motion-corim_3.jpg
+- date: '2027-01-31'
+  time: '15:00'
+  type: story
+  project: corim-residence
   file: motion-corim_4-2.mp4
   approved: false
   cover: motion-corim_4-2.jpg
 - date: '2027-01-31'
-  time: '15:00'
+  time: '17:30'
   type: story
   project: corim-residence
   file: motion-corim_4.mp4
   approved: false
   cover: motion-corim_4.jpg
-- date: '2027-01-31'
-  time: '17:30'
-  type: story
-  project: corim-residence
-  file: motion-corim_3.mp4
-  approved: false
-  cover: motion-corim_3.jpg
 - date: '2027-01-31'
   time: '20:30'
   type: story
@@ -220,16 +220,16 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: motion-corim_7-1.mp4
+  file: motion-corim_5-1.mp4
   approved: false
-  cover: motion-corim_7-1.jpg
+  cover: motion-corim_5-1.jpg
 - date: '2027-02-01'
   time: '17:30'
   type: story
   project: corim-residence
-  file: motion-corim_5-1.mp4
+  file: motion-corim_7-1.mp4
   approved: false
-  cover: motion-corim_5-1.jpg
+  cover: motion-corim_7-1.jpg
 - date: '2027-02-01'
   time: '20:30'
   type: story
