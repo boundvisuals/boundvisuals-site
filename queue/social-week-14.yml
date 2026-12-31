@@ -17,14 +17,15 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_4-1.jpg
+  file: palette-corim_2-2.jpg
   approved: false
 - date: '2027-02-02'
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_2-2.jpg
+  file: motion-corim_9-1.mp4
   approved: false
+  cover: motion-corim_9-1.jpg
 - date: '2027-02-02'
   time: '20:30'
   type: story
@@ -49,13 +50,13 @@
   time: '15:00'
   type: story
   project: corim-residence
-  file: palette-corim_5-1.jpg
+  file: palette-corim_3-2.jpg
   approved: false
 - date: '2027-02-03'
   time: '17:30'
   type: story
   project: corim-residence
-  file: palette-corim_3-2.jpg
+  file: palette-corim_3-1.jpg
   approved: false
 - date: '2027-02-03'
   time: '20:30'
