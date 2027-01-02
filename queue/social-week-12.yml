@@ -205,21 +205,20 @@
   time: '12:00'
   type: story
   project: corim-residence
-  file: motion-corim_14-1.mp4
+  file: corim_2-s00.jpg
   approved: false
-  cover: motion-corim_14-1.jpg
 - date: '2027-01-25'
   time: '15:00'
   type: story
   project: corim-residence
-  file: motion-corim_2-2.mp4
+  file: motion-corim_14-1.mp4
   approved: false
-  cover: motion-corim_2-2.jpg
+  cover: motion-corim_14-1.jpg
 - date: '2027-01-25'
   time: '17:30'
   type: story
   project: corim-residence
-  file: corim_2-s00.jpg
+  file: corim_4-1-s01.jpg
   approved: false
 - date: '2027-01-25'
   time: '20:30'
